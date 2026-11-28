@@ -1,10 +1,15 @@
 "use server";
 
-import { createAdminClient } from "@/utils/supabase/admin";
 import { revalidatePath } from "next/cache";
 import { Resend } from "resend";
+import { getAuthenticatedAdmin } from "@/lib/admin-auth";
+import { isSupabaseServiceConfigured } from "@/lib/db/backend";
+import { createAdminClient } from "@/utils/supabase/admin";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+function getResendClient(): Resend | null {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  return apiKey ? new Resend(apiKey) : null;
+}
 
 export async function updateEnrollmentStatus(
   id: string,
@@ -13,12 +18,19 @@ export async function updateEnrollmentStatus(
   studentEmail?: string,
   studentName?: string,
 ) {
+  const admin = await getAuthenticatedAdmin();
+  if (!admin) return { success: false, error: "Unauthorized" };
+  if (!isSupabaseServiceConfigured()) {
+    return { success: false, error: "Supabase database is not configured." };
+  }
+
   const supabase = await createAdminClient();
   const { error } = await supabase.from(table).update({ status }).eq("id", id);
   if (error) return { success: false, error: error.message };
 
   // Send email notification if confirmed - free via Resend
-  if (status === "confirmed" && studentEmail && studentName) {
+  const resend = getResendClient();
+  if (resend && status === "confirmed" && studentEmail && studentName) {
     try {
       await resend.emails.send({
         from: "Al Kahaf Academy <admissions@alkahafacademy.com>",
@@ -52,6 +64,12 @@ export async function updateEnrollmentStatus(
 }
 
 export async function updateContactStatus(id: string, status: string) {
+  const admin = await getAuthenticatedAdmin();
+  if (!admin) return { success: false, error: "Unauthorized" };
+  if (!isSupabaseServiceConfigured()) {
+    return { success: false, error: "Supabase database is not configured." };
+  }
+
   const supabase = await createAdminClient();
   const { error } = await supabase
     .from("contact_inquiries")
@@ -64,6 +82,12 @@ export async function updateContactStatus(id: string, status: string) {
 }
 
 export async function deleteNewsletterSub(id: string) {
+  const admin = await getAuthenticatedAdmin();
+  if (!admin) return { success: false, error: "Unauthorized" };
+  if (!isSupabaseServiceConfigured()) {
+    return { success: false, error: "Supabase database is not configured." };
+  }
+
   const supabase = await createAdminClient();
   const { error } = await supabase.from("newsletter").delete().eq("id", id);
   if (error) return { success: false, error: error.message };

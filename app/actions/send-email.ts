@@ -3,7 +3,26 @@
 import { Resend } from "resend";
 import { createClient } from "@/utils/supabase/server";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = {
+  emails: {
+    send: async (
+      ...args: Parameters<Resend["emails"]["send"]>
+    ): Promise<ReturnType<Resend["emails"]["send"]>> => {
+      const apiKey = process.env.RESEND_API_KEY?.trim();
+      if (!apiKey) {
+        return {
+          data: null,
+          error: {
+            message: "RESEND_API_KEY is not configured.",
+            name: "missing_api_key",
+            statusCode: null,
+          },
+        } as unknown as ReturnType<Resend["emails"]["send"]>;
+      }
+      return new Resend(apiKey).emails.send(...args);
+    },
+  },
+};
 const adminEmail =
   process.env.NEXT_PUBLIC_ADMIN_EMAIL || "info@alkahafacademy.com";
 

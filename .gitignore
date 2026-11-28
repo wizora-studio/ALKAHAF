@@ -43,3 +43,9 @@ next-env.d.ts
 
 # large files
 /public/videos/
+
+# Local CRM SQLite database & scratch
+/data/
+*.db
+*.db-wal
+*.db-shm

@@ -1,7 +1,7 @@
 "use server";
 
 import { Resend } from "resend";
-import { createClient } from "@/utils/supabase/server";
+import { createAdminClient } from "@/utils/supabase/admin";
 
 const resend = {
   emails: {
@@ -116,7 +116,7 @@ export async function sendEnrollmentEmail(formData: FormData) {
 
   try {
     // 1. Save to Supabase
-    const supabase = await createClient();
+    const supabase = await createAdminClient();
     const tableName =
       learningMode === "online" ? "online_enrollments" : "physical_enrollments";
 
@@ -202,7 +202,7 @@ export async function sendContactEmail(formData: FormData) {
   try {
     // 1. Save to Supabase
     try {
-      const supabase = await createClient();
+      const supabase = await createAdminClient();
       const { error: dbError } = await supabase.from("contact_inquiries").insert([
         {
           name,
@@ -271,7 +271,7 @@ export async function subscribeNewsletter(formData: FormData) {
 
   try {
     // 1. Save to Supabase
-    const supabase = await createClient();
+    const supabase = await createAdminClient();
     const { error: dbError } = await supabase.from("newsletter").insert([
       {
         email,

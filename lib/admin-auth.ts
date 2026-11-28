@@ -137,7 +137,14 @@ export async function authenticateAdminCredentials(
   }
 
   // 1. Check CRM admin_users table (scrypt hashed passwords)
-  const adminRecord = await findAdminUserByEmail(normalizedEmail);
+  let adminRecord: AdminUserRecord | null = null;
+  let dbConfigError: string | null = null;
+  try {
+    adminRecord = await findAdminUserByEmail(normalizedEmail);
+  } catch (err) {
+    dbConfigError = err instanceof Error ? err.message : null;
+  }
+
   if (adminRecord) {
     if (!adminRecord.is_active) {
       return { ok: false, error: "This admin account has been deactivated." };
@@ -190,6 +197,10 @@ export async function authenticateAdminCredentials(
     } catch {
       // Fall through to generic invalid credentials error.
     }
+  }
+
+  if (dbConfigError && dbConfigError.includes("Vercel")) {
+    return { ok: false, error: dbConfigError };
   }
 
   return { ok: false, error: "Invalid email or password." };

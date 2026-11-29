@@ -40,20 +40,29 @@ export async function middleware(request: NextRequest) {
 
   // ── Admin Routes ──────────────────────────────────────────────
   if (pathname.startsWith("/admin")) {
-    const user = await getSupabaseUser(request);
+    const { ADMIN_SESSION_COOKIE_NAME, verifySessionToken } = await import(
+      "@/lib/session"
+    );
+    const cookieToken = request.cookies.get(ADMIN_SESSION_COOKIE_NAME)?.value;
+    const localSession = await verifySessionToken(cookieToken);
+    const supabaseUser = localSession ? null : await getSupabaseUser(request);
+    const isAuthenticated = Boolean(localSession || supabaseUser);
 
     // Already logged in → redirect away from login page to dashboard
-    if (pathname === "/admin/login" && user) {
+    if (pathname === "/admin/login" && isAuthenticated) {
       return NextResponse.redirect(new URL("/admin", request.url));
     }
 
     // Not logged in → redirect to login (except login page itself)
-    if (pathname !== "/admin/login" && !user) {
+    if (pathname !== "/admin/login" && !isAuthenticated) {
       return NextResponse.redirect(new URL("/admin/login", request.url));
     }
 
-    // All good → refresh Supabase session & continue
-    return await updateSession(request);
+    // Refresh Supabase session when using Supabase Auth, or proceed cleanly
+    if (supabaseUser) {
+      return await updateSession(request);
+    }
+    return NextResponse.next();
   }
 
   // ── Redirect legacy /fr and /en URLs to root clean URLs ───────

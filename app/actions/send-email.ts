@@ -1,9 +1,28 @@
 "use server";
 
 import { Resend } from "resend";
-import { createClient } from "@/utils/supabase/server";
+import { createAdminClient } from "@/utils/supabase/admin";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = {
+  emails: {
+    send: async (
+      ...args: Parameters<Resend["emails"]["send"]>
+    ): Promise<ReturnType<Resend["emails"]["send"]>> => {
+      const apiKey = process.env.RESEND_API_KEY?.trim();
+      if (!apiKey) {
+        return {
+          data: null,
+          error: {
+            message: "RESEND_API_KEY is not configured.",
+            name: "missing_api_key",
+            statusCode: null,
+          },
+        } as unknown as ReturnType<Resend["emails"]["send"]>;
+      }
+      return new Resend(apiKey).emails.send(...args);
+    },
+  },
+};
 const adminEmail =
   process.env.NEXT_PUBLIC_ADMIN_EMAIL || "info@alkahafacademy.com";
 
@@ -97,7 +116,7 @@ export async function sendEnrollmentEmail(formData: FormData) {
 
   try {
     // 1. Save to Supabase
-    const supabase = await createClient();
+    const supabase = await createAdminClient();
     const tableName =
       learningMode === "online" ? "online_enrollments" : "physical_enrollments";
 
@@ -183,7 +202,7 @@ export async function sendContactEmail(formData: FormData) {
   try {
     // 1. Save to Supabase
     try {
-      const supabase = await createClient();
+      const supabase = await createAdminClient();
       const { error: dbError } = await supabase.from("contact_inquiries").insert([
         {
           name,
@@ -252,7 +271,7 @@ export async function subscribeNewsletter(formData: FormData) {
 
   try {
     // 1. Save to Supabase
-    const supabase = await createClient();
+    const supabase = await createAdminClient();
     const { error: dbError } = await supabase.from("newsletter").insert([
       {
         email,

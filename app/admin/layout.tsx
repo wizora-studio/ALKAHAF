@@ -1,66 +1,86 @@
-import "@/app/globals.css";
-import { createClient } from "@/utils/supabase/server";
-import AdminDashboardShell from "./components/AdminDashboardShell";
+import type { Metadata } from "next";
+import { Inter, Poppins, Playfair_Display } from "next/font/google";
 import { Toaster } from "sonner";
+import "../globals.css";
+import AdminDashboardShell from "./components/AdminDashboardShell";
+import { getAuthenticatedAdmin } from "@/lib/admin-auth";
+import { getDashboardStats } from "@/services/leads.service";
 
-export const metadata = {
-  title: "Admin Panel, Al Kahaf Academy",
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
-      { url: "/images/alkahaf-emblem.png", type: "image/png", sizes: "192x192" },
-    ],
-    apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-    ],
-    shortcut: "/favicon.ico",
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Al Kahaf Academy — Admin CRM & WhatsApp Inbox",
+  description:
+    "Lead management, student inquiry tracking, and WhatsApp Business inbox for Al Kahaf Academy.",
+  robots: {
+    index: false,
+    follow: false,
   },
 };
+
+export const dynamic = "force-dynamic";
 
 export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  let user = null;
-  try {
-    const supabase = await createClient();
-    const { data } = await supabase.auth.getUser();
-    user = data?.user || null;
-  } catch {
-    user = null;
-  }
+  const admin = await getAuthenticatedAdmin();
 
-  // Login page, no sidebar, full screen
-  if (!user) {
+  if (!admin) {
     return (
-      <html lang="en">
-        <head>
-          <link rel="icon" href="/favicon.ico" sizes="any" />
-          <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
-          <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-        </head>
-        <body>
+      <html
+        lang="en"
+        className={`${inter.variable} ${poppins.variable} ${playfair.variable}`}
+      >
+        <body className="font-sans antialiased bg-[#1a0a05] text-[#FCFBF8] min-h-screen">
           {children}
-          <Toaster richColors position="top-right" />
+          <Toaster position="top-right" richColors />
         </body>
       </html>
     );
   }
 
+  let badges = { newLeads: 0, unreadMessages: 0, unreadNotifications: 0 };
+  try {
+    const stats = await getDashboardStats();
+    badges = {
+      newLeads: stats.newLeads,
+      unreadMessages: stats.unreadWhatsAppMessages,
+      unreadNotifications: stats.unreadNotifications,
+    };
+  } catch {
+    // Keep layout resilient if DB stats query fails transiently.
+  }
+
   return (
-    <html lang="en">
-      <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-      </head>
-      <body>
-        <AdminDashboardShell userEmail={user.email || ""}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${poppins.variable} ${playfair.variable}`}
+    >
+      <body className="font-sans antialiased bg-[#FCFBF8] text-[#2D1C13] min-h-screen">
+        <AdminDashboardShell admin={admin} badges={badges}>
           {children}
         </AdminDashboardShell>
-        <Toaster richColors position="top-right" />
+        <Toaster position="top-right" richColors />
       </body>
     </html>
   );

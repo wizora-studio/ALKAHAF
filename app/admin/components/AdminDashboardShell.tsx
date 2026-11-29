@@ -1,51 +1,26 @@
 "use client";
 
-import { useState } from "react";
-import AdminSidebar from "./AdminSidebar";
-import { Menu, X } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
+import AdminSidebar, { type SidebarBadges } from "./AdminSidebar";
+import type { SafeAdminUser } from "@/lib/crm-types";
+
+interface AdminDashboardShellProps {
+  children: React.ReactNode;
+  admin: SafeAdminUser;
+  badges: SidebarBadges;
+}
 
 export default function AdminDashboardShell({
   children,
-  userEmail,
-}: {
-  children: React.ReactNode;
-  userEmail: string;
-}) {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-
+  admin,
+  badges,
+}: AdminDashboardShellProps) {
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col lg:flex-row">
-      <AdminSidebar
-        userEmail={userEmail}
-        isOpen={isSidebarOpen}
-        onClose={() => setIsSidebarOpen(false)}
-      />
-
-      {/* Mobile Header */}
-      <header className="lg:hidden h-16 bg-[#1a0a05] text-white px-4 flex items-center justify-between sticky top-0 z-40 shadow-md">
-        <Link href="/admin" className="flex items-center gap-2">
-          <Image
-            src="/images/alkahaf-logo.png"
-            alt="Al Kahaf Academy Logo"
-            width={120}
-            height={40}
-            className="h-8 w-auto object-contain"
-            priority
-          />
-        </Link>
-        <button
-          onClick={() => setIsSidebarOpen(true)}
-          className="p-2 rounded-lg hover:bg-white/10 transition-colors"
-          aria-label="Open menu"
-        >
-          <Menu className="w-6 h-6" />
-        </button>
-      </header>
-
-      <main className="flex-1 lg:ml-64 min-h-screen overflow-x-hidden">
-        {children}
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[#FCFBF8] text-[#2D1C13]">
+      <AdminSidebar admin={admin} badges={badges} />
+      <main className="flex-1 min-w-0 bg-[#FCFBF8]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          {children}
+        </div>
       </main>
     </div>
   );

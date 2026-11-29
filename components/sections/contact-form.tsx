@@ -31,40 +31,75 @@ export default function ContactForm({ dict }: { dict: any }) {
     const phone = (formData.get("phone") as string)?.trim() || "";
     const message = (formData.get("message") as string)?.trim() || "";
 
-    const whatsappMessage = `*New Contact Message - Al Kahaf Academy*
+    try {
+      const leadRes = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customerName: name,
+          phone,
+          topic: "Contact Page Inquiry",
+          message: message || null,
+          source: "Contact Form",
+        }),
+      });
+
+      const leadData = (await leadRes.json().catch(() => ({}))) as {
+        error?: string;
+        lead?: { lead_code: string; phone: string };
+        businessWhatsAppNumber?: string;
+      };
+
+      if (!leadRes.ok || !leadData.lead) {
+        toast.error(
+          leadData.error || "Please check your name and phone number.",
+        );
+        return;
+      }
+
+      const businessDigits =
+        leadData.businessWhatsAppNumber || "923222597066";
+      const leadRef = leadData.lead.lead_code;
+      const savedCustomerPhone = leadData.lead.phone || phone;
+
+      const whatsappMessage = `*New Contact Message - Al Kahaf Academy*
 ━━━━━━━━━━━━━━━━━━━━━━
+🔖 *Lead Reference:* ${leadRef}
 👤 *Full Name:* ${name}
-📞 *Phone / WhatsApp:* ${phone}
+📞 *Customer Phone:* ${savedCustomerPhone}
 💬 *Message:*
 ${message}
 ━━━━━━━━━━━━━━━━━━━━━━
 Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Please assist me.`;
 
-    const waUrl = `https://wa.me/923222597066?text=${encodeURIComponent(whatsappMessage)}`;
+      const waUrl = `https://wa.me/${businessDigits}?text=${encodeURIComponent(whatsappMessage)}`;
 
-    setSubmittedData({
-      url: waUrl,
-      name,
-      phone,
-      message,
-    });
+      setSubmittedData({
+        url: waUrl,
+        name,
+        phone: savedCustomerPhone,
+        message,
+      });
 
-    // Attempt to open WhatsApp directly
-    try {
-      if (typeof window !== "undefined") {
-        window.open(waUrl, "_blank", "noopener,noreferrer");
+      toast.success(`Inquiry saved (${leadRef})! Connecting to WhatsApp...`);
+
+      // Open Al Kahaf's business WhatsApp only AFTER saving lead in database
+      try {
+        if (typeof window !== "undefined") {
+          window.open(waUrl, "_blank", "noopener,noreferrer");
+        }
+      } catch (e) {
+        console.error("Popup window error:", e);
       }
-    } catch (e) {
-      console.error("Popup window error:", e);
-    }
 
-    toast.success("Connecting to WhatsApp...");
-
-    // Background sync to email / DB
-    try {
-      await sendContactEmail(formData);
-    } catch (err) {
-      console.warn("Background notification notice:", err);
+      // Background sync to legacy contact_inquiries / Resend if configured
+      try {
+        await sendContactEmail(formData);
+      } catch (err) {
+        console.warn("Background notification notice:", err);
+      }
+    } catch {
+      toast.error("Unable to save your inquiry. Please try again.");
     } finally {
       setIsSubmitting(false);
     }

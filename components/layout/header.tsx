@@ -50,8 +50,8 @@ const Navbar: React.FC<NavbarProps> = ({ lang = "en", dict }) => {
               }`}
             />
             <Image
-              src="/images/alkahaf-emblem.png"
-              alt="Al Kahaf Academy"
+              src="/images/al-kahaf-academy-emblem.png"
+              alt="Al Kahaf Academy - Online Quran Classes"
               width={60}
               height={60}
               priority

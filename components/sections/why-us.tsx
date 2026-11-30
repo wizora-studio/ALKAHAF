@@ -11,51 +11,78 @@ import {
 
 export default function WhyUs({ dict }: { dict: any }) {
   const icons = [
-    <GraduationCap key="grad" className="w-6 h-6" />,
-    <CheckCircle2 key="check" className="w-6 h-6" />,
-    <Heart key="heart" className="w-6 h-6" />,
-    <Shield key="shield" className="w-6 h-6" />,
-    <Globe key="globe" className="w-6 h-6" />,
+    <GraduationCap key="grad" className="w-5 h-5" strokeWidth={1.8} />,
+    <CheckCircle2 key="check" className="w-5 h-5" strokeWidth={1.8} />,
+    <Heart key="heart" className="w-5 h-5" strokeWidth={1.8} />,
+    <Shield key="shield" className="w-5 h-5" strokeWidth={1.8} />,
+    <Globe key="globe" className="w-5 h-5" strokeWidth={1.8} />,
   ];
 
-  const reasons = dict.reasons.map((reason: any, idx: number) => ({
+  const reasons = (dict?.reasons || []).map((reason: any, idx: number) => ({
     ...reason,
-    icon: icons[idx],
+    icon: icons[idx % icons.length],
   }));
 
   return (
-    <section className="py-24 relative overflow-hidden bg-[#FAF7F2] dark:bg-[#FAF7F2] border-y border-[#EAE3D6]">
-      {/* Subtle Background Pattern */}
+    <section className="py-20 sm:py-28 relative overflow-hidden bg-[#F9F6EE] border-b border-[#E6DFCE]">
+      {/* Subtle Gold Dot Matrix & Soft Emerald Ambient Glow */}
       <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        aria-hidden="true"
+        className="absolute inset-0 opacity-[0.045] pointer-events-none"
         style={{
-          backgroundImage: "radial-gradient(#C5A059 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
+          backgroundImage: "radial-gradient(#C69E4B 1px, transparent 1px)",
+          backgroundSize: "30px 30px",
         }}
-      ></div>
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -top-24 -left-24 w-96 h-96 bg-[#0B362A]/[0.06] rounded-full blur-[110px] pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-24 -right-24 w-96 h-96 bg-[#C69E4B]/[0.12] rounded-full blur-[110px] pointer-events-none"
+      />
 
-      <div className="relative z-10 mx-auto lg:max-w-7xl px-5 sm:px-10 md:px-12 lg:px-5">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div className="space-y-8">
-            <h2 className="text-3xl font-serif font-bold text-[#2D1C13] sm:text-4xl md:text-5xl leading-tight">
-              {dict.title}{" "}
-              <span className="text-[#C5A059] italic">{dict.highlight}</span>
-            </h2>
-            <p className="text-[#5C4A3E] text-lg leading-relaxed font-sans font-medium">
-              {dict.description}
-            </p>
+      <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Left Copy & Reason Cards */}
+          <div className="lg:col-span-7 space-y-6">
+            <div>
+              <span className="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-white text-[#0B362A] text-[11px] font-bold border border-[#C69E4B]/50 tracking-[0.16em] uppercase shadow-2xs mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C69E4B]" />
+                <span>The Al Kahaf Difference</span>
+              </span>
 
-            <div className="space-y-6 pt-4">
+              <h2 className="text-3xl sm:text-4xl md:text-[44px] font-serif font-bold text-[#0B362A] leading-[1.14] tracking-tight">
+                {dict?.title}{" "}
+                <span className="text-[#C69E4B] italic">{dict?.highlight}</span>
+              </h2>
+
+              <div className="flex items-center gap-2.5 my-4">
+                <span className="w-10 h-[2px] bg-[#C69E4B] rounded-full" />
+                <span className="w-2 h-2 rotate-45 border border-[#C69E4B] bg-[#F9F6EE]" />
+                <span className="w-10 h-[1.5px] bg-gradient-to-r from-[#C69E4B]/60 to-transparent rounded-full" />
+              </div>
+
+              <p className="text-[#354B43] text-base sm:text-lg leading-relaxed font-sans max-w-2xl">
+                {dict?.description}
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-1 gap-3.5 pt-2">
               {reasons.map((item: any, idx: number) => (
-                <div key={idx} className="flex items-start gap-4 group">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-white border border-[#EAE3D6] flex items-center justify-center text-[#C5A059] group-hover:bg-[#C5A059] group-hover:text-white transition-all duration-300 shadow-sm">
+                <div
+                  key={idx}
+                  className="group flex items-start gap-4 p-4 sm:p-5 rounded-2xl bg-white/95 border border-[#E6DFCE] hover:border-[#C69E4B]/70 shadow-[0_6px_22px_rgba(11,54,42,0.04)] hover:shadow-[0_12px_30px_rgba(11,54,42,0.09)] transition-all duration-300"
+                >
+                  <div className="shrink-0 w-11 h-11 rounded-xl bg-[#0B362A] border border-[#C69E4B]/45 flex items-center justify-center text-[#E7C675] group-hover:bg-gradient-to-br group-hover:from-[#E7C675] group-hover:to-[#C69E4B] group-hover:text-[#07241B] transition-all duration-300 shadow-xs">
                     {item.icon}
                   </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-[#2D1C13] font-serif group-hover:text-[#C5A059] transition-colors">
+                  <div className="min-w-0">
+                    <h3 className="text-base sm:text-lg font-bold text-[#0B362A] font-serif group-hover:text-[#9F7A38] transition-colors leading-snug">
                       {item.title}
                     </h3>
-                    <p className="text-[#5C4A3E] mt-1">
+                    <p className="text-sm text-[#4A5E57] mt-1 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
@@ -64,20 +91,32 @@ export default function WhyUs({ dict }: { dict: any }) {
             </div>
           </div>
 
-          <div className="relative">
-            {/* Decorative Elements */}
-            <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#C5A059]/10 rounded-full blur-3xl"></div>
-            <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-[#C5A059]/10 rounded-full blur-3xl"></div>
-
-            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-[0_15px_40px_rgba(45,28,19,0.12)] border-4 border-white bg-white z-10 transform transition-transform hover:scale-[1.01] duration-500">
+          {/* Right Sanctuary Image */}
+          <div className="lg:col-span-5 relative">
+            <div className="relative aspect-[4/3] lg:aspect-[4/4.3] rounded-[24px] overflow-hidden border border-[#C69E4B]/70 shadow-[0_18px_42px_rgba(11,54,42,0.16)] bg-[#062119]">
               <Image
-                src="/images/why-us-quran.jpg"
-                alt="Holy Quran on Rehal in a Serene Islamic Sanctuary - Al Kahaf Academy"
+                src="/images/why-us-quran-emerald.webp"
+                alt="Holy Quran on Rehal in an Emerald & Gold Islamic Sanctuary - Al Kahaf Academy"
                 fill
-                quality={95}
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
+                quality={85}
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover transition-transform duration-500 hover:scale-[1.03]"
               />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#062119]/75 via-transparent to-transparent pointer-events-none"
+              />
+              <div className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between gap-2 rounded-2xl bg-[#07241B]/85 backdrop-blur-md border border-[#C69E4B]/45 px-4 py-3 text-white">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#E7C675]">
+                    Certified Scholars
+                  </p>
+                  <p className="text-xs sm:text-sm font-serif font-semibold text-white">
+                    1-on-1 Live Quran &amp; Tarbiyah
+                  </p>
+                </div>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#25D366] ring-4 ring-[#25D366]/25 shrink-0" />
+              </div>
             </div>
           </div>
         </div>

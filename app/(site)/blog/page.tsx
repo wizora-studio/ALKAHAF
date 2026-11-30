@@ -30,13 +30,13 @@ export default async function BlogIndexPage() {
 
   return (
     <main className="bg-[#FCFBF8] text-[#2D1C13] overflow-hidden min-h-screen">
-      <Navbar dict={dict} />
+      <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs items={[{ name: "Guides & Blog", href: "/blog" }]} />
 
       <PagesHero
         title="Quran, Tajweed & Hifz Learning Guides"
         description="Practical, scholar-reviewed educational articles for parents, adult beginners, and students learning the Holy Quran online."
-        imageSrc="/images/online-quran-students.jpg"
+        imageSrc="/images/online-quran-students.webp"
         imageAlt="Al Kahaf Academy Educational Guides & Blog"
         badge={{
           text: "Reviewed by Our Academic Council",
@@ -131,8 +131,8 @@ export default async function BlogIndexPage() {
         </div>
       </section>
 
-      <Newsletter dict={dict} lang="en" />
-      <Footer dict={dict} />
+      <Newsletter lang="en" />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

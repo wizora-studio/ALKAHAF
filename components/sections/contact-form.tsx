@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { Phone, MapPin, Clock, Send, Loader2, Globe, CheckCircle2 } from "lucide-react";
+import { Phone, Clock, Send, Loader2, Globe } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { sendContactEmail } from "@/app/actions/send-email";
 import { toast } from "sonner";
@@ -15,11 +15,9 @@ export default function ContactForm({ dict }: { dict: any }) {
     message: string;
   } | null>(null);
 
-  // If dict is contact.form, we need to adjust, but based on user request,
-  // we expect the full contact dict now. Handle both cases for safety.
   const info = dict.info || {};
   const hours = dict.hours || {};
-  const form = dict.form || dict; // Fallback if form-only dict is passed
+  const form = dict.form || dict;
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -106,30 +104,52 @@ Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Plea
   }
 
   return (
-    <section className="py-20 bg-[#FAF7F2] dark:bg-[#FAF7F2] border-y border-[#EAE3D6]">
-      <div className="mx-auto lg:max-w-7xl px-5 sm:px-10 md:px-12 lg:px-5">
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
+    <section className="py-20 sm:py-28 bg-[#F9F6EE] border-b border-[#E6DFCE] relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute -top-24 right-0 w-96 h-96 bg-[#0B362A]/[0.05] rounded-full blur-[110px] pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 w-96 h-96 bg-[#C69E4B]/[0.1] rounded-full blur-[110px] pointer-events-none"
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-14 items-start">
           {/* Contact Info Side */}
-          <div className="space-y-10">
+          <div className="space-y-7">
             <div>
-              <h2 className="text-3xl font-serif font-bold text-[#2D1C13] mb-6">
+              <span className="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-white text-[#0B362A] text-[11px] font-bold border border-[#C69E4B]/50 tracking-[0.16em] uppercase shadow-2xs mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C69E4B]" />
+                <span>24/7 Student Support</span>
+              </span>
+
+              <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#0B362A] mb-3 tracking-tight">
                 {info.title || "Get in Touch"}
               </h2>
-              <p className="text-[#5C4A3E] leading-relaxed text-lg font-medium">
-                {info.description || "Have questions about our programs? Reach out to us directly."}
+
+              <div className="flex items-center gap-2.5 my-3.5">
+                <span className="w-10 h-[2px] bg-[#C69E4B] rounded-full" />
+                <span className="w-2 h-2 rotate-45 border border-[#C69E4B] bg-[#F9F6EE]" />
+                <span className="w-10 h-[1.5px] bg-gradient-to-r from-[#C69E4B]/60 to-transparent rounded-full" />
+              </div>
+
+              <p className="text-[#354B43] leading-relaxed text-base sm:text-lg font-sans">
+                {info.description ||
+                  "Have questions about our programs? Reach out to us directly."}
               </p>
             </div>
 
-            <div className="space-y-6">
-              <div className="flex items-start gap-5 p-4 rounded-2xl bg-white border border-[#EAE3D6] shadow-sm">
-                <div className="w-12 h-12 bg-[#FAF5EC] border border-[#C5A059]/30 rounded-xl flex items-center justify-center text-[#C5A059] shrink-0">
-                  <Globe className="w-6 h-6" />
+            <div className="space-y-4">
+              <div className="flex items-start gap-4 p-5 rounded-2xl bg-white border border-[#E6DFCE] shadow-[0_6px_22px_rgba(11,54,42,0.04)]">
+                <div className="w-12 h-12 bg-[#0B362A] border border-[#C69E4B]/45 rounded-xl flex items-center justify-center text-[#E7C675] shrink-0">
+                  <Globe className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-lg text-[#2D1C13] mb-1">
+                  <h3 className="font-bold text-lg font-serif text-[#0B362A] mb-1">
                     {info.visitCampus || "Global Online Academy"}
                   </h3>
-                  <p className="text-sm text-[#5C4A3E] leading-relaxed">
+                  <p className="text-sm text-[#4A5E57] leading-relaxed">
                     Live Online Classes
                     <br />
                     Worldwide Access across all Time Zones
@@ -137,15 +157,15 @@ Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Plea
                 </div>
               </div>
 
-              <div className="flex items-start gap-5 p-4 rounded-2xl bg-white border border-[#EAE3D6] shadow-sm">
-                <div className="w-12 h-12 bg-[#FAF5EC] border border-[#C5A059]/30 rounded-xl flex items-center justify-center text-[#C5A059] shrink-0">
-                  <Phone className="w-6 h-6" />
+              <div className="flex items-start gap-4 p-5 rounded-2xl bg-white border border-[#E6DFCE] shadow-[0_6px_22px_rgba(11,54,42,0.04)]">
+                <div className="w-12 h-12 bg-[#0B362A] border border-[#C69E4B]/45 rounded-xl flex items-center justify-center text-[#E7C675] shrink-0">
+                  <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-lg text-[#2D1C13] mb-1">
+                  <h3 className="font-bold text-lg font-serif text-[#0B362A] mb-1">
                     {info.callWhatsapp || "Call / WhatsApp"}
                   </h3>
-                  <p className="text-sm text-[#5C4A3E]">
+                  <p className="text-sm text-[#0B362A]">
                     <a
                       href={`https://wa.me/923222597066?text=${encodeURIComponent(
                         info.whatsappMessage ||
@@ -153,67 +173,100 @@ Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Plea
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-[#C5A059] transition-colors font-bold"
+                      className="hover:text-[#9F7A38] transition-colors font-bold underline decoration-[#C69E4B]/60 underline-offset-4"
                     >
                       +92 322 2597066
                     </a>
                   </p>
-                  <p className="text-xs text-[#7A685B] mt-1 font-medium">
-                    {info.availableTime || "WhatsApp Support Available 7 Days a Week"}
+                  <p className="text-xs text-[#5C726A] mt-1 font-medium">
+                    {info.availableTime ||
+                      "WhatsApp Support Available 7 Days a Week"}
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* 24/7 Global Online Class Availability Card */}
-            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#EAE3D6] shadow-[0_4px_20px_rgba(45,28,19,0.05)]">
-              <h3 className="font-bold text-lg text-[#2D1C13] font-serif mb-4 flex items-center gap-2">
-                <Clock className="w-5 h-5 text-[#C5A059]" />{" "}
-                {hours.title || "Online Class Availability"}
+            {/* Emerald Online Class Availability Card */}
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#0F4536] via-[#0B362A] to-[#062119] text-white p-6 sm:p-7 rounded-[24px] border border-[#C69E4B]/60 shadow-[0_18px_42px_rgba(11,54,42,0.2)]">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[6px] rounded-[18px] border border-[#C69E4B]/22"
+              />
+              <h3 className="relative z-10 font-bold text-lg text-white font-serif mb-4 flex items-center gap-2">
+                <Clock className="w-5 h-5 text-[#E7C675]" />{" "}
+                <span>{hours.title || "Online Class Availability"}</span>
               </h3>
-              <ul className="space-y-3 text-sm text-[#5C4A3E]">
-                <li className="flex justify-between items-center py-1.5 border-b border-[#FAF7F2]">
-                  <span className="font-medium">{hours.liveClasses || "Live Online Classes"}</span>
-                  <span className="font-bold text-[#C5A059]">{hours.liveClassesVal || "7 Days a Week"}</span>
+              <ul className="relative z-10 space-y-3 text-sm text-[#D9E5DF]">
+                <li className="flex justify-between items-center py-1.5 border-b border-[#C69E4B]/20 gap-3">
+                  <span className="font-medium">
+                    {hours.liveClasses || "Live Online Classes"}
+                  </span>
+                  <span className="font-bold text-[#E7C675] text-right">
+                    {hours.liveClassesVal || "7 Days a Week"}
+                  </span>
                 </li>
-                <li className="flex justify-between items-center py-1.5 border-b border-[#FAF7F2]">
-                  <span className="font-medium">{hours.timings || "Class Timings"}</span>
-                  <span className="font-bold text-[#2D1C13]">{hours.timingsVal || "Flexible 24/7 Slots"}</span>
+                <li className="flex justify-between items-center py-1.5 border-b border-[#C69E4B]/20 gap-3">
+                  <span className="font-medium">
+                    {hours.timings || "Class Timings"}
+                  </span>
+                  <span className="font-bold text-white text-right">
+                    {hours.timingsVal || "Flexible 24/7 Slots"}
+                  </span>
                 </li>
-                <li className="flex justify-between items-center py-1.5">
-                  <span className="font-medium">{hours.timezones || "Time Zones"}</span>
-                  <span className="font-bold text-[#2D1C13]">{hours.timezonesVal || "UK, USA, Canada, Australia & Worldwide"}</span>
+                <li className="flex justify-between items-center py-1.5 gap-3">
+                  <span className="font-medium">
+                    {hours.timezones || "Time Zones"}
+                  </span>
+                  <span className="font-bold text-white text-right">
+                    {hours.timezonesVal ||
+                      "UK, USA, Canada, Australia & Worldwide"}
+                  </span>
                 </li>
               </ul>
             </div>
           </div>
 
           {/* Form Side */}
-          <div className="bg-white p-8 sm:p-10 rounded-3xl shadow-[0_4px_25px_rgba(45,28,19,0.06)] border border-[#EAE3D6]">
-            <h3 className="text-2xl font-bold font-serif text-[#2D1C13] mb-6">
+          <div className="bg-white p-7 sm:p-10 rounded-[28px] shadow-[0_18px_46px_rgba(11,54,42,0.08)] border border-[#E6DFCE] relative overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 inset-x-10 h-[3px] rounded-b-full bg-gradient-to-r from-transparent via-[#C69E4B]/70 to-transparent"
+            />
+
+            <h3 className="text-2xl font-bold font-serif text-[#0B362A] mb-6">
               {form.title || "Send a Message"}
             </h3>
 
             {submittedData ? (
-              <div className="bg-[#FAF7F2] border-2 border-[#C5A059]/40 rounded-2xl p-6 sm:p-8 text-center space-y-6">
+              <div className="bg-[#F9F6EE] border-2 border-[#C69E4B]/50 rounded-2xl p-6 sm:p-8 text-center space-y-6">
                 <div className="w-16 h-16 bg-[#25D366]/15 text-[#25D366] rounded-full flex items-center justify-center mx-auto shadow-sm">
                   <FaWhatsapp className="w-8 h-8" />
                 </div>
 
                 <div>
-                  <h4 className="text-xl sm:text-2xl font-serif font-bold text-[#2D1C13]">
+                  <h4 className="text-xl sm:text-2xl font-serif font-bold text-[#0B362A]">
                     Message Ready!
                   </h4>
-                  <p className="text-sm text-[#5C4A3E] mt-2 max-w-md mx-auto">
-                    Your inquiry has been prepared. Click below to continue directly on WhatsApp:
+                  <p className="text-sm text-[#354B43] mt-2 max-w-md mx-auto">
+                    Your inquiry has been prepared. Click below to continue
+                    directly on WhatsApp:
                   </p>
                 </div>
 
-                <div className="bg-white p-4 rounded-xl border border-[#EAE3D6] text-left text-xs sm:text-sm text-[#2D1C13] space-y-1.5 max-w-md mx-auto shadow-sm">
-                  <div><span className="font-bold text-[#7A685B]">Name:</span> {submittedData.name}</div>
-                  <div><span className="font-bold text-[#7A685B]">Phone:</span> {submittedData.phone}</div>
+                <div className="bg-white p-4 rounded-xl border border-[#E6DFCE] text-left text-xs sm:text-sm text-[#0B362A] space-y-1.5 max-w-md mx-auto shadow-sm">
+                  <div>
+                    <span className="font-bold text-[#5C726A]">Name:</span>{" "}
+                    {submittedData.name}
+                  </div>
+                  <div>
+                    <span className="font-bold text-[#5C726A]">Phone:</span>{" "}
+                    {submittedData.phone}
+                  </div>
                   {submittedData.message && (
-                    <div><span className="font-bold text-[#7A685B]">Message:</span> {submittedData.message}</div>
+                    <div>
+                      <span className="font-bold text-[#5C726A]">Message:</span>{" "}
+                      {submittedData.message}
+                    </div>
                   )}
                 </div>
 
@@ -231,7 +284,7 @@ Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Plea
                   <button
                     type="button"
                     onClick={() => setSubmittedData(null)}
-                    className="w-full py-2 text-xs text-[#7A685B] hover:text-[#2D1C13] font-semibold transition"
+                    className="w-full py-2 text-xs text-[#5C726A] hover:text-[#0B362A] font-semibold transition cursor-pointer"
                   >
                     Send another message
                   </button>
@@ -239,11 +292,11 @@ Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Plea
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid sm:grid-cols-2 gap-6">
+                <div className="grid sm:grid-cols-2 gap-5">
                   <div className="space-y-2">
                     <label
                       htmlFor="name"
-                      className="text-sm font-medium text-[#2D1C13]"
+                      className="text-sm font-semibold text-[#0B362A]"
                     >
                       {form.fullName || "Full Name"}
                     </label>
@@ -252,14 +305,16 @@ Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Plea
                       id="name"
                       name="name"
                       required
-                      className="w-full px-4 py-3 rounded-xl border border-[#EAE3D6] focus:ring-2 focus:ring-[#C5A059]/20 focus:border-[#C5A059] outline-none transition-all bg-[#FAF7F2] text-[#2D1C13]"
-                      placeholder={form.fullNamePlaceholder || "Your full name"}
+                      className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all bg-[#F9F6EE] text-[#0B362A] placeholder:text-[#7D9089]"
+                      placeholder={
+                        form.fullNamePlaceholder || "Your full name"
+                      }
                     />
                   </div>
                   <div className="space-y-2">
                     <label
                       htmlFor="phone"
-                      className="text-sm font-medium text-[#2D1C13]"
+                      className="text-sm font-semibold text-[#0B362A]"
                     >
                       {form.phone || "Phone / WhatsApp"}
                     </label>
@@ -274,7 +329,7 @@ Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Plea
                 <div className="space-y-2">
                   <label
                     htmlFor="message"
-                    className="text-sm font-medium text-[#2D1C13]"
+                    className="text-sm font-semibold text-[#0B362A]"
                   >
                     {form.message || "Message"}
                   </label>
@@ -283,23 +338,26 @@ Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Plea
                     name="message"
                     required
                     rows={4}
-                    className="w-full px-4 py-3 rounded-xl border border-[#EAE3D6] focus:ring-2 focus:ring-[#C5A059]/20 focus:border-[#C5A059] outline-none transition-all bg-[#FAF7F2] text-[#2D1C13] resize-none"
-                    placeholder={form.messagePlaceholder || "How can we help you?"}
+                    className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all bg-[#F9F6EE] text-[#0B362A] placeholder:text-[#7D9089] resize-none"
+                    placeholder={
+                      form.messagePlaceholder || "How can we help you?"
+                    }
                   ></textarea>
                 </div>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 bg-[#C5A059] text-white font-bold rounded-xl hover:bg-[#B38F46] transition-all shadow-[0_4px_14px_rgba(197,160,89,0.35)] flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed text-base"
+                  className="w-full py-4 bg-gradient-to-r from-[#0F4536] via-[#0B362A] to-[#08291F] hover:from-[#135442] hover:to-[#0B362A] text-white border border-[#C69E4B]/55 font-bold rounded-xl transition-all shadow-[0_12px_28px_rgba(11,54,42,0.24)] flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed text-base cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <Loader2 className="w-4 h-4 animate-spin text-[#E7C675]" />
                       <span>{form.sending || "Connecting..."}</span>
                     </>
                   ) : (
                     <>
-                      <span>{form.submit || "Send Message"}</span> <Send className="w-4 h-4" />
+                      <span>{form.submit || "Send Message"}</span>{" "}
+                      <Send className="w-4 h-4 text-[#E7C675]" />
                     </>
                   )}
                 </button>

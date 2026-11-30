@@ -91,7 +91,7 @@ export default async function BlogDetailPage({
         }}
       />
       <FAQPageJsonLd faqs={post.faqs} />
-      <Navbar dict={dict} />
+      <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs
         items={[
           { name: "Guides & Blog", href: "/blog" },
@@ -291,8 +291,8 @@ export default async function BlogDetailPage({
         </div>
       </section>
 
-      <Newsletter dict={dict} lang="en" />
-      <Footer dict={dict} />
+      <Newsletter lang="en" />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

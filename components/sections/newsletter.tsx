@@ -6,13 +6,13 @@ import { toast } from "sonner";
 import { subscribeNewsletter } from "@/app/actions/send-email";
 
 interface NewsletterProps {
-  dict: any;
+  dict?: any;
   lang: string;
 }
 
-export default function Newsletter({ dict, lang }: NewsletterProps) {
+export default function Newsletter({ dict }: NewsletterProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const newsletterDict = dict.newsletter || {
+  const newsletterDict = dict?.newsletter || {
     title: "Stay Updated",
     description:
       "Subscribe to our newsletter for the latest news, events, and educational tips.",
@@ -36,7 +36,7 @@ export default function Newsletter({ dict, lang }: NewsletterProps) {
       } else {
         toast.error(result.error || newsletterDict.error);
       }
-    } catch (error) {
+    } catch {
       toast.error(newsletterDict.error);
     } finally {
       setIsSubmitting(false);
@@ -44,44 +44,49 @@ export default function Newsletter({ dict, lang }: NewsletterProps) {
   }
 
   return (
-    <section className="py-20 relative overflow-hidden bg-transparent">
-      <div className="mx-auto lg:max-w-7xl px-5 sm:px-10 md:px-12 lg:px-5">
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#FAF7F2] via-[#F5F0E6] to-[#FAF7F2] border border-[#EAE3D6] p-8 md:p-12 lg:p-16 shadow-xl">
-          {/* Decorative Elements */}
-          <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-64 h-64 bg-[#C5A059]/15 rounded-full blur-3xl pointer-events-none"></div>
-          <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-96 h-96 bg-[#C5A059]/10 rounded-full blur-3xl pointer-events-none"></div>
-
-          {/* Texture Overlay */}
+    <section className="py-16 sm:py-20 relative overflow-hidden bg-[#FCFBF8]">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+        <div className="relative rounded-[28px] overflow-hidden bg-gradient-to-br from-[#0F4536] via-[#0B362A] to-[#062119] border border-[#C69E4B]/65 p-8 md:p-12 lg:p-14 shadow-[0_24px_56px_rgba(11,54,42,0.24)] text-white">
+          {/* Inner Hairline Gold Border */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-[7px] rounded-[21px] border border-[#C69E4B]/24"
+          />
+          {/* Decorative Ambient Glows */}
           <div
-            className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay"
-            style={{
-              backgroundImage:
-                "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E\")",
-            }}
-          ></div>
+            aria-hidden="true"
+            className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/3 w-72 h-72 bg-[#C69E4B]/20 rounded-full blur-3xl pointer-events-none"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/3 w-80 h-80 bg-[#25D366]/10 rounded-full blur-3xl pointer-events-none"
+          />
 
-          <div className="relative z-10 grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C5A059]/15 border border-[#C5A059]/30 text-[#9F7A38] text-sm font-semibold backdrop-blur-sm">
-                <Sparkles className="w-4 h-4 text-[#C5A059]" />
+          <div className="relative z-10 grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C69E4B]/16 border border-[#C69E4B]/45 text-[#E7C675] text-xs font-bold uppercase tracking-[0.14em]">
+                <Sparkles className="w-3.5 h-3.5" />
                 <span>Join Our Community</span>
               </div>
-              <h2 className="text-3xl md:text-5xl font-serif font-bold text-[#2D1C13] leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-[42px] font-serif font-bold text-white leading-tight">
                 {newsletterDict.title}
               </h2>
-              <p className="text-[#5C4A3E] text-lg max-w-lg leading-relaxed font-sans font-medium">
+              <p className="text-[#D9E5DF] text-base sm:text-lg max-w-lg leading-relaxed font-sans">
                 {newsletterDict.description}
               </p>
             </div>
 
-            <div className="flex flex-col gap-4">
-              <form onSubmit={handleSubmit} className="flex flex-col sm:block relative group">
+            <div className="flex flex-col gap-3">
+              <form
+                onSubmit={handleSubmit}
+                className="flex flex-col sm:flex-row items-stretch gap-3 group"
+              >
                 <label htmlFor="newsletter-email" className="sr-only">
                   {newsletterDict.placeholder}
                 </label>
-                <div className="relative w-full">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <Mail className="h-5 w-5 text-gray-400 group-focus-within:text-[#C5A059] transition-colors" />
+                <div className="relative flex-1 min-w-0">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 pl-4 flex items-center">
+                    <Mail className="h-5 w-5 text-[#7D9089] group-focus-within:text-[#0B362A] transition-colors" />
                   </div>
                   <input
                     id="newsletter-email"
@@ -89,14 +94,14 @@ export default function Newsletter({ dict, lang }: NewsletterProps) {
                     name="email"
                     required
                     placeholder={newsletterDict.placeholder}
-                    className="w-full pl-12 pr-4 sm:pr-36 py-3.5 sm:py-4 rounded-2xl bg-white border border-[#EAE3D6] text-[#2D1C13] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C5A059]/50 focus:border-[#C5A059] transition-all shadow-sm text-sm sm:text-base"
+                    className="w-full h-14 pl-12 pr-4 rounded-2xl bg-white border border-[#C69E4B]/40 text-[#0B362A] placeholder:text-[#7D9089] focus:outline-none focus:ring-2 focus:ring-[#E7C675]/60 focus:border-[#E7C675] transition-all shadow-sm text-sm sm:text-base"
                     aria-label={newsletterDict.placeholder}
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto mt-3 sm:mt-0 sm:absolute sm:right-2 sm:top-2 sm:bottom-2 px-6 py-3.5 sm:py-0 rounded-xl bg-[#C5A059] text-white font-bold hover:bg-[#B38F46] transition-all duration-300 shadow-md hover:shadow-lg disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer"
+                  className="w-full sm:w-auto shrink-0 min-h-[52px] sm:h-14 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#E7C675] to-[#C69E4B] hover:from-[#F2D388] hover:to-[#D4AD58] text-[#07241B] font-bold transition-all duration-300 shadow-[0_6px_18px_rgba(198,158,75,0.3)] disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer"
                   aria-label={
                     isSubmitting ? "Subscribing..." : newsletterDict.button
                   }
@@ -111,7 +116,7 @@ export default function Newsletter({ dict, lang }: NewsletterProps) {
                   )}
                 </button>
               </form>
-              <p className="text-[#7A685B] text-xs px-2">
+              <p className="text-[#C4D5CD] text-xs px-2">
                 * We respect your privacy. Unsubscribe at any time.
               </p>
             </div>

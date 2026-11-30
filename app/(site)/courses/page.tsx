@@ -42,13 +42,13 @@ export default async function CoursesHubPage() {
 
   return (
     <main className="bg-[#FCFBF8] text-[#2D1C13] overflow-hidden min-h-screen">
-      <Navbar dict={dict} />
+      <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs items={[{ name: "Courses", href: "/courses" }]} />
 
       <PagesHero
         title="Online Quran & Islamic Courses"
         description="Structured 1-on-1 online courses designed for children, teens, adults, and sisters worldwide. Every course starts with a free 3-day evaluation trial."
-        imageSrc="/images/islamic-academy-hall.jpg"
+        imageSrc="/images/islamic-academy-hall.webp"
         imageAlt="Online Quran and Islamic Courses at Al Kahaf Academy"
         badge={{
           text: "4 Core Learning Tracks • All Ages",
@@ -218,8 +218,8 @@ export default async function CoursesHubPage() {
 
       <FAQSection dict={dict.faq} />
       <ContactForm dict={dict.contact} />
-      <Newsletter dict={dict} lang="en" />
-      <Footer dict={dict} />
+      <Newsletter lang="en" />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

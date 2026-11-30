@@ -65,7 +65,7 @@ export default async function TeachersPage() {
   return (
     <main className="bg-[#FCFBF8] text-[#2D1C13] overflow-hidden min-h-screen">
       <FAQPageJsonLd faqs={TEACHER_FAQS} />
-      <Navbar dict={dict} />
+      <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs
         items={[
           { name: "Teachers & Safeguarding", href: "/teachers" },
@@ -75,7 +75,7 @@ export default async function TeachersPage() {
       <PagesHero
         title="Qualified Male & Female Quran Teachers"
         description="Meet the academic standards, teaching methodology, and child-safeguarding commitments behind every live 1-on-1 lesson at Al Kahaf Academy."
-        imageSrc="/images/islamic-academy-hall.jpg"
+        imageSrc="/images/islamic-academy-hall.webp"
         imageAlt="Qualified Online Quran Teachers at Al Kahaf Academy"
         badge={{
           text: "Certified Huffaz, Qaris & Female Qariahs",
@@ -323,8 +323,8 @@ export default async function TeachersPage() {
 
       <FAQSection dict={dict.faq} />
       <ContactForm dict={dict.contact} />
-      <Newsletter dict={dict} lang="en" />
-      <Footer dict={dict} />
+      <Newsletter lang="en" />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

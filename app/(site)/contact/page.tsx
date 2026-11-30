@@ -4,11 +4,10 @@ import Navbar from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import FAQSection from "@/components/sections/faq";
 import PagesHero from "@/components/sections/pageshero";
-import { Mail, Phone, MapPin, Clock } from "lucide-react";
+import { Phone } from "lucide-react";
 import ContactForm from "@/components/sections/contact-form";
 import Newsletter from "@/components/sections/newsletter";
 import { getDictionary } from "@/lib/dictionary";
-import GoogleMap from "@/components/sections/googlemap";
 import { Breadcrumbs } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 
@@ -28,14 +27,15 @@ export default async function ContactPage() {
   const dict = await getDictionary();
 
   return (
-    <main className="bg-white dark:bg-gray-950 overflow-hidden min-h-screen">
-      <Navbar dict={dict} />
+    <main className="bg-[#FCFBF8] overflow-hidden min-h-screen">
+      <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs items={[{ name: "Contact Us", href: "/contact" }]} />
 
       <PagesHero
         title={dict.contact.hero.title}
         description={dict.contact.hero.description}
-        imageSrc="/images/img3.jpg"
+        imageSrc="/images/why-us-quran-emerald.webp"
+        imageAlt="Al Kahaf Academy Islamic Sanctuary - Contact Us"
         badge={{ text: dict.contact.hero.badge, icon: Phone }}
       />
 
@@ -43,8 +43,8 @@ export default async function ContactPage() {
 
       <FAQSection dict={dict.faq} />
 
-      <Newsletter dict={dict} lang="en" />
-      <Footer dict={dict} />
+      <Newsletter lang="en" />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

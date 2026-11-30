@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import Navbar from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
@@ -7,6 +8,21 @@ import HomeContent from "@/components/sections/HomeContent";
 import { getDictionary } from "@/lib/dictionary";
 import { FAQPageJsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo-metadata";
+
+const ProgramsOverview = dynamic(
+  () => import("@/components/sections/programs-overview"),
+);
+const WhyUs = dynamic(() => import("@/components/sections/why-us"));
+const ThreeStepsAway = dynamic(
+  () => import("@/components/sections/ThreeStepsAway"),
+);
+const PricingPlans = dynamic(
+  () => import("@/components/sections/PricingPlans"),
+);
+const CtaBanner = dynamic(() => import("@/components/sections/cta-banner"));
+const FAQSection = dynamic(() => import("@/components/sections/faq"));
+const ContactForm = dynamic(() => import("@/components/sections/contact-form"));
+const Newsletter = dynamic(() => import("@/components/sections/newsletter"));
 
 export const revalidate = 3600;
 
@@ -60,15 +76,28 @@ export default async function Page() {
     answer: item.a,
   }));
 
+  const heroDict = {
+    hero: dict.hero,
+    stats: dict.stats,
+  };
+
   return (
     <main
       id="main-content"
       className="bg-white dark:bg-gray-950 overflow-hidden"
     >
       {faqItems.length > 0 && <FAQPageJsonLd faqs={faqItems} />}
-      <Navbar dict={dict} />
-      <HomeContent dict={dict} lang="en" totalStudents={totalStudents} />
-      <Footer dict={dict} />
+      <Navbar dict={{ navigation: dict.navigation }} />
+      <HomeContent dict={heroDict} lang="en" totalStudents={totalStudents} />
+      <ProgramsOverview dict={dict.programs} lang="en" />
+      <WhyUs dict={dict.whyUs} />
+      <ThreeStepsAway lang="en" dict={{ threeSteps: dict.threeSteps }} />
+      <PricingPlans dict={dict.pricing} />
+      <CtaBanner dict={dict.cta} />
+      <FAQSection dict={dict.faq} />
+      <ContactForm dict={dict.contact} />
+      <Newsletter lang="en" />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

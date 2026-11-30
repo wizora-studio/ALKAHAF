@@ -1,9 +1,11 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { NextResponse } from "next/server";
 import type { AdminUserRecord, SafeAdminUser } from "@/lib/crm-types";
 import {
   getDbBackendMode,
+  getIsDbAvailable,
   getSupabaseAdmin,
   isSupabasePublicAuthConfigured,
 } from "@/lib/db/backend";
@@ -136,6 +138,31 @@ export async function authenticateAdminCredentials(
     return { ok: false, error: "Email and password are required." };
   }
 
+  // 0. ENV-VAR based admin — works on Vercel without any database
+  //    Set ADMIN_EMAIL and ADMIN_PASSWORD in Vercel environment variables.
+  const envEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const envPassword = process.env.ADMIN_PASSWORD?.trim();
+  if (envEmail && envPassword) {
+    if (normalizedEmail === envEmail && password === envPassword) {
+      return {
+        ok: true,
+        provider: "local",
+        user: {
+          id: "env-admin",
+          email: envEmail,
+          name: process.env.ADMIN_NAME?.trim() || "Al Kahaf Admin",
+          role: "super_admin",
+          authProvider: "local",
+        },
+      };
+    }
+    // If env admin is configured but credentials don't match, return invalid immediately.
+    // Don't fall through to DB (which may not exist on Vercel).
+    if (!getIsDbAvailable()) {
+      return { ok: false, error: "Invalid email or password." };
+    }
+  }
+
   // 1. Check CRM admin_users table (scrypt hashed passwords)
   let adminRecord: AdminUserRecord | null = null;
   let dbConfigError: string | null = null;
@@ -199,64 +226,106 @@ export async function authenticateAdminCredentials(
     }
   }
 
-  if (dbConfigError && dbConfigError.includes("Vercel")) {
-    return { ok: false, error: dbConfigError };
+  if (dbConfigError) {
+    // On Vercel without DB and without env-admin, give a helpful message.
+    if (
+      process.env.VERCEL === "1" ||
+      process.cwd().startsWith("/var/task")
+    ) {
+      return {
+        ok: false,
+        error:
+          "No database configured. Set ADMIN_EMAIL and ADMIN_PASSWORD in Vercel Environment Variables to log in.",
+      };
+    }
   }
 
   return { ok: false, error: "Invalid email or password." };
 }
 
-export async function getAuthenticatedAdmin(): Promise<SafeAdminUser | null> {
-  // 1. Verify HMAC-signed admin session cookie
-  try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get(ADMIN_SESSION_COOKIE_NAME)?.value;
-    if (token) {
-      const payload = await verifySessionToken(token);
-      if (payload) {
-        const activeUser = await findActiveAdminUserById(payload.userId);
-        if (activeUser) {
-          return {
-            id: activeUser.id,
-            email: activeUser.email,
-            name: activeUser.name,
-            role: activeUser.role,
-            authProvider: "local",
-          };
+export const getAuthenticatedAdmin = cache(
+  async (): Promise<SafeAdminUser | null> => {
+    // 1. Verify HMAC-signed admin session cookie
+    try {
+      const cookieStore = await cookies();
+      const token = cookieStore.get(ADMIN_SESSION_COOKIE_NAME)?.value;
+      if (token) {
+        const payload = await verifySessionToken(token);
+        if (payload) {
+          // ENV-ADMIN: session created for env-var based admin — no DB lookup needed.
+          if (payload.userId === "env-admin") {
+            const envEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+            if (envEmail && payload.email === envEmail) {
+              return {
+                id: "env-admin",
+                email: payload.email,
+                name: payload.name,
+                role: payload.role,
+                authProvider: "local",
+              };
+            }
+            // env vars changed/removed — invalidate session
+            return null;
+          }
+
+          // DB-backed admin lookup
+          try {
+            const activeUser = await findActiveAdminUserById(payload.userId);
+            if (activeUser) {
+              return {
+                id: activeUser.id,
+                email: activeUser.email,
+                name: activeUser.name,
+                role: activeUser.role,
+                authProvider: "local",
+              };
+            }
+          } catch {
+            // DB not available (e.g. Vercel without DB) — session payload is enough
+            if (!getIsDbAvailable()) {
+              return {
+                id: payload.userId,
+                email: payload.email,
+                name: payload.name,
+                role: payload.role,
+                authProvider: "local",
+              };
+            }
+          }
         }
       }
-    }
-  } catch {
-    // cookies() may be unavailable outside request lifecycle
-  }
-
-  // 2. Verify existing Supabase Auth cookie session if configured
-  if (isSupabasePublicAuthConfigured()) {
-    try {
-      const supabase = await createSupabaseServerClient();
-      const { data } = await supabase.auth.getUser();
-      const user = data?.user;
-      if (user?.email && isAllowedSupabaseAdminEmail(user.email)) {
-        const displayName =
-          typeof user.user_metadata?.name === "string" &&
-          user.user_metadata.name.trim()
-            ? user.user_metadata.name.trim()
-            : user.email.split("@")[0];
-        return {
-          id: user.id,
-          email: user.email,
-          name: displayName,
-          role: "super_admin",
-          authProvider: "supabase",
-        };
-      }
     } catch {
-      return null;
+      // cookies() may be unavailable outside request lifecycle
     }
-  }
 
-  return null;
-}
+    // 2. Verify existing Supabase Auth cookie session if configured
+    if (isSupabasePublicAuthConfigured()) {
+      try {
+        const supabase = await createSupabaseServerClient();
+        const { data } = await supabase.auth.getUser();
+        const user = data?.user;
+        if (user?.email && isAllowedSupabaseAdminEmail(user.email)) {
+          const displayName =
+            typeof user.user_metadata?.name === "string" &&
+            user.user_metadata.name.trim()
+              ? user.user_metadata.name.trim()
+              : user.email.split("@")[0];
+          return {
+            id: user.id,
+            email: user.email,
+            name: displayName,
+            role: "super_admin",
+            authProvider: "supabase",
+          };
+        }
+      } catch {
+        return null;
+      }
+    }
+
+    return null;
+  },
+);
 
 export async function requireAdminPage(): Promise<SafeAdminUser> {
   const admin = await getAuthenticatedAdmin();
@@ -282,6 +351,11 @@ export async function requireAdminApi(): Promise<
 }
 
 export async function hasAnyAdminAccount(): Promise<boolean> {
+  // ENV-ADMIN check — works without DB
+  if (process.env.ADMIN_EMAIL?.trim() && process.env.ADMIN_PASSWORD?.trim()) {
+    return true;
+  }
+
   if (getDbBackendMode() === "supabase") {
     const supabase = await getSupabaseAdmin();
     const { count, error } = await supabase
@@ -291,9 +365,13 @@ export async function hasAnyAdminAccount(): Promise<boolean> {
     return (count || 0) > 0 || isSupabasePublicAuthConfigured();
   }
 
-  const db = getSqliteDb();
-  const row = db
-    .prepare("SELECT COUNT(*) as count FROM admin_users WHERE is_active = 1")
-    .get<{ count: number }>();
-  return Number(row?.count || 0) > 0;
+  try {
+    const db = getSqliteDb();
+    const row = db
+      .prepare("SELECT COUNT(*) as count FROM admin_users WHERE is_active = 1")
+      .get<{ count: number }>();
+    return Number(row?.count || 0) > 0;
+  } catch {
+    return false;
+  }
 }

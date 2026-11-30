@@ -34,6 +34,13 @@ const { checkRateLimit, resetRateLimitBuckets } = await loadTsModule(
 const { createSessionToken, verifySessionToken } = await loadTsModule(
   "lib/session.ts",
 );
+const {
+  QURAN_PRICES,
+  LANGUAGE_PRICES,
+  getCurrencySymbol,
+  buildQuranPlans,
+  buildLanguagePlans,
+} = await loadTsModule("lib/pricing-plans.ts");
 
 after(() => {
   try {
@@ -120,5 +127,49 @@ describe("Sliding Window Rate Limiter", () => {
     const blocked = checkRateLimit("test:ip:1.2.3.4", 3, 60_000);
     assert.equal(blocked.allowed, false);
     assert.equal(blocked.remaining, 0);
+  });
+});
+
+describe("Separate Quran & Language Pricing Plans", () => {
+  it("keeps Quran plans at 25/35/45 and Language plans at 30/40/55", () => {
+    assert.deepEqual([...QURAN_PRICES], [25, 35, 45]);
+    assert.deepEqual([...LANGUAGE_PRICES], [30, 40, 55]);
+    assert.equal(getCurrencySymbol("USD"), "$");
+    assert.equal(getCurrencySymbol("EUR"), "€");
+  });
+
+  it("builds separate Urdu & Arabic plans with preselected admission URLs and dictionary fallbacks", () => {
+    const dict = JSON.parse(
+      fs.readFileSync(path.join(process.cwd(), "dictionaries/en.json"), "utf8"),
+    );
+
+    const quran = buildQuranPlans(dict.pricing, "/admissions#admission-form");
+    assert.equal(quran.length, 3);
+    assert.deepEqual(
+      quran.map((p) => p.price),
+      [25, 35, 45],
+    );
+    assert.equal(quran[1].popular, true);
+    assert.equal(quran[0].enrollHref, "/admissions#admission-form");
+
+    const urdu = buildLanguagePlans(
+      dict.pricing,
+      "urdu",
+      "/admissions#admission-form",
+    );
+    assert.deepEqual(
+      urdu.map((p) => p.price),
+      [30, 40, 55],
+    );
+    assert.equal(urdu[1].popular, true);
+    assert.equal(urdu[2].enrollHref, "/admissions?program=urdu#admission-form");
+
+    const arabicFallback = buildLanguagePlans({}, "arabic", "/admissions");
+    assert.deepEqual(
+      arabicFallback.map((p) => p.price),
+      [30, 40, 55],
+    );
+    assert.equal(arabicFallback[0].enrollHref, "/admissions?program=arabic");
+    assert.ok(arabicFallback[0].features.length >= 4);
   });
 });

@@ -90,7 +90,7 @@ export default async function CourseDetailPage({
         }}
       />
       <FAQPageJsonLd faqs={course.faqs} />
-      <Navbar dict={dict} />
+      <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs
         items={[
           { name: "Courses", href: "/courses" },
@@ -101,7 +101,7 @@ export default async function CourseDetailPage({
       <PagesHero
         title={course.title}
         description={course.heroSubtitle}
-        imageSrc="/images/islamic-academy-hall.jpg"
+        imageSrc="/images/islamic-academy-hall.webp"
         imageAlt={course.title}
         badge={{
           text: course.heroBadge,
@@ -408,8 +408,8 @@ export default async function CourseDetailPage({
       </section>
 
       <ContactForm dict={dict.contact} />
-      <Newsletter dict={dict} lang="en" />
-      <Footer dict={dict} />
+      <Newsletter lang="en" />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

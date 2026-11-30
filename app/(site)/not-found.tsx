@@ -10,7 +10,7 @@ export default async function NotFound() {
 
   return (
     <main className="bg-[#FCFBF8] text-[#2D1C13] overflow-hidden min-h-screen flex flex-col justify-between">
-      <Navbar dict={dict} />
+      <Navbar dict={{ navigation: dict.navigation }} />
 
       <section className="pt-36 pb-24 px-5 sm:px-10">
         <div className="max-w-3xl mx-auto bg-white rounded-3xl p-8 sm:p-12 border border-[#EAE3D6] shadow-xs text-center space-y-6">
@@ -75,7 +75,7 @@ export default async function NotFound() {
         </div>
       </section>
 
-      <Footer dict={dict} />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

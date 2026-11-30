@@ -1,17 +1,9 @@
 import React from "react";
 import type { Metadata } from "next";
-import {
-  Playfair_Display,
-  Inter,
-  Amiri,
-  Scheherazade_New,
-  Lateef,
-  Noto_Naskh_Arabic,
-  Poppins,
-} from "next/font/google";
-import { Noto_Nastaliq_Urdu } from "next/font/google";
+import { Playfair_Display, Poppins } from "next/font/google";
 import "../globals.css";
-import LiveChatWidget from "@/components/ui/live-chat-widget";
+import DeferredLiveChat from "@/components/ui/deferred-live-chat";
+import MotionProvider from "@/components/providers/motion-provider";
 import Script from "next/script";
 import { Toaster } from "sonner";
 import { Analytics } from "@vercel/analytics/next";
@@ -25,52 +17,11 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  preload: false,
-});
-
-const amiri = Amiri({
-  variable: "--font-amiri",
-  subsets: ["arabic"],
-  weight: ["400", "700"],
-  preload: false,
-});
-
-const scheherazade = Scheherazade_New({
-  variable: "--font-scheherazade",
-  subsets: ["arabic"],
-  weight: ["400", "700"],
-  preload: false,
-});
-
-const lateef = Lateef({
-  variable: "--font-lateef",
-  subsets: ["arabic"],
-  weight: ["400", "700"],
-  preload: false,
-});
-
-const notoNaskh = Noto_Naskh_Arabic({
-  variable: "--font-noto-naskh",
-  subsets: ["arabic"],
-  weight: ["400", "700"],
-  preload: false,
-});
-
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["400", "600", "700"],
   display: "swap",
-});
-
-export const notoNastaliq = Noto_Nastaliq_Urdu({
-  subsets: ["arabic"],
-  weight: ["400", "700"],
-  variable: "--font-noto-nastaliq",
-  preload: false,
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -142,7 +93,7 @@ export async function generateMetadata(): Promise<Metadata> {
         { url: "/favicon.ico", sizes: "any" },
         { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
         { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
-        { url: "/images/alkahaf-emblem.png", type: "image/png", sizes: "192x192" },
+        { url: "/images/al-kahaf-academy-emblem.png", type: "image/png" },
       ],
       apple: [
         { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
@@ -156,45 +107,23 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const { getDictionary } = await import("@/lib/dictionary");
-  const dict = await getDictionary();
-
   return (
     <html
       lang="en"
-      className={`${notoNastaliq.variable}`}
       suppressHydrationWarning
     >
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
-        <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-        <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content="#C5A059" />
         <link rel="image_src" href="https://www.alkahafacademy.com/images/og-preview.jpg" />
-        <Script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-9283Z62J9W"
-        />
-        <Script id="google-analytics">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-9283Z62J9W');
-          `}
-        </Script>
         <OrganizationJsonLd />
       </head>
       <body
-        className={`${playfair.variable} ${inter.variable} ${amiri.variable} ${scheherazade.variable} ${lateef.variable} ${notoNaskh.variable} ${poppins.variable} font-sans antialiased`}
+        className={`${playfair.variable} ${poppins.variable} font-sans antialiased`}
         suppressHydrationWarning
       >
         <a
@@ -203,13 +132,28 @@ export default async function RootLayout({
         >
           Skip to content
         </a>
-        <UltraModeProvider>
-          {children}
-          <LiveChatWidget dict={dict} />
-        </UltraModeProvider>
+        <MotionProvider>
+          <UltraModeProvider>
+            {children}
+            <DeferredLiveChat />
+          </UltraModeProvider>
+        </MotionProvider>
         <Toaster position="top-center" richColors />
         <Analytics />
         <SpeedInsights />
+        <Script
+          strategy="lazyOnload"
+          src="https://www.googletagmanager.com/gtag/js?id=G-9283Z62J9W"
+        />
+        <Script id="google-analytics" strategy="lazyOnload">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-9283Z62J9W');
+          `}
+        </Script>
       </body>
     </html>
   );

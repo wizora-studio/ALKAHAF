@@ -7,7 +7,7 @@ import Image from "next/image";
 import FAQSection from "@/components/sections/faq";
 import ContactForm from "@/components/sections/contact-form";
 import Newsletter from "@/components/sections/newsletter";
-import { Monitor, Video, Globe, Clock, ShieldCheck } from "lucide-react";
+import { Video, Globe, Clock, ShieldCheck, ArrowRight } from "lucide-react";
 import { getDictionary } from "@/lib/dictionary";
 import { Breadcrumbs } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo-metadata";
@@ -29,44 +29,62 @@ export const metadata: Metadata = buildPageMetadata({
 export default async function OnlineClassesPage() {
   const dict = await getDictionary();
 
+  const howItWorksIcons = [Video, Clock, ShieldCheck];
+
   return (
-    <main className="bg-background min-h-screen">
-      <Navbar dict={dict} />
+    <main className="bg-[#FCFBF8] min-h-screen">
+      <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs items={[{ name: "Online Classes", href: "/online-classes" }]} />
 
       {/* Hero Section */}
-      <section className="relative py-16 md:py-20 bg-gradient-to-br from-[#FCFBF8] via-[#FAF7F2] to-[#F5F0E6] border-b border-[#EAE3D6] overflow-hidden">
-        <div className="max-w-7xl mx-auto px-5 sm:px-10 relative z-10 grid md:grid-cols-2 gap-12 items-center">
-          <div className="text-[#2D1C13] space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C5A059]/15 border border-[#C5A059]/30 text-[#9F7A38] text-sm font-bold">
-              <Globe className="w-4 h-4" />
-              {dict.onlineClasses.hero.badge}
+      <section className="relative py-16 md:py-22 bg-gradient-to-br from-[#FCFBF8] via-[#F9F6EE] to-[#F3ECD9]/55 border-b border-[#E6DFCE] overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 opacity-[0.045]"
+          style={{
+            backgroundImage: "radial-gradient(#C69E4B 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
+          }}
+        />
+
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+          <div className="text-[#0B362A] space-y-5">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B362A] border border-[#C69E4B]/55 text-[#E7C675] text-xs sm:text-sm font-bold shadow-xs">
+              <Globe className="w-4 h-4 shrink-0" />
+              <span>{dict.onlineClasses.hero.badge}</span>
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold leading-tight text-[#2D1C13]">
+            <h1 className="text-4xl md:text-5xl lg:text-[54px] font-serif font-bold leading-[1.12] tracking-tight text-[#0B362A]">
               {dict.onlineClasses.hero.title}
             </h1>
-            <p className="text-lg text-[#5C4A3E] leading-relaxed font-medium">
+            <div className="flex items-center gap-2.5 pt-0.5">
+              <span className="w-10 h-[2px] bg-[#C69E4B] rounded-full" />
+              <span className="w-2 h-2 rotate-45 border border-[#C69E4B] bg-[#F9F6EE]" />
+              <span className="w-10 h-[1.5px] bg-gradient-to-r from-[#C69E4B]/60 to-transparent rounded-full" />
+            </div>
+            <p className="text-base sm:text-lg text-[#354B43] leading-relaxed font-sans">
               {dict.onlineClasses.hero.description}
             </p>
-            <div className="flex flex-wrap gap-4 pt-4">
+            <div className="flex flex-wrap gap-3.5 pt-2">
               <Link
                 href="/admissions"
-                className="px-8 py-4 bg-[#C5A059] text-white font-bold rounded-full hover:bg-[#B38F46] transition-all shadow-[0_4px_14px_rgba(197,160,89,0.35)] hover:-translate-y-1"
+                className="group inline-flex items-center gap-2.5 px-8 py-4 bg-gradient-to-r from-[#0F4536] via-[#0B362A] to-[#08291F] hover:from-[#135442] hover:to-[#0B362A] text-white border border-[#C69E4B]/55 font-bold rounded-full transition-all shadow-[0_12px_28px_rgba(11,54,42,0.22)] hover:-translate-y-0.5"
               >
-                {dict.onlineClasses.hero.start}
+                <span>{dict.onlineClasses.hero.start}</span>
+                <ArrowRight className="w-4 h-4 text-[#E7C675] transition-transform group-hover:translate-x-0.5" />
               </Link>
               <Link
                 href="#how-it-works"
-                className="px-8 py-4 bg-white border border-[#EAE3D6] text-[#2D1C13] font-bold rounded-full hover:bg-[#FAF7F2] transition-all shadow-sm"
+                className="inline-flex items-center px-8 py-4 bg-white border border-[#C69E4B]/50 text-[#0B362A] font-bold rounded-full hover:bg-[#0B362A] hover:text-white hover:border-[#0B362A] transition-all shadow-sm"
               >
                 {dict.onlineClasses.hero.howItWorks}
               </Link>
             </div>
           </div>
+
           <div className="relative">
-            <div className="aspect-video rounded-3xl overflow-hidden shadow-2xl border-4 border-white relative group bg-white">
+            <div className="aspect-video rounded-3xl overflow-hidden relative group bg-[#062119] shadow-[0_18px_46px_rgba(11,54,42,0.16)] border border-[#C69E4B]/35">
               <Image
-                src="/images/online-quran-students-fair.jpg"
+                src="/images/online-quran-students-fair.webp"
                 alt="Muslim boy and girl learning Quran online on laptop"
                 fill
                 priority
@@ -75,15 +93,17 @@ export default async function OnlineClassesPage() {
               />
             </div>
             {/* Float Card */}
-            <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-[#EAE3D6] flex items-center gap-4 max-w-xs animate-bounce-slow">
-              <div className="w-12 h-12 bg-[#FAF5EC] border border-[#C5A059]/30 rounded-full flex items-center justify-center text-[#C5A059] shadow-sm">
-                <Video className="w-6 h-6" />
+            <div className="absolute -bottom-5 left-4 sm:-left-5 bg-gradient-to-r from-[#0F4536] to-[#0B362A] p-4 rounded-2xl shadow-xl border border-[#C69E4B]/60 flex items-center gap-3.5 max-w-xs text-white">
+              <div className="w-11 h-11 bg-gradient-to-br from-[#E7C675] to-[#C69E4B] rounded-xl flex items-center justify-center text-[#07241B] shadow-sm shrink-0">
+                <Video className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm font-bold text-[#2D1C13] font-serif">
+                <p className="text-sm font-bold text-white font-serif">
                   Live Online Sessions
                 </p>
-                <p className="text-xs text-[#7A685B] font-medium">Zoom / Google Meet</p>
+                <p className="text-xs text-[#E7C675] font-medium">
+                  Zoom / Google Meet
+                </p>
               </div>
             </div>
           </div>
@@ -91,115 +111,99 @@ export default async function OnlineClassesPage() {
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="py-20">
-        <div className="max-w-7xl mx-auto px-5 sm:px-10">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold font-serif text-primary mb-4">
+      <section id="how-it-works" className="py-20 bg-[#FCFBF8] border-b border-[#E6DFCE]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="text-center mb-14 max-w-2xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl font-bold font-serif text-[#0B362A] mb-3 tracking-tight">
               {dict.onlineClasses.howItWorks.title}
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-[#354B43] text-base sm:text-lg">
               {dict.onlineClasses.howItWorks.subtitle}
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white dark:bg-card p-8 rounded-3xl shadow-sm border border-border group hover:border-accent transition-colors">
-              <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
-                <Video className="w-7 h-7" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">
-                {dict.onlineClasses.howItWorks.steps[0].title}
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {dict.onlineClasses.howItWorks.steps[0].desc}
-              </p>
-            </div>
-            <div className="bg-white dark:bg-card p-8 rounded-3xl shadow-sm border border-border group hover:border-accent transition-colors">
-              <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
-                <Clock className="w-7 h-7" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">
-                {dict.onlineClasses.howItWorks.steps[1].title}
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {dict.onlineClasses.howItWorks.steps[1].desc}
-              </p>
-            </div>
-            <div className="bg-white dark:bg-card p-8 rounded-3xl shadow-sm border border-border group hover:border-accent transition-colors">
-              <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
-                <ShieldCheck className="w-7 h-7" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">
-                {dict.onlineClasses.howItWorks.steps[2].title}
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {dict.onlineClasses.howItWorks.steps[2].desc}
-              </p>
-            </div>
+          <div className="grid md:grid-cols-3 gap-7">
+            {howItWorksIcons.map((Icon, idx) => {
+              const isCenter = idx === 1;
+              return (
+                <div
+                  key={idx}
+                  className={`group rounded-[26px] p-8 transition-all duration-300 ${
+                    isCenter
+                      ? "bg-gradient-to-br from-[#0F4536] via-[#0B362A] to-[#062119] text-white border-2 border-[#C69E4B]/75 shadow-[0_20px_48px_rgba(11,54,42,0.22)]"
+                      : "bg-white text-[#0B362A] border border-[#E6DFCE] hover:border-[#0B362A]/65 shadow-[0_10px_30px_rgba(11,54,42,0.06)]"
+                  }`}
+                >
+                  <div
+                    className={`w-13 h-13 rounded-2xl flex items-center justify-center mb-6 transition-all ${
+                      isCenter
+                        ? "bg-gradient-to-br from-[#E7C675] to-[#C69E4B] text-[#07241B]"
+                        : "bg-[#0B362A] text-[#E7C675] border border-[#C69E4B]/45"
+                    }`}
+                  >
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h3
+                    className={`text-xl font-bold font-serif mb-3 ${
+                      isCenter ? "text-white" : "text-[#0B362A]"
+                    }`}
+                  >
+                    {dict.onlineClasses.howItWorks.steps[idx].title}
+                  </h3>
+                  <p
+                    className={`leading-relaxed text-sm sm:text-base ${
+                      isCenter ? "text-[#D9E5DF]" : "text-[#4A5E57]"
+                    }`}
+                  >
+                    {dict.onlineClasses.howItWorks.steps[idx].desc}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Benefits */}
-      <section className="py-20 bg-muted/30">
-        <div className="max-w-7xl mx-auto px-5 sm:px-10">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
+      <section className="py-20 bg-[#F9F6EE] border-b border-[#E6DFCE]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div>
-              <h2 className="text-3xl font-bold font-serif text-primary mb-6">
+              <h2 className="text-3xl sm:text-4xl font-bold font-serif text-[#0B362A] mb-6 tracking-tight">
                 {dict.onlineClasses.benefits.title}
               </h2>
-              <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center text-accent shrink-0">
-                    1
+              <div className="space-y-5">
+                {dict.onlineClasses.benefits.items.map((item: any, idx: number) => (
+                  <div
+                    key={idx}
+                    className="flex gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-[#E6DFCE] shadow-[0_6px_20px_rgba(11,54,42,0.04)]"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#0B362A] border border-[#C69E4B]/50 flex items-center justify-center text-[#E7C675] font-bold font-serif shrink-0">
+                      0{idx + 1}
+                    </div>
+                    <div>
+                      <h4 className="font-bold font-serif text-lg text-[#0B362A]">
+                        {item.title}
+                      </h4>
+                      <p className="text-[#4A5E57] text-sm sm:text-base mt-1">
+                        {item.desc}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-bold text-lg">
-                      {dict.onlineClasses.benefits.items[0].title}
-                    </h4>
-                    <p className="text-muted-foreground">
-                      {dict.onlineClasses.benefits.items[0].desc}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center text-accent shrink-0">
-                    2
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-lg">
-                      {dict.onlineClasses.benefits.items[1].title}
-                    </h4>
-                    <p className="text-muted-foreground">
-                      {dict.onlineClasses.benefits.items[1].desc}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center text-accent shrink-0">
-                    3
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-lg">
-                      {dict.onlineClasses.benefits.items[2].title}
-                    </h4>
-                    <p className="text-muted-foreground">
-                      {dict.onlineClasses.benefits.items[2].desc}
-                    </p>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
-            <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-xl border border-[#EAE3D6]">
+
+            <div className="relative h-[460px] rounded-[28px] overflow-hidden shadow-[0_22px_52px_rgba(11,54,42,0.22)] border-2 border-[#C69E4B]/60">
               <Image
-                src="/images/online-quran-students-fair.jpg"
+                src="/images/online-quran-students-fair.webp"
                 alt="Muslim students learning Quran online on laptop"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#2D1C13]/90 via-[#2D1C13]/40 to-transparent flex items-end p-8">
-                <p className="text-white font-serif text-2xl italic">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#062119]/92 via-[#0B362A]/45 to-transparent flex items-end p-8">
+                <p className="text-white font-serif text-xl sm:text-2xl italic leading-snug">
                   {dict.onlineClasses.benefits.quote}
                 </p>
               </div>
@@ -209,27 +213,28 @@ export default async function OnlineClassesPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-gradient-to-r from-[#F7F3EA] via-[#FAF7F0] to-[#F2EDE1] border-y border-[#EAE3D6] text-[#2D1C13] text-center">
+      <section className="py-20 bg-gradient-to-br from-[#0F4536] via-[#0B362A] to-[#062119] border-y border-[#C69E4B]/55 text-white text-center">
         <div className="max-w-3xl mx-auto px-5">
-          <h2 className="text-3xl md:text-4xl font-serif font-bold mb-6 text-[#2D1C13]">
+          <h2 className="text-3xl md:text-4xl font-serif font-bold mb-5 text-white">
             {dict.onlineClasses.cta.title}
           </h2>
-          <p className="text-lg text-[#5C4A3E] mb-8 font-medium">
+          <p className="text-base sm:text-lg text-[#D9E5DF] mb-8 font-sans">
             {dict.onlineClasses.cta.description}
           </p>
           <Link
             href="/admissions"
-            className="inline-block px-10 py-4 bg-[#C5A059] text-white font-bold rounded-full hover:bg-[#B38F46] transition-all shadow-[0_4px_14px_rgba(197,160,89,0.35)] text-lg"
+            className="inline-flex items-center gap-2 px-10 py-4 bg-gradient-to-r from-[#E7C675] to-[#C69E4B] hover:from-[#F2D388] hover:to-[#D4AD58] text-[#07241B] font-bold rounded-full transition-all shadow-[0_12px_28px_rgba(198,158,75,0.32)] text-base sm:text-lg"
           >
-            {dict.onlineClasses.cta.button}
+            <span>{dict.onlineClasses.cta.button}</span>
+            <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
       </section>
 
       <FAQSection dict={dict.faq} />
       <ContactForm dict={dict.contact} />
-      <Newsletter dict={dict} lang="en" />
-      <Footer dict={dict} />
+      <Newsletter lang="en" />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

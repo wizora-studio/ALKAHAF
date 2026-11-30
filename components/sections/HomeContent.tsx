@@ -1,20 +1,17 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import HeroSection from "@/components/sections/hero";
-import UltraHero from "@/components/ultra/UltraHero";
 import StatCounter from "@/components/sections/counter";
-import UltraStats from "@/components/ultra/UltraStats";
-import ProgramsOverview from "@/components/sections/programs-overview";
-import WhyUs from "@/components/sections/why-us";
-import ThreeStepsAway from "@/components/sections/ThreeStepsAway";
-import PricingPlans from "@/components/sections/PricingPlans";
-import CtaBanner from "@/components/sections/cta-banner";
-import FAQSection from "@/components/sections/faq";
-import ContactForm from "@/components/sections/contact-form";
-import Newsletter from "@/components/sections/newsletter";
-import UltraFloatingSwitcher from "@/components/ultra/UltraFloatingSwitcher";
 import { useUltraMode } from "@/components/context/ultra-mode-context";
+
+const UltraHero = dynamic(() => import("@/components/ultra/UltraHero"));
+const UltraStats = dynamic(() => import("@/components/ultra/UltraStats"));
+const UltraFloatingSwitcher = dynamic(
+  () => import("@/components/ultra/UltraFloatingSwitcher"),
+  { ssr: false },
+);
 
 interface HomeContentProps {
   dict: any;
@@ -56,15 +53,6 @@ export default function HomeContent({ dict, lang, totalStudents }: HomeContentPr
           />
         </>
       )}
-
-      <ProgramsOverview dict={dict?.programs} lang={lang} />
-      <WhyUs dict={dict?.whyUs} />
-      <ThreeStepsAway lang={lang} dict={dict} />
-      <PricingPlans dict={dict?.pricing} />
-      <CtaBanner dict={dict?.cta} />
-      <FAQSection dict={dict?.faq} />
-      <ContactForm dict={dict?.contact} />
-      <Newsletter dict={dict} lang={lang} />
     </>
   );
 }

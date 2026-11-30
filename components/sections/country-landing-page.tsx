@@ -144,7 +144,7 @@ export default function CountryLandingPage({
         }}
       />
       <FAQPageJsonLd faqs={faqsSection.faqs} />
-      <Navbar dict={dict} />
+      <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs items={[{ name: breadcrumbName, href: path }]} />
 
       {/* Country-Tailored Hero Section */}
@@ -574,8 +574,8 @@ export default function CountryLandingPage({
       </section>
 
       <ContactForm dict={dict.contact} />
-      <Newsletter dict={dict} lang="en" />
-      <Footer dict={dict} />
+      <Newsletter lang="en" />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

@@ -83,7 +83,7 @@ export default async function OnlineQuranClassesUkPage() {
   return (
     <CountryLandingPage
       countryKey="uk"
-      dict={dict}
+      dict={{ navigation: dict.navigation, footer: dict.footer, contact: dict.contact }}
       breadcrumbName="Online Quran Classes UK"
       path="/online-quran-classes-uk"
       jsonLd={{
@@ -97,7 +97,7 @@ export default async function OnlineQuranClassesUkPage() {
         description:
           "Live 1-on-1 Quran lessons for British Muslim families, Tajweed, Hifz and Noorani Qaida with certified male & female teachers, at after-school times that fit UK life.",
         badgeText: "For Families Across the UK",
-        imageSrc: "/images/mosques/uk.jpg",
+        imageSrc: "/images/mosques/uk.webp",
         imageAlt: "London Central Mosque — Online Quran Classes UK, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Monthly Fee Plans", href: "/pricing" },

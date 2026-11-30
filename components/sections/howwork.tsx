@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { UserPlus, Calendar, BookOpenCheck, ArrowRight } from "lucide-react";
 
 const steps = [
@@ -32,7 +32,7 @@ export default function ProcessFlow() {
 
       <div className="max-w-7xl mx-auto px-4 relative z-10">
         <div className="text-center mb-20">
-          <motion.h2
+          <m.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -40,7 +40,7 @@ export default function ProcessFlow() {
             className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4"
           >
             How It <span className="text-primary">Works</span>
-          </motion.h2>
+          </m.h2>
           <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             Starting your Quran education journey is easy. Just follow these
             three simple steps.
@@ -49,7 +49,7 @@ export default function ProcessFlow() {
 
         <div className="grid md:grid-cols-3 gap-8 md:gap-12">
           {steps.map((item, index) => (
-            <motion.div
+            <m.div
               key={index}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -76,7 +76,7 @@ export default function ProcessFlow() {
                   <ArrowRight className="w-8 h-8 mx-auto animate-pulse" />
                 </div>
               )}
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

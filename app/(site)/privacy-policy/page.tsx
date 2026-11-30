@@ -18,7 +18,7 @@ export default async function PrivacyPolicy() {
 
   return (
     <main className="bg-white dark:bg-gray-950 overflow-hidden min-h-screen">
-      <Navbar dict={dict} />
+      <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs items={[{ name: "Privacy Policy", href: "/privacy-policy" }]} />
 
       <section className="pt-32 pb-16 bg-gray-50 dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800">
@@ -138,7 +138,7 @@ export default async function PrivacyPolicy() {
         </div>
       </section>
 
-      <Footer dict={dict} />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

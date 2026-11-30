@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Sparkles, ShieldCheck, Award, ArrowRight } from "lucide-react";
 import UltraParticles from "./UltraParticles";
 import UltraAudioPlayer from "./UltraAudioPlayer";
@@ -45,7 +45,7 @@ export default function UltraHero({ dict, lang = "en" }: UltraHeroProps) {
           
           {/* Left Column, 3D Floating Holy Quran with Celestial Noor Aura */}
           <div className="md:col-span-6 lg:col-span-5 flex flex-col items-center justify-center relative">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.85, y: 30 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 1, ease: "easeOut" }}
@@ -59,7 +59,7 @@ export default function UltraHero({ dict, lang = "en" }: UltraHeroProps) {
               <div className="absolute w-[240px] h-[240px] lg:w-[320px] lg:h-[320px] rounded-full bg-gradient-to-tr from-[#D4AF37]/35 via-[#FFF2B2]/20 to-transparent blur-[60px] pointer-events-none" />
 
               {/* Floating Quran Image with Gentle Levitation Motion */}
-              <motion.div
+              <m.div
                 animate={{
                   y: [0, -12, 0],
                   rotateZ: [0, 0.5, -0.5, 0],
@@ -72,32 +72,33 @@ export default function UltraHero({ dict, lang = "en" }: UltraHeroProps) {
                 className="relative w-[300px] h-[270px] sm:w-[360px] sm:h-[320px] lg:w-[440px] lg:h-[390px] filter drop-shadow-[0_25px_40px_rgba(0,0,0,0.85)] drop-shadow-[0_0_25px_rgba(197,160,89,0.35)]"
               >
                 <Image
-                  src="/images/quran-hero.png"
+                  src="/images/quran-hero.webp"
                   alt="Majestic Holy Quran on Rehal Stand"
                   fill
                   priority
-                  quality={100}
+                  quality={85}
+                  sizes="(max-width: 640px) 300px, (max-width: 1024px) 360px, 440px"
                   className="object-contain"
                 />
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
 
             {/* Audio Recitation Widget below the Quran */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
               className="mt-6 w-full max-w-sm flex justify-center"
             >
               <UltraAudioPlayer />
-            </motion.div>
+            </m.div>
           </div>
 
           {/* Right Column, Royal Content & Typography */}
           <div className="md:col-span-6 lg:col-span-7 flex flex-col items-center md:items-start text-center md:text-left">
             
             {/* Shimmering Bismillah Calligraphy */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.1 }}
@@ -113,10 +114,10 @@ export default function UltraHero({ dict, lang = "en" }: UltraHeroProps) {
                   className="object-contain object-center md:object-left filter drop-shadow-[0_0_15px_rgba(245,216,140,0.5)]"
                 />
               </div>
-            </motion.div>
+            </m.div>
 
             {/* Main Headline */}
-            <motion.h1
+            <m.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
@@ -127,20 +128,20 @@ export default function UltraHero({ dict, lang = "en" }: UltraHeroProps) {
                 Divine Light
               </span>{" "}
               of the Holy Quran
-            </motion.h1>
+            </m.h1>
 
             {/* Subtitle */}
-            <motion.p
+            <m.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.3 }}
               className="text-base sm:text-lg text-[#C8D7CE] font-sans max-w-xl mb-8 leading-relaxed"
             >
               Immerse your family in personalized 1-on-1 Quranic learning with world-certified Azhari scholars. Master Tajweed, memorization, and Arabic from the comfort of your home.
-            </motion.p>
+            </m.p>
 
             {/* Ultra CTA Buttons */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.4 }}
@@ -160,10 +161,10 @@ export default function UltraHero({ dict, lang = "en" }: UltraHeroProps) {
               >
                 Explore Interactive Classes
               </Link>
-            </motion.div>
+            </m.div>
 
             {/* Trust Markers */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.5 }}
@@ -181,7 +182,7 @@ export default function UltraHero({ dict, lang = "en" }: UltraHeroProps) {
                 <span className="text-xl sm:text-2xl font-bold font-serif text-[#FBF5B7]">35+</span>
                 <span className="text-[11px] sm:text-xs text-[#A7B9AF]">Countries Served</span>
               </div>
-            </motion.div>
+            </m.div>
 
           </div>
 

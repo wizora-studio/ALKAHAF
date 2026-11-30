@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
-import { usePathname } from "next/navigation";
 import { useUltraMode } from "@/components/context/ultra-mode-context";
 
 interface NavbarProps {
@@ -12,181 +11,158 @@ interface NavbarProps {
   dict?: any;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ lang = "en", dict }) => {
+const Navbar: React.FC<NavbarProps> = ({ dict }) => {
   const [openNavbar, setOpenNavbar] = useState(false);
-  const pathname = usePathname();
-  const { isUltraMode, toggleUltraMode } = useUltraMode();
+  const { isUltraMode } = useUltraMode();
 
-  const navigation = dict?.navigation || {
-    home: "Home",
-    about: "About",
-    programs: "Programs",
-    onlineClasses: "Online Classes",
-    admissions: "Admissions",
-    contact: "Contact",
-    enrollNow: "Enroll Now",
-  };
+  const navigation = dict?.navigation;
+  const navLinks = [
+    { label: navigation?.home || "Home", href: "/" },
+    { label: navigation?.about || "About", href: "/about" },
+    { label: navigation?.programs || "Programs", href: "/programs" },
+    { label: navigation?.onlineClasses || "Online Classes", href: "/online-classes" },
+    { label: navigation?.admissions || "Admissions", href: "/admissions" },
+    { label: navigation?.contact || "Contact", href: "/contact" },
+  ];
 
-  const getLocalizedHref = (href: string) => href;
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenNavbar(false);
+      }
+    };
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   return (
     <header
-      className={`relative w-full z-50 transition-colors duration-500 ${
+      className={`sticky top-0 w-full z-50 transition-colors duration-300 ${
         isUltraMode
-          ? "bg-[#06120C]/95 border-b border-[#C5A059]/40 backdrop-blur-md text-white"
-          : "bg-[#FCFBF8] border-b border-[#EAE3D6] text-[#2D1C13]"
+          ? "bg-[#06120C]/95 border-b border-[#C69E4B]/40 backdrop-blur-md text-white"
+          : "bg-[#F9F6EE]/95 border-b-0 backdrop-blur-md text-[#0B362A]"
       }`}
     >
-      <nav className="mx-auto lg:max-w-[1400px] w-full px-4 sm:px-10 md:px-12 lg:px-6">
-        <div className="flex h-20 items-center justify-between">
+      <nav className="mx-auto max-w-[1360px] w-full px-4 py-3 md:py-0 md:px-4 lg:px-10">
+        <div className="flex md:h-20 items-center justify-between gap-2 md:gap-3 lg:gap-4">
           {/* LOGO */}
           <Link
-            href={getLocalizedHref("/")}
-            className="relative flex items-center gap-2.5 sm:gap-3 py-1 group shrink-0"
+            href="/"
+            className="inline-flex items-center gap-2 sm:gap-2.5 lg:gap-3 group shrink-0"
           >
+            <span className="relative inline-flex items-center justify-center shrink-0 -translate-y-[5px] md:-translate-y-[6px] lg:-translate-y-[7px]">
+              <Image
+                src="/images/al-kahaf-academy-emblem.avif"
+                alt="Al Kahaf Academy - Online Quran Classes"
+                width={250}
+                height={280}
+                priority
+                className="relative h-12 md:h-11 lg:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+            </span>
             <span
-              className={`absolute -inset-2 rounded-full blur-xl transition-all ${
-                isUltraMode ? "bg-[#C5A059]/35" : "bg-[#C5A059]/15"
-              }`}
-            />
-            <Image
-              src="/images/al-kahaf-academy-emblem.png"
-              alt="Al Kahaf Academy - Online Quran Classes"
-              width={60}
-              height={60}
-              priority
-              className="relative h-11 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-            />
-            <span
-              className={`font-serif font-bold text-base sm:text-lg md:text-xl lg:text-xl xl:text-2xl tracking-tight whitespace-nowrap transition-colors ${
-                isUltraMode ? "text-white" : "text-[#2D1C13]"
+              className={`font-serif font-bold text-[17px] min-[390px]:text-[19px] md:text-[16px] lg:text-[21px] xl:text-[22px] leading-none tracking-tight whitespace-nowrap transition-colors ${
+                isUltraMode ? "text-white" : "text-[#0B362A]"
               }`}
             >
               Al Kahaf Academy
             </span>
           </Link>
 
-          {/* DESKTOP MENU */}
+          {/* DESKTOP & TABLET MENU (>= 768px) */}
           <ul
-            className={`hidden lg:flex gap-4 xl:gap-6 items-center font-medium transition-colors ${
-              isUltraMode ? "text-[#E2ECE6]" : "text-[#2D1C13]"
+            className={`hidden md:flex items-center md:gap-2.5 lg:gap-5 xl:gap-7 text-[12px] lg:text-[14.5px] xl:text-[15px] font-medium ${
+              isUltraMode ? "text-[#E2ECE6]" : "text-[#1E3B31]"
             }`}
           >
-            {[
-              [navigation.home, "/"],
-              [navigation.about, "/about"],
-              [navigation.programs, "/programs"],
-              [navigation.onlineClasses, "/online-classes"],
-              [navigation.admissions, "/admissions"],
-              [navigation.contact, "/contact"],
-            ].map(([label, href]) => (
-              <li key={label}>
+            {navLinks.map((item) => (
+              <li key={item.href}>
                 <Link
-                  href={getLocalizedHref(href)}
-                  className={`relative transition-colors after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-[#C5A059] after:transition-all hover:after:w-full ${
-                    isUltraMode ? "hover:text-[#F5D88C]" : "hover:text-[#C5A059]"
+                  href={item.href}
+                  className={`relative whitespace-nowrap transition-colors py-1 ${
+                    isUltraMode ? "hover:text-[#E5C378]" : "hover:text-[#0B362A]"
                   }`}
                 >
-                  {label}
+                  {item.label}
                 </Link>
               </li>
             ))}
           </ul>
 
-          <div className="hidden lg:flex items-center gap-3.5">
-            {/* T Button (Secret Ultra Mode Toggle) */}
-            <button
-              onClick={toggleUltraMode}
-              type="button"
-              title="Toggle Ultra Wow Mode (or press 'T' on keyboard)"
-              className={`flex items-center justify-center w-9 h-9 rounded-full font-serif font-bold text-sm transition-all duration-300 active:scale-95 ${
-                isUltraMode
-                  ? "bg-gradient-to-r from-[#D4AF37] via-[#FDF3B8] to-[#D4AF37] text-[#0A1913] shadow-[0_0_18px_rgba(212,175,55,0.8)] scale-105 ring-2 ring-[#FDF3B8]"
-                  : "border border-[#EAE3D6] bg-[#FAF7F2] text-[#2D1C13] hover:border-[#C5A059] hover:text-[#C5A059] hover:scale-105 shadow-sm"
-              }`}
-            >
-              T
-            </button>
-
-            {/* DESKTOP CTA */}
+          {/* DESKTOP RIGHT CTA (>= 768px) */}
+          <div className="hidden md:flex items-center shrink-0">
             <Link
-              href={getLocalizedHref("/admissions")}
-              className={`flex items-center h-11 px-7 rounded-full font-bold shadow-[0_4px_14px_rgba(197,160,89,0.35)] hover:-translate-y-0.5 active:scale-95 transition ${
-                isUltraMode
-                  ? "bg-gradient-to-r from-[#E5C378] via-[#FDF3B8] to-[#D4AF37] text-[#1A1206] shadow-[0_0_20px_rgba(212,175,55,0.5)]"
-                  : "bg-[#C5A059] hover:bg-[#B38F46] text-white"
-              }`}
+              href="/free-trial"
+              className="inline-flex items-center justify-center h-9 lg:h-11 px-3.5 lg:px-6 rounded-full bg-[#0B362A] hover:bg-[#08291F] text-white font-semibold text-[11.5px] lg:text-sm whitespace-nowrap shadow-[0_4px_14px_rgba(11,54,42,0.2)] hover:-translate-y-0.5 active:scale-[0.98] transition-all"
             >
-              {navigation.enrollNow}
+              Free 3-Day Trial
             </Link>
           </div>
 
-          {/* HAMBURGER & MOBILE CONTROLS */}
-          <div className="flex items-center gap-2.5 lg:hidden">
-            {/* Mobile T Button */}
-            <button
-              onClick={toggleUltraMode}
-              type="button"
-              title="Toggle Ultra Mode"
-              className={`flex items-center justify-center w-8 h-8 rounded-full font-serif font-bold text-xs transition-all active:scale-95 ${
-                isUltraMode
-                  ? "bg-gradient-to-r from-[#D4AF37] to-[#F5D88C] text-[#0A1913] shadow-[0_0_12px_rgba(212,175,55,0.7)] ring-1 ring-[#FDF3B8]"
-                  : "border border-[#EAE3D6] bg-[#FAF7F2] text-[#2D1C13]"
-              }`}
+          {/* MOBILE RIGHT CONTROLS (< 768px) */}
+          <div className="flex items-center gap-1.5 min-[390px]:gap-2.5 md:hidden shrink-0">
+            <Link
+              href="/free-trial"
+              className="inline-flex items-center justify-center h-9 px-3.5 min-[390px]:px-4 rounded-full bg-[#0B362A] hover:bg-[#08291F] text-white font-semibold text-xs whitespace-nowrap shadow-xs active:scale-[0.98] transition-all"
             >
-              T
-            </button>
+              Free Trial
+            </Link>
 
             <button
-              onClick={() => setOpenNavbar(!openNavbar)}
-              className={`p-2 transition-colors active:scale-95 ${
-                isUltraMode ? "text-white hover:text-[#F5D88C]" : "text-[#2D1C13] hover:text-[#C5A059]"
+              onClick={() => setOpenNavbar((prev) => !prev)}
+              type="button"
+              className={`p-1.5 transition-colors active:scale-95 ${
+                isUltraMode
+                  ? "text-white hover:text-[#E5C378]"
+                  : "text-[#0B362A] hover:text-[#C69E4B]"
               }`}
               aria-label="Toggle Menu"
+              aria-expanded={openNavbar}
             >
-              {openNavbar ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
+              {openNavbar ? (
+                <X className="w-6 h-6" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
             </button>
           </div>
         </div>
 
-        {/* MOBILE MENU */}
+        {/* MOBILE DRAWER (< 768px) */}
         {openNavbar && (
           <div
-            className={`mt-3 rounded-2xl backdrop-blur-xl border shadow-xl p-6 lg:hidden ${
+            className={`mt-3 rounded-2xl border shadow-xl p-5 md:hidden ${
               isUltraMode
-                ? "bg-[#071610]/95 border-[#C5A059]/40 text-white"
-                : "bg-white/95 border-[#EAE3D6] text-[#2D1C13]"
+                ? "bg-[#071610]/98 border-[#C69E4B]/40 text-white"
+                : "bg-[#FAF7F0] border-[#E6DFCE] text-[#0B362A]"
             }`}
           >
-            <ul className="flex flex-col gap-4">
-              {[
-                [navigation.home, "/"],
-                [navigation.about, "/about"],
-                [navigation.programs, "/programs"],
-                [navigation.onlineClasses, "/online-classes"],
-                [navigation.admissions, "/admissions"],
-                [navigation.contact, "/contact"],
-              ].map(([label, href]) => (
-                <li key={label}>
+            <ul className="flex flex-col gap-1.5">
+              {navLinks.map((item) => (
+                <li key={item.href}>
                   <Link
-                    href={getLocalizedHref(href)}
+                    href={item.href}
                     onClick={() => setOpenNavbar(false)}
-                    className={`block py-2 transition font-medium ${
-                      isUltraMode ? "hover:text-[#F5D88C]" : "hover:text-[#C5A059]"
+                    className={`block rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+                      isUltraMode
+                        ? "hover:bg-[#0B362A] hover:text-[#E5C378]"
+                        : "hover:bg-[#EFE9D8]"
                     }`}
                   >
-                    {label}
+                    {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
 
             <Link
-              href={getLocalizedHref("/admissions")}
+              href="/free-trial"
               onClick={() => setOpenNavbar(false)}
-              className="mt-5 flex justify-center items-center h-12 rounded-full bg-[#C5A059] text-white font-bold shadow-[0_4px_14px_rgba(197,160,89,0.35)] active:scale-95 transition-transform"
+              className="mt-4 flex justify-center items-center h-11 rounded-full bg-[#0B362A] hover:bg-[#08291F] text-white text-sm font-semibold shadow-sm active:scale-[0.98] transition-all"
             >
-              {navigation.enrollNow}
+              Start Free 3-Day Trial →
             </Link>
           </div>
         )}

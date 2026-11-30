@@ -84,7 +84,7 @@ export default async function OnlineQuranClassesFrancePage() {
   return (
     <CountryLandingPage
       countryKey="france"
-      dict={dict}
+      dict={{ navigation: dict.navigation, footer: dict.footer, contact: dict.contact }}
       breadcrumbName="Online Quran Classes France"
       path="/online-quran-classes-france"
       jsonLd={{
@@ -98,7 +98,7 @@ export default async function OnlineQuranClassesFrancePage() {
         description:
           "Live 1-on-1 Quran lessons for Muslim families in France, Tajweed, Hifz and Noorani Qaida with certified male & female teachers, at after-school times that fit French family life.",
         badgeText: "For Families Across France",
-        imageSrc: "/images/mosques/france.jpg",
+        imageSrc: "/images/mosques/france.webp",
         imageAlt: "Grand Mosque of Paris — Online Quran Classes France, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Monthly Fee Plans", href: "/pricing" },

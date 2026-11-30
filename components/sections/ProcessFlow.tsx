@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -104,7 +104,7 @@ const ProcessFlow = ({ dict }: { dict: any }) => {
       <div className="absolute inset-0 bg-gradient-to-b from-[#C5A059]/5 to-transparent pointer-events-none"></div>
 
       {/* Title */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: -30 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
@@ -117,7 +117,7 @@ const ProcessFlow = ({ dict }: { dict: any }) => {
         <p className="text-[#5C4A3E] text-lg max-w-2xl mx-auto font-medium">
           {dict.subtitle}
         </p>
-      </motion.div>
+      </m.div>
 
       {/* Center Vertical Timeline Line */}
       <div className="absolute left-1/2 top-[300px] bottom-20 w-[4px] -translate-x-1/2 bg-[#EAE3D6] rounded-full h-[90%]">

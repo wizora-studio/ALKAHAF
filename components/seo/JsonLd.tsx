@@ -124,15 +124,15 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
       <BreadcrumbJsonLd items={items} />
       <nav
         aria-label="Breadcrumb"
-        className="bg-[#FAF7F2] border-b border-[#EAE3D6]/70 py-2.5 px-5 sm:px-10"
+        className="bg-[#F9F6EE] border-b border-[#E6DFCE]/80 py-2.5 px-5 sm:px-10"
       >
-        <ol className="max-w-7xl mx-auto flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-[#7A685B] font-medium">
+        <ol className="max-w-7xl mx-auto flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-[#4A5E57] font-medium">
           <li>
             <Link
               href="/"
-              className="inline-flex items-center gap-1 hover:text-[#C5A059] transition-colors"
+              className="inline-flex items-center gap-1 hover:text-[#0B362A] transition-colors"
             >
-              <Home className="w-3.5 h-3.5 text-[#C5A059]" />
+              <Home className="w-3.5 h-3.5 text-[#C69E4B]" />
               <span>Home</span>
             </Link>
           </li>
@@ -140,11 +140,11 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
             const isLast = idx === items.length - 1;
             return (
               <li key={item.href} className="inline-flex items-center gap-1.5">
-                <ChevronRight className="w-3.5 h-3.5 text-[#C5A059]/60" />
+                <ChevronRight className="w-3.5 h-3.5 text-[#C69E4B]/70" />
                 {isLast ? (
                   <span
                     aria-current="page"
-                    className="text-[#2D1C13] font-semibold"
+                    className="text-[#0B362A] font-semibold"
                   >
                     {item.name}
                   </span>

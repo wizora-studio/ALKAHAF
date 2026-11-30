@@ -23,6 +23,22 @@ export function getDbBackendMode(): DbBackendMode {
   return isSupabaseServiceConfigured() ? "supabase" : "sqlite";
 }
 
+/**
+ * Returns true when a real database (SQLite or Supabase) is available.
+ * Returns false on Vercel without Supabase configured (env-only mode).
+ */
+export function getIsDbAvailable(): boolean {
+  if (isSupabaseServiceConfigured()) return true;
+  // On Vercel without a custom SQLITE_DB_PATH, the filesystem is read-only.
+  if (
+    !process.env.SQLITE_DB_PATH?.trim() &&
+    (process.env.VERCEL === "1" || process.cwd().startsWith("/var/task"))
+  ) {
+    return false;
+  }
+  return true;
+}
+
 export async function getSupabaseAdmin() {
   if (!isSupabaseServiceConfigured()) {
     throw new Error("Supabase service credentials are not configured.");

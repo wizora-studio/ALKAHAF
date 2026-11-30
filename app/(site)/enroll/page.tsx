@@ -28,13 +28,13 @@ export default async function EnrollPage() {
 
   return (
     <main className="bg-white dark:bg-gray-950 overflow-hidden min-h-screen">
-      <Navbar dict={dict} />
+      <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs items={[{ name: "Enroll Now", href: "/enroll" }]} />
 
       <PagesHero
         title="Enroll in Online Quran Classes"
         description={dict.admissions.hero.description}
-        imageSrc="/images/boy-quran-admissions.jpg"
+        imageSrc="/images/boy-quran-admissions.webp"
         imageAlt="Young student holding the Holy Quran"
         badge={{ text: dict.admissions.hero.badge, icon: CheckCircle }}
       />
@@ -43,8 +43,8 @@ export default async function EnrollPage() {
 
       <FAQSection dict={dict.faq} />
 
-      <Newsletter dict={dict} lang="en" />
-      <Footer dict={dict} />
+      <Newsletter lang="en" />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

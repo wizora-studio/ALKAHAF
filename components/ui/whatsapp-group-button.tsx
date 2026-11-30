@@ -1,11 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { FaWhatsapp, FaUsers } from "react-icons/fa";
 
 export default function WhatsappGroupButton({ tooltip }: { tooltip?: string }) {
   return (
-    <motion.a
+    <m.a
       href="https://chat.whatsapp.com/FTiqO0RSnKM5rgmrTCVBUM"
       target="_blank"
       rel="noopener noreferrer"
@@ -27,6 +27,6 @@ export default function WhatsappGroupButton({ tooltip }: { tooltip?: string }) {
       <span className="absolute left-full ml-3 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 px-3 py-1.5 rounded-lg text-sm font-medium shadow-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
         {tooltip || "Join Group"}
       </span>
-    </motion.a>
+    </m.a>
   );
 }

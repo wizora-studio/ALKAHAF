@@ -79,7 +79,7 @@
       "description": "Learn the language of the Quran, grammar, vocabulary and meaning.",
       "features": [
         "Quranic Vocabulary",
-        "Basic Grammar",
+        "Grammar",
         "Word-by-Word Meaning"
       ]
     },
@@ -189,6 +189,100 @@
     "plusNote": "You can also select Arabic or Urdu with this plan.",
     "plusArabic": "Arabic",
     "plusUrdu": "Urdu",
+    "tabs": {
+      "quran": "Quran Courses",
+      "languages": "Urdu & Arabic"
+    },
+    "languagePlans": {
+      "urdu": {
+        "days2": {
+          "name": "2 Days a Week",
+          "price": "$30",
+          "period": "/month",
+          "description": "Steady beginner pace for Urdu reading, writing & everyday speaking.",
+          "features": [
+            "2 Days / Week (30 mins per session)",
+            "Live 1-on-1 Interactive Urdu Classes",
+            "Urdu Alphabet, Reading & Writing Basics",
+            "Everyday Spoken Urdu & Vocabulary",
+            "Male or Female Native Urdu Tutor",
+            "Monthly Progress Tracking"
+          ]
+        },
+        "days3": {
+          "name": "3 Days a Week",
+          "price": "$40",
+          "period": "/month",
+          "description": "Our most popular balanced pace for confident Urdu speaking & literacy.",
+          "features": [
+            "3 Days / Week (30 mins per session)",
+            "Live 1-on-1 Interactive Urdu Classes",
+            "Fluent Speaking, Reading & Writing",
+            "Grammar, Sentence Building & Stories",
+            "Choice of Male or Female Teacher",
+            "Regular Progress Reports & Feedback"
+          ]
+        },
+        "days5": {
+          "name": "5 Days a Week",
+          "price": "$55",
+          "period": "/month",
+          "description": "Intensive daily practice for rapid Urdu fluency, reading & comprehension.",
+          "features": [
+            "5 Days / Week (Monday to Friday)",
+            "30 Minutes Daily Live Urdu Session",
+            "Accelerated Spoken Fluency & Confidence",
+            "Reading, Writing & Grammar Mastery",
+            "Daily Teacher Notes & Practice Sheets",
+            "Personalized Pace for Kids & Adults"
+          ]
+        }
+      },
+      "arabic": {
+        "days2": {
+          "name": "2 Days a Week",
+          "price": "$30",
+          "period": "/month",
+          "description": "Steady foundational pace for Arabic reading, vocabulary & basics.",
+          "features": [
+            "2 Days / Week (30 mins per session)",
+            "Live 1-on-1 Interactive Arabic Classes",
+            "Arabic Script, Pronunciation & Vocabulary",
+            "Essential Quranic & Everyday Phrases",
+            "Male or Female Certified Arabic Tutor",
+            "Monthly Progress Tracking"
+          ]
+        },
+        "days3": {
+          "name": "3 Days a Week",
+          "price": "$40",
+          "period": "/month",
+          "description": "Most popular balanced track for Quranic & spoken Arabic progress.",
+          "features": [
+            "3 Days / Week (30 mins per session)",
+            "Live 1-on-1 Interactive Arabic Classes",
+            "Quranic & Conversational Arabic Fluency",
+            "Core Grammar (Nahu & Sarf) Basics",
+            "Choice of Male or Female Teacher",
+            "Regular Progress Reports & Feedback"
+          ]
+        },
+        "days5": {
+          "name": "5 Days a Week",
+          "price": "$55",
+          "period": "/month",
+          "description": "Intensive daily immersion for rapid Arabic reading & comprehension.",
+          "features": [
+            "5 Days / Week (Monday to Friday)",
+            "30 Minutes Daily Live Arabic Session",
+            "Accelerated Reading & Conversation",
+            "Word-by-Word Quranic Comprehension",
+            "Daily Teacher Notes & Feedback",
+            "Comprehensive Grammar & Vocabulary"
+          ]
+        }
+      }
+    },
     "badge": "Affordable & Flexible",
     "plans": {
       "days2": {
@@ -398,7 +492,7 @@
       {
         "id": "arabic",
         "title": "Quranic Arabic Language",
-        "price": "From $25",
+        "price": "From $30",
         "period": "/month",
         "schedule": "2, 3 or 5 Days/Week",
         "mode": "100% Online Live",

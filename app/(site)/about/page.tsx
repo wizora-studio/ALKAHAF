@@ -8,9 +8,8 @@ import {
   BookOpen,
   Shield,
   Users,
-  Clock,
-  MapPin,
   Monitor,
+  ArrowRight,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -41,80 +40,81 @@ export default async function AboutPage() {
   const dict = await getDictionary();
 
   return (
-    <main className="bg-white dark:bg-gray-950 overflow-hidden min-h-screen">
-      <Navbar dict={dict} />
+    <main className="bg-[#FCFBF8] overflow-hidden min-h-screen">
+      <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs items={[{ name: "About Us", href: "/about" }]} />
 
-      {/* Hero */}
+      {/* Hero (Since 2015 badge intentionally removed per user request) */}
       <PagesHero
         title={dict.about.hero.title}
         description={dict.about.hero.description}
-        badge={{ text: dict.about.hero.badge, icon: Globe }}
         primaryAction={{
           text: dict.about.hero.primaryAction,
           href: "/admissions",
         }}
-        imageSrc="/images/islamic-academy-hall.jpg"
+        imageSrc="/images/islamic-academy-hall.webp"
         imageAlt="About Al Kahaf Academy"
       />
 
       {/* History & Story */}
-      <section className="py-20">
-        <div className="mx-auto lg:max-w-7xl px-5 sm:px-10 md:px-12 lg:px-5">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
+      <section className="py-20 bg-[#FCFBF8] border-b border-[#E6DFCE]">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <div className="grid md:grid-cols-2 gap-14 lg:gap-16 items-center">
             <div className="relative">
-              <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl rotate-2 border-4 border-white/50">
+              <div className="relative aspect-[4/4.6] rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(11,54,42,0.16)] border border-[#C69E4B]/35">
                 <Image
-                  src="/images/islamic-history-quran.jpg"
-                  alt="Our History at Al Kahaf Academy"
+                  src="/images/why-us-quran-emerald.webp"
+                  alt="Holy Quran sanctuary at Al Kahaf Academy"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
                 />
               </div>
-              <div className="absolute -bottom-8 -left-8 bg-white dark:bg-card p-6 rounded-2xl shadow-xl max-w-xs">
-                <p className="font-serif text-4xl text-primary font-bold mb-1">
+              <div className="absolute -bottom-6 -left-3 sm:-left-6 bg-gradient-to-br from-[#0F4536] to-[#0B362A] border border-[#C69E4B]/70 p-6 rounded-2xl shadow-[0_18px_40px_rgba(11,54,42,0.3)] max-w-xs text-white">
+                <p className="font-serif text-4xl text-[#E7C675] font-bold mb-1">
                   10+
                 </p>
-                <p className="text-sm text-muted-foreground uppercase tracking-wide">
+                <p className="text-xs sm:text-sm text-[#D9E5DF] uppercase tracking-wider font-semibold">
                   {dict.about.history.stat}
                 </p>
               </div>
             </div>
+
             <div className="space-y-6">
-              <h2 className="text-4xl font-serif font-bold text-primary dark:text-white">
+              <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#0B362A] tracking-tight">
                 {dict.about.history.title}
               </h2>
-              <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+              <p className="text-base sm:text-lg text-[#354B43] leading-relaxed">
                 {dict.about.history.p1}
               </p>
-              <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+              <p className="text-base sm:text-lg text-[#354B43] leading-relaxed">
                 {dict.about.history.p2}
               </p>
-              <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#EAE3D6] text-sm text-[#2D1C13] space-y-2">
+              <div className="p-5 sm:p-6 rounded-2xl bg-[#F9F6EE] border border-[#C69E4B]/45 text-sm text-[#0B362A] space-y-2 shadow-2xs">
                 <p className="font-bold text-[#9F7A38] uppercase tracking-wider text-xs">
                   Official Identity &amp; Service Scope
                 </p>
-                <p className="font-medium leading-relaxed">
+                <p className="font-medium leading-relaxed text-[#2A3F38]">
                   {ENTITY_STATEMENT} We operate as a 100% online global academy serving families across the UK, USA, Canada, Australia, Europe, and worldwide with live 1-on-1 classes via Zoom and Google Meet. We have no physical campus, and we are not affiliated with any physical school of a similar name.
                 </p>
               </div>
-              <div className="pt-2 flex flex-wrap gap-6">
+              <div className="pt-2 flex flex-wrap gap-5 text-sm">
                 <Link
                   href="/admissions"
-                  className="text-accent font-bold hover:underline flex items-center gap-2"
+                  className="text-[#0B362A] hover:text-[#9F7A38] font-bold underline decoration-[#C69E4B]/70 underline-offset-4 flex items-center gap-1.5 transition-colors"
                 >
-                  {dict.about.hero.primaryAction} <Users className="w-4 h-4" />
+                  <span>{dict.about.hero.primaryAction}</span>
+                  <Users className="w-4 h-4 text-[#C69E4B]" />
                 </Link>
                 <Link
                   href="/teachers"
-                  className="text-primary font-bold hover:underline flex items-center gap-2"
+                  className="text-[#0B362A] hover:text-[#9F7A38] font-bold underline decoration-[#C69E4B]/70 underline-offset-4 flex items-center gap-1.5 transition-colors"
                 >
                   Meet Our Teachers &amp; Safeguarding Policy
                 </Link>
                 <Link
                   href="/courses"
-                  className="text-primary font-bold hover:underline flex items-center gap-2"
+                  className="text-[#0B362A] hover:text-[#9F7A38] font-bold underline decoration-[#C69E4B]/70 underline-offset-4 flex items-center gap-1.5 transition-colors"
                 >
                   Explore All Courses
                 </Link>
@@ -125,28 +125,33 @@ export default async function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-20 bg-muted/30">
-        <div className="mx-auto lg:max-w-7xl px-5 sm:px-10 md:px-12 lg:px-5">
-          <div className="grid md:grid-cols-2 gap-12">
-            <div className="bg-white dark:bg-card p-10 rounded-3xl shadow-sm border border-border">
-              <div className="w-14 h-14 bg-secondary/20 rounded-2xl flex items-center justify-center text-secondary mb-6">
+      <section className="py-20 bg-[#F9F6EE] border-b border-[#E6DFCE]">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <div className="grid md:grid-cols-2 gap-8 lg:gap-10">
+            <div className="bg-white p-8 sm:p-10 rounded-[28px] shadow-[0_12px_34px_rgba(11,54,42,0.06)] border border-[#E6DFCE] hover:border-[#C69E4B]/65 transition-all">
+              <div className="w-14 h-14 bg-[#0B362A] border border-[#C69E4B]/50 rounded-2xl flex items-center justify-center text-[#E7C675] mb-6 shadow-xs">
                 <Globe className="w-7 h-7" />
               </div>
-              <h2 className="text-3xl font-serif font-bold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#0B362A] mb-4">
                 {dict.about.mission.title}
               </h2>
-              <p className="text-gray-600 dark:text-gray-300 leading-relaxed font-sans text-lg">
+              <p className="text-[#354B43] leading-relaxed font-sans text-base sm:text-lg">
                 {dict.about.mission.desc}
               </p>
             </div>
-            <div className="bg-white dark:bg-card p-10 rounded-3xl shadow-sm border border-border">
-              <div className="w-14 h-14 bg-primary/20 rounded-2xl flex items-center justify-center text-primary mb-6">
+
+            <div className="bg-gradient-to-br from-[#0F4536] via-[#0B362A] to-[#062119] text-white p-8 sm:p-10 rounded-[28px] shadow-[0_20px_48px_rgba(11,54,42,0.22)] border border-[#C69E4B]/65 relative overflow-hidden">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[6px] rounded-[22px] border border-[#C69E4B]/22"
+              />
+              <div className="relative z-10 w-14 h-14 bg-gradient-to-br from-[#E7C675] to-[#C69E4B] rounded-2xl flex items-center justify-center text-[#07241B] mb-6 shadow-md">
                 <Heart className="w-7 h-7" />
               </div>
-              <h2 className="text-3xl font-serif font-bold text-gray-900 dark:text-white mb-4">
+              <h2 className="relative z-10 text-2xl sm:text-3xl font-serif font-bold text-white mb-4">
                 {dict.about.vision.title}
               </h2>
-              <p className="text-gray-600 dark:text-gray-300 leading-relaxed font-sans text-lg">
+              <p className="relative z-10 text-[#D9E5DF] leading-relaxed font-sans text-base sm:text-lg">
                 {dict.about.vision.desc}
               </p>
             </div>
@@ -155,67 +160,71 @@ export default async function AboutPage() {
       </section>
 
       {/* Two Modes of Learning */}
-      <section className="py-20">
-        <div className="mx-auto lg:max-w-7xl px-5 sm:px-10">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-serif font-bold text-primary dark:text-white mb-4">
+      <section className="py-20 bg-[#FCFBF8] border-b border-[#E6DFCE]">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <div className="text-center mb-14 max-w-2xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#0B362A] mb-3 tracking-tight">
               {dict.about.learningWay.title}
             </h2>
-            <p className="text-muted-foreground text-lg">
+            <p className="text-[#354B43] text-base sm:text-lg">
               {dict.about.learningWay.subtitle}
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="group relative overflow-hidden rounded-3xl aspect-[16/9] shadow-lg">
+            <div className="group relative overflow-hidden rounded-[28px] aspect-[16/10] shadow-[0_18px_44px_rgba(11,54,42,0.18)] border border-[#C69E4B]/45">
               <Image
-                src="/images/islamic-academy-hall.jpg"
+                src="/images/islamic-academy-hall.webp"
                 alt="Al Kahaf Academy Hall"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-8">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#062119]/95 via-[#0B362A]/65 to-transparent flex flex-col justify-end p-7 sm:p-8">
                 <div className="flex items-center gap-3 text-white mb-2">
-                  <Monitor className="w-6 h-6 text-accent" />
-                  <h3 className="text-2xl font-bold">
+                  <Monitor className="w-6 h-6 text-[#E7C675]" />
+                  <h3 className="text-2xl font-serif font-bold">
                     {dict.programs?.private?.title || "Online Classes"}
                   </h3>
                 </div>
-                <p className="text-gray-300 mb-6">
-                  {dict.programs?.private?.description || "Personalized attention and flexible scheduling for your child."}
+                <p className="text-[#D9E5DF] mb-5 text-sm sm:text-base">
+                  {dict.programs?.private?.description ||
+                    "Personalized attention and flexible scheduling for your child."}
                 </p>
                 <Link
                   href="/online-classes"
-                  className="inline-block bg-white text-primary px-6 py-3 rounded-full font-bold w-max hover:bg-accent hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 bg-gradient-to-r from-[#E7C675] to-[#C69E4B] text-[#07241B] px-6 py-3 rounded-full font-bold text-sm w-max hover:from-[#F2D388] hover:to-[#D4AD58] transition-all shadow-md"
                 >
-                  {dict.about.learningWay.online.action || "Learn More"}
+                  <span>{dict.about.learningWay.online.action || "Learn More"}</span>
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
-            <div className="group relative overflow-hidden rounded-3xl aspect-[16/9] shadow-lg">
+
+            <div className="group relative overflow-hidden rounded-[28px] aspect-[16/10] shadow-[0_18px_44px_rgba(11,54,42,0.18)] border border-[#C69E4B]/45">
               <Image
-                src="/images/islamic-history-quran.jpg"
+                src="/images/why-us-quran-emerald.webp"
                 alt="Holy Quran on Rehal"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-8">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#062119]/95 via-[#0B362A]/65 to-transparent flex flex-col justify-end p-7 sm:p-8">
                 <div className="flex items-center gap-3 text-white mb-2">
-                  <Monitor className="w-6 h-6 text-accent" />
-                  <h3 className="text-2xl font-bold">
+                  <Monitor className="w-6 h-6 text-[#E7C675]" />
+                  <h3 className="text-2xl font-serif font-bold">
                     {dict.about.learningWay.online.title}
                   </h3>
                 </div>
-                <p className="text-gray-300 mb-6">
+                <p className="text-[#D9E5DF] mb-5 text-sm sm:text-base">
                   {dict.about.learningWay.online.desc}
                 </p>
                 <Link
                   href="/online-classes"
-                  className="inline-block bg-white text-primary px-6 py-3 rounded-full font-bold w-max hover:bg-accent hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 bg-gradient-to-r from-[#E7C675] to-[#C69E4B] text-[#07241B] px-6 py-3 rounded-full font-bold text-sm w-max hover:from-[#F2D388] hover:to-[#D4AD58] transition-all shadow-md"
                 >
-                  {dict.about.learningWay.online.action}
+                  <span>{dict.about.learningWay.online.action}</span>
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
@@ -224,45 +233,34 @@ export default async function AboutPage() {
       </section>
 
       {/* Values & Methodology */}
-      <section className="py-20 bg-gray-50 dark:bg-gray-900">
-        <div className="mx-auto lg:max-w-7xl px-5 sm:px-10 md:px-12 lg:px-5">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-serif font-bold text-gray-900 dark:text-white mb-4">
+      <section className="py-20 bg-[#F9F6EE] border-b border-[#E6DFCE]">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <div className="text-center mb-14 max-w-2xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#0B362A] mb-3 tracking-tight">
               {dict.about.methodology.title}
             </h2>
-            <p className="text-gray-600 dark:text-gray-400 font-sans max-w-2xl mx-auto">
+            <p className="text-[#354B43] font-sans text-base sm:text-lg">
               {dict.about.methodology.subtitle}
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-transform">
-              <BookOpen className="w-12 h-12 text-primary mb-6" />
-              <h3 className="text-xl font-bold font-serif mb-3 dark:text-white">
-                {dict.about.methodology.items[0].title}
-              </h3>
-              <p className="text-gray-600 dark:text-gray-300 font-sans leading-relaxed">
-                {dict.about.methodology.items[0].desc}
-              </p>
-            </div>
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-transform">
-              <Shield className="w-12 h-12 text-secondary mb-6" />
-              <h3 className="text-xl font-bold font-serif mb-3 dark:text-white">
-                {dict.about.methodology.items[1].title}
-              </h3>
-              <p className="text-gray-600 dark:text-gray-300 font-sans leading-relaxed">
-                {dict.about.methodology.items[1].desc}
-              </p>
-            </div>
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-transform">
-              <Users className="w-12 h-12 text-primary mb-6" />
-              <h3 className="text-xl font-bold font-serif mb-3 dark:text-white">
-                {dict.about.methodology.items[2].title}
-              </h3>
-              <p className="text-gray-600 dark:text-gray-300 font-sans leading-relaxed">
-                {dict.about.methodology.items[2].desc}
-              </p>
-            </div>
+          <div className="grid md:grid-cols-3 gap-7">
+            {[BookOpen, Shield, Users].map((Icon, idx) => (
+              <div
+                key={idx}
+                className="group bg-white p-8 rounded-[26px] shadow-[0_12px_32px_rgba(11,54,42,0.06)] border border-[#E6DFCE] hover:border-[#0B362A]/65 hover:-translate-y-1.5 transition-all duration-300"
+              >
+                <div className="w-13 h-13 rounded-2xl bg-[#0B362A] border border-[#C69E4B]/50 flex items-center justify-center text-[#E7C675] mb-6 group-hover:bg-gradient-to-br group-hover:from-[#E7C675] group-hover:to-[#C69E4B] group-hover:text-[#07241B] transition-all">
+                  <Icon className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold font-serif text-[#0B362A] mb-3">
+                  {dict.about.methodology.items[idx].title}
+                </h3>
+                <p className="text-[#4A5E57] font-sans leading-relaxed text-sm sm:text-base">
+                  {dict.about.methodology.items[idx].desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -270,8 +268,8 @@ export default async function AboutPage() {
       {/* FAQ & Contact */}
       <FAQSection dict={dict.faq} />
       <ContactForm dict={dict.contact} />
-      <Newsletter dict={dict} lang="en" />
-      <Footer dict={dict} />
+      <Newsletter lang="en" />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Poppins, Playfair_Display } from "next/font/google";
+import { Poppins, Playfair_Display } from "next/font/google";
 import { Toaster } from "sonner";
 import "../globals.css";
 import AdminDashboardShell from "./components/AdminDashboardShell";
 import { getAuthenticatedAdmin } from "@/lib/admin-auth";
 import { getDashboardStats } from "@/services/leads.service";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -49,7 +43,7 @@ export default async function AdminLayout({
     return (
       <html
         lang="en"
-        className={`${inter.variable} ${poppins.variable} ${playfair.variable}`}
+        className={`${poppins.variable} ${playfair.variable}`}
       >
         <body className="font-sans antialiased bg-[#1a0a05] text-[#FCFBF8] min-h-screen">
           {children}
@@ -74,7 +68,7 @@ export default async function AdminLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${poppins.variable} ${playfair.variable}`}
+      className={`${poppins.variable} ${playfair.variable}`}
     >
       <body className="font-sans antialiased bg-[#FCFBF8] text-[#2D1C13] min-h-screen">
         <AdminDashboardShell admin={admin} badges={badges}>

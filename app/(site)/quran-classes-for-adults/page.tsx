@@ -112,7 +112,7 @@ export default async function QuranClassesForAdultsPage() {
         }}
       />
       <FAQPageJsonLd faqs={ADULTS_FAQS} />
-      <Navbar dict={dict} />
+      <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs
         items={[{ name: "Quran Classes for Adults", href: "/quran-classes-for-adults" }]}
       />
@@ -120,7 +120,7 @@ export default async function QuranClassesForAdultsPage() {
       <PagesHero
         title="Online Quran Classes for Adults"
         description="Live 1-on-1 Quran lessons for adults, start from the Arabic alphabet, perfect your Tajweed, or memorise the Quran, at your own pace and at times that fit your work and family life."
-        imageSrc="/images/program-hero-man.png"
+        imageSrc="/images/program-hero-man.webp"
         imageAlt="Online Quran Classes for Adults, Al Kahaf Academy"
         badge={{
           text: "For Adults of Every Level",
@@ -376,8 +376,8 @@ export default async function QuranClassesForAdultsPage() {
       </section>
 
       <ContactForm dict={dict.contact} />
-      <Newsletter dict={dict} lang="en" />
-      <Footer dict={dict} />
+      <Newsletter lang="en" />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

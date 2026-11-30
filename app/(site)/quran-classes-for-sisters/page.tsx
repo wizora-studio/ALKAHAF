@@ -112,7 +112,7 @@ export default async function QuranClassesForSistersPage() {
         }}
       />
       <FAQPageJsonLd faqs={SISTERS_FAQS} />
-      <Navbar dict={dict} />
+      <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs
         items={[{ name: "Quran Classes for Sisters", href: "/quran-classes-for-sisters" }]}
       />
@@ -120,7 +120,7 @@ export default async function QuranClassesForSistersPage() {
       <PagesHero
         title="Quran Classes for Sisters"
         description="Live 1-on-1 Quran lessons for sisters and girls with certified female teachers, Tajweed, Hifz and Noorani Qaida, in private classes at times that fit your day."
-        imageSrc="/images/online-quran-students-fair.jpg"
+        imageSrc="/images/online-quran-students-fair.webp"
         imageAlt="Quran Classes for Sisters, Al Kahaf Academy"
         badge={{
           text: "Certified Female Teachers Available",
@@ -375,8 +375,8 @@ export default async function QuranClassesForSistersPage() {
       </section>
 
       <ContactForm dict={dict.contact} />
-      <Newsletter dict={dict} lang="en" />
-      <Footer dict={dict} />
+      <Newsletter lang="en" />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

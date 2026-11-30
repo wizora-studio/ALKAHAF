@@ -344,8 +344,8 @@ export const COURSES_DATA: CourseDetail[] = [
       sessionLength: "30 minutes or 1 hour per session",
       frequency: "2, 3, or 5 days per week",
       mode: "100% Online Live 1-on-1 via Zoom or Google Meet",
-      startingPrice: "From $25/month",
-      priceNumber: "25",
+      startingPrice: "From $30/month",
+      priceNumber: "30",
     },
     learningOutcomes: [
       "Recognize the top 300–500 high-frequency words that make up over 70% of Quranic vocabulary",

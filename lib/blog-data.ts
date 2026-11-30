@@ -41,7 +41,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "tajweed",
     relatedCourseTitle: "Online Quran Recitation with Tajweed Course",
     keyTakeaways: [
@@ -106,7 +106,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Foundational Qaida & Early Learners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
-    image: "/images/islamic-academy-hall.jpg",
+    image: "/images/islamic-academy-hall.webp",
     relatedCourseSlug: "noorani-qaida",
     relatedCourseTitle: "Foundational Noorani Qaida Online Course",
     keyTakeaways: [
@@ -170,7 +170,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Hifz-ul-Quran Department",
     reviewerName: "Senior Hafiz Supervisor, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "hifz",
     relatedCourseTitle: "Online Hifz-ul-Quran Memorization Program",
     keyTakeaways: [
@@ -232,7 +232,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Student Success & Academic Coordination",
     reviewerName: "Director of Online Learning, Al Kahaf Academy",
-    image: "/images/islamic-academy-hall.jpg",
+    image: "/images/islamic-academy-hall.webp",
     relatedCourseSlug: "noorani-qaida",
     relatedCourseTitle: "Foundational Noorani Qaida Online Course",
     keyTakeaways: [
@@ -293,7 +293,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Faculty Vetting & Quality Assurance",
     reviewerName: "Head of Faculty Standards, Al Kahaf Academy",
-    image: "/images/islamic-academy-hall.jpg",
+    image: "/images/islamic-academy-hall.webp",
     relatedCourseSlug: "tajweed",
     relatedCourseTitle: "Online Quran Recitation with Tajweed Course",
     keyTakeaways: [
@@ -351,7 +351,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "tajweed",
     relatedCourseTitle: "Online Quran Recitation with Tajweed Course",
     keyTakeaways: [
@@ -412,7 +412,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Sisters' Learning & Female Faculty Division",
     reviewerName: "Senior Qariah Supervisor, Al Kahaf Academy",
-    image: "/images/islamic-academy-hall.jpg",
+    image: "/images/islamic-academy-hall.webp",
     relatedCourseSlug: "tajweed",
     relatedCourseTitle: "Online Quran Recitation with Tajweed Course",
     keyTakeaways: [
@@ -478,7 +478,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Foundational Qaida & Early Learners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "noorani-qaida",
     relatedCourseTitle: "Foundational Noorani Qaida Online Course",
     keyTakeaways: [
@@ -542,7 +542,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Admissions & Academic Standards",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "tajweed",
     relatedCourseTitle: "Online Quran Recitation with Tajweed Course",
     keyTakeaways: [
@@ -615,7 +615,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Foundational Qaida & Early Learners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "noorani-qaida",
     relatedCourseTitle: "Foundational Noorani Qaida Online Course",
     keyTakeaways: [
@@ -685,7 +685,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Hifz-ul-Quran Department",
     reviewerName: "Senior Hafiz Supervisor, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "hifz",
     relatedCourseTitle: "Online Hifz-ul-Quran Memorization Program",
     keyTakeaways: [
@@ -758,7 +758,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "tajweed",
     relatedCourseTitle: "Online Quran Recitation with Tajweed Course",
     keyTakeaways: [
@@ -922,7 +922,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Foundational Qaida & Early Learners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "noorani-qaida",
     relatedCourseTitle: "Foundational Noorani Qaida Online Course",
     keyTakeaways: [
@@ -1071,7 +1071,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Adult Learners & New Beginners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "noorani-qaida",
     relatedCourseTitle: "Foundational Noorani Qaida Online Course",
     keyTakeaways: [
@@ -1225,7 +1225,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "tajweed",
     relatedCourseTitle: "Online Quran Recitation with Tajweed Course",
     keyTakeaways: [
@@ -1379,7 +1379,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "tajweed",
     relatedCourseTitle: "Online Quran Recitation with Tajweed Course",
     keyTakeaways: [
@@ -1564,7 +1564,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "noorani-qaida",
     relatedCourseTitle: "Foundational Noorani Qaida Online Course",
     keyTakeaways: [
@@ -1726,7 +1726,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Sisters' Learning & Female Faculty Division",
     reviewerName: "Senior Qariah Supervisor, Al Kahaf Academy",
-    image: "/images/online-quran-students-fair.jpg",
+    image: "/images/online-quran-students-fair.webp",
     relatedCourseSlug: "tajweed",
     relatedCourseTitle: "Online Quran Recitation with Tajweed Course",
     keyTakeaways: [
@@ -1878,7 +1878,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Hifz-ul-Quran Department",
     reviewerName: "Senior Hafiz Supervisor, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "hifz",
     relatedCourseTitle: "Online Hifz-ul-Quran Memorization Program",
     keyTakeaways: [
@@ -2024,7 +2024,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Hifz-ul-Quran Department",
     reviewerName: "Senior Hafiz Supervisor, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "hifz",
     relatedCourseTitle: "Online Hifz-ul-Quran Memorization Program",
     keyTakeaways: [
@@ -2163,7 +2163,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "tajweed",
     relatedCourseTitle: "Online Quran Recitation with Tajweed Course",
     keyTakeaways: [
@@ -2325,7 +2325,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "tajweed",
     relatedCourseTitle: "Online Quran Recitation with Tajweed Course",
     keyTakeaways: [
@@ -2471,7 +2471,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "tajweed",
     relatedCourseTitle: "Online Quran Recitation with Tajweed Course",
     keyTakeaways: [
@@ -2634,7 +2634,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "tajweed",
     relatedCourseTitle: "Online Quran Recitation with Tajweed Course",
     keyTakeaways: [
@@ -2786,7 +2786,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Foundational Qaida & Early Learners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "noorani-qaida",
     relatedCourseTitle: "Foundational Noorani Qaida Online Course",
     keyTakeaways: [
@@ -2925,7 +2925,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Foundational Qaida & Early Learners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
-    image: "/images/banner-arabic.png",
+    image: "/images/banner-arabic.webp",
     relatedCourseSlug: "arabic",
     relatedCourseTitle: "Online Quranic Arabic Course",
     keyTakeaways: [
@@ -3062,7 +3062,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Foundational Qaida & Early Learners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "noorani-qaida",
     relatedCourseTitle: "Foundational Noorani Qaida Online Course",
     keyTakeaways: [
@@ -3209,7 +3209,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Adult Beginner & New Muslim Learning Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "noorani-qaida",
     relatedCourseTitle: "Foundational Noorani Qaida Online Course",
     keyTakeaways: [
@@ -3350,7 +3350,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Quranic Arabic & Classical Studies Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
-    image: "/images/banner-arabic.png",
+    image: "/images/banner-arabic.webp",
     relatedCourseSlug: "arabic",
     relatedCourseTitle: "Online Quranic Arabic Course",
     keyTakeaways: [
@@ -3497,7 +3497,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Hifz-ul-Quran Department",
     reviewerName: "Senior Hafiz Supervisor, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "hifz",
     relatedCourseTitle: "Online Hifz-ul-Quran Memorization Program",
     keyTakeaways: [
@@ -3659,7 +3659,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     authorName: "Al Kahaf Academic Council",
     authorRole: "Parent & Student Learning Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
-    image: "/images/online-quran-students.jpg",
+    image: "/images/online-quran-students.webp",
     relatedCourseSlug: "noorani-qaida",
     relatedCourseTitle: "Foundational Noorani Qaida Online Course",
     keyTakeaways: [

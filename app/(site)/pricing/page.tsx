@@ -28,7 +28,7 @@ export default async function PricingPage() {
 
   return (
     <main className="bg-white dark:bg-gray-950 overflow-hidden min-h-screen">
-      <Navbar dict={dict} />
+      <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs items={[{ name: "Pricing & Plans", href: "/pricing" }]} />
 
       <section className="py-14 md:py-16 bg-gray-50 dark:bg-gray-900 relative overflow-hidden">
@@ -48,8 +48,8 @@ export default async function PricingPage() {
 
       <FAQSection dict={dict.faq} />
       <ContactForm dict={dict.contact} />
-      <Newsletter dict={dict} lang="en" />
-      <Footer dict={dict} />
+      <Newsletter lang="en" />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

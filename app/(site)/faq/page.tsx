@@ -154,13 +154,13 @@ export default async function FaqHubPage() {
   return (
     <main className="bg-[#FCFBF8] text-[#2D1C13] overflow-hidden min-h-screen">
       <FAQPageJsonLd faqs={allFaqs} />
-      <Navbar dict={dict} />
+      <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs items={[{ name: "FAQ", href: "/faq" }]} />
 
       <PagesHero
         title="Frequently Asked Questions"
         description="Complete answers about our 1-on-1 online Quran courses, 3-day free trial, certified male & female teachers, flexible time zones, and affordable monthly plans."
-        imageSrc="/images/online-quran-students.jpg"
+        imageSrc="/images/online-quran-students.webp"
         imageAlt="Frequently Asked Questions, Al Kahaf Academy"
         badge={{
           text: "Parent & Student Help Center",
@@ -277,8 +277,8 @@ export default async function FaqHubPage() {
       </section>
 
       <ContactForm dict={dict.contact} />
-      <Newsletter dict={dict} lang="en" />
-      <Footer dict={dict} />
+      <Newsletter lang="en" />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

@@ -28,11 +28,13 @@ export default async function EnrollmentsPage() {
     supabase
       .from("online_enrollments")
       .select("*")
-      .order("created_at", { ascending: false }),
+      .order("created_at", { ascending: false })
+      .limit(500),
     supabase
       .from("physical_enrollments")
       .select("*")
-      .order("created_at", { ascending: false }),
+      .order("created_at", { ascending: false })
+      .limit(500),
   ]);
 
   return (

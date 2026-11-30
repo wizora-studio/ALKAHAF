@@ -49,13 +49,13 @@ export default async function FreeTrialPage() {
   return (
     <main className="bg-[#FCFBF8] text-[#2D1C13] overflow-hidden min-h-screen">
       <FAQPageJsonLd faqs={TRIAL_FAQS} />
-      <Navbar dict={dict} />
+      <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs items={[{ name: "3-Day Free Trial", href: "/free-trial" }]} />
 
       <PagesHero
         title="Start Your 3-Day Free Online Quran Trial"
         description="Experience three live 1-on-1 sessions with a certified male or female Quran tutor, including a personalized Tajweed and level evaluation, before choosing any monthly plan."
-        imageSrc="/images/online-quran-students.jpg"
+        imageSrc="/images/online-quran-students.webp"
         imageAlt="3-Day Free Online Quran Trial at Al Kahaf Academy"
         badge={{
           text: "No Credit Card Required • 1-on-1 Live Classes",
@@ -253,8 +253,8 @@ export default async function FreeTrialPage() {
         </div>
       </section>
 
-      <Newsletter dict={dict} lang="en" />
-      <Footer dict={dict} />
+      <Newsletter lang="en" />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

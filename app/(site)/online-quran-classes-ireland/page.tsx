@@ -84,7 +84,7 @@ export default async function OnlineQuranClassesIrelandPage() {
   return (
     <CountryLandingPage
       countryKey="ireland"
-      dict={dict}
+      dict={{ navigation: dict.navigation, footer: dict.footer, contact: dict.contact }}
       breadcrumbName="Online Quran Classes Ireland"
       path="/online-quran-classes-ireland"
       jsonLd={{
@@ -98,7 +98,7 @@ export default async function OnlineQuranClassesIrelandPage() {
         description:
           "Live 1-on-1 Quran lessons for Muslim families in Ireland, Tajweed, Hifz and Noorani Qaida with certified male & female teachers, at after-school times that fit Irish family life.",
         badgeText: "For Families Across Ireland",
-        imageSrc: "/images/mosques/ireland.jpg",
+        imageSrc: "/images/mosques/ireland.webp",
         imageAlt: "Islamic Cultural Centre of Ireland Dublin — Online Quran Classes Ireland, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Monthly Fee Plans", href: "/pricing" },

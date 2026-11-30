@@ -24,7 +24,8 @@ export default async function NewsletterPage() {
   const { data } = await supabase
     .from("newsletter")
     .select("*")
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false })
+    .limit(500);
 
   return (
     <div className="space-y-6">

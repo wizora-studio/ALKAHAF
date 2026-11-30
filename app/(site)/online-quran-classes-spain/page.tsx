@@ -84,7 +84,7 @@ export default async function OnlineQuranClassesSpainPage() {
   return (
     <CountryLandingPage
       countryKey="spain"
-      dict={dict}
+      dict={{ navigation: dict.navigation, footer: dict.footer, contact: dict.contact }}
       breadcrumbName="Online Quran Classes Spain"
       path="/online-quran-classes-spain"
       jsonLd={{
@@ -98,7 +98,7 @@ export default async function OnlineQuranClassesSpainPage() {
         description:
           "Live 1-on-1 Quran lessons for Muslim families in Spain, Tajweed, Hifz and Noorani Qaida with certified male & female teachers, at after-school times that fit Spanish family life.",
         badgeText: "For Families Across Spain",
-        imageSrc: "/images/mosques/spain.jpg",
+        imageSrc: "/images/mosques/spain.webp",
         imageAlt: "Mezquita Mayor de Granada — Online Quran Classes Spain, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Monthly Fee Plans", href: "/pricing" },

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
 
 export default function WhatsappButton({
@@ -16,7 +16,7 @@ export default function WhatsappButton({
   );
 
   return (
-    <motion.a
+    <m.a
       href={`https://wa.me/923222597066?text=${encodedMessage}`}
       target="_blank"
       rel="noopener noreferrer"
@@ -33,6 +33,6 @@ export default function WhatsappButton({
       <span className="absolute right-full mr-3 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 px-3 py-1.5 rounded-lg text-sm font-medium shadow-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
         {tooltip || "Chat with us"}
       </span>
-    </motion.a>
+    </m.a>
   );
 }

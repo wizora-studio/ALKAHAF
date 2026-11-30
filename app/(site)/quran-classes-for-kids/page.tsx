@@ -130,7 +130,7 @@ export default async function QuranClassesForKidsPage() {
         }}
       />
       <FAQPageJsonLd faqs={KIDS_FAQS} />
-      <Navbar dict={dict} />
+      <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs
         items={[{ name: "Quran Classes for Kids", href: "/quran-classes-for-kids" }]}
       />
@@ -138,7 +138,7 @@ export default async function QuranClassesForKidsPage() {
       <PagesHero
         title="Online Quran Classes for Kids"
         description="Live 1-on-1 Quran lessons for children ages 5–15, Noorani Qaida, Tajweed and Hifz with patient certified teachers, at after-school times that fit your family."
-        imageSrc="/images/online-quran-students.jpg"
+        imageSrc="/images/online-quran-students.webp"
         imageAlt="Online Quran Classes for Kids, Al Kahaf Academy"
         badge={{
           text: "For Children Ages 5–15",
@@ -428,8 +428,8 @@ export default async function QuranClassesForKidsPage() {
       </section>
 
       <ContactForm dict={dict.contact} />
-      <Newsletter dict={dict} lang="en" />
-      <Footer dict={dict} />
+      <Newsletter lang="en" />
+      <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }

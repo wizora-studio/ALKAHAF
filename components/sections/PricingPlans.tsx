@@ -1,248 +1,245 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Check, Clock, Calendar, Laptop, Users, Globe2, Plus } from "lucide-react";
+import React from "react";
+import { m } from "framer-motion";
+import { Check, Calendar, Laptop, Users, Globe2, Star, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { getAutomaticCurrency, type Currency } from "@/lib/currency";
-const basePrices = [25, 35, 45];
-const plusPrice = 15;
+import {
+  buildLanguagePlans,
+  buildQuranPlans,
+  type PricingTier,
+} from "@/lib/pricing-plans";
+import {
+  PricingCategoryPrompt,
+  PricingTabControls,
+  usePricingSelection,
+} from "@/components/sections/PricingTabControls";
 
-function PlusAddOns({
-  dict,
-  selected,
-  onToggle,
-}: {
-  dict: any;
-  selected: string[];
-  onToggle: (value: string) => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const options = [
-    { value: "arabic", label: dict.plusArabic || "Arabic" },
-    { value: "urdu", label: dict.plusUrdu || "Urdu" },
-  ];
-  return (
-    <div className="mb-6">
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        aria-expanded={open}
-        className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full border border-[#C5A059]/50 bg-[#FAF5EC] text-[#9F7A38] text-xs font-bold hover:bg-[#C5A059] hover:text-white transition-colors"
-      >
-        <Plus
-          className={`w-3.5 h-3.5 transition-transform duration-300 ${
-            open ? "rotate-45" : ""
-          }`}
-        />
-        <span>Add Arabic or Urdu</span>
-      </button>
-      {open && (
-        <>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {options.map((option) => {
-              const active = selected.includes(option.value);
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => onToggle(option.value)}
-                  className={`px-3 py-1 rounded-full text-xs font-bold border transition-colors ${
-                    active
-                      ? "bg-[#C5A059] text-white border-[#C5A059]"
-                      : "bg-white text-[#9F7A38] border-[#C5A059]/50 hover:border-[#C5A059]"
-                  }`}
-                >
-                  + {option.label}
-                </button>
-              );
-            })}
-          </div>
-          <p className="mt-2 text-[11px] text-[#7A685B] font-medium">
-            Adds ${plusPrice}/month per language.
-          </p>
-        </>
-      )}
-    </div>
-  );
-}
+const PLAN_ICONS = [
+  <Laptop key="2d" className="w-6 h-6" strokeWidth={1.8} />,
+  <Users key="3d" className="w-6 h-6" strokeWidth={1.8} />,
+  <Calendar key="5d" className="w-6 h-6" strokeWidth={1.8} />,
+];
 
 function PlanCard({
   plan,
   index,
   dict,
-  currency,
+  symbol,
 }: {
-  plan: any;
+  plan: PricingTier;
   index: number;
   dict: any;
-  currency: Currency;
+  symbol: "$" | "€";
 }) {
-  const [selected, setSelected] = useState<string[]>([]);
-  const toggle = (value: string) =>
-    setSelected((prev) =>
-      prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value]
-    );
-  const symbol = currency === "EUR" ? "€" : "$";
-  const totalPrice = basePrices[plan.priceIndex] + plusPrice * selected.length;
+  const isPopular = Boolean(plan.popular);
 
   return (
-    <motion.div
-      key={index}
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      whileHover={{ y: -10 }}
-      className={`
-        relative p-8 rounded-3xl border backdrop-blur-xl flex flex-col h-full
-        transition-all duration-300
-        ${
-          plan.popular
-            ? "bg-white border-[#C5A059] shadow-[0_10px_35px_rgba(197,160,89,0.2)] scale-105 z-10"
-            : "bg-white/90 border-[#EAE3D6] shadow-[0_4px_20px_rgba(45,28,19,0.05)] hover:border-[#C5A059]/50 hover:shadow-[0_8px_30px_rgba(197,160,89,0.12)]"
-        }
-      `}
+    <m.div
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, delay: index * 0.08 }}
+      whileHover={{ y: -8 }}
+      className={`relative p-7 sm:p-8 rounded-[28px] flex flex-col h-full transition-all duration-300 ${
+        isPopular
+          ? "bg-gradient-to-br from-[#0F4536] via-[#0B362A] to-[#062119] text-white border-2 border-[#C69E4B]/80 shadow-[0_24px_54px_rgba(11,54,42,0.28)] lg:-translate-y-2 z-10"
+          : "bg-white text-[#0B362A] border border-[#E6DFCE] shadow-[0_12px_34px_rgba(11,54,42,0.06)] hover:border-[#C69E4B]/70 hover:shadow-[0_22px_46px_rgba(198,158,75,0.16)]"
+      }`}
     >
-      {plan.popular && (
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#C5A059] text-white font-bold px-4 py-1 rounded-full text-xs uppercase shadow-md tracking-wider">
-          {dict.popular}
-        </div>
+      {isPopular && (
+        <>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-[7px] rounded-[21px] border border-[#C69E4B]/26"
+          />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 bg-gradient-to-r from-[#E7C675] to-[#C69E4B] text-[#07241B] font-bold px-4 py-1.5 rounded-full text-[11px] uppercase shadow-md tracking-wider">
+            <Star className="w-3 h-3 fill-[#07241B]" />
+            <span>{dict?.popular || "Most Popular"}</span>
+          </div>
+        </>
       )}
 
       {/* Header */}
       <div
-        className={`
-        w-12 h-12 rounded-2xl flex items-center justify-center mb-6
-        bg-[#FAF5EC] border border-[#C5A059]/30 text-[#C5A059] shadow-sm
-      `}
+        className={`relative z-10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-300 ${
+          isPopular
+            ? "bg-gradient-to-br from-[#E7C675] to-[#C69E4B] text-[#07241B] shadow-[0_8px_18px_rgba(198,158,75,0.35)]"
+            : "bg-[#F9F6EE] border border-[#E6DFCE] text-[#0B362A]"
+        }`}
       >
-        {plan.icon}
+        {PLAN_ICONS[index] || PLAN_ICONS[0]}
       </div>
 
-      <h3 className="text-2xl font-bold text-[#2D1C13] mb-2 font-serif">
+      <h3
+        className={`relative z-10 text-2xl font-bold mb-2 font-serif ${
+          isPopular ? "text-white" : "text-[#0B362A]"
+        }`}
+      >
         {plan.name}
       </h3>
-      <p className="text-[#5C4A3E] text-sm mb-6 min-h-[40px]">
+      <p
+        className={`relative z-10 text-sm mb-6 min-h-[42px] leading-relaxed ${
+          isPopular ? "text-[#D9E5DF]" : "text-[#4A5E57]"
+        }`}
+      >
         {plan.description}
       </p>
 
-      <div className="flex items-baseline gap-1 mb-8">
-        <span className="text-4xl font-bold text-[#2D1C13]">
+      <div className="relative z-10 flex items-baseline gap-1.5 mb-6">
+        <span
+          className={`text-4xl sm:text-[42px] font-bold font-serif tracking-tight ${
+            isPopular ? "text-white" : "text-[#0B362A]"
+          }`}
+        >
           {symbol}
-          {totalPrice}
+          {plan.price}
         </span>
-        <span className="text-[#7A685B] font-medium">{plan.period}</span>
+        <span
+          className={`font-medium text-sm ${
+            isPopular ? "text-[#E7C675]" : "text-[#6B7F77]"
+          }`}
+        >
+          {plan.period}
+        </span>
       </div>
 
+      <div
+        className={`relative z-10 h-px w-full mb-6 ${
+          isPopular
+            ? "bg-gradient-to-r from-transparent via-[#C69E4B]/35 to-transparent"
+            : "bg-gradient-to-r from-transparent via-[#E6DFCE] to-transparent"
+        }`}
+      />
+
       {/* Features */}
-      <ul className="space-y-4 mb-8 flex-grow">
+      <ul className="relative z-10 space-y-3.5 mb-8 flex-grow">
         {plan.features.map((feature: string, i: number) => (
           <li key={i} className="flex items-start gap-3">
-            <div className="mt-1 w-5 h-5 rounded-full bg-[#FAF5EC] border border-[#C5A059]/30 flex items-center justify-center flex-shrink-0">
-              <Check className="w-3 h-3 text-[#C5A059]" />
+            <div
+              className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
+                isPopular
+                  ? "bg-[#C69E4B]/20 border border-[#E7C675]/50 text-[#E7C675]"
+                  : "bg-[#F3ECD9] border border-[#C69E4B]/40 text-[#9F7A38]"
+              }`}
+            >
+              <Check className="w-3 h-3 stroke-[2.75]" />
             </div>
-            <span className="text-[#5C4A3E] text-sm leading-snug font-medium">
+            <span
+              className={`text-sm leading-snug font-medium ${
+                isPopular ? "text-[#F2F7F4]" : "text-[#2A3F38]"
+              }`}
+            >
               {feature}
             </span>
           </li>
         ))}
       </ul>
 
-      <PlusAddOns dict={dict} selected={selected} onToggle={toggle} />
-
       {/* Action */}
       <Link
-        href="/admissions#admission-form"
-        className={`
-          w-full py-4 rounded-xl font-bold text-center transition-all duration-300 shadow-md active:scale-95
-          ${
-            plan.popular
-              ? "bg-[#C5A059] hover:bg-[#B38F46] text-white shadow-[0_4px_14px_rgba(197,160,89,0.35)]"
-              : "bg-[#FAF7F2] text-[#2D1C13] border border-[#EAE3D6] hover:bg-white hover:border-[#C5A059]"
-          }
-        `}
-        aria-label={`${dict.enrollNow || "Enroll Now"} in ${plan.name}`}
+        href={plan.enrollHref}
+        className={`relative z-10 w-full py-3.5 px-5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-300 active:scale-95 ${
+          isPopular
+            ? "bg-gradient-to-r from-[#E7C675] to-[#C69E4B] hover:from-[#F2D388] hover:to-[#D4AD58] text-[#07241B] shadow-[0_10px_24px_rgba(198,158,75,0.3)]"
+            : "bg-[#F9F6EE] hover:bg-[#0B362A] text-[#0B362A] hover:text-white border border-[#E6DFCE] hover:border-[#0B362A]"
+        }`}
+        aria-label={`${dict?.enrollNow || "Enroll Now"} in ${plan.name}`}
       >
-        {dict.enrollNow || "Enroll Now"}
+        <span>{dict?.enrollNow || "Enroll Now"}</span>
+        <ArrowRight className="w-4 h-4" />
       </Link>
-    </motion.div>
+    </m.div>
   );
 }
 
 const PricingPlans = ({ dict }: { dict: any }) => {
-  const [currency, setCurrency] = useState<Currency>("USD");
+  const {
+    symbol,
+    category,
+    setCategory,
+    languageTrack,
+    setLanguageTrack,
+  } = usePricingSelection();
 
-  useEffect(() => {
-    setCurrency(getAutomaticCurrency());
-  }, []);
-
-  const rawPlans = [
-    {
-      ...(dict.plans?.days2 || dict.plans?.group || dict.plans?.online),
-      popular: false,
-      gradient: "from-blue-500/20 to-cyan-500/20",
-      icon: <Laptop className="w-6 h-6" />,
-      priceIndex: 0,
-    },
-    {
-      ...(dict.plans?.days3 || dict.plans?.private),
-      popular: true,
-      gradient: "from-amber-400/20 to-orange-500/20",
-      icon: <Users className="w-6 h-6" />,
-      priceIndex: 1,
-    },
-    {
-      ...(dict.plans?.days5 || dict.plans?.weekend || dict.plans?.weekend_morning),
-      popular: false,
-      gradient: "from-purple-500/20 to-pink-500/20",
-      icon: <Calendar className="w-6 h-6" />,
-      priceIndex: 2,
-    },
-  ].filter((p) => p && p.name);
+  const plans =
+    category === "quran"
+      ? buildQuranPlans(dict, "/admissions#admission-form")
+      : buildLanguagePlans(dict, languageTrack, "/admissions#admission-form");
 
   return (
-    <section className="py-24 bg-[#FAF7F2] relative overflow-hidden border-b border-[#EAE3D6]">
-      {/* Background Decor */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#C5A059]/5 rounded-full blur-[120px] pointer-events-none" />
+    <section className="py-20 sm:py-28 bg-[#F9F6EE] relative overflow-hidden border-b border-[#E6DFCE]">
+      {/* Subtle Ambient Glows */}
+      <div
+        aria-hidden="true"
+        className="absolute -top-28 left-1/4 w-[520px] h-[520px] bg-[#0B362A]/[0.05] rounded-full blur-[120px] pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 right-1/4 w-[520px] h-[520px] bg-[#C69E4B]/[0.1] rounded-full blur-[120px] pointer-events-none"
+      />
 
-      <div className="container mx-auto px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10 relative z-10">
+        <m.div
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
+          className="text-center mb-10"
         >
-          <h2 className="text-3xl sm:text-5xl font-serif font-bold text-[#2D1C13]">
-            {dict.title}{" "}
-            <span className="text-[#C5A059] italic">
-              {dict.highlight}
-            </span>
+          <span className="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-white text-[#0B362A] text-[11px] font-bold border border-[#C69E4B]/50 tracking-[0.16em] uppercase shadow-2xs mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C69E4B]" />
+            <span>Flexible Monthly Tuition</span>
+          </span>
+
+          <h2 className="text-3xl sm:text-4xl md:text-[44px] font-serif font-bold text-[#0B362A] tracking-tight">
+            {dict?.title}{" "}
+            <span className="text-[#C69E4B] italic">{dict?.highlight}</span>
           </h2>
-          <p className="mt-4 text-[#5C4A3E] max-w-xl mx-auto font-medium">
-            {dict.description}
+
+          <div className="flex items-center justify-center gap-2.5 my-4">
+            <span className="w-10 h-[1.5px] bg-gradient-to-r from-transparent to-[#C69E4B]/60 rounded-full" />
+            <span className="w-2 h-2 rotate-45 border border-[#C69E4B] bg-[#F9F6EE]" />
+            <span className="w-10 h-[1.5px] bg-gradient-to-l from-transparent to-[#C69E4B]/60 rounded-full" />
+          </div>
+
+          <p className="text-[#354B43] max-w-xl mx-auto font-sans text-sm sm:text-base">
+            {dict?.description}
           </p>
+        </m.div>
 
-        </motion.div>
+        <PricingTabControls
+          category={category}
+          onCategoryChange={setCategory}
+          languageTrack={languageTrack}
+          onLanguageTrackChange={setLanguageTrack}
+          symbol={symbol}
+          dict={dict}
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {rawPlans.map((plan, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8 max-w-7xl mx-auto items-stretch">
+          {plans.map((plan, index) => (
             <PlanCard
-              key={index}
+              key={plan.id}
               plan={plan}
               index={index}
               dict={dict}
-              currency={currency}
+              symbol={symbol}
             />
           ))}
         </div>
 
+        <PricingCategoryPrompt
+          category={category}
+          onCategoryChange={setCategory}
+          symbol={symbol}
+        />
+
         {/* Global Timezones Support Badge */}
-        <div className="mt-12 text-center">
-          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#EAE3D6] text-xs sm:text-sm text-[#5C4A3E] font-medium shadow-sm">
-            <Globe2 className="w-4 h-4 text-[#C5A059]" />
+        <div className="mt-6 text-center">
+          <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#0B362A]/[0.05] border border-[#0B362A]/15 text-xs sm:text-sm text-[#2A3F38] font-medium">
+            <Globe2 className="w-4 h-4 text-[#0B362A] shrink-0" />
             <span>
-              <strong>UK (GMT/BST)</strong>, <strong>USA & Canada (EST/CST/PST)</strong>, <strong>Australia (AEST/AWST)</strong>, and <strong>Europe (CET)</strong> time zones fully supported worldwide.
+              <strong>UK (GMT/BST)</strong>, <strong>USA &amp; Canada (EST/CST/PST)</strong>, <strong>Australia (AEST/AWST)</strong>, and <strong>Europe (CET)</strong> time zones fully supported worldwide.
             </span>
           </div>
         </div>

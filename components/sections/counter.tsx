@@ -2,7 +2,7 @@
 
 import React, { useEffect } from "react";
 import { Users, BookOpen, Award, Globe } from "lucide-react";
-import { motion, useInView, useSpring, useTransform } from "framer-motion";
+import { m, useInView, useSpring, useTransform } from "framer-motion";
 
 // --- Reusable Stat Item Component ---
 interface StatItemProps {
@@ -40,22 +40,32 @@ const StatItem: React.FC<StatItemProps> = ({
   }, [isInView, value, spring]);
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-      transition={{ duration: 0.8, delay }}
-      className="flex flex-col items-center justify-center text-center p-6 bg-white/90 backdrop-blur-md rounded-2xl shadow-[0_4px_20px_rgba(45,28,19,0.05)] border border-[#EAE3D6] hover:shadow-[0_8px_30px_rgba(197,160,89,0.15)] hover:border-[#C5A059]/40 hover:scale-105 transition-all w-full"
+      initial={{ opacity: 0, y: 20 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+      transition={{ duration: 0.55, delay }}
+      className="group relative flex flex-col items-center justify-center text-center px-6 py-8 sm:py-10 transition-colors duration-300"
     >
-      <div className="p-4 rounded-full bg-[#FAF5EC] border border-[#C5A059]/20 mb-4 text-[#C5A059]">
+      <div className="w-13 h-13 rounded-2xl bg-[#C69E4B]/14 border border-[#C69E4B]/45 flex items-center justify-center text-[#E7C675] mb-4 shadow-[0_6px_18px_rgba(0,0,0,0.18)] group-hover:bg-gradient-to-br group-hover:from-[#E7C675] group-hover:to-[#C69E4B] group-hover:text-[#07241B] group-hover:scale-105 transition-all duration-300">
         {icon}
       </div>
-      <div className="text-4xl font-serif font-bold text-[#2D1C13] flex items-center justify-center">
-        <motion.span>{displayValue}</motion.span>
-        <span className="text-[#C5A059]">{suffix}</span>
+
+      <div className="text-4xl sm:text-[42px] font-serif font-bold text-white tracking-tight leading-none flex items-baseline justify-center">
+        <m.span>{displayValue}</m.span>
+        {suffix && (
+          <span className="text-[#E7C675] ml-0.5 text-3xl sm:text-[34px]">
+            {suffix}
+          </span>
+        )}
       </div>
-      <p className="text-[#5C4A3E] font-medium mt-2">{label}</p>
-    </motion.div>
+
+      <span className="w-8 h-[2px] bg-gradient-to-r from-transparent via-[#C69E4B]/70 to-transparent rounded-full my-3" />
+
+      <p className="text-[#E6EFEA] font-sans text-xs sm:text-sm font-semibold tracking-wide">
+        {label}
+      </p>
+    </m.div>
   );
 };
 
@@ -70,71 +80,112 @@ export const StatCounter: React.FC<{
   };
 }> = ({ dict, counts }) => {
   const hasStudents = Boolean(counts && counts.students > 0);
+  const rawImpact = (dict?.impact || "Our Impact").trim();
+  const impactWords = rawImpact.split(/\s+/);
+  const leadWord = impactWords.length > 1 ? impactWords[0] : "Our";
+  const accentWords =
+    impactWords.length > 1 ? impactWords.slice(1).join(" ") : rawImpact;
 
   return (
-    <section className="py-24 bg-[#FAF7F2] relative overflow-hidden border-y border-[#EAE3D6]">
-      {/* Decorative subtle background glow */}
-      <div className="absolute -top-24 -left-24 w-64 h-64 bg-[#C5A059]/10 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
-      <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-[#C5A059]/10 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+    <section className="py-16 sm:py-22 bg-[#F9F6EE] relative overflow-hidden border-y border-[#E6DFCE]">
+      {/* Subtle Ambient Glows */}
+      <div
+        aria-hidden="true"
+        className="absolute -top-24 -left-24 w-72 h-72 bg-[#0B362A]/[0.06] rounded-full blur-3xl pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-24 -right-24 w-72 h-72 bg-[#C69E4B]/[0.12] rounded-full blur-3xl pointer-events-none"
+      />
 
-      <div className="relative z-10 container mx-auto px-6 sm:px-10">
-        <motion.h2
-          initial={{ opacity: 0, y: -40 }}
+      <div className="relative z-10 mx-auto max-w-[1140px] px-5 sm:px-8 lg:px-10">
+        {/* Editorial Heading */}
+        <m.div
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-3xl sm:text-4xl font-serif font-bold text-center text-[#2D1C13] mb-16"
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-10 sm:mb-12"
         >
-          {dict.impact ? dict.impact.split(" ")[0] : "Our"}{" "}
-          <span className="text-[#C5A059] italic">
-            {dict.impact ? dict.impact.split(" ")[1] : "Impact"}
+          <span className="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-white text-[#0B362A] text-[11px] font-bold border border-[#C69E4B]/45 tracking-[0.16em] uppercase shadow-2xs mb-3.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C69E4B]" />
+            <span>Al Kahaf By The Numbers</span>
           </span>
-        </motion.h2>
 
-        <div
-          className={
-            hasStudents
-              ? "grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10"
-              : "grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 lg:gap-10 max-w-5xl mx-auto"
-          }
-        >
-          <StatItem
-            icon={<Users className="h-8 w-8" />}
-            value={counts?.teachers || 15}
-            label={dict.qualifiedTeachers}
-            delay={0.1}
-            suffix="+"
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#0B362A] tracking-tight">
+            {leadWord}{" "}
+            <span className="text-[#C69E4B] italic">{accentWords}</span>
+          </h2>
+
+          <div className="flex items-center justify-center gap-2.5 mt-3.5">
+            <span className="w-9 h-[1.5px] bg-gradient-to-r from-transparent to-[#C69E4B]/60 rounded-full" />
+            <span className="w-2 h-2 rotate-45 border border-[#C69E4B] bg-[#F9F6EE]" />
+            <span className="w-9 h-[1.5px] bg-gradient-to-l from-transparent to-[#C69E4B]/60 rounded-full" />
+          </div>
+        </m.div>
+
+        {/* Sculpted Emerald & Gold Pavilion */}
+        <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0F4536] via-[#0B362A] to-[#062119] border border-[#C69E4B]/65 shadow-[0_22px_54px_rgba(11,54,42,0.22)]">
+          {/* Inner Hairline Gold Frame */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-[7px] rounded-[21px] border border-[#C69E4B]/22"
           />
-          {/* Students tile is only shown when a real enrollment count is
-              available. When the count query fails (0), the tile is hidden
-              rather than showing a made-up floor number. */}
-          {hasStudents && (
+          {/* Subtle Top Champagne Highlight & Corner Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 inset-x-12 h-[2px] bg-gradient-to-r from-transparent via-[#E7C675]/75 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 right-1/4 w-64 h-64 rounded-full bg-[#C69E4B]/12 blur-3xl"
+          />
+
+          <div
+            className={`relative z-10 grid divide-[#C69E4B]/20 ${
+              hasStudents
+                ? "grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x"
+                : "grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x"
+            }`}
+          >
             <StatItem
-              icon={<BookOpen className="h-8 w-8" />}
-              value={counts!.students}
-              label={dict.studentsEnrolled}
-              delay={0.2}
+              icon={<Users className="h-6 w-6" strokeWidth={1.8} />}
+              value={counts?.teachers || 15}
+              label={dict?.qualifiedTeachers || "Qualified Teachers"}
+              delay={0.08}
               suffix="+"
             />
-          )}
-          <StatItem
-            icon={<Award className="h-8 w-8" />}
-            value={counts?.experience || 10}
-            label={dict.yearsExperience}
-            delay={0.3}
-            suffix="+"
-          />
-          <StatItem
-            icon={<Globe className="h-8 w-8" />}
-            value={counts?.classes || 120}
-            label={dict.onlineClasses}
-            delay={0.4}
-            suffix="/wk"
-          />
+            {/* Students tile is only shown when a real enrollment count is
+                available. When the count query fails (0), the tile is hidden
+                rather than showing a made-up floor number. */}
+            {hasStudents && (
+              <StatItem
+                icon={<BookOpen className="h-6 w-6" strokeWidth={1.8} />}
+                value={counts!.students}
+                label={dict?.studentsEnrolled || "Students Enrolled"}
+                delay={0.14}
+                suffix="+"
+              />
+            )}
+            <StatItem
+              icon={<Award className="h-6 w-6" strokeWidth={1.8} />}
+              value={counts?.experience || 10}
+              label={dict?.yearsExperience || "Years Experience"}
+              delay={0.16}
+              suffix="+"
+            />
+            <StatItem
+              icon={<Globe className="h-6 w-6" strokeWidth={1.8} />}
+              value={counts?.classes || 120}
+              label={dict?.onlineClasses || "Online Classes"}
+              delay={0.24}
+              suffix="/wk"
+            />
+          </div>
         </div>
       </div>
     </section>
   );
 };
-
 
 export default StatCounter;

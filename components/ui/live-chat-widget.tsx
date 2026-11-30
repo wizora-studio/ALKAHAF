@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   X,
   Send,
@@ -140,7 +140,7 @@ export default function LiveChatWidget({
     <>
       {/* Floating WhatsApp Trigger Button */}
       <div className="fixed bottom-6 right-6 z-50 flex items-center">
-        <motion.button
+        <m.button
           onClick={() => setIsOpen(!isOpen)}
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
@@ -157,13 +157,13 @@ export default function LiveChatWidget({
           ) : (
             <FaWhatsapp className="w-8 h-8 relative z-10" />
           )}
-        </motion.button>
+        </m.button>
       </div>
 
       {/* WhatsApp Direct Inquiry Modal (Works 100% without WhatsApp API) */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 25, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 25, scale: 0.94 }}
@@ -348,7 +348,7 @@ export default function LiveChatWidget({
                 <Send className="w-3.5 h-3.5 ml-0.5" />
               </button>
             </form>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

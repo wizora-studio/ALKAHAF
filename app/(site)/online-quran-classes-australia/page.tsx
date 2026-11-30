@@ -84,7 +84,7 @@ export default async function OnlineQuranClassesAustraliaPage() {
   return (
     <CountryLandingPage
       countryKey="australia"
-      dict={dict}
+      dict={{ navigation: dict.navigation, footer: dict.footer, contact: dict.contact }}
       breadcrumbName="Online Quran Classes Australia"
       path="/online-quran-classes-australia"
       jsonLd={{
@@ -98,7 +98,7 @@ export default async function OnlineQuranClassesAustraliaPage() {
         description:
           "Live 1-on-1 Quran lessons for Australian Muslim families, Tajweed, Hifz and Noorani Qaida with certified male & female teachers, at after-school times that fit life across Australia.",
         badgeText: "For Families Across Australia",
-        imageSrc: "/images/mosques/australia.jpg",
+        imageSrc: "/images/mosques/australia.webp",
         imageAlt: "Auburn Gallipoli Mosque Sydney — Online Quran Classes Australia, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Monthly Fee Plans", href: "/pricing" },

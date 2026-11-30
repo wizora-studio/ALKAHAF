@@ -6,13 +6,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-poppins), var(--font-inter);
-  --font-serif: var(--font-playfair);
-  --font-nastaliq: var(--font-noto-nastaliq);
-  --font-amiri: var(--font-amiri);
-  --font-scheherazade: var(--font-scheherazade);
-  --font-lateef: var(--font-lateef);
-  --font-noto-naskh: var(--font-noto-naskh);
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
   --font-poppins: var(--font-poppins);
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -137,7 +132,7 @@
   * {
     @apply border-border outline-ring/50;
   }
-  /* Background Pattern */
+  /* Background Pattern (inline seamless geometric Islamic SVG — zero extra network request) */
   body::before {
     content: "";
     position: fixed;
@@ -145,13 +140,12 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url("/images/islamic-pattern-bg.png");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%230B362A' stroke-width='0.9'%3E%3Cpath d='M48 6 L58 38 L90 48 L58 58 L48 90 L38 58 L6 48 L38 38 Z'/%3E%3Crect x='22' y='22' width='52' height='52'/%3E%3Crect x='22' y='22' width='52' height='52' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3C/g%3E%3C/svg%3E");
     background-repeat: repeat;
-    background-size: 400px; /* Adjust size as needed */
-    opacity: 0.03; /* Very subtle */
+    background-size: 160px 160px;
+    opacity: 0.03;
     pointer-events: none;
     z-index: -1;
-    mix-blend-mode: multiply;
   }
 
   /* Dark mode adjustment for pattern */

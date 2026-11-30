@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { cache } from "react";
 import {
   LEAD_SOURCES,
   LEAD_STATUSES,
@@ -761,36 +762,56 @@ export interface DashboardOverviewData {
   };
 }
 
-export async function getDashboardStats(): Promise<DashboardStats> {
+export const getDashboardStats = cache(async (): Promise<DashboardStats> => {
   const todayStartIso = `${new Date().toISOString().slice(0, 10)}T00:00:00.000Z`;
 
   if (getDbBackendMode() === "supabase") {
     const supabase = await getSupabaseAdmin();
-    const [allLeadsRes, unreadNotifsRes, unreadWaRes] = await Promise.all([
-      supabase.from("leads").select("status, created_at"),
+    const [
+      totalRes,
+      newRes,
+      todayRes,
+      contactedRes,
+      qualifiedRes,
+      convertedRes,
+      closedRes,
+      unreadNotifsRes,
+      unreadWaRes,
+    ] = await Promise.all([
+      supabase.from("leads").select("id", { count: "exact", head: true }),
+      supabase
+        .from("leads")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "New"),
+      supabase
+        .from("leads")
+        .select("id", { count: "exact", head: true })
+        .gte("created_at", todayStartIso),
+      supabase
+        .from("leads")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "Contacted"),
+      supabase
+        .from("leads")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "Qualified"),
+      supabase
+        .from("leads")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "Converted"),
+      supabase
+        .from("leads")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "Closed"),
       supabase
         .from("notifications")
         .select("id", { count: "exact", head: true })
         .eq("is_read", false),
-      supabase.from("whatsapp_conversations").select("unread_count"),
+      supabase
+        .from("whatsapp_conversations")
+        .select("unread_count")
+        .gt("unread_count", 0),
     ]);
-
-    const rows = allLeadsRes.data || [];
-    let newLeads = 0;
-    let leadsToday = 0;
-    let contactedLeads = 0;
-    let qualifiedLeads = 0;
-    let convertedLeads = 0;
-    let closedLeads = 0;
-
-    for (const r of rows) {
-      if (r.created_at >= todayStartIso) leadsToday += 1;
-      if (r.status === "New") newLeads += 1;
-      else if (r.status === "Contacted") contactedLeads += 1;
-      else if (r.status === "Qualified") qualifiedLeads += 1;
-      else if (r.status === "Converted") convertedLeads += 1;
-      else if (r.status === "Closed") closedLeads += 1;
-    }
 
     const unreadWhatsAppMessages = (unreadWaRes.data || []).reduce(
       (sum: number, item: { unread_count?: number | null }) =>
@@ -799,13 +820,13 @@ export async function getDashboardStats(): Promise<DashboardStats> {
     );
 
     return {
-      totalLeads: rows.length,
-      newLeads,
-      leadsToday,
-      contactedLeads,
-      qualifiedLeads,
-      convertedLeads,
-      closedLeads,
+      totalLeads: totalRes.count || 0,
+      newLeads: newRes.count || 0,
+      leadsToday: todayRes.count || 0,
+      contactedLeads: contactedRes.count || 0,
+      qualifiedLeads: qualifiedRes.count || 0,
+      convertedLeads: convertedRes.count || 0,
+      closedLeads: closedRes.count || 0,
       unreadNotifications: unreadNotifsRes.count || 0,
       unreadWhatsAppMessages,
     };
@@ -845,13 +866,9 @@ export async function getDashboardStats(): Promise<DashboardStats> {
     unreadNotifications: Number(notifRow?.count || 0),
     unreadWhatsAppMessages: Number(waRow?.total || 0),
   };
-}
+});
 
 export async function getDashboardOverview(): Promise<DashboardOverviewData> {
-  const stats = await getDashboardStats();
-  const recentLeads = await listLeads({ limit: 6 });
-  const recentNotifications = await listNotifications({ limit: 8 });
-
   let latestConversations: WhatsAppConversationRecord[] = [];
   let recentActivities: RecentActivityItem[] = [];
   const academyStats = {
@@ -862,32 +879,44 @@ export async function getDashboardOverview(): Promise<DashboardOverviewData> {
 
   if (getDbBackendMode() === "supabase") {
     const supabase = await getSupabaseAdmin();
-    const [convRes, actRes, onlineCount, physicalCount, contactCount, newsCount] =
-      await Promise.all([
-        supabase
-          .from("whatsapp_conversations")
-          .select("*")
-          .order("last_message_at", { ascending: false, nullsFirst: false })
-          .limit(5),
-        supabase
-          .from("lead_activities")
-          .select("*, leads(lead_code, customer_name)")
-          .order("created_at", { ascending: false })
-          .limit(10),
-        supabase
-          .from("online_enrollments")
-          .select("id", { count: "exact", head: true }),
-        supabase
-          .from("physical_enrollments")
-          .select("id", { count: "exact", head: true }),
-        supabase
-          .from("contact_inquiries")
-          .select("id", { count: "exact", head: true })
-          .eq("status", "new"),
-        supabase
-          .from("newsletter")
-          .select("id", { count: "exact", head: true }),
-      ]);
+    const [
+      stats,
+      recentLeads,
+      recentNotifications,
+      convRes,
+      actRes,
+      onlineCount,
+      physicalCount,
+      contactCount,
+      newsCount,
+    ] = await Promise.all([
+      getDashboardStats(),
+      listLeads({ limit: 6 }),
+      listNotifications({ limit: 8 }),
+      supabase
+        .from("whatsapp_conversations")
+        .select("*")
+        .order("last_message_at", { ascending: false, nullsFirst: false })
+        .limit(5),
+      supabase
+        .from("lead_activities")
+        .select("*, leads(lead_code, customer_name)")
+        .order("created_at", { ascending: false })
+        .limit(10),
+      supabase
+        .from("online_enrollments")
+        .select("id", { count: "exact", head: true }),
+      supabase
+        .from("physical_enrollments")
+        .select("id", { count: "exact", head: true }),
+      supabase
+        .from("contact_inquiries")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "new"),
+      supabase
+        .from("newsletter")
+        .select("id", { count: "exact", head: true }),
+    ]);
 
     latestConversations = (convRes.data || []) as WhatsAppConversationRecord[];
     recentActivities = (actRes.data || []).map(
@@ -907,7 +936,22 @@ export async function getDashboardOverview(): Promise<DashboardOverviewData> {
       (onlineCount.count || 0) + (physicalCount.count || 0);
     academyStats.pendingContacts = contactCount.count || 0;
     academyStats.newsletterSubscribers = newsCount.count || 0;
-  } else {
+
+    return {
+      stats,
+      recentLeads,
+      latestConversations,
+      recentActivities,
+      recentNotifications,
+      academyStats,
+    };
+  }
+
+  const [stats, recentLeads, recentNotifications] = await Promise.all([
+    getDashboardStats(),
+    listLeads({ limit: 6 }),
+    listNotifications({ limit: 8 }),
+  ]);
     const db = getSqliteDb();
     const convRows = db
       .prepare(
@@ -959,7 +1003,6 @@ export async function getDashboardOverview(): Promise<DashboardOverviewData> {
       lead_code: row.lead_code ? String(row.lead_code) : undefined,
       customer_name: row.customer_name ? String(row.customer_name) : undefined,
     }));
-  }
 
   return {
     stats,

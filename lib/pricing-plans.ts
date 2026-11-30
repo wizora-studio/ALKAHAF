@@ -1,0 +1,190 @@
+import type { Currency } from "@/lib/currency";
+
+export type PricingCategory = "quran" | "languages";
+export type LanguageTrack = "urdu" | "arabic";
+
+export interface PricingTier {
+  id: string;
+  name: string;
+  price: number;
+  period: string;
+  description: string;
+  features: string[];
+  popular: boolean;
+  enrollHref: string;
+}
+
+export const QURAN_PRICES = [25, 35, 45] as const;
+export const LANGUAGE_PRICES = [30, 40, 55] as const;
+
+export function getCurrencySymbol(currency: Currency): "$" | "€" {
+  return currency === "EUR" ? "€" : "$";
+}
+
+const DEFAULT_URDU_PLANS: Omit<PricingTier, "enrollHref">[] = [
+  {
+    id: "urdu-days2",
+    name: "2 Days a Week",
+    price: LANGUAGE_PRICES[0],
+    period: "/month",
+    description: "Steady beginner pace for Urdu reading, writing & everyday speaking.",
+    features: [
+      "2 Days / Week (30 mins per session)",
+      "Live 1-on-1 Interactive Urdu Classes",
+      "Urdu Alphabet, Reading & Writing Basics",
+      "Everyday Spoken Urdu & Vocabulary",
+      "Male or Female Native Urdu Tutor",
+      "Monthly Progress Tracking",
+    ],
+    popular: false,
+  },
+  {
+    id: "urdu-days3",
+    name: "3 Days a Week",
+    price: LANGUAGE_PRICES[1],
+    period: "/month",
+    description: "Our most popular balanced pace for confident Urdu speaking & literacy.",
+    features: [
+      "3 Days / Week (30 mins per session)",
+      "Live 1-on-1 Interactive Urdu Classes",
+      "Fluent Speaking, Reading & Writing",
+      "Grammar, Sentence Building & Stories",
+      "Choice of Male or Female Teacher",
+      "Regular Progress Reports & Feedback",
+    ],
+    popular: true,
+  },
+  {
+    id: "urdu-days5",
+    name: "5 Days a Week",
+    price: LANGUAGE_PRICES[2],
+    period: "/month",
+    description: "Intensive daily practice for rapid Urdu fluency, reading & comprehension.",
+    features: [
+      "5 Days / Week (Monday to Friday)",
+      "30 Minutes Daily Live Urdu Session",
+      "Accelerated Spoken Fluency & Confidence",
+      "Reading, Writing & Grammar Mastery",
+      "Daily Teacher Notes & Practice Sheets",
+      "Personalized Pace for Kids & Adults",
+    ],
+    popular: false,
+  },
+];
+
+const DEFAULT_ARABIC_PLANS: Omit<PricingTier, "enrollHref">[] = [
+  {
+    id: "arabic-days2",
+    name: "2 Days a Week",
+    price: LANGUAGE_PRICES[0],
+    period: "/month",
+    description: "Steady foundational pace for Arabic reading, vocabulary & basics.",
+    features: [
+      "2 Days / Week (30 mins per session)",
+      "Live 1-on-1 Interactive Arabic Classes",
+      "Arabic Script, Pronunciation & Vocabulary",
+      "Essential Quranic & Everyday Phrases",
+      "Male or Female Certified Arabic Tutor",
+      "Monthly Progress Tracking",
+    ],
+    popular: false,
+  },
+  {
+    id: "arabic-days3",
+    name: "3 Days a Week",
+    price: LANGUAGE_PRICES[1],
+    period: "/month",
+    description: "Most popular balanced track for Quranic & spoken Arabic progress.",
+    features: [
+      "3 Days / Week (30 mins per session)",
+      "Live 1-on-1 Interactive Arabic Classes",
+      "Quranic & Conversational Arabic Fluency",
+      "Core Grammar (Nahu & Sarf) Basics",
+      "Choice of Male or Female Teacher",
+      "Regular Progress Reports & Feedback",
+    ],
+    popular: true,
+  },
+  {
+    id: "arabic-days5",
+    name: "5 Days a Week",
+    price: LANGUAGE_PRICES[2],
+    period: "/month",
+    description: "Intensive daily immersion for rapid Arabic reading & comprehension.",
+    features: [
+      "5 Days / Week (Monday to Friday)",
+      "30 Minutes Daily Live Arabic Session",
+      "Accelerated Reading & Conversation",
+      "Word-by-Word Quranic Comprehension",
+      "Daily Teacher Notes & Feedback",
+      "Comprehensive Grammar & Vocabulary",
+    ],
+    popular: false,
+  },
+];
+
+export function buildQuranPlans(dict: any, baseEnrollHref: string): PricingTier[] {
+  const specs = [
+    {
+      id: "quran-days2",
+      plan: dict?.plans?.days2 || dict?.plans?.group || dict?.plans?.online,
+      price: QURAN_PRICES[0],
+      popular: false,
+    },
+    {
+      id: "quran-days3",
+      plan: dict?.plans?.days3 || dict?.plans?.private,
+      price: QURAN_PRICES[1],
+      popular: true,
+    },
+    {
+      id: "quran-days5",
+      plan: dict?.plans?.days5 || dict?.plans?.weekend || dict?.plans?.weekend_morning,
+      price: QURAN_PRICES[2],
+      popular: false,
+    },
+  ];
+
+  return specs
+    .filter((item) => item.plan && item.plan.name)
+    .map((item) => ({
+      id: item.id,
+      name: item.plan.name,
+      price: item.price,
+      period: item.plan.period || dict?.perMonth || "/month",
+      description: item.plan.description || "",
+      features: Array.isArray(item.plan.features) ? item.plan.features : [],
+      popular: item.popular,
+      enrollHref: baseEnrollHref,
+    }));
+}
+
+export function buildLanguagePlans(
+  dict: any,
+  language: LanguageTrack,
+  enrollPath: string,
+): PricingTier[] {
+  const defaults = language === "urdu" ? DEFAULT_URDU_PLANS : DEFAULT_ARABIC_PLANS;
+  const dictTrack = dict?.languagePlans?.[language];
+  const keys = ["days2", "days3", "days5"] as const;
+  const [pathOnly, hash] = enrollPath.split("#");
+  const querySeparator = pathOnly.includes("?") ? "&" : "?";
+  const enrollHref = `${pathOnly}${querySeparator}program=${language}${hash ? `#${hash}` : ""}`;
+
+  return defaults.map((fallback, index) => {
+    const override = dictTrack?.[keys[index]];
+    return {
+      id: fallback.id,
+      name: override?.name || fallback.name,
+      price: LANGUAGE_PRICES[index],
+      period: override?.period || fallback.period,
+      description: override?.description || fallback.description,
+      features:
+        Array.isArray(override?.features) && override.features.length > 0
+          ? override.features
+          : fallback.features,
+      popular: fallback.popular,
+      enrollHref,
+    };
+  });
+}

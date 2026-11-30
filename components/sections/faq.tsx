@@ -1,191 +1,164 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { Plus, Minus, HelpCircle, MessageCircle } from "lucide-react";
-import Link from "next/link";
+import { m } from "framer-motion";
+import { Plus, Minus, HelpCircle } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 
+interface FaqEntry {
+  q: string;
+  a: string;
+}
+
+function FaqAccordionItem({
+  item,
+  isOpen,
+  onToggle,
+}: {
+  item: FaqEntry;
+  isOpen: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <div
+      className={`rounded-2xl border transition-all duration-300 ${
+        isOpen
+          ? "bg-white border-[#0B362A]/65 shadow-[0_14px_34px_rgba(11,54,42,0.10)] ring-1 ring-[#C69E4B]/30"
+          : "bg-white/90 hover:bg-white border-[#E6DFCE] hover:border-[#C69E4B]/60 shadow-[0_4px_16px_rgba(11,54,42,0.03)]"
+      }`}
+    >
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        className="w-full flex items-center justify-between gap-3 p-5 sm:p-6 text-left focus:outline-none cursor-pointer"
+      >
+        <div className="flex items-start gap-3.5 pr-2">
+          <span
+            className={`shrink-0 w-7 h-7 rounded-lg flex items-center justify-center mt-0.5 transition-colors duration-300 ${
+              isOpen
+                ? "bg-[#0B362A] text-[#E7C675]"
+                : "bg-[#F9F6EE] text-[#0B362A] border border-[#E6DFCE]"
+            }`}
+          >
+            <HelpCircle className="w-4 h-4" />
+          </span>
+          <span
+            className={`text-base sm:text-lg font-bold font-serif leading-snug transition-colors duration-300 ${
+              isOpen ? "text-[#0B362A]" : "text-[#1E3A30]"
+            }`}
+          >
+            {item.q}
+          </span>
+        </div>
+
+        <div
+          className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${
+            isOpen
+              ? "bg-gradient-to-br from-[#0F4536] to-[#0B362A] text-[#E7C675] rotate-180 shadow-xs"
+              : "bg-[#F9F6EE] text-[#0B362A] border border-[#E6DFCE]"
+          }`}
+        >
+          {isOpen ? (
+            <Minus className="w-4 h-4" />
+          ) : (
+            <Plus className="w-4 h-4" />
+          )}
+        </div>
+      </button>
+
+      {/* Answer is always rendered in the DOM so search engines
+          can read it; when closed it is hidden with CSS
+          (height 0 + overflow hidden) instead of being removed. */}
+      <m.div
+        initial={false}
+        animate={{
+          height: isOpen ? "auto" : 0,
+          opacity: isOpen ? 1 : 0,
+        }}
+        transition={{ duration: 0.25, ease: "easeInOut" }}
+        className="overflow-hidden"
+      >
+        <div className="px-5 sm:px-6 pb-6 pt-1">
+          <div className="h-px w-full bg-gradient-to-r from-[#C69E4B]/30 via-[#E6DFCE] to-transparent mb-4" />
+          <p className="text-[#354B43] text-sm sm:text-base leading-relaxed font-sans font-normal">
+            {item.a}
+          </p>
+        </div>
+      </m.div>
+    </div>
+  );
+}
+
 export default function FAQSection({ dict }: { dict: any }) {
-  // Allow multiple items to be expanded or track active per column
   const [openItems, setOpenItems] = useState<number[]>([0]);
 
   const toggleItem = (idx: number) => {
-    if (openItems.includes(idx)) {
-      setOpenItems(openItems.filter((i) => i !== idx));
-    } else {
-      setOpenItems([...openItems, idx]);
-    }
+    setOpenItems((prev) =>
+      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+    );
   };
 
-  const questions = dict.questions || [];
+  const questions: FaqEntry[] = dict?.questions || [];
   const midPoint = Math.ceil(questions.length / 2);
   const leftColumn = questions.slice(0, midPoint);
   const rightColumn = questions.slice(midPoint);
 
   return (
-    <section className="py-20 md:py-28 relative overflow-hidden bg-[#FAF7F2] border-t border-[#EAE3D6]/60">
-      {/* Background Subtle Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#C5A059]/5 rounded-full blur-[140px] pointer-events-none"></div>
+    <section className="py-20 md:py-28 relative overflow-hidden bg-gradient-to-b from-[#FCFBF8] to-[#F9F6EE] border-b border-[#E6DFCE]">
+      {/* Subtle Emerald & Gold Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[780px] bg-[#0B362A]/[0.04] rounded-full blur-[130px] pointer-events-none"
+      />
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-12 relative z-10 max-w-7xl">
+      <div className="mx-auto px-5 sm:px-8 lg:px-10 relative z-10 max-w-[1280px]">
         {/* Header */}
-        <div className="text-center mb-14 md:mb-20 space-y-4">
-          <span className="inline-block py-1.5 px-4 rounded-full bg-[#FAF5EC] text-[#9F7A38] text-xs sm:text-sm font-bold uppercase tracking-wider border border-[#C5A059]/30 shadow-sm">
-            {dict.tag || "Got Questions?"}
+        <div className="text-center mb-14 md:mb-16 max-w-2xl mx-auto">
+          <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white text-[#0B362A] text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] border border-[#C69E4B]/50 shadow-2xs mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C69E4B]" />
+            <span>{dict?.tag || "Got Questions?"}</span>
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#2D1C13]">
-            {dict.title || "Frequently Asked Questions"}
+
+          <h2 className="text-3xl sm:text-4xl md:text-[44px] font-serif font-bold text-[#0B362A] tracking-tight">
+            {dict?.title || "Frequently Asked Questions"}
           </h2>
-          <p className="text-[#5C4A3E] max-w-2xl mx-auto text-base sm:text-lg leading-relaxed font-medium">
-            {dict.subtitle || "Everything you need to know about our online classes, tutors, timings, and payments."}
+
+          <div className="flex items-center justify-center gap-2.5 my-4">
+            <span className="w-10 h-[1.5px] bg-gradient-to-r from-transparent to-[#C69E4B]/60 rounded-full" />
+            <span className="w-2 h-2 rotate-45 border border-[#C69E4B] bg-[#FCFBF8]" />
+            <span className="w-10 h-[1.5px] bg-gradient-to-l from-transparent to-[#C69E4B]/60 rounded-full" />
+          </div>
+
+          <p className="text-[#354B43] text-base sm:text-lg leading-relaxed font-sans">
+            {dict?.subtitle ||
+              "Everything you need to know about our online classes, tutors, timings, and payments."}
           </p>
         </div>
 
         {/* 2-Column Responsive FAQ Grid */}
         <div className="grid lg:grid-cols-2 gap-5 md:gap-6 items-start">
-          {/* Left Column */}
           <div className="space-y-4">
-            {leftColumn.map((item: any, idx: number) => {
-              const actualIdx = idx;
-              const isOpen = openItems.includes(actualIdx);
-
-              return (
-                <div
-                  key={actualIdx}
-                  className={`rounded-2xl border transition-all duration-300 ${
-                    isOpen
-                      ? "bg-white border-[#C5A059] shadow-[0_8px_30px_rgba(197,160,89,0.12)]"
-                      : "bg-white/80 hover:bg-white border-[#EAE3D6] hover:border-[#C5A059]/40 shadow-sm"
-                  }`}
-                >
-                  <button
-                    onClick={() => toggleItem(actualIdx)}
-                    aria-expanded={isOpen}
-                    className="w-full flex items-center justify-between p-5 sm:p-6 text-left focus:outline-none cursor-pointer"
-                  >
-                    <div className="flex items-start gap-3.5 pr-3">
-                      <HelpCircle
-                        className={`shrink-0 w-5 h-5 mt-0.5 transition-colors duration-300 ${
-                          isOpen ? "text-[#C5A059]" : "text-[#7A685B]"
-                        }`}
-                      />
-                      <span
-                        className={`text-base sm:text-lg font-bold font-serif transition-colors duration-300 ${
-                          isOpen ? "text-[#2D1C13]" : "text-[#5C4A3E]"
-                        }`}
-                      >
-                        {item.q}
-                      </span>
-                    </div>
-                    <div
-                      className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${
-                        isOpen
-                          ? "bg-[#C5A059] text-white rotate-180"
-                          : "bg-[#FAF5EC] text-[#C5A059] border border-[#C5A059]/30"
-                      }`}
-                    >
-                      {isOpen ? (
-                        <Minus className="w-4 h-4" />
-                      ) : (
-                        <Plus className="w-4 h-4" />
-                      )}
-                    </div>
-                  </button>
-
-                  {/* Answer is always rendered in the DOM so search engines
-                      can read it; when closed it is hidden with CSS
-                      (height 0 + overflow hidden) instead of being removed. */}
-                  <motion.div
-                    initial={false}
-                    animate={{
-                      height: isOpen ? "auto" : 0,
-                      opacity: isOpen ? 1 : 0,
-                    }}
-                    transition={{ duration: 0.25, ease: "easeInOut" }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-5 sm:px-6 pb-6 pt-1">
-                      <div className="h-px w-full bg-[#FAF5EC] mb-4"></div>
-                      <p className="text-[#5C4A3E] text-sm sm:text-base leading-relaxed font-sans font-normal">
-                        {item.a}
-                      </p>
-                    </div>
-                  </motion.div>
-                </div>
-              );
-            })}
+            {leftColumn.map((item, idx) => (
+              <FaqAccordionItem
+                key={idx}
+                item={item}
+                isOpen={openItems.includes(idx)}
+                onToggle={() => toggleItem(idx)}
+              />
+            ))}
           </div>
 
-          {/* Right Column */}
           <div className="space-y-4">
-            {rightColumn.map((item: any, idx: number) => {
+            {rightColumn.map((item, idx) => {
               const actualIdx = midPoint + idx;
-              const isOpen = openItems.includes(actualIdx);
-
               return (
-                <div
+                <FaqAccordionItem
                   key={actualIdx}
-                  className={`rounded-2xl border transition-all duration-300 ${
-                    isOpen
-                      ? "bg-white border-[#C5A059] shadow-[0_8px_30px_rgba(197,160,89,0.12)]"
-                      : "bg-white/80 hover:bg-white border-[#EAE3D6] hover:border-[#C5A059]/40 shadow-sm"
-                  }`}
-                >
-                  <button
-                    onClick={() => toggleItem(actualIdx)}
-                    aria-expanded={isOpen}
-                    className="w-full flex items-center justify-between p-5 sm:p-6 text-left focus:outline-none cursor-pointer"
-                  >
-                    <div className="flex items-start gap-3.5 pr-3">
-                      <HelpCircle
-                        className={`shrink-0 w-5 h-5 mt-0.5 transition-colors duration-300 ${
-                          isOpen ? "text-[#C5A059]" : "text-[#7A685B]"
-                        }`}
-                      />
-                      <span
-                        className={`text-base sm:text-lg font-bold font-serif transition-colors duration-300 ${
-                          isOpen ? "text-[#2D1C13]" : "text-[#5C4A3E]"
-                        }`}
-                      >
-                        {item.q}
-                      </span>
-                    </div>
-                    <div
-                      className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${
-                        isOpen
-                          ? "bg-[#C5A059] text-white rotate-180"
-                          : "bg-[#FAF5EC] text-[#C5A059] border border-[#C5A059]/30"
-                      }`}
-                    >
-                      {isOpen ? (
-                        <Minus className="w-4 h-4" />
-                      ) : (
-                        <Plus className="w-4 h-4" />
-                      )}
-                    </div>
-                  </button>
-
-                  {/* Answer is always rendered in the DOM so search engines
-                      can read it; when closed it is hidden with CSS
-                      (height 0 + overflow hidden) instead of being removed. */}
-                  <motion.div
-                    initial={false}
-                    animate={{
-                      height: isOpen ? "auto" : 0,
-                      opacity: isOpen ? 1 : 0,
-                    }}
-                    transition={{ duration: 0.25, ease: "easeInOut" }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-5 sm:px-6 pb-6 pt-1">
-                      <div className="h-px w-full bg-[#FAF5EC] mb-4"></div>
-                      <p className="text-[#5C4A3E] text-sm sm:text-base leading-relaxed font-sans font-normal">
-                        {item.a}
-                      </p>
-                    </div>
-                  </motion.div>
-                </div>
+                  item={item}
+                  isOpen={openItems.includes(actualIdx)}
+                  onToggle={() => toggleItem(actualIdx)}
+                />
               );
             })}
           </div>
@@ -193,12 +166,12 @@ export default function FAQSection({ dict }: { dict: any }) {
 
         {/* Bottom Direct Contact Box */}
         <div className="mt-14 sm:mt-16 text-center">
-          <div className="inline-flex flex-col sm:flex-row items-center gap-4 p-6 sm:px-8 sm:py-5 rounded-3xl bg-white border border-[#EAE3D6] shadow-[0_4px_20px_rgba(45,28,19,0.04)] max-w-xl mx-auto">
+          <div className="inline-flex flex-col sm:flex-row items-center gap-4 sm:gap-6 p-6 sm:px-8 sm:py-5 rounded-3xl bg-gradient-to-r from-[#0F4536] via-[#0B362A] to-[#08291F] border border-[#C69E4B]/60 shadow-[0_18px_44px_rgba(11,54,42,0.22)] max-w-2xl mx-auto text-white">
             <div className="text-center sm:text-left">
-              <p className="font-bold text-[#2D1C13] text-sm sm:text-base font-serif">
+              <p className="font-bold text-white text-sm sm:text-base font-serif">
                 Have a question not answered here?
               </p>
-              <p className="text-xs sm:text-sm text-[#7A685B] mt-0.5">
+              <p className="text-xs sm:text-sm text-[#D9E5DF] mt-0.5">
                 Our support team is available 24/7 on WhatsApp to assist you.
               </p>
             </div>
@@ -206,7 +179,7 @@ export default function FAQSection({ dict }: { dict: any }) {
               href="https://wa.me/923222597066?text=Assalamu%20Alaikum%20Al%20Kahaf%20Academy!%20I%20have%20a%20question%20regarding%20your%20online%20Quran%20classes."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs sm:text-sm transition-all shadow-md active:scale-95 shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs sm:text-sm transition-all shadow-[0_8px_20px_rgba(37,211,102,0.35)] active:scale-95 shrink-0"
             >
               <FaWhatsapp className="w-4 h-4" />
               <span>Ask on WhatsApp</span>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Monitor, Video, Globe, LucideIcon } from "lucide-react";
+import { ArrowRight, LucideIcon } from "lucide-react";
 
 interface PagesHeroProps {
   title: string;
@@ -18,7 +18,6 @@ interface PagesHeroProps {
   };
   secondaryAction?: {
     text: string;
-
     href: string;
   };
   video?: React.ReactNode;
@@ -29,45 +28,74 @@ const PagesHero = ({
   highlight,
   description,
   badge,
-  imageSrc = "/images/online-learning.png",
+  imageSrc = "/images/online-learning.webp",
   imageAlt = "Hero Image",
   primaryAction,
   secondaryAction,
   video,
 }: PagesHeroProps) => {
   return (
-    <section className="relative py-16 md:py-20 bg-gradient-to-br from-[#FCFBF8] via-[#FAF7F2] to-[#F5F0E6] border-b border-[#EAE3D6] overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12 relative z-10 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-        <div className="text-[#2D1C13] space-y-6">
+    <section className="relative py-16 md:py-22 bg-gradient-to-br from-[#FCFBF8] via-[#F9F6EE] to-[#F3ECD9]/55 border-b border-[#E6DFCE] overflow-hidden">
+      {/* Subtle Gold Dot Backdrop & Emerald Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 opacity-[0.045]"
+        style={{
+          backgroundImage: "radial-gradient(#C69E4B 1px, transparent 1px)",
+          backgroundSize: "28px 28px",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 right-0 w-[440px] h-[440px] rounded-full bg-[#0B362A]/[0.06] blur-[110px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-0 w-[380px] h-[380px] rounded-full bg-[#C69E4B]/[0.12] blur-[100px]"
+      />
+
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10 grid md:grid-cols-12 gap-10 md:gap-12 items-center">
+        <div className="md:col-span-6 lg:col-span-6 text-[#0B362A] space-y-5">
           {badge && (
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C5A059]/15 border border-[#C5A059]/30 text-[#9F7A38] text-sm font-bold animate-fade-in-up">
-              <badge.icon className="w-4 h-4" />
-              {badge.text}
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B362A] border border-[#C69E4B]/55 text-[#E7C675] text-xs sm:text-sm font-bold tracking-wide shadow-[0_6px_18px_rgba(11,54,42,0.16)]">
+              <badge.icon className="w-4 h-4 shrink-0" />
+              <span>{badge.text}</span>
             </div>
           )}
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold leading-tight text-[#2D1C13]">
+
+          <h1 className="text-4xl md:text-5xl lg:text-[54px] font-serif font-bold leading-[1.12] tracking-tight text-[#0B362A]">
             {title}{" "}
             {highlight && (
-              <span className="text-[#C5A059] italic">{highlight}</span>
+              <span className="text-[#C69E4B] italic">{highlight}</span>
             )}
           </h1>
-          <p className="text-lg text-[#5C4A3E] leading-relaxed max-w-lg font-medium">
+
+          {/* Gold Diamond Accent */}
+          <div className="flex items-center gap-2.5 pt-0.5">
+            <span className="w-10 h-[2px] bg-[#C69E4B] rounded-full" />
+            <span className="w-2 h-2 rotate-45 border border-[#C69E4B] bg-[#F9F6EE]" />
+            <span className="w-10 h-[1.5px] bg-gradient-to-r from-[#C69E4B]/60 to-transparent rounded-full" />
+          </div>
+
+          <p className="text-base sm:text-lg text-[#354B43] leading-relaxed max-w-xl font-sans">
             {description}
           </p>
+
           {(primaryAction || secondaryAction) && (
-            <div className="flex flex-wrap gap-4 pt-4">
+            <div className="flex flex-wrap gap-3.5 pt-2">
               {primaryAction && (
                 <Link
                   href={primaryAction.href}
-                  className="px-6 py-3 md:px-8 md:py-4 bg-[#C5A059] text-white font-bold rounded-full hover:bg-[#B38F46] transition-all shadow-[0_4px_14px_rgba(197,160,89,0.35)] hover:-translate-y-1 active:scale-95 text-sm md:text-base"
+                  className="group inline-flex items-center gap-2.5 px-7 py-3.5 md:px-8 md:py-4 bg-gradient-to-r from-[#0F4536] via-[#0B362A] to-[#08291F] hover:from-[#135442] hover:to-[#0B362A] text-white border border-[#C69E4B]/55 font-bold rounded-full transition-all shadow-[0_12px_28px_rgba(11,54,42,0.22)] hover:-translate-y-0.5 active:scale-95 text-sm md:text-base"
                 >
-                  {primaryAction.text}
+                  <span>{primaryAction.text}</span>
+                  <ArrowRight className="w-4 h-4 text-[#E7C675] transition-transform group-hover:translate-x-0.5" />
                 </Link>
               )}
               {secondaryAction && (
                 <Link
                   href={secondaryAction.href}
-                  className="px-6 py-3 md:px-8 md:py-4 bg-white border border-[#EAE3D6] text-[#2D1C13] font-bold rounded-full hover:bg-[#FAF7F2] transition-all shadow-sm active:scale-95 text-sm md:text-base"
+                  className="inline-flex items-center px-7 py-3.5 md:px-8 md:py-4 bg-white border border-[#C69E4B]/50 text-[#0B362A] font-bold rounded-full hover:bg-[#0B362A] hover:text-white hover:border-[#0B362A] transition-all shadow-sm active:scale-95 text-sm md:text-base"
                 >
                   {secondaryAction.text}
                 </Link>
@@ -75,40 +103,22 @@ const PagesHero = ({
             </div>
           )}
         </div>
-        <div className="relative animate-fade-in-up delay-100">
-          <div className="aspect-video rounded-3xl overflow-hidden shadow-2xl border-4 border-white relative group bg-black">
+
+        {/* Right Clean Framed Media */}
+        <div className="md:col-span-6 lg:col-span-6 relative">
+          <div className="aspect-video rounded-3xl overflow-hidden shadow-[0_18px_46px_rgba(11,54,42,0.15)] border border-[#C69E4B]/35 relative group bg-[#062119]">
             {video ? (
               <div className="w-full h-full">{video}</div>
             ) : (
-              <>
-                <div className="absolute inset-0 bg-gray-800 flex items-center justify-center text-white/50">
-                  {/* Fallback */}
-                </div>
-                <Image
-                  src={imageSrc}
-                  alt={imageAlt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </>
+              <Image
+                src={imageSrc}
+                alt={imageAlt}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
             )}
           </div>
-          {/* Float Card - Optional or configurable? Keeping it for "Live Sessions" context which is common, 
-              but maybe should be optional or prop driven. 
-              For now, I'll keep it static or make it generic if 'badge' is passed? 
-              Actually, the user said "same hero section...". 
-              I'll leave it as is but maybe change text if needed. 
-              Let's make it conditioned on being 'online' or just generic 'Quality Education'.
-              For now I will hardcode it for 'online' vibe or remove it if not relevant to 'About'.
-              The prompt implies reusing the component. I'll make it generic or remove specific "Live Sessions" text if it doesn't fit.
-              Let's just keep it as a "Quality" indicator or hide it if no props.
-              I will hide the floating card for now to be safe, or make it a prop? 
-              Let's adding a prop `showFloatingCard` or similar if I want to be perfect.
-              But to keep it simple and effective, I'll remove the specific "Live Sessions" card to avoid context mismatch (e.g. physical classes).
-              OR I can replace it with a generic "Trusted since 2015" or similar. 
-              Let's remove it for generic usage to avoid confusion.
-          */}
         </div>
       </div>
     </section>

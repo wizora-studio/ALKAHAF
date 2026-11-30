@@ -84,7 +84,7 @@ export default async function OnlineQuranClassesCanadaPage() {
   return (
     <CountryLandingPage
       countryKey="canada"
-      dict={dict}
+      dict={{ navigation: dict.navigation, footer: dict.footer, contact: dict.contact }}
       breadcrumbName="Online Quran Classes Canada"
       path="/online-quran-classes-canada"
       jsonLd={{
@@ -98,7 +98,7 @@ export default async function OnlineQuranClassesCanadaPage() {
         description:
           "Live 1-on-1 Quran lessons for Canadian Muslim families, Tajweed, Hifz and Noorani Qaida with certified male & female teachers, at after-school times that fit life in Canada.",
         badgeText: "For Families Across Canada",
-        imageSrc: "/images/mosques/canada.jpg",
+        imageSrc: "/images/mosques/canada.webp",
         imageAlt: "Baitun Nur Mosque Calgary — Online Quran Classes Canada, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Monthly Fee Plans", href: "/pricing" },

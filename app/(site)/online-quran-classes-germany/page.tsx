@@ -84,7 +84,7 @@ export default async function OnlineQuranClassesGermanyPage() {
   return (
     <CountryLandingPage
       countryKey="germany"
-      dict={dict}
+      dict={{ navigation: dict.navigation, footer: dict.footer, contact: dict.contact }}
       breadcrumbName="Online Quran Classes Germany"
       path="/online-quran-classes-germany"
       jsonLd={{
@@ -98,7 +98,7 @@ export default async function OnlineQuranClassesGermanyPage() {
         description:
           "Live 1-on-1 Quran lessons for Muslim families in Germany, Tajweed, Hifz and Noorani Qaida with certified male & female teachers, at after-school times that fit German family life.",
         badgeText: "For Families Across Germany",
-        imageSrc: "/images/mosques/germany.jpg",
+        imageSrc: "/images/mosques/germany.webp",
         imageAlt: "Cologne Central Mosque — Online Quran Classes Germany, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Monthly Fee Plans", href: "/pricing" },

@@ -45,7 +45,7 @@ const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: "How does the 3-day free trial work?",
         answer:
-          "After you submit our quick registration form or message us on WhatsApp (+92 313 1491192), our academic coordinator schedules three 30-minute 1-on-1 sessions with a certified tutor. No credit card is required during the trial.",
+          "After you submit our quick registration form or message us on WhatsApp (+92 322 2597066), our academic coordinator schedules three 30-minute 1-on-1 sessions with a certified tutor. No credit card is required during the trial.",
       },
       {
         question: "What is the minimum age to enroll a child?",

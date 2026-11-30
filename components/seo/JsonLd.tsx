@@ -39,7 +39,7 @@ export function OrganizationJsonLd() {
         image: { "@id": `${SITE_URL}/#logo` },
         description: ENTITY_STATEMENT,
         email: "info@alkahafacademy.com",
-        telephone: "+923131491192",
+        telephone: "+923222597066",
         sameAs: [
           "https://www.facebook.com/share/177ec7697Z/",
           "https://www.instagram.com/alkahafacademy",
@@ -54,7 +54,7 @@ export function OrganizationJsonLd() {
         ],
         contactPoint: {
           "@type": "ContactPoint",
-          telephone: "+923131491192",
+          telephone: "+923222597066",
           email: "info@alkahafacademy.com",
           contactType: "customer service",
           areaServed: "Worldwide",

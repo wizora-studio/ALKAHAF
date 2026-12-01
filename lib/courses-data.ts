@@ -139,7 +139,7 @@ export const COURSES_DATA: CourseDetail[] = [
     slug: "tajweed",
     title: "Online Quran with Tajweed Course, Recitation & Makharij Mastery",
     shortTitle: "Quran with Tajweed",
-    metaTitle: "Online Quran with Tajweed Classes for Kids & Adults",
+    metaTitle: "Online Quran with Tajweed Course",
     metaDescription:
       "Learn Quran recitation with proper Tajweed rules online at Al Kahaf Academy. 1-on-1 live classes with certified Qaris and Qariahs. Start your 3-day free trial.",
     heroBadge: "Most Popular • Certified Qaris & Qariahs",
@@ -236,7 +236,7 @@ export const COURSES_DATA: CourseDetail[] = [
     slug: "hifz",
     title: "Online Hifz Quran Program, Structured Memorization for Kids & Adults",
     shortTitle: "Hifz Quran Program",
-    metaTitle: "Online Hifz Classes, Memorize Quran with Certified Hafiz Tutors",
+    metaTitle: "Online Hifz Course & Syllabus",
     metaDescription:
       "Join Al Kahaf Academy's structured Online Hifz Program for kids and adults. Daily Sabaq, Sabaqi, and Manzil revision with certified Hafiz and Hafiza tutors.",
     heroBadge: "Structured Memorization • Male & Female Huffaz",
@@ -324,7 +324,7 @@ export const COURSES_DATA: CourseDetail[] = [
     slug: "arabic",
     title: "Online Quranic Arabic Course, Understand the Language of the Quran",
     shortTitle: "Quranic Arabic Language",
-    metaTitle: "Online Quranic Arabic Course, Vocabulary & Grammar for All Ages",
+    metaTitle: "Online Quranic Arabic Course",
     metaDescription:
       "Learn Quranic Arabic online at Al Kahaf Academy. Understand high-frequency Quranic words, root letters, Nahu & Sarf basics, and verse meanings in live 1-on-1 classes.",
     heroBadge: "Quranic Understanding • Kids & Adults",

@@ -27,6 +27,121 @@ export interface BlogPostData {
 
 export const BLOG_POSTS: BlogPostData[] = [
   {
+    slug: "quran-routine-for-kids-in-saudi-arabia",
+    title:
+      "Quran Routine for Kids in Saudi Arabia: AST Timings and Parent Tips for Expat Families",
+    seoTitle: "Quran Routine for Kids in Saudi Arabia",
+    metaDescription:
+      "Quran routine for kids in Saudi Arabia with AST timings, a daily Sabaq and revision plan, and simple parent tips for expat families. Free 3-day trial.",
+    excerpt:
+      "A simple daily Quran routine that fits Saudi school hours and AST prayer times, built for expat kids in Riyadh, Jeddah and beyond. No guesswork, just a timetable that survives real life.",
+    category: "Parent & Student Advice",
+    readTime: "8 min read",
+    datePublished: "2026-12-01",
+    dateModified: "2026-12-01",
+    authorName: "Al Kahaf Academic Council",
+    authorRole: "Senior Tajweed & Qira'at Department",
+    reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
+    image: "/images/online-quran-students.webp",
+    relatedCourseSlug: "hifz",
+    relatedCourseTitle: "Online Hifz Quran Program",
+    keyTakeaways: [
+      "Fix one Quran slot a day in Saudi time (AST) and protect it like a school lesson, because a routine that moves every day does not survive the week.",
+      "Split every session into new lesson (Sabaq), recent revision (Sabaqi) and old revision (Manzil), so memorised verses stay memorised.",
+      "Fifteen focused minutes a day, at the same time and in the same place, build more progress than a long weekend session.",
+    ],
+    sections: [
+      {
+        heading: "1. Why Expat Kids in Saudi Arabia Need a Fixed Quran Routine",
+        paragraphs: [
+          "A Quran routine for kids in Saudi Arabia works best when it fits the life families actually live here. School runs Sunday to Thursday, prayer times shape the day, and the weekend falls on Friday and Saturday. When Quran class floats around the week with no fixed slot, it gets squeezed out by homework, family visits and tired evenings. A fixed routine removes that daily decision. Your child knows when Quran time is, you know when to keep the house quiet, and the teacher knows when to expect you. The Prophet Muhammad (peace be upon him) said, \"The best of you are those who learn the Quran and teach it.\" (Sahih al-Bukhari 5027) Learning it together, on a steady routine, is part of that teaching.",
+          "This guide gives you a simple routine for school days and weekends in Saudi Arabia. It uses Arabia Standard Time (AST, UTC+3) throughout, because Saudi Arabia does not observe daylight saving, so the times below stay the same all year. You do not need to be fluent in Arabic to follow it. You need one fixed slot, one quiet place, and a teacher who corrects what you cannot. Our guide on [how to teach Quran to kids at home](/blog/how-to-teach-quran-to-kids-at-home) covers the same routine in more detail for parents who teach at home.",
+        ],
+      },
+      {
+        heading: "2. The AST Daily Routine for Kids in Saudi Arabia",
+        paragraphs: [
+          "Most expat kids in Riyadh, Jeddah, Dammam and Al Khobar finish school between 2:00 PM and 3:00 PM. The calmest Quran slots sit right after school, or in the evening after Maghrib and Isha. Pick one slot and keep it every day. A 30-minute live class plus 15 minutes of home revision is enough for steady progress. Before the routine, most children need a reading base. See our [Tajweed rules for beginners](/blog/tajweed-rules-for-beginners) for the first rules to learn.",
+          "If you want these timings as live classes with a teacher, see our [online Quran classes in Saudi Arabia](/online-quran-classes-saudi-arabia) page, where every slot is listed in AST with Saudi Riyal plans. Below is the timetable most families in Saudi Arabia follow.",
+        ],
+        bullets: [
+          "After school, 3:30 PM to 6:30 PM AST: the main class slot, right after school and around Asr.",
+          "Evening, 7:00 PM to 10:00 PM AST: calm sessions after Maghrib and Isha, good for working parents who sit with their child.",
+          "Morning, before school: 10 to 15 minutes of revision only, usually right after Fajr, for children who memorise best early.",
+          "Friday and Saturday: flexible slots all day, best used for Hifz and Tajweed revision, since these are the Saudi weekend days.",
+        ],
+      },
+      {
+        heading: "3. Sabaq, Sabaqi and Manzil: The Daily Revision Cycle",
+        paragraphs: [
+          "A routine without revision is just new lessons piling up. Every session follows the same three-part shape, and you can use the same shape for home practice.",
+          "New memorisation without revision fades within days. That is why revision takes about half of every session, not a few minutes at the end. For realistic timelines, read our guide on [how long it takes to memorize the Quran](/blog/how-long-to-memorize-quran).",
+        ],
+        bullets: [
+          "Sabaq (new lesson): a few new lines or one or two new ayahs, read slowly with the teacher until the pronunciation is right.",
+          "Sabaqi (recent revision): the last 7 to 10 pages, recited from memory to keep last week's work fresh.",
+          "Manzil (old revision): at least half a Juz of older portions, rotated so no part of the Quran sits untouched for weeks.",
+        ],
+      },
+      {
+        heading: "4. 5 Common Mistakes Parents Make (and How to Fix Them)",
+        paragraphs: [
+          "Most routine problems come from five small mistakes. None of them needs money to fix, only a small change in how the week is planned.",
+        ],
+        bullets: [
+          "Mistake: Changing the class time every week to fit around other plans. Fix: Fix one slot in AST and plan everything else around it, the way you plan school.",
+          "Mistake: Booking long weekend-only sessions and skipping weekdays. Fix: Short daily practice beats one long weekend session, because memory needs daily repetition.",
+          "Mistake: Starting Hifz before the child can read fluently with Tajweed. Fix: Build reading first with Noorani Qaida and Tajweed, then start memorisation.",
+          "Mistake: Letting the child practise alone with no one listening. Fix: Sit nearby for the first ten minutes, or book a live 1-on-1 class where the teacher listens to every line.",
+          "Mistake: Skipping revision during Umrah, Hajj, Ramadan and school holidays. Fix: Agree a lighter holiday routine with the teacher in advance, even 10 minutes a day, so the child does not restart from zero.",
+        ],
+      },
+      {
+        heading: "5. A Parent Checklist for the First 30 Days",
+        paragraphs: [
+          "Use this checklist for the first month. Tick each item as it becomes a habit, and do not add new items until the first ones feel easy.",
+          "After 30 days, book a short review with your child's teacher and adjust the routine together. If the routine survived a busy month, it will survive the year. You can start with a [free 3-day trial](/free-trial) and meet the teacher before you choose a monthly plan.",
+        ],
+        bullets: [
+          "One fixed Quran slot every day, in AST, written on the family calendar.",
+          "One quiet place for class, with the Mushaf, a pencil and water ready before the lesson.",
+          "Ten to fifteen minutes of home revision daily: new lesson, recent revision, old revision.",
+          "One female or male teacher matched to your child, with a trial lesson first.",
+          "A short weekly check with the teacher about what improved and what needs work.",
+          "A lighter plan agreed in advance for travel, Umrah and Ramadan.",
+          "Praise for effort every day, named clearly, so your child wants to come back tomorrow.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is a good Quran routine for kids in Saudi Arabia?",
+        answer:
+          "A fixed 30-minute live class every day in AST, plus 10 to 15 minutes of home revision. After-school slots from 3:30 PM to 6:30 PM suit most school children, and evening slots from 7:00 PM to 10:00 PM suit families after Maghrib and Isha. Keep the same time and place every day.",
+      },
+      {
+        question: "What time should my child take Quran classes in Saudi Arabia?",
+        answer:
+          "Classes follow Arabia Standard Time (AST, UTC+3) all year, with no daylight saving. Most families choose after-school slots between 3:30 PM and 6:30 PM, or evening slots between 7:00 PM and 10:00 PM. Friday and Saturday slots are also available for the Saudi weekend.",
+      },
+      {
+        question: "How much daily practice does a child need for Hifz?",
+        answer:
+          "A 30-minute live class plus 10 to 15 minutes of home revision a day is enough for steady progress. The home revision should split into new lesson (Sabaq), recent revision (Sabaqi) and old revision (Manzil), so memorised verses stay memorised.",
+      },
+      {
+        question: "Can my daughter learn with a female Quran teacher in Saudi Arabia?",
+        answer:
+          "Yes. Sisters and young girls can request a certified female Quran teacher (Qariah or Hafiza) for every lesson. All classes are private 1-on-1 sessions, and parents are welcome to observe any session.",
+      },
+      {
+        question: "How much do online Quran classes cost in Saudi Arabia?",
+        answer:
+          "Plans are $25 a month for 2 days a week, $35 a month for 3 days, and $45 a month for 5 days, with a free 3-day trial first. Saudi families see the same plans in Saudi Riyals (120, 170 or 200 SAR) on the Saudi Arabia page. Arabic or Urdu can be added for $15 a month per language. All classes are 100% online, with no physical branch.",
+      },
+    ],
+  },
+  {
     slug: "how-to-learn-quran-with-tajweed",
     title: "How to Learn Quran With Tajweed Online: Step-by-Step Guide for Kids & Adults",
     seoTitle: "How to Learn Quran With Tajweed Online, Step-by-Step Guide",
@@ -166,7 +281,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Hifz & Memorization",
     readTime: "8 min read",
     datePublished: "2025-09-15",
-    dateModified: "2025-09-28",
+    dateModified: "2026-12-01",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Hifz-ul-Quran Department",
     reviewerName: "Senior Hafiz Supervisor, Al Kahaf Academy",
@@ -200,7 +315,7 @@ export const BLOG_POSTS: BlogPostData[] = [
       {
         heading: "3. Tips for Parents Supporting a Hifz Student at Home",
         paragraphs: [
-          "Consistency beats marathon weekend sessions. A fixed 25-minute morning window right after Fajr or before school (combined with listening to a clear Qari audio recording of the next day's verses) dramatically reduces memorization effort.",
+          "Consistency beats marathon weekend sessions. A fixed 25-minute morning window right after Fajr or before school (combined with listening to a clear Qari audio recording of the next day's verses) dramatically reduces memorization effort. Families in Saudi Arabia can follow the same idea on a fixed AST timetable. See our [Quran routine for kids in Saudi Arabia](/blog/quran-routine-for-kids-in-saudi-arabia) for school-day and weekend timings.",
         ],
       },
     ],
@@ -228,7 +343,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Online Learning Guide",
     readTime: "6 min read",
     datePublished: "2025-09-18",
-    dateModified: "2025-09-28",
+    dateModified: "2026-12-01",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Student Success & Academic Coordination",
     reviewerName: "Director of Online Learning, Al Kahaf Academy",
@@ -261,7 +376,7 @@ export const BLOG_POSTS: BlogPostData[] = [
       {
         heading: "3. Parent Supervision & Monthly Progress Tracking",
         paragraphs: [
-          "Parents are welcome to sit beside their child or observe any session. Our academic coordinator also shares monthly progress updates covering attendance, completed lessons, and Tajweed milestones.",
+          "Parents are welcome to sit beside their child or observe any session. Our academic coordinator also shares monthly progress updates covering attendance, completed lessons, and Tajweed milestones. If your family lives in Saudi Arabia, a fixed AST routine helps even more. See our [Quran routine for kids in Saudi Arabia](/blog/quran-routine-for-kids-in-saudi-arabia) for school-day and weekend timings.",
         ],
       },
     ],
@@ -400,7 +515,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     title:
       "Quran Classes for Sisters with a Female Teacher: A Complete Guide",
     seoTitle:
-      "Quran Classes for Sisters with a Female Teacher",
+      "How Female Quran Classes Work for Sisters",
     metaDescription:
       "Live 1-on-1 online Quran classes for sisters with certified female teachers (Qariahs & Hafizas). Private, comfortable learning for girls and women of all ages.",
     excerpt:
@@ -1560,7 +1675,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Parent & Student Advice",
     readTime: "8 min read",
     datePublished: "2026-11-15",
-    dateModified: "2026-11-15",
+    dateModified: "2026-12-01",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
@@ -1595,7 +1710,7 @@ export const BLOG_POSTS: BlogPostData[] = [
       {
         heading: "3. The 15-Minute Daily Routine That Actually Works",
         paragraphs: [
-          "A perfect plan you follow for four days is worse than a boring plan you follow for four months. The routine that survives real life is short, fixed and repeatable, and it is anchored to something that already happens every day, such as after Maghrib, right after school, or just before bed. A habit attached to an existing anchor survives busy weeks.",
+          "A perfect plan you follow for four days is worse than a boring plan you follow for four months. The routine that survives real life is short, fixed and repeatable, and it is anchored to something that already happens every day, such as after Maghrib, right after school, or just before bed. A habit attached to an existing anchor survives busy weeks. For families in Saudi Arabia, the same routine fits neatly around school and prayer times. See our [Quran routine for kids in Saudi Arabia](/blog/quran-routine-for-kids-in-saudi-arabia) for AST timings and a 30-day checklist.",
           "Pick one time and one quiet place, and keep them the same every day. Put the phones away, sit in the same spot, and begin with Bismillah. Fifteen focused minutes a day add up to more than ninety hours in a year, and a child who reads fifteen minutes a day, every day, will outpace a child who reads for an hour only on Saturdays.",
           "Every session follows the same three-part shape:",
         ],

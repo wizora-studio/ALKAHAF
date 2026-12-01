@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Users, Clock, Star } from "lucide-react";
+import { Users, Clock } from "lucide-react";
 
 interface HeroSectionProps {
   dict?: any;
@@ -138,25 +138,6 @@ const HeroSection: React.FC<HeroSectionProps> = () => {
               >
                 Explore Courses
               </Link>
-            </div>
-
-            {/* Family Rating Trust Line */}
-            <div className="inline-flex items-center justify-center md:justify-start gap-2 mb-3.5 md:mb-4">
-              <div
-                className="inline-flex items-center gap-0.5 text-[#C69E4B]"
-                aria-hidden="true"
-              >
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star
-                    key={i}
-                    className="w-3.5 h-3.5 fill-[#C69E4B] text-[#C69E4B]"
-                    strokeWidth={1.5}
-                  />
-                ))}
-              </div>
-              <span className="text-xs lg:text-[13.5px] font-semibold text-[#0B362A]">
-                Rated <span className="text-[#9F7A38]">4.9/5</span> by Families
-              </span>
             </div>
 
             {/* Audience Quick Links */}

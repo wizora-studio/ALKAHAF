@@ -58,6 +58,7 @@ export interface CountryLandingPageProps {
     priceCurrency?: string;
   };
   pricingSection?: React.ReactNode;
+  extraSections?: React.ReactNode;
   hero: {
     title: string;
     description: string;
@@ -124,6 +125,7 @@ export default function CountryLandingPage({
   overview,
   timingsCard,
   pricingSection,
+  extraSections,
   countryPagesSection,
   programsSection,
   faqsSection,
@@ -339,6 +341,9 @@ export default function CountryLandingPage({
           </aside>
         </div>
       </section>
+
+      {/* Optional Country-Specific Extra Sections */}
+      {extraSections}
 
       {/* Optional Country-Specific Monthly Pricing Section */}
       {pricingSection}

@@ -25,6 +25,28 @@ import {
   Sparkles,
 } from "lucide-react";
 
+// Renders [label](/path) inline links inside blog paragraphs and bullets.
+// Plain text without that pattern renders unchanged, so existing posts
+// are unaffected.
+function renderRichText(text: string) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((part, i) => {
+    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (!match) {
+      return <React.Fragment key={i}>{part}</React.Fragment>;
+    }
+    return (
+      <Link
+        key={i}
+        href={match[2]}
+        className="font-bold text-[#9F7A38] hover:text-[#2D1C13] hover:underline"
+      >
+        {match[1]}
+      </Link>
+    );
+  });
+}
+
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
 }
@@ -75,7 +97,15 @@ export default async function BlogDetailPage({
   }
 
   const dict = await getDictionary();
-  const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const relatedPosts = (() => {
+    const sameCategory = BLOG_POSTS.filter(
+      (p) => p.slug !== post.slug && p.category === post.category,
+    );
+    const others = BLOG_POSTS.filter(
+      (p) => p.slug !== post.slug && p.category !== post.category,
+    ).sort((a, b) => b.datePublished.localeCompare(a.datePublished));
+    return [...sameCategory, ...others].slice(0, 3);
+  })();
 
   return (
     <main className="bg-[#FCFBF8] text-[#2D1C13] overflow-hidden min-h-screen">
@@ -176,7 +206,7 @@ export default async function BlogDetailPage({
                     key={pIdx}
                     className="text-base sm:text-lg text-[#4A3A2F] leading-relaxed"
                   >
-                    {p}
+                    {renderRichText(p)}
                   </p>
                 ))}
                 {sec.bullets && (
@@ -187,7 +217,7 @@ export default async function BlogDetailPage({
                         className="flex items-start gap-3 text-sm sm:text-base text-[#2D1C13] bg-white p-4 rounded-2xl border border-[#EAE3D6]"
                       >
                         <Check className="w-4 h-4 text-[#C5A059] shrink-0 mt-1 stroke-[3]" />
-                        <span>{bullet}</span>
+                        <span>{renderRichText(bullet)}</span>
                       </li>
                     ))}
                   </ul>

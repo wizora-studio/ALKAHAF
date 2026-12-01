@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { Users, BookOpen, Award, Globe } from "lucide-react";
+import { BookOpen, Award } from "lucide-react";
 import { m, useInView, useSpring, useTransform } from "framer-motion";
 
 // --- Reusable Stat Item Component ---
@@ -144,17 +144,10 @@ export const StatCounter: React.FC<{
           <div
             className={`relative z-10 grid divide-[#C69E4B]/20 ${
               hasStudents
-                ? "grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x"
-                : "grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x"
+                ? "grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x"
+                : "grid-cols-1 divide-y"
             }`}
           >
-            <StatItem
-              icon={<Users className="h-6 w-6" strokeWidth={1.8} />}
-              value={counts?.teachers || 15}
-              label={dict?.qualifiedTeachers || "Qualified Teachers"}
-              delay={0.08}
-              suffix="+"
-            />
             {/* Students tile is only shown when a real enrollment count is
                 available. When the count query fails (0), the tile is hidden
                 rather than showing a made-up floor number. */}
@@ -173,13 +166,6 @@ export const StatCounter: React.FC<{
               label={dict?.yearsExperience || "Years Experience"}
               delay={0.16}
               suffix="+"
-            />
-            <StatItem
-              icon={<Globe className="h-6 w-6" strokeWidth={1.8} />}
-              value={counts?.classes || 120}
-              label={dict?.onlineClasses || "Online Classes"}
-              delay={0.24}
-              suffix="/wk"
             />
           </div>
         </div>

@@ -98,7 +98,7 @@ export default function WhyUs({ dict }: { dict: any }) {
                 src="/images/why-us-quran-emerald.webp"
                 alt="Holy Quran on Rehal in an Emerald & Gold Islamic Sanctuary - Al Kahaf Academy"
                 fill
-                quality={85}
+                quality={75}
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover transition-transform duration-500 hover:scale-[1.03]"
               />

@@ -6,6 +6,7 @@ interface PageMetadataOptions {
   description: string;
   path: string;
   keywords?: string[];
+  languages?: Record<string, string>;
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
@@ -16,6 +17,7 @@ export function buildPageMetadata({
   description,
   path,
   keywords,
+  languages,
   type = "website",
   publishedTime,
   modifiedTime,
@@ -29,6 +31,7 @@ export function buildPageMetadata({
     ...(keywords ? { keywords } : {}),
     alternates: {
       canonical: canonicalUrl,
+      ...(languages ? { languages } : {}),
     },
     openGraph: {
       type,

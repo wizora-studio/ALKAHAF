@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Users, GraduationCap, Calendar, Award } from "lucide-react";
+import { Users, Award } from "lucide-react";
 
 interface UltraStatsProps {
   dict?: any;
@@ -29,18 +29,6 @@ export default function UltraStats({ dict, counts }: UltraStatsProps) {
         ]
       : []),
     {
-      label: dict?.teachers || "Sanad Certified Scholars",
-      value: counts?.teachers ? `${counts.teachers}+` : "15+",
-      icon: GraduationCap,
-      highlight: "Al-Azhar Verified",
-    },
-    {
-      label: dict?.classes || "Weekly Live Classes",
-      value: counts?.classes ? `${counts.classes}+` : "120+",
-      icon: Calendar,
-      highlight: "1-on-1 Sessions",
-    },
-    {
       label: dict?.experience || "Years of Heritage",
       value: counts?.experience ? `${counts.experience}+` : "10+",
       icon: Award,
@@ -51,7 +39,7 @@ export default function UltraStats({ dict, counts }: UltraStatsProps) {
   return (
     <section className="relative z-20 py-12 bg-[#06110C] border-b border-[#C5A059]/20">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 lg:px-16">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
           {stats.map((item, idx) => {
             const Icon = item.icon;
             return (

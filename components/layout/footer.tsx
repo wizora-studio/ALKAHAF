@@ -39,7 +39,7 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
     programsTitle: "Our Programs",
     quickLinksTitle: "Quick Links",
     stayConnectedTitle: "Stay Connected",
-    copyright: "© Al Kahaf Academy. Licensed & Registered.",
+    copyright: "© Al Kahaf Academy.",
     developedBy: "Developed by",
     privacyPolicy: "Privacy Policy",
     termsOfService: "Terms of Service",
@@ -418,7 +418,7 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
               .replace("{year}", "")}
           </p>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             <span>{footerDict.developedBy}</span>
             <a
               href="https://wizora.studio"

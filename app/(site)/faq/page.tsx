@@ -12,7 +12,7 @@ import { buildPageMetadata } from "@/lib/seo-metadata";
 import { HelpCircle, ArrowRight, BookOpen, Clock, CreditCard, Users } from "lucide-react";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Frequently Asked Questions, Online Quran Classes, Tuition & Free Trial",
+  title: "Online Quran Classes FAQs & Trial Info",
   description:
     "Find answers to common questions about Al Kahaf Academy's live 1-on-1 online Quran classes, 3-day free trial, certified male & female teachers, pricing plans, and flexible scheduling.",
   path: "/faq",

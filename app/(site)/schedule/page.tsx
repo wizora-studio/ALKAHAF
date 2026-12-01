@@ -1,5 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
+import Link from "next/link";
 import Navbar from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import FAQSection from "@/components/sections/faq";
@@ -55,7 +56,7 @@ export default async function SchedulePage() {
                 {dict.schedulePage.weeklySchedule}
               </h2>
               <p className="text-white/90 text-sm font-medium">
-                Live Classes across UK (GMT/BST), USA & Canada (EST/PST), Australia (AEST), and Europe (CET)
+                Live Classes across UK (GMT/BST), USA & Canada (EST/PST), Australia (AEST), Europe (CET), and Saudi Arabia (AST)
               </p>
             </div>
             <div className="divide-y divide-[#EAE3D6]">
@@ -91,6 +92,20 @@ export default async function SchedulePage() {
                 highlight
               />
             </div>
+          </div>
+
+          <div className="mt-8 text-center">
+            <p className="text-[#5C4A3E]">
+              Families in Saudi Arabia can view Saudi AST timings and SAR
+              plans on our{" "}
+              <Link
+                href="/online-quran-classes-saudi-arabia"
+                className="font-bold text-[#9F7A38] hover:text-[#2D1C13] hover:underline"
+              >
+                Saudi Arabia classes page
+              </Link>
+              .
+            </p>
           </div>
 
           <div className="mt-12 text-center text-[#5C4A3E] font-medium">

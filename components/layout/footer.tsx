@@ -39,7 +39,7 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
     programsTitle: "Our Programs",
     quickLinksTitle: "Quick Links",
     stayConnectedTitle: "Stay Connected",
-    copyright: "© Al Kahaf Academy.",
+    copyright: "© Al Kahaf Academy. Licensed & Registered.",
     developedBy: "Developed by",
     privacyPolicy: "Privacy Policy",
     termsOfService: "Terms of Service",

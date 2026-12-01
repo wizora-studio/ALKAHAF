@@ -15,7 +15,9 @@
     "learnMore": "Learn More",
     "stats": {
       "students": "50+",
-      "experience": "10+"
+      "teachers": "15+",
+      "experience": "10+",
+      "classesPerWeek": "120/wk"
     }
   },
   "hero": {
@@ -560,7 +562,7 @@
     "programsTitle": "Our Programs",
     "quickLinksTitle": "Quick Links",
     "stayConnectedTitle": "Stay Connected",
-    "copyright": "© Al Kahaf Academy.",
+    "copyright": "© Al Kahaf Academy. Licensed & Registered.",
     "developedBy": "Developed by",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",

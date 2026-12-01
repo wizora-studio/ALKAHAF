@@ -12,6 +12,10 @@ import { COURSES_DATA } from "@/lib/courses-data";
 import { Breadcrumbs, ENTITY_STATEMENT } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 import {
+  LocalizedCourseStartingPrice,
+  LocalizedPriceText,
+} from "@/components/ui/LocalizedPriceText";
+import {
   BookOpen,
   Clock,
   Calendar,
@@ -118,7 +122,9 @@ export default async function CoursesHubPage() {
                       {course.heroBadge}
                     </span>
                     <span className="text-sm font-serif font-bold text-[#2D1C13]">
-                      {course.durationAndFormat.startingPrice}
+                      <LocalizedCourseStartingPrice
+                        startingPrice={course.durationAndFormat.startingPrice}
+                      />
                     </span>
                   </div>
 
@@ -207,7 +213,9 @@ export default async function CoursesHubPage() {
               Transparent Monthly Plans
             </h3>
             <p className="text-sm text-[#5C4A3E] leading-relaxed">
-              Plans start at $25/month with family &amp; sibling discounts and no long-term contracts.{" "}
+              Plans start at{" "}
+              <LocalizedPriceText usdAmount={25} sarAmount={120} suffix="/month" />{" "}
+              with family &amp; sibling discounts and no long-term contracts.{" "}
               <Link href="/pricing" className="text-[#9F7A38] font-bold hover:underline">
                 See fee plans →
               </Link>

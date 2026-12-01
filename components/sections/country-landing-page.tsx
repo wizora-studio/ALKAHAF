@@ -16,6 +16,7 @@ import {
   CountryLandmarkSvg,
   type CountryKey,
 } from "@/components/ui/country-visuals";
+import { LocalizedCourseStartingPrice } from "@/components/ui/LocalizedPriceText";
 import {
   BookOpen,
   Check,
@@ -54,7 +55,9 @@ export interface CountryLandingPageProps {
     name: string;
     description: string;
     price?: string;
+    priceCurrency?: string;
   };
+  pricingSection?: React.ReactNode;
   hero: {
     title: string;
     description: string;
@@ -120,6 +123,7 @@ export default function CountryLandingPage({
   hero,
   overview,
   timingsCard,
+  pricingSection,
   countryPagesSection,
   programsSection,
   faqsSection,
@@ -141,6 +145,7 @@ export default function CountryLandingPage({
           description: jsonLd.description,
           url: path,
           price: jsonLd.price || "25",
+          priceCurrency: jsonLd.priceCurrency || "USD",
         }}
       />
       <FAQPageJsonLd faqs={faqsSection.faqs} />
@@ -335,6 +340,9 @@ export default function CountryLandingPage({
         </div>
       </section>
 
+      {/* Optional Country-Specific Monthly Pricing Section */}
+      {pricingSection}
+
       {/* Optional European Country Hub Cards (Europe Page Only) */}
       {countryPagesSection && (
         <section className="py-16 md:py-20 bg-[#FAF7F2] border-b border-[#EAE3D6]">
@@ -425,8 +433,11 @@ export default function CountryLandingPage({
                       {getCourseIcon(course.slug)}
                     </span>
                     <span className="px-3 py-1 rounded-full bg-[#FAF7F2] border border-[#E5D7BC] text-xs font-bold text-[#9F7A38]">
-                      {course.durationAndFormat.startingPrice} •{" "}
-                      {course.durationAndFormat.frequency}
+                      <LocalizedCourseStartingPrice
+                        startingPrice={course.durationAndFormat.startingPrice}
+                        forcedCurrency={countryKey === "saudi" ? "SAR" : undefined}
+                      />{" "}
+                      • {course.durationAndFormat.frequency}
                     </span>
                   </div>
 

@@ -6,6 +6,7 @@ import { Check, Globe2 } from "lucide-react";
 import {
   buildLanguagePlans,
   buildQuranPlans,
+  type CurrencySymbol,
   type PricingTier,
 } from "@/lib/pricing-plans";
 import {
@@ -16,7 +17,10 @@ import {
 
 const PricingSection = ({ dict }: { dict: any }) => {
   const {
+    currency,
     symbol,
+    quranPrices,
+    languagePrices,
     category,
     setCategory,
     languageTrack,
@@ -25,8 +29,8 @@ const PricingSection = ({ dict }: { dict: any }) => {
 
   const plans =
     category === "quran"
-      ? buildQuranPlans(dict, "/admissions")
-      : buildLanguagePlans(dict, languageTrack, "/admissions");
+      ? buildQuranPlans(dict, "/admissions", currency)
+      : buildLanguagePlans(dict, languageTrack, "/admissions", currency);
 
   return (
     <section className="py-24 bg-[#FAF7F2] dark:bg-[#FAF7F2] relative overflow-hidden border-b border-[#EAE3D6]">
@@ -55,6 +59,8 @@ const PricingSection = ({ dict }: { dict: any }) => {
             languageTrack={languageTrack}
             onLanguageTrackChange={setLanguageTrack}
             symbol={symbol}
+            quranPrices={quranPrices}
+            languagePrices={languagePrices}
             dict={dict}
           />
 
@@ -74,6 +80,7 @@ const PricingSection = ({ dict }: { dict: any }) => {
             category={category}
             onCategoryChange={setCategory}
             symbol={symbol}
+            languagePrices={languagePrices}
           />
 
           {/* Timezone Note */}
@@ -81,7 +88,7 @@ const PricingSection = ({ dict }: { dict: any }) => {
             <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#EAE3D6] text-xs sm:text-sm text-[#5C4A3E] font-medium shadow-sm">
               <Globe2 className="w-4 h-4 text-[#C5A059]" />
               <span>
-                <strong>UK (GMT/BST)</strong>, <strong>USA & Canada (EST/CST/PST)</strong>, <strong>Australia (AEST/AWST)</strong>, and <strong>Europe (CET)</strong> time zones fully supported worldwide.
+                <strong>Saudi Arabia (AST)</strong>, <strong>UK (GMT/BST)</strong>, <strong>USA & Canada (EST/CST/PST)</strong>, <strong>Australia (AEST/AWST)</strong>, and <strong>Europe (CET)</strong> time zones fully supported worldwide.
               </span>
             </div>
           </div>
@@ -98,7 +105,7 @@ function PriceCard({
   enrollText,
 }: {
   plan: PricingTier;
-  currencySymbol: string;
+  currencySymbol: CurrencySymbol;
   popularText: string;
   enrollText: string;
 }) {

@@ -17,8 +17,27 @@ export interface PricingTier {
 export const QURAN_PRICES = [25, 35, 45] as const;
 export const LANGUAGE_PRICES = [30, 40, 55] as const;
 
-export function getCurrencySymbol(currency: Currency): "$" | "€" {
-  return currency === "EUR" ? "€" : "$";
+export const SAUDI_QURAN_PRICES = [120, 170, 200] as const;
+export const SAUDI_LANGUAGE_PRICES = [140, 185, 230] as const;
+
+export type CurrencySymbol = "$" | "€" | "SAR ";
+
+export function getQuranPrices(currency: Currency): readonly [number, number, number] {
+  return currency === "SAR" ? SAUDI_QURAN_PRICES : QURAN_PRICES;
+}
+
+export function getLanguagePrices(currency: Currency): readonly [number, number, number] {
+  return currency === "SAR" ? SAUDI_LANGUAGE_PRICES : LANGUAGE_PRICES;
+}
+
+export function getCurrencySymbol(currency: Currency): CurrencySymbol {
+  if (currency === "EUR") return "€";
+  if (currency === "SAR") return "SAR ";
+  return "$";
+}
+
+export function formatCurrencyAmount(amount: number, currency: Currency): string {
+  return `${getCurrencySymbol(currency)}${amount}`;
 }
 
 const DEFAULT_URDU_PLANS: Omit<PricingTier, "enrollHref">[] = [
@@ -123,24 +142,29 @@ const DEFAULT_ARABIC_PLANS: Omit<PricingTier, "enrollHref">[] = [
   },
 ];
 
-export function buildQuranPlans(dict: any, baseEnrollHref: string): PricingTier[] {
+export function buildQuranPlans(
+  dict: any,
+  baseEnrollHref: string,
+  currency: Currency = "USD",
+): PricingTier[] {
+  const prices = getQuranPrices(currency);
   const specs = [
     {
       id: "quran-days2",
       plan: dict?.plans?.days2 || dict?.plans?.group || dict?.plans?.online,
-      price: QURAN_PRICES[0],
+      price: prices[0],
       popular: false,
     },
     {
       id: "quran-days3",
       plan: dict?.plans?.days3 || dict?.plans?.private,
-      price: QURAN_PRICES[1],
+      price: prices[1],
       popular: true,
     },
     {
       id: "quran-days5",
       plan: dict?.plans?.days5 || dict?.plans?.weekend || dict?.plans?.weekend_morning,
-      price: QURAN_PRICES[2],
+      price: prices[2],
       popular: false,
     },
   ];
@@ -163,7 +187,9 @@ export function buildLanguagePlans(
   dict: any,
   language: LanguageTrack,
   enrollPath: string,
+  currency: Currency = "USD",
 ): PricingTier[] {
+  const prices = getLanguagePrices(currency);
   const defaults = language === "urdu" ? DEFAULT_URDU_PLANS : DEFAULT_ARABIC_PLANS;
   const dictTrack = dict?.languagePlans?.[language];
   const keys = ["days2", "days3", "days5"] as const;
@@ -176,7 +202,7 @@ export function buildLanguagePlans(
     return {
       id: fallback.id,
       name: override?.name || fallback.name,
-      price: LANGUAGE_PRICES[index],
+      price: prices[index],
       period: override?.period || fallback.period,
       description: override?.description || fallback.description,
       features:

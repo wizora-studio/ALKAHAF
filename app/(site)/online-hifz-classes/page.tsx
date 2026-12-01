@@ -15,6 +15,10 @@ import {
 } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 import {
+  LocalizedCourseStartingPrice,
+  LocalizedPriceText,
+} from "@/components/ui/LocalizedPriceText";
+import {
   BookOpen,
   Check,
   Clock,
@@ -248,10 +252,12 @@ export default async function OnlineHifzClassesPage() {
                   Class Timings, Your Local Time
                 </span>
                 <div className="text-3xl font-serif font-bold text-[#2D1C13] mt-1">
-                  From $35/month
+                  <LocalizedPriceText usdAmount={35} sarAmount={170} prefix="From " suffix="/month" />
                 </div>
                 <p className="text-xs text-[#7A685B] mt-1">
-                  Hifz plans from $35/month • Includes 3-Day Free Trial • No long-term contract
+                  Hifz plans from{" "}
+                  <LocalizedPriceText usdAmount={35} sarAmount={170} suffix="/month" />{" "}
+                  • Includes 3-Day Free Trial • No long-term contract
                 </p>
               </div>
               <div className="space-y-4 pt-4 border-t border-[#EAE3D6] text-sm">
@@ -401,8 +407,10 @@ export default async function OnlineHifzClassesPage() {
               className="block p-8 rounded-3xl bg-white border border-[#EAE3D6] hover:border-[#C5A059] transition-all group space-y-3"
             >
               <span className="text-xs font-bold text-[#9F7A38]">
-                {hifzCourse.durationAndFormat.startingPrice} •{" "}
-                {hifzCourse.durationAndFormat.frequency}
+                <LocalizedCourseStartingPrice
+                  startingPrice={hifzCourse.durationAndFormat.startingPrice}
+                />{" "}
+                • {hifzCourse.durationAndFormat.frequency}
               </span>
               <h3 className="text-2xl font-serif font-bold text-[#2D1C13] group-hover:text-[#9F7A38] transition-colors">
                 {hifzCourse.shortTitle}

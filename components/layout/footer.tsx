@@ -12,6 +12,7 @@ interface FooterProps {
 }
 
 const COUNTRY_LINKS = [
+  { label: "Saudi Arabia", href: "/online-quran-classes-saudi-arabia" },
   { label: "UK", href: "/online-quran-classes-uk" },
   { label: "USA", href: "/online-quran-classes-usa" },
   { label: "Canada", href: "/online-quran-classes-canada" },

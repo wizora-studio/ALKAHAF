@@ -15,6 +15,10 @@ import {
 } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 import {
+  LocalizedCourseStartingPrice,
+  LocalizedPriceText,
+} from "@/components/ui/LocalizedPriceText";
+import {
   BookOpen,
   Check,
   Clock,
@@ -200,7 +204,7 @@ export default async function QuranClassesForAdultsPage() {
                   Class Timings, Your Local Time
                 </span>
                 <div className="text-3xl font-serif font-bold text-[#2D1C13] mt-1">
-                  From $25/month
+                  <LocalizedPriceText usdAmount={25} sarAmount={120} prefix="From " suffix="/month" />
                 </div>
                 <p className="text-xs text-[#7A685B] mt-1">
                   2, 3 or 5 Days a Week • Includes 3-Day Free Trial • No long-term contract
@@ -257,8 +261,10 @@ export default async function QuranClassesForAdultsPage() {
                 className="p-7 rounded-3xl bg-white border border-[#EAE3D6] hover:border-[#C5A059] transition-all group space-y-3"
               >
                 <span className="text-xs font-bold text-[#9F7A38]">
-                  {course.durationAndFormat.startingPrice} •{" "}
-                  {course.durationAndFormat.frequency}
+                  <LocalizedCourseStartingPrice
+                    startingPrice={course.durationAndFormat.startingPrice}
+                  />{" "}
+                  • {course.durationAndFormat.frequency}
                 </span>
                 <h3 className="text-xl font-serif font-bold text-[#2D1C13] group-hover:text-[#9F7A38] transition-colors">
                   {course.shortTitle}
@@ -368,8 +374,10 @@ export default async function QuranClassesForAdultsPage() {
             <Link href="/online-quran-classes-europe" className="text-[#9F7A38] font-bold hover:underline">Europe</Link>
             {", "}
             <Link href="/online-quran-classes-germany" className="text-[#9F7A38] font-bold hover:underline">Germany</Link>
-            {" or "}
+            {", "}
             <Link href="/online-quran-classes-france" className="text-[#9F7A38] font-bold hover:underline">France</Link>
+            {" or "}
+            <Link href="/online-quran-classes-saudi-arabia" className="text-[#9F7A38] font-bold hover:underline">Saudi Arabia</Link>
             .
           </p>
         </div>

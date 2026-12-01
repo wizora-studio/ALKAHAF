@@ -205,6 +205,7 @@ export interface CourseData {
   description: string;
   url: string;
   price?: string;
+  priceCurrency?: string;
 }
 
 export function CourseJsonLd({ course }: { course: CourseData }) {
@@ -229,7 +230,7 @@ export function CourseJsonLd({ course }: { course: CourseData }) {
     offers: {
       "@type": "Offer",
       category: "Paid",
-      priceCurrency: "USD",
+      priceCurrency: course.priceCurrency || "USD",
       price: course.price || "25",
       url: `${SITE_URL}/pricing`,
     },

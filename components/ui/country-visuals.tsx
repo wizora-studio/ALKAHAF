@@ -1,6 +1,7 @@
 import React from "react";
 
 export type CountryKey =
+  | "saudi"
   | "uk"
   | "usa"
   | "canada"
@@ -27,6 +28,18 @@ export interface CountryVisualTheme {
 }
 
 export const COUNTRY_THEMES: Record<CountryKey, CountryVisualTheme> = {
+  saudi: {
+    key: "saudi",
+    label: "Saudi Arabia",
+    shortCode: "KSA",
+    timezoneTag: "AST (UTC+3)",
+    currencyTag: "SAR 120 · 170 · 200 /mo",
+    landmarkName: "Al-Masjid an-Nabawi & Minarets",
+    stripeColors: ["#006C35", "#FFFFFF", "#006C35"],
+    accentPrimary: "#006C35",
+    accentSoft: "rgba(0, 108, 53, 0.06)",
+    glowClass: "from-[#006C35]/7 via-[#C5A059]/10 to-[#006C35]/5",
+  },
   uk: {
     key: "uk",
     label: "United Kingdom",
@@ -171,6 +184,28 @@ export function CountryFlagSvg({
   const baseClass = `inline-block shrink-0 rounded-[3px] ring-1 ring-black/12 shadow-2xs overflow-hidden ${className}`;
 
   switch (countryKey) {
+    case "saudi":
+      return (
+        <svg viewBox="0 0 60 36" className={baseClass} aria-hidden="true">
+          <rect width="60" height="36" fill="#006C35" />
+          {/* Stylized white Shahadah calligraphy strokes & horizontal sword */}
+          <path
+            d="M15 11.5h30M18 15.5h24M21 19h18"
+            stroke="#FFFFFF"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+            opacity="0.95"
+          />
+          <path
+            d="M16 25.5h27l-2.5-2M16 25.5v-1.8"
+            stroke="#FFFFFF"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+
     case "uk":
       return (
         <svg viewBox="0 0 60 36" className={baseClass} aria-hidden="true">
@@ -335,6 +370,37 @@ export function CountryLandmarkSvg({
   className?: string;
 }) {
   switch (countryKey) {
+    case "saudi":
+      // Al-Masjid an-Nabawi Green Dome & Twin Minarets Silhouette
+      return (
+        <svg viewBox="0 0 420 180" className={className} aria-hidden="true">
+          <g fill="currentColor">
+            <rect x="64" y="164" width="292" height="16" rx="2" />
+            <rect x="108" y="122" width="204" height="42" />
+            <path d="M168 122c0-28 19-46 42-46s42 18 42 46h-84z" />
+            <rect x="208" y="62" width="4" height="16" />
+            <circle cx="210" cy="60" r="3.5" />
+            <path d="M116 122V54l8-20 8 20v68h-16z" />
+            <rect x="112" y="72" width="24" height="5" />
+            <rect x="114" y="96" width="20" height="5" />
+            <path d="M288 122V54l8-20 8 20v68h-16z" />
+            <rect x="284" y="72" width="24" height="5" />
+            <rect x="286" y="96" width="20" height="5" />
+            {[126, 152, 178, 224, 250, 276].map((x) => (
+              <rect
+                key={x}
+                x={x}
+                y="136"
+                width="14"
+                height="28"
+                rx="7"
+                fill="#FCFBF8"
+              />
+            ))}
+          </g>
+        </svg>
+      );
+
     case "uk":
       // Elizabeth Tower (Big Ben) & Tower Bridge silhouette
       return (

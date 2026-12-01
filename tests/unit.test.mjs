@@ -34,10 +34,14 @@ const { checkRateLimit, resetRateLimitBuckets } = await loadTsModule(
 const { createSessionToken, verifySessionToken } = await loadTsModule(
   "lib/session.ts",
 );
+const { getCurrencyForCountry } = await loadTsModule("lib/currency.ts");
 const {
   QURAN_PRICES,
   LANGUAGE_PRICES,
+  SAUDI_QURAN_PRICES,
+  SAUDI_LANGUAGE_PRICES,
   getCurrencySymbol,
+  getQuranPrices,
   buildQuranPlans,
   buildLanguagePlans,
 } = await loadTsModule("lib/pricing-plans.ts");
@@ -131,11 +135,19 @@ describe("Sliding Window Rate Limiter", () => {
 });
 
 describe("Separate Quran & Language Pricing Plans", () => {
-  it("keeps Quran plans at 25/35/45 and Language plans at 30/40/55", () => {
+  it("keeps Quran plans at 25/35/45, Saudi SAR plans at 120/170/200, and Language plans at 30/40/55", () => {
     assert.deepEqual([...QURAN_PRICES], [25, 35, 45]);
     assert.deepEqual([...LANGUAGE_PRICES], [30, 40, 55]);
+    assert.deepEqual([...SAUDI_QURAN_PRICES], [120, 170, 200]);
+    assert.deepEqual([...SAUDI_LANGUAGE_PRICES], [140, 185, 230]);
+    assert.deepEqual([...getQuranPrices("USD")], [25, 35, 45]);
+    assert.deepEqual([...getQuranPrices("SAR")], [120, 170, 200]);
     assert.equal(getCurrencySymbol("USD"), "$");
     assert.equal(getCurrencySymbol("EUR"), "€");
+    assert.equal(getCurrencySymbol("SAR"), "SAR ");
+    assert.equal(getCurrencyForCountry("SA"), "SAR");
+    assert.equal(getCurrencyForCountry("FR"), "EUR");
+    assert.equal(getCurrencyForCountry("US"), "USD");
   });
 
   it("builds separate Urdu & Arabic plans with preselected admission URLs and dictionary fallbacks", () => {
@@ -151,6 +163,17 @@ describe("Separate Quran & Language Pricing Plans", () => {
     );
     assert.equal(quran[1].popular, true);
     assert.equal(quran[0].enrollHref, "/admissions#admission-form");
+
+    const saudiQuran = buildQuranPlans(
+      dict.pricing,
+      "/admissions#admission-form",
+      "SAR",
+    );
+    assert.deepEqual(
+      saudiQuran.map((p) => p.price),
+      [120, 170, 200],
+    );
+    assert.equal(saudiQuran[1].popular, true);
 
     const urdu = buildLanguagePlans(
       dict.pricing,

@@ -11,6 +11,10 @@ import Newsletter from "@/components/sections/newsletter";
 import { getDictionary } from "@/lib/dictionary";
 import { Breadcrumbs } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo-metadata";
+import {
+  LocalizedCourseStartingPrice,
+  LocalizedPriceText,
+} from "@/components/ui/LocalizedPriceText";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Programs, Tajweed, Hifz, Noorani Qaida & Arabic",
@@ -120,7 +124,7 @@ export default async function ProgramsPage() {
                 </div>
                 <div className="flex items-baseline justify-center gap-1 mb-6">
                   <span className="text-3xl sm:text-4xl font-bold text-[#0B362A] font-serif">
-                    From $25
+                    <LocalizedPriceText usdAmount={25} sarAmount={120} prefix="From " />
                   </span>
                   <span className="text-[#5C726A] font-medium text-sm">/month</span>
                 </div>
@@ -268,7 +272,7 @@ export default async function ProgramsPage() {
                           isFeatured ? "text-white" : "text-[#0B362A]"
                         }`}
                       >
-                        {program.price}
+                        <LocalizedCourseStartingPrice startingPrice={program.price} />
                       </span>
                       <span
                         className={`font-medium text-sm ${

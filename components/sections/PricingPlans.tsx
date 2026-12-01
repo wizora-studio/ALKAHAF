@@ -4,9 +4,11 @@ import React from "react";
 import { m } from "framer-motion";
 import { Check, Calendar, Laptop, Users, Globe2, Star, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import type { Currency } from "@/lib/currency";
 import {
   buildLanguagePlans,
   buildQuranPlans,
+  type CurrencySymbol,
   type PricingTier,
 } from "@/lib/pricing-plans";
 import {
@@ -30,7 +32,7 @@ function PlanCard({
   plan: PricingTier;
   index: number;
   dict: any;
-  symbol: "$" | "€";
+  symbol: CurrencySymbol;
 }) {
   const isPopular = Boolean(plan.popular);
 
@@ -152,19 +154,28 @@ function PlanCard({
   );
 }
 
-const PricingPlans = ({ dict }: { dict: any }) => {
+const PricingPlans = ({
+  dict,
+  forcedCurrency,
+}: {
+  dict: any;
+  forcedCurrency?: Currency;
+}) => {
   const {
+    currency,
     symbol,
+    quranPrices,
+    languagePrices,
     category,
     setCategory,
     languageTrack,
     setLanguageTrack,
-  } = usePricingSelection();
+  } = usePricingSelection(forcedCurrency);
 
   const plans =
     category === "quran"
-      ? buildQuranPlans(dict, "/admissions#admission-form")
-      : buildLanguagePlans(dict, languageTrack, "/admissions#admission-form");
+      ? buildQuranPlans(dict, "/admissions#admission-form", currency)
+      : buildLanguagePlans(dict, languageTrack, "/admissions#admission-form", currency);
 
   return (
     <section className="py-20 sm:py-28 bg-[#F9F6EE] relative overflow-hidden border-b border-[#E6DFCE]">
@@ -188,7 +199,11 @@ const PricingPlans = ({ dict }: { dict: any }) => {
         >
           <span className="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-white text-[#0B362A] text-[11px] font-bold border border-[#C69E4B]/50 tracking-[0.16em] uppercase shadow-2xs mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C69E4B]" />
-            <span>Flexible Monthly Tuition</span>
+            <span>
+              {currency === "SAR"
+                ? "Saudi Arabia Monthly Tuition (SAR)"
+                : "Flexible Monthly Tuition"}
+            </span>
           </span>
 
           <h2 className="text-3xl sm:text-4xl md:text-[44px] font-serif font-bold text-[#0B362A] tracking-tight">
@@ -213,6 +228,8 @@ const PricingPlans = ({ dict }: { dict: any }) => {
           languageTrack={languageTrack}
           onLanguageTrackChange={setLanguageTrack}
           symbol={symbol}
+          quranPrices={quranPrices}
+          languagePrices={languagePrices}
           dict={dict}
         />
 
@@ -232,6 +249,7 @@ const PricingPlans = ({ dict }: { dict: any }) => {
           category={category}
           onCategoryChange={setCategory}
           symbol={symbol}
+          languagePrices={languagePrices}
         />
 
         {/* Global Timezones Support Badge */}
@@ -239,7 +257,7 @@ const PricingPlans = ({ dict }: { dict: any }) => {
           <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#0B362A]/[0.05] border border-[#0B362A]/15 text-xs sm:text-sm text-[#2A3F38] font-medium">
             <Globe2 className="w-4 h-4 text-[#0B362A] shrink-0" />
             <span>
-              <strong>UK (GMT/BST)</strong>, <strong>USA &amp; Canada (EST/CST/PST)</strong>, <strong>Australia (AEST/AWST)</strong>, and <strong>Europe (CET)</strong> time zones fully supported worldwide.
+              <strong>Saudi Arabia (AST)</strong>, <strong>UK (GMT/BST)</strong>, <strong>USA &amp; Canada (EST/CST/PST)</strong>, <strong>Australia (AEST/AWST)</strong>, and <strong>Europe (CET)</strong> time zones fully supported worldwide.
             </span>
           </div>
         </div>

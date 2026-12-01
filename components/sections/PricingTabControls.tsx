@@ -1,25 +1,21 @@
 "use client";
 
-import React, { useEffect, useState, useSyncExternalStore } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { BookOpen, Languages, ArrowRight } from "lucide-react";
-import { getAutomaticCurrency, type Currency } from "@/lib/currency";
+import type { Currency } from "@/lib/currency";
+import { useAutoCurrency } from "@/lib/use-auto-currency";
 import {
   getCurrencySymbol,
-  LANGUAGE_PRICES,
-  QURAN_PRICES,
+  getLanguagePrices,
+  getQuranPrices,
+  type CurrencySymbol,
   type LanguageTrack,
   type PricingCategory,
 } from "@/lib/pricing-plans";
 
-const noopSubscribe = () => () => {};
-
-export function usePricingSelection() {
-  const currency = useSyncExternalStore<Currency>(
-    noopSubscribe,
-    getAutomaticCurrency,
-    () => "USD",
-  );
+export function usePricingSelection(forcedCurrency?: Currency) {
+  const currency = useAutoCurrency(forcedCurrency);
   const [category, setCategory] = useState<PricingCategory>("quran");
   const [languageTrack, setLanguageTrack] = useState<LanguageTrack>("urdu");
 
@@ -50,6 +46,8 @@ export function usePricingSelection() {
   return {
     currency,
     symbol: getCurrencySymbol(currency),
+    quranPrices: getQuranPrices(currency),
+    languagePrices: getLanguagePrices(currency),
     category,
     setCategory,
     languageTrack,
@@ -63,15 +61,21 @@ export function PricingTabControls({
   languageTrack,
   onLanguageTrackChange,
   symbol,
+  quranPrices,
+  languagePrices,
   dict,
 }: {
   category: PricingCategory;
   onCategoryChange: (next: PricingCategory) => void;
   languageTrack: LanguageTrack;
   onLanguageTrackChange: (next: LanguageTrack) => void;
-  symbol: "$" | "€";
+  symbol: CurrencySymbol;
+  quranPrices?: readonly [number, number, number];
+  languagePrices?: readonly [number, number, number];
   dict?: any;
 }) {
+  const activeQuranPrices = quranPrices ?? getQuranPrices("USD");
+  const activeLanguagePrices = languagePrices ?? getLanguagePrices("USD");
   const quranLabel = dict?.tabs?.quran || "Quran Courses";
   const languagesLabel = dict?.tabs?.languages || "Urdu & Arabic";
   const urduLabel = dict?.plusUrdu || "Urdu";
@@ -106,8 +110,8 @@ export function PricingTabControls({
             }`}
           >
             {symbol}
-            {QURAN_PRICES[0]}–{symbol}
-            {QURAN_PRICES[2]}
+            {activeQuranPrices[0]}–{symbol}
+            {activeQuranPrices[2]}
           </span>
         </button>
 
@@ -132,8 +136,8 @@ export function PricingTabControls({
             }`}
           >
             {symbol}
-            {LANGUAGE_PRICES[0]}–{symbol}
-            {LANGUAGE_PRICES[2]}
+            {activeLanguagePrices[0]}–{symbol}
+            {activeLanguagePrices[2]}
           </span>
         </button>
       </div>
@@ -174,9 +178,9 @@ export function PricingTabControls({
             Dedicated 1-on-1 live {languageTrack === "urdu" ? "Urdu" : "Arabic"} classes —{" "}
             <strong className="text-[#0B362A]">
               {symbol}
-              {LANGUAGE_PRICES[0]} / {symbol}
-              {LANGUAGE_PRICES[1]} / {symbol}
-              {LANGUAGE_PRICES[2]}
+              {activeLanguagePrices[0]} / {symbol}
+              {activeLanguagePrices[1]} / {symbol}
+              {activeLanguagePrices[2]}
             </strong>{" "}
             per month.
           </p>
@@ -190,11 +194,14 @@ export function PricingCategoryPrompt({
   category,
   onCategoryChange,
   symbol,
+  languagePrices,
 }: {
   category: PricingCategory;
   onCategoryChange: (next: PricingCategory) => void;
-  symbol: "$" | "€";
+  symbol: CurrencySymbol;
+  languagePrices?: readonly [number, number, number];
 }) {
+  const activeLanguagePrices = languagePrices ?? getLanguagePrices("USD");
   return (
     <div className="mt-10 text-center">
       {category === "quran" ? (
@@ -207,8 +214,8 @@ export function PricingCategoryPrompt({
           >
             <span>
               View Urdu &amp; Arabic Plans ({symbol}
-              {LANGUAGE_PRICES[0]}–{symbol}
-              {LANGUAGE_PRICES[2]}/mo)
+              {activeLanguagePrices[0]}–{symbol}
+              {activeLanguagePrices[2]}/mo)
             </span>
             <ArrowRight className="w-3.5 h-3.5 text-[#C69E4B]" />
           </button>

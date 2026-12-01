@@ -15,6 +15,7 @@ import {
   FAQPageJsonLd,
 } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo-metadata";
+import { LocalizedCourseStartingPrice } from "@/components/ui/LocalizedPriceText";
 import {
   BookOpen,
   Check,
@@ -190,7 +191,9 @@ export default async function CourseDetailPage({
                   Course Tuition
                 </span>
                 <div className="text-3xl font-serif font-bold text-[#2D1C13] mt-1">
-                  {course.durationAndFormat.startingPrice}
+                  <LocalizedCourseStartingPrice
+                    startingPrice={course.durationAndFormat.startingPrice}
+                  />
                 </div>
                 <p className="text-xs text-[#7A685B] mt-1">
                   Includes 3-Day Free Trial • No long-term contract
@@ -393,7 +396,9 @@ export default async function CourseDetailPage({
                 className="p-6 rounded-2xl bg-[#FAF7F2] border border-[#EAE3D6] hover:border-[#C5A059] transition-all group space-y-2"
               >
                 <span className="text-xs font-bold text-[#9F7A38]">
-                  {rel.durationAndFormat.startingPrice}
+                  <LocalizedCourseStartingPrice
+                    startingPrice={rel.durationAndFormat.startingPrice}
+                  />
                 </span>
                 <h3 className="text-xl font-serif font-bold text-[#2D1C13] group-hover:text-[#9F7A38] transition-colors">
                   {rel.shortTitle}

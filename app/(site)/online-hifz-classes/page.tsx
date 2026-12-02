@@ -252,11 +252,11 @@ export default async function OnlineHifzClassesPage() {
                   Class Timings, Your Local Time
                 </span>
                 <div className="text-3xl font-serif font-bold text-[#2D1C13] mt-1">
-                  <LocalizedPriceText usdAmount={35} sarAmount={170} prefix="From " suffix="/month" />
+                  <LocalizedPriceText usdAmount={40} sarAmount={130} prefix="From " suffix="/month" />
                 </div>
                 <p className="text-xs text-[#7A685B] mt-1">
                   Hifz plans from{" "}
-                  <LocalizedPriceText usdAmount={35} sarAmount={170} suffix="/month" />{" "}
+                  <LocalizedPriceText usdAmount={40} sarAmount={130} suffix="/month" />{" "}
                   • Includes 3-Day Free Trial • No long-term contract
                 </p>
               </div>

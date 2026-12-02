@@ -124,6 +124,7 @@ export default async function CoursesHubPage() {
                     <span className="text-sm font-serif font-bold text-[#2D1C13]">
                       <LocalizedCourseStartingPrice
                         startingPrice={course.durationAndFormat.startingPrice}
+                        sarAmount={course.slug === "arabic" ? 140 : undefined}
                       />
                     </span>
                   </div>
@@ -214,7 +215,7 @@ export default async function CoursesHubPage() {
             </h3>
             <p className="text-sm text-[#5C4A3E] leading-relaxed">
               Plans start at{" "}
-              <LocalizedPriceText usdAmount={25} sarAmount={120} suffix="/month" />{" "}
+              <LocalizedPriceText usdAmount={30} sarAmount={100} suffix="/month" />{" "}
               with family &amp; sibling discounts and no long-term contracts.{" "}
               <Link href="/pricing" className="text-[#9F7A38] font-bold hover:underline">
                 See fee plans →

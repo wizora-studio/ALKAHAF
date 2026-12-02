@@ -203,7 +203,7 @@ export default async function QuranClassesForSistersPage() {
                   Class Timings, Your Local Time
                 </span>
                 <div className="text-3xl font-serif font-bold text-[#2D1C13] mt-1">
-                  <LocalizedPriceText usdAmount={25} sarAmount={120} prefix="From " suffix="/month" />
+                  <LocalizedPriceText usdAmount={30} sarAmount={100} prefix="From " suffix="/month" />
                 </div>
                 <p className="text-xs text-[#7A685B] mt-1">
                   2, 3 or 5 Days a Week • Includes 3-Day Free Trial • No long-term contract
@@ -262,6 +262,7 @@ export default async function QuranClassesForSistersPage() {
                 <span className="text-xs font-bold text-[#9F7A38]">
                   <LocalizedCourseStartingPrice
                     startingPrice={course.durationAndFormat.startingPrice}
+                    sarAmount={course.slug === "arabic" ? 140 : undefined}
                   />{" "}
                   • {course.durationAndFormat.frequency}
                 </span>

@@ -33,7 +33,7 @@ export const COUNTRY_THEMES: Record<CountryKey, CountryVisualTheme> = {
     label: "Saudi Arabia",
     shortCode: "KSA",
     timezoneTag: "AST (UTC+3)",
-    currencyTag: "SAR 120 · 170 · 200 /mo",
+    currencyTag: "SAR 100 · 130 · 150 /mo",
     landmarkName: "Al-Masjid an-Nabawi & Minarets",
     stripeColors: ["#006C35", "#FFFFFF", "#006C35"],
     accentPrimary: "#006C35",

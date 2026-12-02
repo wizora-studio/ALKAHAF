@@ -440,6 +440,7 @@ export default function CountryLandingPage({
                     <span className="px-3 py-1 rounded-full bg-[#FAF7F2] border border-[#E5D7BC] text-xs font-bold text-[#9F7A38]">
                       <LocalizedCourseStartingPrice
                         startingPrice={course.durationAndFormat.startingPrice}
+                        sarAmount={course.slug === "arabic" ? 140 : undefined}
                         forcedCurrency={countryKey === "saudi" ? "SAR" : undefined}
                       />{" "}
                       • {course.durationAndFormat.frequency}

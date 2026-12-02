@@ -193,6 +193,7 @@ export default async function CourseDetailPage({
                 <div className="text-3xl font-serif font-bold text-[#2D1C13] mt-1">
                   <LocalizedCourseStartingPrice
                     startingPrice={course.durationAndFormat.startingPrice}
+                    sarAmount={course.slug === "arabic" ? 140 : undefined}
                   />
                 </div>
                 <p className="text-xs text-[#7A685B] mt-1">
@@ -398,6 +399,7 @@ export default async function CourseDetailPage({
                 <span className="text-xs font-bold text-[#9F7A38]">
                   <LocalizedCourseStartingPrice
                     startingPrice={rel.durationAndFormat.startingPrice}
+                    sarAmount={rel.slug === "arabic" ? 140 : undefined}
                   />
                 </span>
                 <h3 className="text-xl font-serif font-bold text-[#2D1C13] group-hover:text-[#9F7A38] transition-colors">

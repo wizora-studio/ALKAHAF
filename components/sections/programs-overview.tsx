@@ -318,7 +318,7 @@ export default function ProgramsOverview({ dict }: ProgramsOverviewProps) {
             href="/pricing?tab=languages"
             className="group/lang inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0B362A] hover:bg-[#0F4536] text-[#E7C675] border border-[#C69E4B]/50 text-xs sm:text-sm font-bold transition-all duration-200 shrink-0 shadow-xs"
           >
-            <span>Urdu &amp; Arabic Language Plans</span>
+            <span>Urdu Language Plans</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#E7C675] group-hover/lang:translate-x-0.5 transition-transform" />
           </Link>
         </div>

@@ -191,13 +191,13 @@
     "plusUrdu": "Urdu",
     "tabs": {
       "quran": "Quran Courses",
-      "languages": "Urdu & Arabic"
+      "languages": "Urdu"
     },
     "languagePlans": {
       "urdu": {
         "days2": {
           "name": "2 Days a Week",
-          "price": "$30",
+          "price": "$35",
           "period": "/month",
           "description": "Steady beginner pace for Urdu reading, writing & everyday speaking.",
           "features": [
@@ -211,7 +211,7 @@
         },
         "days3": {
           "name": "3 Days a Week",
-          "price": "$40",
+          "price": "$45",
           "period": "/month",
           "description": "Our most popular balanced pace for confident Urdu speaking & literacy.",
           "features": [
@@ -225,7 +225,7 @@
         },
         "days5": {
           "name": "5 Days a Week",
-          "price": "$55",
+          "price": "$60",
           "period": "/month",
           "description": "Intensive daily practice for rapid Urdu fluency, reading & comprehension.",
           "features": [

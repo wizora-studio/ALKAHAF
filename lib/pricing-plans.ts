@@ -16,6 +16,7 @@ export interface PricingTier {
 
 export const QURAN_PRICES = [30, 40, 55] as const;
 export const LANGUAGE_PRICES = [30, 40, 55] as const;
+export const URDU_PRICES = [35, 45, 60] as const;
 
 export const SAUDI_QURAN_PRICES = [120, 170, 200] as const;
 export const SAUDI_LANGUAGE_PRICES = [140, 185, 230] as const;
@@ -26,8 +27,12 @@ export function getQuranPrices(currency: Currency): readonly [number, number, nu
   return currency === "SAR" ? SAUDI_QURAN_PRICES : QURAN_PRICES;
 }
 
-export function getLanguagePrices(currency: Currency): readonly [number, number, number] {
-  return currency === "SAR" ? SAUDI_LANGUAGE_PRICES : LANGUAGE_PRICES;
+export function getLanguagePrices(
+  currency: Currency,
+  language: LanguageTrack = "urdu",
+): readonly [number, number, number] {
+  if (currency === "SAR") return SAUDI_LANGUAGE_PRICES;
+  return language === "arabic" ? LANGUAGE_PRICES : URDU_PRICES;
 }
 
 export function getCurrencySymbol(currency: Currency): CurrencySymbol {
@@ -44,7 +49,7 @@ const DEFAULT_URDU_PLANS: Omit<PricingTier, "enrollHref">[] = [
   {
     id: "urdu-days2",
     name: "2 Days a Week",
-    price: LANGUAGE_PRICES[0],
+    price: URDU_PRICES[0],
     period: "/month",
     description: "Steady beginner pace for Urdu reading, writing & everyday speaking.",
     features: [
@@ -60,7 +65,7 @@ const DEFAULT_URDU_PLANS: Omit<PricingTier, "enrollHref">[] = [
   {
     id: "urdu-days3",
     name: "3 Days a Week",
-    price: LANGUAGE_PRICES[1],
+    price: URDU_PRICES[1],
     period: "/month",
     description: "Our most popular balanced pace for confident Urdu speaking & literacy.",
     features: [
@@ -76,7 +81,7 @@ const DEFAULT_URDU_PLANS: Omit<PricingTier, "enrollHref">[] = [
   {
     id: "urdu-days5",
     name: "5 Days a Week",
-    price: LANGUAGE_PRICES[2],
+    price: URDU_PRICES[2],
     period: "/month",
     description: "Intensive daily practice for rapid Urdu fluency, reading & comprehension.",
     features: [
@@ -189,7 +194,7 @@ export function buildLanguagePlans(
   enrollPath: string,
   currency: Currency = "USD",
 ): PricingTier[] {
-  const prices = getLanguagePrices(currency);
+  const prices = getLanguagePrices(currency, language);
   const defaults = language === "urdu" ? DEFAULT_URDU_PLANS : DEFAULT_ARABIC_PLANS;
   const dictTrack = dict?.languagePlans?.[language];
   const keys = ["days2", "days3", "days5"] as const;

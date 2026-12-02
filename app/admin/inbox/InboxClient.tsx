@@ -45,7 +45,7 @@ const REPLY_TEMPLATES = [
   {
     label: "Fee Plans",
     build: (lead: LeadRecord) =>
-      `Assalamu Alaikum ${lead.customer_name}, our monthly one-on-one Quran class plans start from $25, $35, and $45 depending on weekly days. Would you prefer 3 or 5 classes per week? (Ref: ${lead.lead_code})`,
+      `Assalamu Alaikum ${lead.customer_name}, our monthly one-on-one Quran class plans start from $30, $40, and $55 depending on weekly days. Would you prefer 3 or 5 classes per week? (Ref: ${lead.lead_code})`,
   },
   {
     label: "Class Schedule",

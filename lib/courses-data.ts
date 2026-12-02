@@ -62,7 +62,7 @@ export const COURSES_DATA: CourseDetail[] = [
       sessionLength: "30 minutes or 1 hour per session",
       frequency: "2, 3, or 5 days per week (flexible 24/7 slots)",
       mode: "Live 1-on-1 Online Class via Zoom or Google Meet",
-      startingPrice: "From $25/month",
+      startingPrice: "From $30/month",
       priceNumber: "25",
     },
     learningOutcomes: [
@@ -159,7 +159,7 @@ export const COURSES_DATA: CourseDetail[] = [
       sessionLength: "30 minutes or 1 hour per session",
       frequency: "2, 3, or 5 days per week",
       mode: "100% Online Live 1-on-1 via Zoom or Google Meet",
-      startingPrice: "From $25/month",
+      startingPrice: "From $30/month",
       priceNumber: "25",
     },
     learningOutcomes: [
@@ -256,7 +256,7 @@ export const COURSES_DATA: CourseDetail[] = [
       sessionLength: "30 minutes or 1 hour per session",
       frequency: "3 or 5 days per week recommended for steady retention",
       mode: "100% Online Live 1-on-1 via Zoom or Google Meet",
-      startingPrice: "From $35/month",
+      startingPrice: "From $40/month",
       priceNumber: "35",
     },
     learningOutcomes: [

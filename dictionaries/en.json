@@ -287,7 +287,7 @@
     "plans": {
       "days2": {
         "name": "2 Days a Week",
-        "price": "$25",
+        "price": "$30",
         "period": "/month",
         "description": "Perfect starting pace for steady foundational Quran learning.",
         "features": [
@@ -301,7 +301,7 @@
       },
       "days3": {
         "name": "3 Days a Week",
-        "price": "$35",
+        "price": "$40",
         "period": "/month",
         "description": "Our most popular balanced pace for regular Quranic progress.",
         "features": [
@@ -315,7 +315,7 @@
       },
       "days5": {
         "name": "5 Days a Week",
-        "price": "$45",
+        "price": "$55",
         "period": "/month",
         "description": "Intensive daily classes for rapid Hifz, Nazra & Tajweed mastery.",
         "features": [
@@ -462,7 +462,7 @@
       {
         "id": "tajweed",
         "title": "Quran with Tajweed",
-        "price": "From $25",
+        "price": "From $30",
         "period": "/month",
         "schedule": "2, 3 or 5 Days/Week",
         "mode": "100% Online Live",
@@ -477,7 +477,7 @@
       {
         "id": "hifz",
         "title": "Hifz Quran Program",
-        "price": "From $35",
+        "price": "From $40",
         "period": "/month",
         "schedule": "3 or 5 Days/Week",
         "mode": "100% Online Live",

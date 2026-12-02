@@ -121,7 +121,7 @@ const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: "How much do online Quran classes cost per month?",
         answer:
-          "Our monthly 1-on-1 plans start at $25/month for 2 days/week (8 classes/month), $35/month for 3 days/week (12 classes/month), and $50/month for 5 days/week (20 classes/month). Each session is 30 minutes.",
+          "Our monthly 1-on-1 plans start at $30/month for 2 days/week (8 classes/month), $40/month for 3 days/week (12 classes/month), and $55/month for 5 days/week (20 classes/month). Each session is 30 minutes.",
       },
       {
         question: "Do you offer family or sibling discounts?",

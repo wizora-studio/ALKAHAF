@@ -36,7 +36,7 @@ const CANADA_FAQS = [
   {
     question: "How much do online Quran classes cost in Canada?",
     answer:
-      "Plans are $25/month for 2 days a week, $35/month for 3 days, and $45/month for 5 days, with a free 3-day trial first. You can pay in Canadian dollars (CAD) by card or bank transfer, as well as in USD. There are no extra currency charges.",
+      "Plans are $30/month for 2 days a week, $40/month for 3 days, and $55/month for 5 days, with a free 3-day trial first. You can pay in Canadian dollars (CAD) by card or bank transfer, as well as in USD. There are no extra currency charges.",
   },
   {
     question: "Do classes run during Canadian school holidays and summer break?",
@@ -116,13 +116,13 @@ export default async function OnlineQuranClassesCanadaPage() {
           "Certified male & female teachers, female Qariahs and Hafizas for girls and sisters",
           "A free 30-minute trial class before you enrol, with no payment taken",
           "Monthly progress reports on Tajweed, fluency and memorisation",
-          "Pay in Canadian dollars (CAD) by card or bank transfer, $25, $35 or $45 a month, no long-term contract",
+          "Pay in Canadian dollars (CAD) by card or bank transfer, $30, $40 or $55 a month, no long-term contract",
         ],
       }}
       timingsCard={{
         eyebrow: "Class Timings, Canadian Time",
-        priceText: "From $25/month",
-        priceNote: "Payable in CAD • Includes 3-Day Free Trial • No long-term contract",
+        priceText: "From $30/month",
+        priceNote: "Payable in USD • Includes 3-Day Free Trial • No long-term contract",
         slots: CANADA_TIMINGS,
         ctaText: "Book 3-Day Free Trial",
         ctaHref: "/free-trial",

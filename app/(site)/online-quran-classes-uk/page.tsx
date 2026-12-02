@@ -35,7 +35,7 @@ const UK_FAQS = [
   {
     question: "How much do online Quran classes cost in the UK?",
     answer:
-      "Plans start from $25/month for 2 days a week, $35/month for 3 days, and $45/month for 5 days, with a free 3-day trial first. You can pay in pounds sterling (£ GBP) by bank transfer or card, as well as in USD.",
+      "Plans start from $30/month for 2 days a week, $40/month for 3 days, and $55/month for 5 days, with a free 3-day trial first. You can pay in pounds sterling (£ GBP) by bank transfer or card, as well as in USD.",
   },
   {
     question: "Do classes run during UK school holidays and half-term?",
@@ -120,8 +120,8 @@ export default async function OnlineQuranClassesUkPage() {
       }}
       timingsCard={{
         eyebrow: "Class Timings, UK Time",
-        priceText: "From $25/month",
-        priceNote: "Payable in £ GBP • Includes 3-Day Free Trial • No long-term contract",
+        priceText: "From $30/month",
+        priceNote: "Payable in USD • Includes 3-Day Free Trial • No long-term contract",
         slots: UK_TIMINGS,
         ctaText: "Book 3-Day Free Trial",
         ctaHref: "/free-trial",

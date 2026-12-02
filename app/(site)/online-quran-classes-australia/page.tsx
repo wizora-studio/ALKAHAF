@@ -36,7 +36,7 @@ const AU_FAQS = [
   {
     question: "How much do online Quran classes cost in Australia?",
     answer:
-      "Plans are $25/month for 2 days a week, $35/month for 3 days, and $45/month for 5 days, with a free 3-day trial first. You can pay in Australian dollars (AUD) by bank transfer or card, as well as in USD.",
+      "Plans are $30/month for 2 days a week, $40/month for 3 days, and $55/month for 5 days, with a free 3-day trial first. You can pay in Australian dollars (AUD) by bank transfer or card, as well as in USD.",
   },
   {
     question: "Do classes run during Australian school holidays and term breaks?",
@@ -121,8 +121,8 @@ export default async function OnlineQuranClassesAustraliaPage() {
       }}
       timingsCard={{
         eyebrow: "Class Timings, Australian Time",
-        priceText: "From $25/month",
-        priceNote: "Payable in AUD • Includes 3-Day Free Trial • No long-term contract",
+        priceText: "From $30/month",
+        priceNote: "Payable in USD • Includes 3-Day Free Trial • No long-term contract",
         slots: AU_TIMINGS,
         ctaText: "Book 3-Day Free Trial",
         ctaHref: "/free-trial",

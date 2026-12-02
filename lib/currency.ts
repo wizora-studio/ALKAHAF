@@ -1,18 +1,9 @@
 export type Currency = "USD" | "EUR" | "SAR";
 
-const europeanRegions = new Set([
-  "AD", "AL", "AT", "BA", "BE", "BG", "BY", "CH", "CY", "CZ",
-  "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR", "HU",
-  "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MC", "MD", "ME",
-  "MK", "MT", "NL", "NO", "PL", "PT", "RO", "RS", "RU", "SE",
-  "SI", "SK", "SM", "UA", "VA", "XK",
-]);
-
 export function getCurrencyForCountry(countryCode?: string | null): Currency {
   const code = countryCode?.trim().toUpperCase();
   if (!code) return "USD";
   if (code === "SA") return "SAR";
-  if (europeanRegions.has(code)) return "EUR";
   return "USD";
 }
 
@@ -21,15 +12,12 @@ function getExplicitCurrencyOverride(): Currency | undefined {
   try {
     const params = new URLSearchParams(window.location.search);
     const rawCurrency = params.get("currency")?.trim().toUpperCase();
-    if (rawCurrency === "SAR" || rawCurrency === "EUR" || rawCurrency === "USD") {
+    if (rawCurrency === "SAR" || rawCurrency === "USD") {
       return rawCurrency;
     }
     const rawCountry = params.get("country")?.trim().toUpperCase();
     if (rawCountry === "SA" || rawCountry === "KSA") {
       return "SAR";
-    }
-    if (rawCountry && europeanRegions.has(rawCountry)) {
-      return "EUR";
     }
   } catch {
     // Ignore malformed search params
@@ -43,7 +31,7 @@ export function getStoredGeoCurrency(): Currency | undefined {
   if (typeof window === "undefined") return undefined;
   try {
     const stored = window.sessionStorage.getItem(GEO_SESSION_KEY)?.toUpperCase();
-    if (stored === "SAR" || stored === "EUR" || stored === "USD") {
+    if (stored === "SAR" || stored === "USD") {
       return stored;
     }
   } catch {
@@ -92,10 +80,7 @@ export function getAutomaticCurrency(): Currency {
   try {
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     if (timeZone === "Asia/Riyadh") return "SAR";
-    if (region && europeanRegions.has(region)) return "EUR";
-    if (timeZone?.startsWith("Europe/")) return "EUR";
   } catch {
-    if (region && europeanRegions.has(region)) return "EUR";
   }
 
   return "USD";

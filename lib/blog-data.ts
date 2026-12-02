@@ -137,7 +137,7 @@ export const BLOG_POSTS: BlogPostData[] = [
       {
         question: "How much do online Quran classes cost in Saudi Arabia?",
         answer:
-          "Plans are $30 a month for 2 days a week, $40 a month for 3 days, and $55 a month for 5 days, with a free 3-day trial first. Saudi families see the same plans in Saudi Riyals (120, 170 or 200 SAR) on the Saudi Arabia page. Arabic or Urdu can be added for $15 a month per language. All classes are 100% online, with no physical branch.",
+          "Plans are $30 a month for 2 days a week, $40 a month for 3 days, and $55 a month for 5 days, with a free 3-day trial first. Saudi families see the same plans in Saudi Riyals (100, 130 or 150 SAR) on the Saudi Arabia page. Arabic or Urdu can be added for $15 a month per language. All classes are 100% online, with no physical branch.",
       },
     ],
   },

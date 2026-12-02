@@ -18,7 +18,7 @@ export const QURAN_PRICES = [30, 40, 55] as const;
 export const LANGUAGE_PRICES = [30, 40, 55] as const;
 export const URDU_PRICES = [35, 45, 60] as const;
 
-export const SAUDI_QURAN_PRICES = [120, 170, 200] as const;
+export const SAUDI_QURAN_PRICES = [100, 130, 150] as const;
 export const SAUDI_LANGUAGE_PRICES = [140, 185, 230] as const;
 
 export type CurrencySymbol = "$" | "€" | "SAR ";

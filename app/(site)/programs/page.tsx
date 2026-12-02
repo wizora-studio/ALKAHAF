@@ -124,7 +124,7 @@ export default async function ProgramsPage() {
                 </div>
                 <div className="flex items-baseline justify-center gap-1 mb-6">
                   <span className="text-3xl sm:text-4xl font-bold text-[#0B362A] font-serif">
-                    <LocalizedPriceText usdAmount={25} sarAmount={120} prefix="From " />
+                    <LocalizedPriceText usdAmount={30} sarAmount={100} prefix="From " />
                   </span>
                   <span className="text-[#5C726A] font-medium text-sm">/month</span>
                 </div>
@@ -272,7 +272,7 @@ export default async function ProgramsPage() {
                           isFeatured ? "text-white" : "text-[#0B362A]"
                         }`}
                       >
-                        <LocalizedCourseStartingPrice startingPrice={program.price} />
+                        <LocalizedCourseStartingPrice startingPrice={program.price} sarAmount={program.id === "arabic" ? 140 : undefined} />
                       </span>
                       <span
                         className={`font-medium text-sm ${

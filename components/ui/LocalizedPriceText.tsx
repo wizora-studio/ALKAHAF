@@ -6,12 +6,9 @@ import { getCurrencySymbol } from "@/lib/pricing-plans";
 import { useAutoCurrency } from "@/lib/use-auto-currency";
 
 const SAR_AMOUNT_MAP: Record<number, number> = {
-  25: 120,
-  30: 140,
-  35: 170,
-  40: 185,
-  45: 200,
-  55: 230,
+  30: 100,
+  40: 130,
+  55: 150,
 };
 
 export function LocalizedPriceText({
@@ -44,9 +41,11 @@ export function LocalizedPriceText({
 
 export function LocalizedCourseStartingPrice({
   startingPrice,
+  sarAmount,
   forcedCurrency,
 }: {
   startingPrice: string;
+  sarAmount?: number;
   forcedCurrency?: Currency;
 }) {
   const match = startingPrice.match(/^(.*?)\$(\d+)(.*)$/);
@@ -55,6 +54,7 @@ export function LocalizedCourseStartingPrice({
   return (
     <LocalizedPriceText
       usdAmount={Number(rawAmount)}
+      sarAmount={sarAmount}
       prefix={prefix}
       suffix={suffix}
       forcedCurrency={forcedCurrency}

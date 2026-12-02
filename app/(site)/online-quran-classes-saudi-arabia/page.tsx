@@ -10,7 +10,7 @@ import { buildPageMetadata } from "@/lib/seo-metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Online Quran Classes in Saudi Arabia",
   description:
-    "Online Quran classes in Saudi Arabia for kids and adults. Live 1-on-1 Tajweed and Hifz with certified teachers, from 120 SAR/month. Free 3-day trial today.",
+    "Online Quran classes in Saudi Arabia for kids and adults. Live 1-on-1 Tajweed and Hifz with certified teachers, from 100 SAR/month. Free 3-day trial today.",
   path: "/online-quran-classes-saudi-arabia",
   languages: {
     "en-SA": "https://www.alkahafacademy.com/online-quran-classes-saudi-arabia",
@@ -31,7 +31,7 @@ const SAUDI_FAQS = [
   {
     question: "How much do online Quran classes cost in Saudi Arabia?",
     answer:
-      "Monthly 1-on-1 Quran plans in Saudi Arabia are 120 SAR/month for 2 days a week, 170 SAR/month for 3 days a week, and 200 SAR/month for 5 days a week, starting with a completely free 3-day trial. You can pay in Saudi Riyals (SAR) by Visa or Mastercard, international bank transfer, or Remitly, with no hidden fees. Al Kahaf Academy is 100% online, so there is no physical branch to visit.",
+      "Monthly 1-on-1 Quran plans in Saudi Arabia are 100 SAR/month for 2 days a week, 130 SAR/month for 3 days a week, and 150 SAR/month for 5 days a week, starting with a completely free 3-day trial. You can pay in Saudi Riyals (SAR) by Visa or Mastercard, international bank transfer, or Remitly, with no hidden fees. Al Kahaf Academy is 100% online, so there is no physical branch to visit.",
   },
   {
     question: "What timings are available for families in Saudi Arabia?",
@@ -109,7 +109,7 @@ const SAUDI_EXTRA_SECTIONS = (
             <li className="flex items-start gap-3 text-sm sm:text-base text-[#2D1C13] font-medium">
               <span className="text-[#C5A059] font-bold">✓</span>
               <span>
-                Plans are 120, 170 or 200 SAR a month, and every new student
+                Plans are 100, 130 or 150 SAR a month, and every new student
                 starts with a free 3-day trial before paying anything.
               </span>
             </li>
@@ -306,14 +306,14 @@ export default async function OnlineQuranClassesSaudiArabiaPage() {
       jsonLd={{
         name: "Online Quran Classes Saudi Arabia",
         description:
-          "Live 1-on-1 online Quran classes for families in Saudi Arabia, Noorani Qaida, Tajweed & Hifz with certified male & female teachers. Monthly plans: 120 SAR (2 days), 170 SAR (3 days), 200 SAR (5 days).",
-        price: "120",
+          "Live 1-on-1 online Quran classes for families in Saudi Arabia, Noorani Qaida, Tajweed & Hifz with certified male & female teachers. Monthly plans: 100 SAR (2 days), 130 SAR (3 days), 150 SAR (5 days).",
+        price: "100",
         priceCurrency: "SAR",
       }}
       hero={{
         title: "Online Quran Classes in Saudi Arabia",
         description:
-          "Live 1-on-1 Quran lessons for families across Riyadh, Jeddah, Makkah, Madinah, Dammam & Khobar, Noorani Qaida, Tajweed and Hifz with certified male & female teachers in local Saudi time (AST), starting from 120 SAR/month.",
+          "Live 1-on-1 Quran lessons for families across Riyadh, Jeddah, Makkah, Madinah, Dammam & Khobar, Noorani Qaida, Tajweed and Hifz with certified male & female teachers in local Saudi time (AST), starting from 100 SAR/month.",
         badgeText: "For Families Across Saudi Arabia (KSA)",
         imageSrc: "/images/mosques/saudi-arabia.webp",
         imageAlt: "Grand Mosque courtyard in Saudi Arabia, Online Quran Classes Saudi Arabia, Al Kahaf Academy",
@@ -325,11 +325,11 @@ export default async function OnlineQuranClassesSaudiArabiaPage() {
         title: "Built Around Family Life in Saudi Arabia",
         paragraphs: [
           "Online Quran classes in Saudi Arabia from Al Kahaf Academy serve Muslim families across the Kingdom, including Riyadh, Jeddah, Makkah, Madinah, Dammam, Al Khobar, Dhahran, Jubail, Yanbu, Taif, Tabuk and Abha, with structured 1-on-1 live Quran classes from the comfort of home. Whether your children attend an international school (British, American, Pakistani, or Indian) or a local Saudi school, your dedicated teacher follows a consistent schedule in Arabia Standard Time (AST) with respectful timing around daily Salah.",
-          "Our Saudi Arabia monthly tuition is simple, affordable, and transparent in Saudi Riyals: 120 SAR/month for 2 days per week, 170 SAR/month for 3 days per week, and 200 SAR/month for 5 days per week. Classes are taught live in English, Urdu, or Arabic by vetted male Qaris and female Qariahs/Hafizas, with regular monthly progress reports for parents.",
+          "Our Saudi Arabia monthly tuition is simple, affordable, and transparent in Saudi Riyals: 100 SAR/month for 2 days per week, 130 SAR/month for 3 days per week, and 150 SAR/month for 5 days per week. Classes are taught live in English, Urdu, or Arabic by vetted male Qaris and female Qariahs/Hafizas, with regular monthly progress reports for parents.",
         ],
         benefitsHeading: "What Families in Saudi Arabia Get",
         benefits: [
-          "Transparent Saudi Riyal (SAR) monthly tuition: 120 SAR (2 days), 170 SAR (3 days), or 200 SAR (5 days)",
+          "Transparent Saudi Riyal (SAR) monthly tuition: 100 SAR (2 days), 130 SAR (3 days), or 150 SAR (5 days)",
           "Flexible slots in Saudi Arabia Time (AST, UTC+3), including Friday–Saturday weekends and post-Maghrib/Isha hours",
           "Certified male & female teachers (Qariahs & Hafizas available for sisters and young girls)",
           "Fluent instruction in English, Urdu, and Arabic for both expat and local families across KSA",
@@ -338,8 +338,8 @@ export default async function OnlineQuranClassesSaudiArabiaPage() {
       }}
       timingsCard={{
         eyebrow: "Class Timings, Saudi Time (AST)",
-        priceText: "From SAR 120/month",
-        priceNote: "2 Days: 120 SAR • 3 Days: 170 SAR • 5 Days: 200 SAR • 3-Day Free Trial",
+        priceText: "From SAR 100/month",
+        priceNote: "2 Days: 100 SAR • 3 Days: 130 SAR • 5 Days: 150 SAR • 3-Day Free Trial",
         slots: SAUDI_TIMINGS,
         ctaText: "Book 3-Day Free Trial",
         ctaHref: "/free-trial",

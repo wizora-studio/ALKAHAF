@@ -20,13 +20,13 @@ interface ProgramsOverviewProps {
 
 export default function ProgramsOverview({ dict }: ProgramsOverviewProps) {
   const languageProgram = {
-    title: "Arabic & Urdu Languages",
+    title: "Urdu Language",
     description:
-      "Learn Quranic Arabic & Urdu reading, grammar, vocabulary, and everyday speaking.",
+      "Learn Urdu reading, grammar, vocabulary, and everyday speaking.",
     features: [
-      "Quranic & Spoken Arabic",
       "Urdu Reading & Speaking",
       "Grammar & Vocabulary",
+      "Everyday Conversation Practice",
     ],
   };
 
@@ -60,7 +60,7 @@ export default function ProgramsOverview({ dict }: ProgramsOverviewProps) {
     },
     {
       ...languageProgram,
-      shortTitle: "Arabic & Urdu",
+      shortTitle: "Urdu",
       track: "04",
       icon: <Languages className="w-5 h-5" strokeWidth={1.8} />,
       badge: "Languages",

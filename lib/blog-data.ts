@@ -3813,7 +3813,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     slug: "one-on-one-vs-group-quran-classes",
     title:
       "Online Quran Classes: 1-on-1 vs Group Classes, Which One Is Right for Your Child?",
-    seoTitle: "Online Quran Classes: 1-on-1 vs Group Classes",
+    seoTitle: "Online Quran Classes: 1-on-1 vs Group",
     metaDescription:
       "1-on-1 vs group Quran classes compared: reading minutes, correction, cost, and a trial-class checklist to help you choose the right format for your child.",
     excerpt:
@@ -3924,7 +3924,7 @@ export const BLOG_POSTS: BlogPostData[] = [
         heading: "10. Decide Tonight: Five Questions",
         paragraphs: [
           "You do not need a spreadsheet. Answer these five questions honestly and the choice usually makes itself. What is the goal right now: learning to read, fixing tajweed, memorising, or understanding? How does your child react to attention: do they shine in it or shrink from it? How old are they, and how long can they really focus? Are there siblings involved, and are their levels close or far apart? And what can you afford every month for at least six months, without stopping? If the answer points to private lessons for the first few months, that is where to start. If it points to a small group, pick the smallest one you can find, with children at a similar level.",
-          "Whichever you choose, start with a trial. Al Kahaf's classes are one-on-one, live, with a teacher matched to your child's level, and the first three days are free, so you can watch a real lesson before deciding anything. The trial is also the test in the section above: count the reading minutes, watch the corrections, and see whether your child comes out of the lesson wanting the next one. A child who wants to come back is the best sign any format is working. Regular classes run at $25 for 2 days a week, $35 for 3 days a week, and $45 for 5 days a week, with a free 3-day trial. The most beloved deed to Allah is the most regular and constant, even if it is little (Sahih al-Bukhari 6464). Pick the format your family will actually keep, and keep it.",
+          "Whichever you choose, start with a trial. Al Kahaf's classes are one-on-one, live, with a teacher matched to your child's level, and the first three days are free, so you can watch a real lesson before deciding anything. The trial is also the test in the section above: count the reading minutes, watch the corrections, and see whether your child comes out of the lesson wanting the next one. A child who wants to come back is the best sign any format is working. Regular classes run at $30 for 2 days a week, $40 for 3 days a week, and $55 for 5 days a week, with a free 3-day trial. The most beloved deed to Allah is the most regular and constant, even if it is little (Sahih al-Bukhari 6464). Pick the format your family will actually keep, and keep it.",
         ],
       },
     ],

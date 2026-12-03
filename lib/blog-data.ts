@@ -3813,7 +3813,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     slug: "how-to-revise-quran-after-hifz",
     title:
       "How to Revise Quran After Hifz: A Plan That Keeps It for Life",
-    seoTitle: "How to Revise Quran After Hifz | Al Kahaf Academy",
+    seoTitle: "How to Revise Quran After Hifz, Guide",
     metaDescription:
       "How to revise Quran after Hifz without losing it: the first 30 days, a daily Manzil cycle, a cold test for weak juz, and a recovery ladder for lost pages.",
     excerpt:
@@ -3945,7 +3945,7 @@ export const BLOG_POSTS: BlogPostData[] = [
         heading: "11. Keeping a Teacher After Hifz at Al Kahaf",
         paragraphs: [
           "You can do all of this alone, and many huffaz do. A teacher makes it hold. Hifz is a skill of the ear as much as the eye, and a teacher hears the small drift in your recitation, the letter that has softened, the madd that has shortened, before a hundred repetitions turn it into a habit. A teacher also keeps your Manzil map, knows which juz are red, and tells you when to pause and rebuild, which is the decision most self-taught huffaz get wrong.",
-          "At Al Kahaf Academy, revision classes for huffaz run live and one-to-one, with male and female teachers, and your teacher builds the routine around your day: a Manzil session after Fajr for a working adult, a shorter session after school for a child hafiz, a Taraweeh preparation plan before Ramadan. You can try it with a free 3-day trial through the free trial page. Regular classes are 1-on-1 and online, with plans at $25 for 2 days a week, $35 for 3 days a week, and $45 for 5 days a week. Start tonight. Pick your thirty minutes, open the Mushaf to the same juz you will revise tomorrow, and recite its first page from memory before you sleep. That is the whole first step.",
+          "At Al Kahaf Academy, revision classes for huffaz run live and one-to-one, with male and female teachers, and your teacher builds the routine around your day: a Manzil session after Fajr for a working adult, a shorter session after school for a child hafiz, a Taraweeh preparation plan before Ramadan. You can try it with a free 3-day trial through the free trial page. Regular classes are 1-on-1 and online, with plans at $30 for 2 days a week, $40 for 3 days a week, and $55 for 5 days a week. Start tonight. Pick your thirty minutes, open the Mushaf to the same juz you will revise tomorrow, and recite its first page from memory before you sleep. That is the whole first step.",
         ],
       },
     ],

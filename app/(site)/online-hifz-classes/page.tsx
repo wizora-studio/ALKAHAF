@@ -77,7 +77,7 @@ const HIFZ_FAQS = [
   {
     question: "Is there a free trial Hifz class?",
     answer:
-      "Yes. Every new Hifz student starts with a free 30-minute live trial class with a qualified Hafiz or Hafiza teacher. It checks your current reading fluency and memory pace, lets you meet the teacher, and agrees a realistic Hifz target and schedule, with no payment taken.",
+      "Yes. Every new Hifz student starts with a free 3-day trial with a qualified Hafiz or Hafiza teacher. It checks your current reading fluency and memory pace, lets you meet the teacher, and agrees a realistic Hifz target and schedule, with no payment taken.",
   },
 ];
 
@@ -225,7 +225,7 @@ export default async function OnlineHifzClassesPage() {
               <ul className="space-y-3">
                 {[
                   "A dedicated Hafiz or Hafiza teacher for every class, female Hafizas for girls and sisters",
-                  "A free 30-minute trial class to check reading fluency and agree a realistic Hifz target",
+                  "A free 3-day trial to check reading fluency and agree a realistic Hifz target",
                   "Daily Sabaq targets matched to school or work, never more than the student can retain",
                   "No advance to a new Juz until the current one passes an error-free oral test",
                   "Monthly progress reports on new memorization, revision strength and Tajweed",

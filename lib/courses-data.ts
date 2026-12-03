@@ -35,6 +35,9 @@ export interface CourseDetail {
   relatedCourses: string[];
   relatedGuideSlug: string;
   relatedGuideTitle: string;
+  extraGuides?: { slug: string; title: string }[];
+  mainPageHref?: string;
+  mainPageLabel?: string;
 }
 
 export const COURSES_DATA: CourseDetail[] = [
@@ -63,7 +66,7 @@ export const COURSES_DATA: CourseDetail[] = [
       frequency: "2, 3, or 5 days per week (flexible 24/7 slots)",
       mode: "Live 1-on-1 Online Class via Zoom or Google Meet",
       startingPrice: "From $30/month",
-      priceNumber: "25",
+      priceNumber: "30",
     },
     learningOutcomes: [
       "Identify and pronounce all 29 Arabic letters from their authentic articulation points (Makharij)",
@@ -160,7 +163,7 @@ export const COURSES_DATA: CourseDetail[] = [
       frequency: "2, 3, or 5 days per week",
       mode: "100% Online Live 1-on-1 via Zoom or Google Meet",
       startingPrice: "From $30/month",
-      priceNumber: "25",
+      priceNumber: "30",
     },
     learningOutcomes: [
       "Apply all rules of Noon Sakinah, Tanween, and Meem Sakinah (Izhar, Idgham, Iqlab, Ikhfa)",
@@ -231,6 +234,10 @@ export const COURSES_DATA: CourseDetail[] = [
     relatedCourses: ["noorani-qaida", "hifz", "arabic"],
     relatedGuideSlug: "how-to-learn-quran-with-tajweed",
     relatedGuideTitle: "How to Learn Quran with Tajweed Online: A Step-by-Step Guide",
+    extraGuides: [
+      { slug: "tajweed-rules-for-beginners", title: "Tajweed Rules for Beginners" },
+      { slug: "meem-sakinah-rules-in-tajweed", title: "Meem Sakinah Rules in Tajweed" },
+    ],
   },
   {
     slug: "hifz",
@@ -257,7 +264,7 @@ export const COURSES_DATA: CourseDetail[] = [
       frequency: "3 or 5 days per week recommended for steady retention",
       mode: "100% Online Live 1-on-1 via Zoom or Google Meet",
       startingPrice: "From $40/month",
-      priceNumber: "35",
+      priceNumber: "40",
     },
     learningOutcomes: [
       "Memorize Quranic verses with accurate Tajweed, Makharij, and rhythm",
@@ -319,6 +326,8 @@ export const COURSES_DATA: CourseDetail[] = [
     relatedCourses: ["noorani-qaida", "tajweed", "arabic"],
     relatedGuideSlug: "how-long-to-memorize-quran",
     relatedGuideTitle: "How Long Does It Take to Memorize the Quran (Hifz) Online?",
+    mainPageHref: "/online-hifz-classes",
+    mainPageLabel: "See our main Online Hifz Classes page",
   },
   {
     slug: "arabic",

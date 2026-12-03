@@ -144,15 +144,14 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "how-to-learn-quran-with-tajweed",
     title: "How to Learn Quran With Tajweed Online: Step-by-Step Guide for Kids & Adults",
-    seoTitle: "How to Learn Quran With Tajweed Online, Step-by-Step Guide",
-    metaDescription:
-      "Learn how to master Quran recitation with Tajweed online. Discover the 5 essential stages, from Makharij and Sifaat to Noon Sakinah, Madd rules, and live 1-on-1 Qari feedback.",
+    seoTitle: "Learn Quran with Tajweed for Beginners",
+    metaDescription: "Learn Quran with Tajweed online, step by step: Makharij, Noon Sakinah and Madd, with live 1-on-1 feedback from a qualified Qari. Start with a free 3-day trial.",
     excerpt:
       "Mastering Tajweed does not require memorizing complex terminology first. Learn the practical 5-step sequence used by certified Qaris and Qariahs to build accurate, melodious recitation.",
     category: "Tajweed & Recitation",
     readTime: "7 min read",
     datePublished: "2025-09-10",
-    dateModified: "2025-09-28",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
@@ -204,12 +203,27 @@ export const BLOG_POSTS: BlogPostData[] = [
         answer:
           "If you cannot yet connect Arabic letters smoothly or read basic words with vowel marks, start with Noorani Qaida first. If you can already read words slowly, you can enter the Tajweed course directly.",
       },
+      {
+        question: "How long does it take to learn Tajweed?",
+        answer:
+          "Most students learn the basic rules in 3 to 6 months with regular classes and short daily practice. Fluency takes longer, and it depends on how often you read aloud with a teacher who corrects you.",
+      },
+      {
+        question: "Can I learn Tajweed online with a live teacher?",
+        answer:
+          "Yes. In a live 1-on-1 class your teacher hears every letter you read and corrects your pronunciation in the moment, which is how Tajweed is learned. Recorded lessons alone cannot do that.",
+      },
+      {
+        question: "Do I need to memorize Tajweed rules by name?",
+        answer:
+          "No. What matters is reading correctly, not naming every rule. Your teacher explains each rule in plain words while you read, and the names come naturally over time.",
+      },
     ],
   },
   {
     slug: "noorani-qaida-vs-quran-reading",
     title: "Noorani Qaida vs Direct Quran Reading: Where Should Beginners Start?",
-    seoTitle: "Noorani Qaida vs Direct Quran Reading, Guide for Parents & Beginners",
+    seoTitle: "Noorani Qaida vs Quran Reading Guide",
     metaDescription:
       "Should your child or adult beginner start with Noorani Qaida or jump straight into the Mushaf? Compare both approaches and use our 4-point readiness checklist.",
     excerpt:
@@ -217,7 +231,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Beginner Foundations",
     readTime: "6 min read",
     datePublished: "2025-09-12",
-    dateModified: "2025-09-28",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Foundational Qaida & Early Learners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
@@ -240,7 +254,7 @@ export const BLOG_POSTS: BlogPostData[] = [
       {
         heading: "2. The 4-Point Readiness Checklist",
         paragraphs: [
-          "During our free 30-minute evaluation class, our tutors test four skills to decide whether a student should begin with Noorani Qaida or direct Nazirah (Mushaf reading):",
+          "During the free 3-day trial, our tutors test four skills to decide whether a student should begin with Noorani Qaida or direct Nazirah (Mushaf reading):",
         ],
         bullets: [
           "Letter Recognition in Connected Forms: Can the student identify all 29 Arabic letters when joined at the beginning, middle, or end of a word?",
@@ -268,20 +282,34 @@ export const BLOG_POSTS: BlogPostData[] = [
         answer:
           "Absolutely. Our adult beginners cover the same phonetic concepts at a faster, analytical pace without juvenile graphics, often finishing in 8 to 12 weeks.",
       },
+      {
+        question: "What is Noorani Qaida?",
+        answer:
+          "Noorani Qaida is a small book that teaches the Arabic alphabet, letter sounds, vowels and joining rules, step by step. It is the usual first step before a student opens the Quran itself.",
+      },
+      {
+        question: "Can my child skip Noorani Qaida and start the Quran directly?",
+        answer:
+          "Only if your child already reads Arabic letters fluently and joins them into words. Most children who skip it guess at words and build pronunciation mistakes that are hard to fix later.",
+      },
+      {
+        question: "How do I know my child is ready to move from Qaida to the Quran?",
+        answer:
+          "When your child reads Qaida pages smoothly, joins letters without stopping, and reads short words with the correct vowels, the teacher will move them to the first pages of the Quran.",
+      },
     ],
   },
   {
     slug: "how-long-to-memorize-quran",
     title: "How Long Does It Take to Memorize the Quran Online? Realistic Hifz Timelines",
-    seoTitle: "How Long Does It Take to Memorize the Quran Online? (Hifz Guide)",
-    metaDescription:
-      "Explore realistic timelines for memorizing the Quran online (Hifz). Learn how the Sabaq, Sabaqi, and Manzil method works for school-going children and busy adults.",
+    seoTitle: "How Long to Memorize the Quran Online",
+    metaDescription: "How long to memorize the Quran? Realistic timelines for kids and adults, how the Sabaq, Sabaqi and Manzil method works, and a plan that fits your life.",
     excerpt:
       "From memorizing Juz Amma in 4–6 months to completing all 30 Juz in 2.5–4 years alongside regular school, discover how structured online Hifz schedules work.",
     category: "Hifz & Memorization",
     readTime: "8 min read",
     datePublished: "2025-09-15",
-    dateModified: "2026-12-01",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Hifz-ul-Quran Department",
     reviewerName: "Senior Hafiz Supervisor, Al Kahaf Academy",
@@ -330,12 +358,27 @@ export const BLOG_POSTS: BlogPostData[] = [
         answer:
           "We offer a Modular Surah Memorization track focusing on Juz Amma, Surah Al-Mulk, Surah Yaseen, Surah Al-Kahf, and Surah Ar-Rahman at your own pace.",
       },
+      {
+        question: "How long does it take to memorize the whole Quran?",
+        answer:
+          "For most students it takes 3 to 4 years with steady daily lessons and revision. Children who study full-time may finish sooner, and adults with jobs often take longer. The honest answer depends on daily time, not talent alone.",
+      },
+      {
+        question: "How many lines should I memorize each day?",
+        answer:
+          "Your teacher sets the amount based on your pace, often a few lines a day for children and a little more for adults. A small amount memorized well beats a large amount that is forgotten by the next week.",
+      },
+      {
+        question: "What is the Sabaq, Sabaqi and Manzil method?",
+        answer:
+          "It is the three-part daily system used in Hifz: Sabaq is the new lesson, Sabaqi is revision of recent lessons, and Manzil is revision of older portions. Every session covers all three so nothing is forgotten.",
+      },
     ],
   },
   {
     slug: "how-online-quran-classes-work",
     title: "How 1-on-1 Online Quran Classes Work for Children & Families",
-    seoTitle: "How 1-on-1 Online Quran Classes Work, Parent's Guide",
+    seoTitle: "How Online Quran Classes Work, Guide",
     metaDescription:
       "Curious how live 1-on-1 online Quran classes work? Learn what equipment you need, how screen-shared lessons keep kids engaged, and how progress is tracked.",
     excerpt:
@@ -343,7 +386,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Online Learning Guide",
     readTime: "6 min read",
     datePublished: "2025-09-18",
-    dateModified: "2026-12-01",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Student Success & Academic Coordination",
     reviewerName: "Director of Online Learning, Al Kahaf Academy",
@@ -391,20 +434,34 @@ export const BLOG_POSTS: BlogPostData[] = [
         answer:
           "Because classes are online, you can attend from anywhere or message our coordinator in advance to adjust your weekly time slot.",
       },
+      {
+        question: "What do I need for an online Quran class?",
+        answer:
+          "A phone, tablet or laptop, a stable internet connection, and a quiet corner. Your teacher shares the lesson material on screen, so you do not need to buy books before the first class.",
+      },
+      {
+        question: "How long is an online Quran class?",
+        answer:
+          "Classes are 30 minutes or 1 hour, 2, 3 or 5 days a week. Most families start with 30-minute classes, which is enough for steady progress when the student also practises a little at home.",
+      },
+      {
+        question: "How do I know if my child is making progress?",
+        answer:
+          "Your teacher keeps a lesson log and shares monthly progress notes on reading fluency, Tajweed and revision. You can also sit in on a class any time and hear the progress yourself.",
+      },
     ],
   },
   {
     slug: "how-to-choose-a-quran-teacher",
     title: "How to Choose a Qualified Online Quran Teacher (Male & Female Tutors)",
-    seoTitle: "How to Choose a Qualified Online Quran Teacher, 6 Key Criteria",
-    metaDescription:
-      "Learn the 6 essential criteria for choosing a qualified online Quran teacher for your child or yourself, including Tajweed certification, English clarity, and child safety.",
+    seoTitle: "How to Choose a Quran Teacher Online",
+    metaDescription: "Choose a Quran teacher with confidence: 6 checks for Tajweed skill, clear English, child safety and trial lessons, so your child learns with the right tutor.",
     excerpt:
       "Not every fluent Arabic speaker is trained to teach children or non-native beginners online. Use these 6 criteria to evaluate an online Quran tutor during your trial class.",
     category: "Parent & Student Advice",
     readTime: "6 min read",
     datePublished: "2025-09-20",
-    dateModified: "2025-09-28",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Faculty Vetting & Quality Assurance",
     reviewerName: "Head of Faculty Standards, Al Kahaf Academy",
@@ -449,20 +506,34 @@ export const BLOG_POSTS: BlogPostData[] = [
         answer:
           "Yes. Our female faculty includes certified Qariahs and Hafizas qualified to teach foundational Qaida, advanced Tajweed, and full Hifz.",
       },
+      {
+        question: "What qualifications should a Quran teacher have?",
+        answer:
+          "Look for a certified Qari or Qariah with Ijazah or formal Tajweed training, plus real experience teaching children or adults online. A good teacher can also explain rules in clear English.",
+      },
+      {
+        question: "Should my child learn with a male or female teacher?",
+        answer:
+          "Either is fine, and the choice is yours. Many families choose a female teacher for daughters, and Al Kahaf Academy has certified Qariahs and Hafizas for sisters and children of all ages.",
+      },
+      {
+        question: "How can I check a teacher before enrolling?",
+        answer:
+          "Take the free 3-day trial. Watch how the teacher greets your child, listens to their reading, corrects mistakes gently, and explains the next step. One trial class tells you more than any profile page.",
+      },
     ],
   },
   {
     slug: "common-tajweed-mistakes-beginners-make",
     title: "7 Common Tajweed Mistakes Beginners Make and How to Fix Them",
-    seoTitle: "7 Common Tajweed Mistakes Beginners Make & How to Fix Them",
-    metaDescription:
-      "Discover the 7 most common Tajweed pronunciation mistakes made by non-Arab beginners, including stretching short vowels, mixing heavy/light letters, and rushing Ghunnah.",
+    seoTitle: "Common Tajweed Mistakes and Easy Fixes",
+    metaDescription: "Tajweed mistakes beginners make, and how to fix them: stretched vowels, mixed heavy and light letters, rushed Ghunnah, with corrections you can practise today.",
     excerpt:
       "From accidentally stretching short vowels (Harakat) into Madd letters to confusing similar throat and tongue sounds, here are the 7 most frequent beginner Tajweed errors and how to fix them.",
     category: "Tajweed & Recitation",
     readTime: "7 min read",
     datePublished: "2025-09-24",
-    dateModified: "2025-09-28",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
@@ -506,7 +577,22 @@ export const BLOG_POSTS: BlogPostData[] = [
       {
         question: "How can I check my own recitation for these mistakes?",
         answer:
-          "Book a free 30-minute assessment session at Al Kahaf Academy. A certified Qari or Qariah will listen to your recitation of Surah Al-Fatihah and a short passage, then highlight your exact strengths and focus areas.",
+          "Book a free 3-day trial at Al Kahaf Academy. A certified Qari or Qariah will listen to your recitation of Surah Al-Fatihah and a short passage, then highlight your exact strengths and focus areas.",
+      },
+      {
+        question: "What is the most common Tajweed mistake for beginners?",
+        answer:
+          "Stretching short vowels too long, which changes the meaning of a word. Your teacher will point it out every time it happens, and with short daily reading it usually fixes itself within a few weeks.",
+      },
+      {
+        question: "Why do I mix up heavy and light letters?",
+        answer:
+          "Because English does not have the same heavy sounds, so the ear needs training. Listening to a Qari, then reading the same lines aloud with a teacher, teaches your mouth the difference faster than reading rules alone.",
+      },
+      {
+        question: "How much should I practise Tajweed each day?",
+        answer:
+          "Ten to fifteen minutes of reading aloud every day is enough for most beginners, as long as a teacher hears you regularly. Reading silently does not fix pronunciation, because you cannot hear your own mistakes.",
       },
     ],
   },
@@ -514,16 +600,14 @@ export const BLOG_POSTS: BlogPostData[] = [
     slug: "quran-classes-for-sisters-with-female-teacher",
     title:
       "Quran Classes for Sisters with a Female Teacher: A Complete Guide",
-    seoTitle:
-      "How Female Quran Classes Work for Sisters",
-    metaDescription:
-      "Live 1-on-1 online Quran classes for sisters with certified female teachers (Qariahs & Hafizas). Private, comfortable learning for girls and women of all ages.",
+    seoTitle: "Private Quran Classes for Sisters, Guide",
+    metaDescription: "Private Quran classes for sisters, how 1-on-1 lessons with a female teacher work, what privacy covers, and how to pick the right tutor. Free 3-day trial.",
     excerpt:
-      "For many sisters, learning with a qualified female teacher makes all the difference. Here is how private 1-on-1 classes with a certified Qariah work, and how to choose the right teacher for your daughter or yourself.",
+      "For many sisters, privacy makes all the difference when learning the Quran. Here is how private 1-on-1 classes with a certified female teacher work, what privacy covers, and how to choose the right teacher for your daughter or yourself.",
     category: "Sisters & Female Teachers",
     readTime: "6 min read",
     datePublished: "2026-11-11",
-    dateModified: "2026-11-11",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Sisters' Learning & Female Faculty Division",
     reviewerName: "Senior Qariah Supervisor, Al Kahaf Academy",
@@ -533,14 +617,14 @@ export const BLOG_POSTS: BlogPostData[] = [
     keyTakeaways: [
       "Sisters can request a certified female teacher (Qariah or Hafiza) for every class, at no extra step in the admission process.",
       "Live 1-on-1 lessons keep the classroom private. There are no group strangers in the session, and parents may observe at any time.",
-      "A free 30-minute trial class lets a sister or parent meet the teacher first and agree the schedule before enrolling.",
+      "A free 3-day trial lets a sister or parent meet the teacher first and agree the schedule before enrolling.",
     ],
     sections: [
       {
         heading: "1. Why Many Sisters Prefer a Female Quran Teacher",
         paragraphs: [
           "For girls, teenagers, and adult sisters, learning the Quran with a female teacher often feels more comfortable and relaxed. A student who feels at ease asks more questions, repeats a verse without hesitation, and stays consistent with her lessons.",
-          "At Al Kahaf Academy, our female faculty includes certified Qariahs and Hafizas who teach the same structured curriculum as our male teachers (Noorani Qaida, Nazra, Tajweed, Hifz, and Quranic Arabic) in live 1-on-1 classes over Zoom or Google Meet.",
+          "At Al Kahaf Academy, our female faculty includes certified Qariahs and Hafizas who teach the same structured curriculum as our male teachers (Noorani Qaida, Nazra, Tajweed, Hifz, and Quranic Arabic) in live 1-on-1 classes over Zoom or Google Meet. For class details and plans, see our [Quran classes for sisters](/quran-classes-for-sisters) page.",
         ],
       },
       {
@@ -549,7 +633,7 @@ export const BLOG_POSTS: BlogPostData[] = [
           "Every class is a private session between the student and her teacher. There is no group audience, no camera pressure beyond the lesson itself, and the teacher adapts the pace to the student's level, whether she is a complete beginner or returning to the Quran after years away:",
         ],
         bullets: [
-          "Free trial class: A 30-minute live session to meet the teacher, check the student's current level, and agree on class days and times.",
+          "Free 3-day trial: Three 30-minute live sessions to meet the teacher, check the student's current level, and agree on class days and times.",
           "Personal schedule: Classes run 2, 3, or 5 days per week in 30-minute or 1-hour sessions, at any hour that suits the family, including evenings and weekends.",
           "Lesson format: The teacher shares a digital Mushaf or Noorani Qaida on screen, listens to the student's recitation, and corrects pronunciation gently in real time.",
           "Progress updates: Parents and adult students receive monthly progress notes covering reading fluency, Tajweed application, and next goals.",
@@ -574,14 +658,28 @@ export const BLOG_POSTS: BlogPostData[] = [
         answer:
           "Yes. Our female faculty teaches sisters of all ages, from young girls to adult learners and reverts, at beginner, intermediate, and advanced levels, including Tajweed and Hifz.",
       },
+      {
+        question: "Do I need to keep my camera on during class?",
+        answer:
+          "Your teacher needs to see you read, so the camera stays on during the lesson, but only your teacher sees you. There is no group, no recording, and no one else in the session.",
+      },
+      {
+        question: "Can I request a different female teacher if the first one is not a good fit?",
+        answer:
+          "Yes. Tell the coordinator after the trial and you will be matched with another certified female teacher. The trial exists so you can find the right match before enrolling.",
+      },
+      {
+        question: "What if my daughter is shy about reading aloud?",
+        answer:
+          "That is normal, and it is the reason many sisters choose a private female teacher. Your daughter reads only to her teacher, repeats as many times as she needs, and there is nobody else listening.",
+      },
     ],
   },
   {
     slug: "how-to-teach-kids-noorani-qaida-at-home",
     title:
       "How to Teach Kids Noorani Qaida at Home: A Parent's Step-by-Step Guide",
-    seoTitle:
-      "How to Teach Kids Noorani Qaida at Home, Parent's Guide",
+    seoTitle: "Teach Kids Noorani Qaida at Home, Guide",
     metaDescription:
       "A practical parent's guide to teaching Noorani Qaida at home: short daily practice, letter sounds, joining rules, and when to bring in a qualified tutor.",
     excerpt:
@@ -589,7 +687,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Beginner Foundations",
     readTime: "7 min read",
     datePublished: "2026-11-11",
-    dateModified: "2026-11-11",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Foundational Qaida & Early Learners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
@@ -625,7 +723,7 @@ export const BLOG_POSTS: BlogPostData[] = [
         heading: "3. When to Bring in a Qualified Tutor",
         paragraphs: [
           "Parents can take a child a long way with patient daily practice, but a trained teacher hears mistakes a parent may miss, especially the throat letters (ح, ع) and the heavy letters (ص, ط, ق). A tutor also keeps the pace steady so the child finishes the Qaida instead of stalling halfway.",
-          "A good moment to involve a tutor is when your child knows the letter sounds but struggles to join words, or when practice at home has become a daily struggle. In our free 30-minute trial class, a tutor assesses your child's exact level and shows you a simple home-practice plan that matches it.",
+          "A good moment to involve a tutor is when your child knows the letter sounds but struggles to join words, or when practice at home has become a daily struggle. In our free 3-day trial, a tutor assesses your child's exact level and shows you a simple home-practice plan that matches it.",
         ],
       },
     ],
@@ -640,20 +738,34 @@ export const BLOG_POSTS: BlogPostData[] = [
         answer:
           "With 3 to 5 classes per week, most children complete Noorani Qaida in 3 to 6 months depending on age and practice consistency, after which they begin reading Juz Amma.",
       },
+      {
+        question: "How much time should my child spend on Noorani Qaida each day?",
+        answer:
+          "Ten to fifteen minutes of focused practice a day is enough for most children. Short, regular sessions build reading faster than one long session on the weekend.",
+      },
+      {
+        question: "My child knows the letters but cannot join them. What should I do?",
+        answer:
+          "Practise joining two letters at a time, slowly, until it becomes easy, then add a third. If your child stays stuck for more than a couple of weeks, a tutor can find the exact point where the joining breaks down.",
+      },
+      {
+        question: "Should I teach Noorani Qaida myself or hire a tutor?",
+        answer:
+          "You can start it yourself if you read Arabic well, but a qualified tutor corrects pronunciation that a parent may not hear. Many families do both: short practice at home, plus a tutor who checks the reading each week.",
+      },
     ],
   },
   {
     slug: "how-to-choose-online-quran-academy",
     title: "How to Choose an Online Quran Academy: 7 Checks Before You Enrol",
-    seoTitle: "How to Choose an Online Quran Academy, 7 Checks Before You Enrol",
-    metaDescription:
-      "Choosing an online Quran academy? Use this honest 7-point checklist (teacher credentials, live 1-on-1 classes, trial class, progress reports and pricing transparency) before you enrol.",
+    seoTitle: "How to Choose an Online Quran Academy",
+    metaDescription: "Choose an online Quran academy with this honest 7-point checklist: teacher credentials, live 1-on-1 classes, a free trial, progress reports and clear pricing.",
     excerpt:
       "Dozens of academies promise the best Quran classes online. These seven checks, from teacher credentials to a real trial class, separate a serious academy from a sales page.",
     category: "Choosing an Academy",
     readTime: "8 min read",
     datePublished: "2026-11-11",
-    dateModified: "2026-11-11",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Admissions & Academic Standards",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
@@ -713,20 +825,34 @@ export const BLOG_POSTS: BlogPostData[] = [
         answer:
           "At a genuine academy, yes, a trial class costs nothing and requires no card details. It should include a level assessment and a clear plan for your child. If an academy asks for payment before any teaching happens, treat that as a warning sign.",
       },
+      {
+        question: "How much do online Quran classes cost?",
+        answer:
+          "At Al Kahaf Academy, plans are $30 a month for 2 days a week, $40 for 3 days, and $55 for 5 days, with a free 3-day trial first. Be careful of any academy that hides its prices until after you register.",
+      },
+      {
+        question: "Do online Quran classes work for young children?",
+        answer:
+          "Yes, when the class is live and 1-on-1. A teacher who watches your child read, keeps the lesson short, and uses a digital Qaida on screen can hold a young child's attention far better than a recorded video.",
+      },
+      {
+        question: "What should I do if the academy will not name my child's teacher?",
+        answer:
+          "Walk away. A serious academy tells you who will teach your child, what their qualifications are, and lets you meet them in a trial class before you pay anything.",
+      },
     ],
   },
   {
     slug: "how-long-to-learn-to-read-quran",
     title: "How Long Does It Take to Learn to Read the Quran? Realistic Timelines",
-    seoTitle: "How Long Does It Take to Learn to Read the Quran? (Realistic Guide)",
-    metaDescription:
-      "How long does it take to learn to read the Quran? Realistic timelines for children, adults and new Muslims, from Noorani Qaida to fluent Mushaf reading with Tajweed.",
+    seoTitle: "How Long to Learn to Read the Quran",
+    metaDescription: "How long to learn to read the Quran? Timelines for kids, adults and new Muslims, from Noorani Qaida to fluent reading, and the daily habit that speeds it up.",
     excerpt:
       "From the Arabic alphabet to fluent Mushaf reading: how long it really takes children, adults and new Muslims to learn to read the Quran, and what speeds it up.",
     category: "Beginner Foundations",
     readTime: "7 min read",
     datePublished: "2026-11-11",
-    dateModified: "2026-11-11",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Foundational Qaida & Early Learners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
@@ -783,20 +909,34 @@ export const BLOG_POSTS: BlogPostData[] = [
         answer:
           "Ten to fifteen minutes of focused daily revision is enough for young children, short and daily beats one long weekly session. Your child's teacher will set a small daily target, usually revising the last lesson and previewing the next one.",
       },
+      {
+        question: "How long does it take a child to learn to read the Quran?",
+        answer:
+          "Most children who practise a little every day read fluently within 6 to 12 months, starting from Noorani Qaida. Children who only read in class, without home practice, take much longer.",
+      },
+      {
+        question: "Can I learn to read the Quran as an adult beginner?",
+        answer:
+          "Yes. Adults often learn faster than children because they understand the rules, and many read their first surah within a few weeks. The key is a patient teacher and a short daily habit.",
+      },
+      {
+        question: "Do I need to learn Arabic to read the Quran?",
+        answer:
+          "No. You need to read the Arabic script, which Noorani Qaida teaches letter by letter. Understanding Arabic is a separate subject, and many students read the Quran fluently before they study the language.",
+      },
     ],
   },
   {
     slug: "best-age-to-start-hifz",
     title: "Best Age to Start Hifz: When Should Your Child Begin Memorizing the Quran?",
-    seoTitle: "Best Age to Start Hifz, When Should a Child Begin Memorizing?",
-    metaDescription:
-      "What is the best age to start Hifz? Readiness signs for children ages 5 to 12, realistic expectations for teens and adults, and why consistency matters more than age.",
+    seoTitle: "Best Age to Start Hifz for Your Child",
+    metaDescription: "Best age to start Hifz? Readiness signs for ages 5 to 12, honest expectations for teens and adults, and why steady daily practice matters more than age.",
     excerpt:
       "There is no single perfect age for Hifz, but there are readiness signs. How to tell if your child is ready, what to expect at each age, and why daily revision matters more than starting early.",
     category: "Hifz & Memorization",
     readTime: "7 min read",
     datePublished: "2026-11-11",
-    dateModified: "2026-11-11",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Hifz-ul-Quran Department",
     reviewerName: "Senior Hafiz Supervisor, Al Kahaf Academy",
@@ -854,22 +994,35 @@ export const BLOG_POSTS: BlogPostData[] = [
         answer:
           "No. Teenagers and adults can complete Hifz successfully, many do. The balanced track of half a page a day works well around school or work, and adults often retain better because they understand what they are memorizing. There is no age limit for Hifz.",
       },
+      {
+        question: "What is the best age to start Hifz?",
+        answer:
+          "There is no single best age. Children between 5 and 12 often memorize quickly, but the real signs are fluent reading, patience for daily revision, and a child who wants to do it. A willing 10-year-old will outpace a pushed 6-year-old.",
+      },
+      {
+        question: "Should my child finish reading the Quran before starting Hifz?",
+        answer:
+          "Yes, fluent reading with Tajweed should come first. A child who still struggles to read will memorize slowly and with mistakes. Most teachers move a child into Hifz once their Nazra reading is smooth.",
+      },
+      {
+        question: "How do I know if my child is ready for Hifz?",
+        answer:
+          "Ask three questions: can your child read fluently, can they sit for a 30-minute lesson, and do they want to memorize? If the answer to all three is yes, a trial class with a Hifz teacher will confirm it.",
+      },
     ],
   },
   {
     slug: "tajweed-rules-for-beginners",
     title:
       "Tajweed Rules for Beginners: A Simple List to Start Reading Correctly",
-    seoTitle:
-      "Tajweed Rules for Beginners, A Simple List to Start Reading Correctly",
-    metaDescription:
-      "Learn the essential Tajweed rules for beginners in plain English: Makharij, Noon Sakinah, Meem Sakinah, Qalqalah, Madd, Ghunnah, and heavy vs. light letters, with simple examples and a daily practice plan.",
+    seoTitle: "Tajweed Rules for Beginners, Start Here",
+    metaDescription: "Tajweed rules for beginners in plain English: Makharij, Noon Sakinah, Meem Sakinah, Qalqalah and Madd, with simple examples and a daily practice plan.",
     excerpt:
       "Tajweed is not a long list of complicated names to memorize. It is a small set of practical rules that tell your tongue where each letter comes from and how long each sound lasts. Here they are, in plain English, in the order you should learn them.",
     category: "Tajweed & Recitation",
     readTime: "8 min read",
     datePublished: "2026-11-12",
-    dateModified: "2026-11-12",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
@@ -1026,14 +1179,13 @@ export const BLOG_POSTS: BlogPostData[] = [
       "Learn Noorani Qaida Online for Beginners: Step-by-Step Lesson Breakdown",
     seoTitle:
       "Learn Noorani Qaida Online for Beginners",
-    metaDescription:
-      "Learn Noorani Qaida online for beginners with a clear step-by-step lesson breakdown, alphabet, Makharij, Harakat, joining letters and daily practice for kids and adults.",
+    metaDescription: "Learn Noorani Qaida online for beginners, step by step: alphabet, Makharij, Harakat and joining letters, with practice for kids and adults. Free 3-day trial.",
     excerpt:
       "Noorani Qaida is the first book every beginner reads before the Holy Quran. Here is exactly how online lessons work, lesson by lesson, so you or your child can start with confidence.",
     category: "Noorani Qaida",
     readTime: "8 min read",
     datePublished: "2026-11-13",
-    dateModified: "2026-11-13",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Foundational Qaida & Early Learners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
@@ -1327,8 +1479,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     slug: "noon-sakinah-and-tanween-rules",
     title:
       "Noon Sakinah and Tanween Rules: Izhar, Idgham, Iqlab & Ikhfa With Examples",
-    seoTitle:
-      "Noon Sakinah and Tanween Rules",
+    seoTitle: "Noon Sakinah and Tanween Rules, Guide",
     metaDescription:
       "Noon Sakinah and Tanween rules explained simply, Izhar, Idgham, Iqlab and Ikhfa with Quranic examples, a 7-day practice plan and a 3-second rule check.",
     excerpt:
@@ -1336,7 +1487,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Tajweed & Recitation",
     readTime: "8 min read",
     datePublished: "2026-11-13",
-    dateModified: "2026-11-13",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
@@ -1481,8 +1632,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     slug: "makharij-al-huroof-for-beginners",
     title:
       "Makharij al-Huroof for Beginners: Simple Guide to Arabic Letter Pronunciation",
-    seoTitle:
-      "Makharij al-Huroof for Beginners",
+    seoTitle: "Makharij al-Huroof for Beginners, Guide",
     metaDescription:
       "Makharij al-huroof for beginners, learn the 5 articulation areas and 17 points of every Arabic letter, with simple examples and a 7-day practice plan.",
     excerpt:
@@ -1490,7 +1640,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Tajweed & Recitation",
     readTime: "9 min read",
     datePublished: "2026-11-14",
-    dateModified: "2026-11-14",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
@@ -1666,16 +1816,14 @@ export const BLOG_POSTS: BlogPostData[] = [
     slug: "how-to-teach-quran-to-kids-at-home",
     title:
       "How to Teach Quran to Kids at Home: A Practical Daily Routine for Parents",
-    seoTitle:
-      "How to Teach Quran to Kids at Home | Daily Routine for Parents",
-    metaDescription:
-      "How to teach Quran to kids at home, a practical daily routine for parents: listening first, Noorani Qaida, correct pronunciation, short surahs and revision that sticks. No Arabic fluency needed.",
+    seoTitle: "Teach Quran to Kids at Home, Daily Guide",
+    metaDescription: "Teach Quran to kids at home with a daily routine: listening first, Noorani Qaida, pronunciation and short surahs, with revision that sticks. No Arabic needed.",
     excerpt:
       "You do not need to be a Hafiz or fluent in Arabic to teach your child the Quran at home. You need a short daily routine, the right starting point and a teacher to correct what you cannot.",
     category: "Parent & Student Advice",
     readTime: "8 min read",
     datePublished: "2026-11-15",
-    dateModified: "2026-12-01",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
@@ -1828,16 +1976,14 @@ export const BLOG_POSTS: BlogPostData[] = [
     slug: "online-quran-classes-for-sisters-with-female-tutor",
     title:
       "Online Quran Classes for Sisters With a Female Tutor: How Private Learning Works",
-    seoTitle:
-      "Online Quran Classes for Sisters With a Female Tutor",
-    metaDescription:
-      "Online Quran classes for sisters with a female tutor, private 1-on-1 lessons from home, flexible timings across time zones and a free 3-day trial.",
+    seoTitle: "What Sisters Study in Quran Classes",
+    metaDescription: "What sisters study in Quran classes with a female tutor, from Noorani Qaida to Hifz, plus a daily routine that fits family life. Book a free 3-day trial.",
     excerpt:
       "Learning the Quran with a female tutor, one to one, from your own home, no group, no travel, no awkwardness. Here is exactly how private online classes for sisters work, what a week looks like, and how to start.",
     category: "Sisters & Female Teachers",
     readTime: "8 min read",
     datePublished: "2026-11-16",
-    dateModified: "2026-11-16",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Sisters' Learning & Female Faculty Division",
     reviewerName: "Senior Qariah Supervisor, Al Kahaf Academy",
@@ -1946,7 +2092,7 @@ export const BLOG_POSTS: BlogPostData[] = [
         paragraphs: [
           "When you apply, tell the coordinator three things: your age group, your current level, and your goal, for example, learning to read from scratch, improving Tajweed, or starting Hifz. That is enough to match you with a female tutor whose experience fits what you want to achieve.",
           "The trial class then confirms the match. A good tutor listens to you read in the first class, tells you your exact level, corrects gently and specifically, and gives you a small home task after every class. If you enjoy the lesson and understand what to practise next, the match is right.",
-          "The best time to start is now, while the intention is fresh. Book your free 3-day trial, meet your tutor, and take the first lesson, a month from today, you will be glad you started.",
+          "The best time to start is now, while the intention is fresh. Book your free 3-day trial, meet your tutor, and take the first lesson, a month from today, you will be glad you started. Class details and plans are on our [Quran classes for sisters](/quran-classes-for-sisters) page.",
         ],
       },
     ],
@@ -1981,7 +2127,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "how-to-memorize-juz-amma-for-kids",
     title: "How to Memorize Juz Amma for Kids: Easy Surah-by-Surah Hifz Plan",
-    seoTitle: "How to Memorize Juz Amma for Kids | Surah-by-Surah Hifz Plan",
+    seoTitle: "Memorize Juz Amma for Kids, Step by Step",
     metaDescription:
       "How to memorize Juz Amma for kids: a simple surah-by-surah plan starting with An-Nas, a 15-minute daily routine, and revision that keeps every surah in memory.",
     excerpt:
@@ -1989,7 +2135,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Hifz & Memorization",
     readTime: "8 min read",
     datePublished: "2026-11-17",
-    dateModified: "2026-11-17",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Hifz-ul-Quran Department",
     reviewerName: "Senior Hafiz Supervisor, Al Kahaf Academy",
@@ -2127,7 +2273,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "sabaq-sabaqi-manzil-hifz-method",
     title: "Sabaq, Sabaqi, and Manzil Hifz Method: How to Memorize Quran Without Forgetting",
-    seoTitle: "Sabaq Sabaqi Manzil Hifz Method",
+    seoTitle: "Sabaq Sabaqi Manzil Hifz Method, Guide",
     metaDescription:
       "The sabaq sabaqi manzil hifz method is the three-part daily system that keeps memorized Quran in memory. Learn what each part covers and how much to revise.",
     excerpt:
@@ -2135,7 +2281,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Hifz & Memorization",
     readTime: "9 min read",
     datePublished: "2026-11-18",
-    dateModified: "2026-11-18",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Hifz-ul-Quran Department",
     reviewerName: "Senior Hafiz Supervisor, Al Kahaf Academy",
@@ -2266,15 +2412,14 @@ export const BLOG_POSTS: BlogPostData[] = [
     slug: "qalqalah-rules-in-tajweed",
     title:
       "Qalqalah Rules in Tajweed: The 5 Echoing Letters (Qutb Jad) Explained Simply",
-    seoTitle: "Qalqalah Rules in Tajweed | The 5 Echoing Letters Explained",
-    metaDescription:
-      "Qalqalah rules in Tajweed explained simply: the 5 echoing letters Qutb Jad, Sughra vs Kubra with Quran examples, and a 10-minute daily practice plan.",
+    seoTitle: "Qalqalah Rules in Tajweed, Simple Guide",
+    metaDescription: "Qalqalah rules in Tajweed explained simply: the 5 echoing letters, Sughra vs Kubra with Quran examples, and a 10-minute daily practice plan. Start today.",
     excerpt:
       "Five Arabic letters bounce when they carry a sukoon, ق ط ب ج د. Learn the Qalqalah rules in Tajweed, the difference between the light echo and the strong echo, and how to practise them in ten minutes a day.",
     category: "Tajweed & Recitation",
     readTime: "8 min read",
     datePublished: "2026-11-19",
-    dateModified: "2026-11-19",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
@@ -2429,14 +2574,13 @@ export const BLOG_POSTS: BlogPostData[] = [
     slug: "madd-rules-in-tajweed-for-beginners",
     title: "Madd Rules in Tajweed for Beginners: When to Stretch 2, 4, or 6 Beats",
     seoTitle: "Madd Rules in Tajweed for Beginners",
-    metaDescription:
-      "Madd rules in Tajweed for beginners: the three Madd letters, natural Madd at 2 counts, and when Hamzah or Sukoon stretches the sound to 4, 5 or 6 counts, with examples and a daily practice plan.",
+    metaDescription: "Madd rules in Tajweed for beginners: the Madd letters, natural Madd at 2 counts, and when Hamzah or Sukoon stretches it to 4, 5 or 6 counts, with examples.",
     excerpt:
       "Madd is the rule that tells you how long to hold a vowel sound in the Quran. Once you know the three Madd letters and the two things that stretch them, Hamzah and Sukoon, the 2, 4 and 6 count rules fall into place.",
     category: "Tajweed & Recitation",
     readTime: "8 min read",
     datePublished: "2026-11-20",
-    dateModified: "2026-11-20",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
@@ -2574,15 +2718,14 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "meem-sakinah-rules-in-tajweed",
     title: "Meem Sakinah Rules in Tajweed: Ikhfa Shafawi, Idgham Shafawi and Izhar Shafawi",
-    seoTitle: "Meem Sakinah Rules in Tajweed",
-    metaDescription:
-      "Meem Sakinah rules in Tajweed: the three Shafawi rules, Ikhfa before Baa, Idgham before Meem, and Izhar before the other 26 letters, with Quranic examples and a daily practice plan.",
+    seoTitle: "Meem Sakinah Rules in Tajweed, Guide",
+    metaDescription: "Meem Sakinah rules in Tajweed: Ikhfa before Baa, Idgham before Meem, and Izhar before the other 26 letters, with Quranic examples and a daily practice plan.",
     excerpt:
       "A silent Meem changes its sound depending on the letter that follows it. Learn the three Meem Sakinah rules, Ikhfa Shafawi, Idgham Shafawi and Izhar Shafawi, and you will read every Meem in the Quran correctly.",
     category: "Tajweed & Recitation",
     readTime: "8 min read",
     datePublished: "2026-11-21",
-    dateModified: "2026-11-21",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
@@ -2737,7 +2880,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "surah-al-fatihah-tajweed-mistakes",
     title: "Surah Al-Fatihah Tajweed Mistakes: How to Correct Your Recitation for Daily Salah",
-    seoTitle: "Surah Al-Fatihah Tajweed Mistakes",
+    seoTitle: "Surah Al-Fatihah Tajweed Mistakes, Fixes",
     metaDescription:
       "Surah Al-Fatihah tajweed mistakes, corrected ayah by ayah: the shaddah in Iyyaka, an'amta not an'amtu, heavy and light letters, plus a 7-day fix plan.",
     excerpt:
@@ -2745,7 +2888,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Tajweed & Recitation",
     readTime: "8 min read",
     datePublished: "2026-11-22",
-    dateModified: "2026-11-22",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
@@ -2889,7 +3032,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "what-to-expect-in-your-first-online-quran-class",
     title: "What to Expect in Your Child's First Online Quran Class: A Free Trial Guide for Parents",
-    seoTitle: "What to Expect in Your First Online Quran Class",
+    seoTitle: "What to Expect in Your First Quran Class",
     metaDescription:
       "What to expect in your first online Quran class: how to book the free trial, what the teacher checks, what your child does in 30 minutes, and what happens next.",
     excerpt:
@@ -2897,7 +3040,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Parent & Student Advice",
     readTime: "7 min read",
     datePublished: "2026-11-23",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Foundational Qaida & Early Learners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
@@ -3028,7 +3171,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "most-common-words-in-the-quran-for-beginners",
     title: "Most Common Words in the Quran for Beginners: How to Understand 70% of Quranic Arabic",
-    seoTitle: "Most Common Words in the Quran for Beginners",
+    seoTitle: "Most Common Quran Words for Beginners",
     metaDescription:
       "Learn the most common words in the Quran for beginners: the 10 words to learn first, the 300 words behind about 70% of the text, and a simple 4-week plan.",
     excerpt:
@@ -3036,7 +3179,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Beginner Foundations",
     readTime: "8 min read",
     datePublished: "2026-11-24",
-    dateModified: "2026-11-24",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Foundational Qaida & Early Learners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
@@ -3165,7 +3308,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "daily-islamic-duas-and-salah-guide-for-kids",
     title: "Daily Islamic Duas and Salah Guide for Kids: Step-by-Step Prayer and an Age-by-Age Plan",
-    seoTitle: "Daily Islamic Duas and Salah Guide for Kids",
+    seoTitle: "Daily Duas and Salah Guide for Kids",
     metaDescription:
       "Daily Islamic duas and salah guide for kids: the 8 first duas with words and meanings, a step-by-step prayer walkthrough, and an age-by-age plan for parents.",
     excerpt:
@@ -3173,7 +3316,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Parent & Student Advice",
     readTime: "8 min read",
     datePublished: "2026-11-25",
-    dateModified: "2026-11-25",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Foundational Qaida & Early Learners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
@@ -3312,7 +3455,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "quran-classes-for-new-muslims",
     title: "Quran Classes for New Muslims: Where to Start and What to Learn First",
-    seoTitle: "Quran Classes for New Muslims: Where to Start",
+    seoTitle: "Quran Classes for New Muslims, A Guide",
     metaDescription:
       "Quran classes for new Muslims: start with prayer, then the Arabic letters. A plain first-week plan, the surahs to learn first, and how to choose a teacher.",
     excerpt:
@@ -3320,7 +3463,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Beginner Foundations",
     readTime: "8 min read",
     datePublished: "2026-11-25",
-    dateModified: "2026-11-25",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Adult Beginner & New Muslim Learning Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
@@ -3762,15 +3905,14 @@ export const BLOG_POSTS: BlogPostData[] = [
     slug: "teach-child-quran-at-home-parents",
     title:
       "Teach Your Child Quran at Home When You Cannot Read Arabic Yourself",
-    seoTitle: "Teach Your Child Quran at Home: A Guide for Parents",
-    metaDescription:
-      "You can teach your child Quran at home without reading Arabic. A five-minute check, the exact words for the teacher, and a first week that works.",
+    seoTitle: "Teach Your Child Quran at Home, Parents",
+    metaDescription: "Teach your child Quran at home without reading Arabic: a five-minute check, the exact words for the teacher, and a first week that works. Start today.",
     excerpt:
       "You cannot read Arabic, and your child is starting the Quran. Your job is not to be the teacher. It is to be the coach: the time, the listening, the interest, and the honest conversation with the teacher.",
     category: "Parent & Student Advice",
     readTime: "9 min read",
     datePublished: "2026-11-28",
-    dateModified: "2026-11-28",
+    dateModified: "2026-12-03",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Parent & Student Learning Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",

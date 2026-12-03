@@ -78,7 +78,7 @@ export default async function BlogIndexPage() {
       <section className="py-16 md:py-24 bg-[#FAF7F2]">
         <div className="max-w-7xl mx-auto px-5 sm:px-10">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {BLOG_POSTS.map((post) => (
+            {[...BLOG_POSTS].sort((a, b) => b.datePublished.localeCompare(a.datePublished)).map((post) => (
               <article
                 key={post.slug}
                 className="bg-white rounded-3xl p-7 border border-[#EAE3D6] hover:border-[#C5A059]/60 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between"

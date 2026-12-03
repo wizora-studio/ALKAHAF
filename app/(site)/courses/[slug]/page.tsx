@@ -339,6 +339,26 @@ export default async function CourseDetailPage({
                 Related Guide: {course.relatedGuideTitle} →
               </Link>
             </div>
+            {course.extraGuides?.map((guide) => (
+              <div className="pt-2" key={guide.slug}>
+                <Link
+                  href={`/blog/${guide.slug}`}
+                  className="text-sm font-bold text-[#9F7A38] hover:underline"
+                >
+                  Related Guide: {guide.title} →
+                </Link>
+              </div>
+            ))}
+            {course.mainPageHref && (
+              <div className="pt-2">
+                <Link
+                  href={course.mainPageHref}
+                  className="text-sm font-bold text-[#9F7A38] hover:underline"
+                >
+                  {course.mainPageLabel} →
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </section>

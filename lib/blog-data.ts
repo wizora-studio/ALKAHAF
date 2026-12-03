@@ -4066,6 +4066,153 @@ export const BLOG_POSTS: BlogPostData[] = [
       },
     ],
   },
+  {
+    slug: "one-on-one-vs-group-quran-classes",
+    title:
+      "Online Quran Classes: 1-on-1 vs Group Classes, Which One Is Right for Your Child?",
+    seoTitle: "Online Quran Classes: 1-on-1 vs Group",
+    metaDescription:
+      "1-on-1 vs group Quran classes compared: reading minutes, correction, cost, and a trial-class checklist to help you choose the right format for your child.",
+    excerpt:
+      "Most parents ask which format is better. The honest answer is that it depends on what your child is learning, how they learn, and what you can keep paying for month after month. Here is the comparison, with the actual minutes, so you can decide for yourself.",
+    category: "Parent & Student Advice",
+    readTime: "9 min read",
+    datePublished: "2026-11-29",
+    dateModified: "2026-11-29",
+    authorName: "Al Kahaf Academic Council",
+    authorRole: "Parent & Student Learning Division",
+    reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
+    image: "/images/online-quran-students.jpg",
+    relatedCourseSlug: "noorani-qaida",
+    relatedCourseTitle: "Foundational Noorani Qaida Online Course",
+    keyTakeaways: [
+      "A 30-minute one-on-one lesson gives your child 20 to 25 minutes of reading aloud. A 60-minute group of eight gives them about six. That gap, not the price per hour, is the real difference.",
+      "One-on-one wins for new reading, tajweed and hifz, where every letter needs to be heard. A group wins for revision, tafseer and Islamic studies, where discussion and company help.",
+      "You do not have to pick one format for life. Start private while pronunciation is forming, move to a group for revision later, and switch back if the signs say your child is falling behind.",
+    ],
+    sections: [
+      {
+        heading: "1. 1-on-1 vs Group Quran Classes: The Short Answer",
+        paragraphs: [
+          "The 1-on-1 vs group Quran classes question comes up in almost every family we talk to, and most of what you read about it is written by someone selling one of them. So here is the plain version first. If your child is just starting, or is learning tajweed, or is memorising new passages, one-on-one is usually the better choice, because the teacher hears every letter your child reads. If your child already reads well and the goal is keeping it up, or the subject is tafseer or Islamic studies, a small group can be just as good and a lot cheaper. And if you are torn, there is a third option most families end up with anyway: start one-on-one, then move to a group once the reading is solid.",
+          "This guide compares 1-on-1 vs group Quran classes the way a parent actually needs it compared: how many minutes your child really reads aloud, how mistakes get corrected, what it costs over a year rather than per hour, and what to watch for in a trial class. Al Kahaf's own classes are one-on-one, and I will say that plainly, because you should know where the writer stands. The group case below is still given in full, because a family that picks the wrong format and quits after two months helps no one.",
+        ],
+      },
+      {
+        heading: "2. What the Two Formats Actually Are",
+        paragraphs: [
+          "A one-on-one class is one teacher and one student for the whole lesson. Every minute belongs to your child: the reading, the correction, the questions, the pace. If your child is stuck on one letter, the lesson stops there until it is right. If they race ahead, the teacher moves on. Nothing waits for anyone else.",
+          "A group class puts several students with one teacher, usually three to eight online, sometimes more. The children take turns reading, listen to each other, and follow one shared pace. The traditional masjid halaqah works this way, and it has taught generations. Both formats teach the same things: Noorani Qaida, tajweed, hifz, reading. The difference is not the subject. It is how the teacher's attention gets divided, and attention is the whole game when a child is learning to read a new script out loud.",
+        ],
+      },
+      {
+        heading: "3. The Minutes Test: How Much Does Your Child Actually Read?",
+        paragraphs: [
+          "Reading the Quran is learned by reading it out loud and being corrected. That is the one fact everything else follows from. So the fairest way to compare two classes is not the price, and not the length of the lesson. It is the number of minutes your child actually spends reading in it. Work it out with ordinary numbers. In a 30-minute one-on-one lesson, about 20 to 25 minutes is your child reading. In a 60-minute group of eight children, the reading time is shared, so each child gets around six minutes. The group lesson is twice as long and your child still reads for roughly a quarter of the time.",
+          "Stretch that over a week and the gap gets hard to ignore. A group of ten meeting twice a week for an hour gives each child about twelve minutes of reading a week. A one-on-one student with three half-hour lessons a week reads for around seventy minutes. Same subject, same week, nearly six times the practice. That is why private students usually finish the Qaida faster, and why a child who takes ten months to finish it in a group might take four months one-on-one. It is not that group children are slower learners. They simply get fewer turns.",
+          "Now the correction side of the same maths. In a 45-minute group of five, each child gets roughly five to nine minutes of direct, individual correction once the warm-up and group recitation are done. In a 30-minute private lesson, all thirty minutes are correction and coaching for one child. A small mispronunciation that goes unheard for a few sessions becomes a habit, and a habit is far harder to undo than a first-time mistake is to prevent. That is the real cost of a big group, and it shows up months later, not on day one.",
+        ],
+      },
+      {
+        heading: "4. 1-on-1 vs Group Quran Classes Side by Side: Pace, Correction, Cost, and Company",
+        paragraphs: [
+          "Put the two next to each other and the trade is clear. One-on-one gives your child the teacher's full attention, a pace set by them alone, every mistake caught in the moment, and a timetable you can move around school and shifts. What it does not give them is company. There is no one else in the room to keep pace with, no friend to look forward to seeing, and for some children the full attention of one adult for half an hour feels intense rather than comforting.",
+          "A group gives the opposite. Your child reads less and waits more, the pace belongs to the class average so the quickest and the slowest are both underserved some of the time, and a quiet child can sit through a whole lesson without the teacher noticing they never read. In exchange, it costs less per seat, it gives your child friends and a routine, and hearing other children read and be corrected teaches things a private lesson cannot: that everyone stumbles, that mistakes are normal, and that reading well is something to be proud of in front of others.",
+        ],
+        bullets: [
+          "Reading aloud: most of the lesson in one-on-one, a few minutes per child in a group.",
+          "Correction: every mistake, immediately, one-on-one; some mistakes missed, or caught late, in a group.",
+          "Pace: set by your child one-on-one; set by the group average in a group.",
+          "Scheduling: flexible one-on-one; a fixed weekly slot in a group, and a missed class is a missed lesson.",
+          "Cost: higher per hour one-on-one; lower per seat in a group, which matters most when two or three children are enrolled.",
+          "Social side: limited one-on-one; friends, routine and friendly competition in a group.",
+        ],
+      },
+      {
+        heading: "5. When One-on-One Is the Right Call",
+        paragraphs: [
+          "There are five situations where private lessons are not just nicer but clearly the better choice. First, a complete beginner. Letter sounds are shaped in the first weeks, and a sound learned wrong takes months to fix. Second, tajweed, because every rule has to be heard in your own child's mouth, not in the child's next to them. Third, hifz: a teacher must hear each new lesson and each revision individually, and a group cannot do that for five children in one hour. Fourth, a shy child, or one who will not read in front of others. And fifth, an adult or a child who is unlearning mistakes carried for years. That last one is easy to miss. An adult who has read Al-Fatiha the same wrong way since childhood needs a teacher listening to them alone, not a group where their old habit sails past unnoticed.",
+          "Age matters too, though less than people think. Under about seven, most children cannot share a teacher's attention productively for long; their focus goes, and the waiting between turns finishes it off. From eight to twelve it depends on the child. Teenagers and adults should decide on the goal and the personality, not the birthday.",
+        ],
+      },
+      {
+        heading: "6. When a Group Is Genuinely the Better Choice",
+        paragraphs: [
+          "A group is not just the cheaper option, and anyone who tells you it is has not watched a good one work. Once your child's tajweed is solid, reciting alongside others to keep what is already memorised is low-risk and genuinely enjoyable. Tafseer and Islamic studies are often better in a group, because one child's question answers another child's question that they were too shy to ask. A child who loves company will practise for a group in a way they will not practise alone. And for adult women especially, a small group of peers working through the same material can be the reason the class survives the first busy months: showing up for other people outlasts showing up for yourself.",
+          "Money is a real reason too, and there is no shame in saying so. A group class your family can afford every week for a year beats a private class you have to stop after two months. Consistency is what builds a reader. If the budget forces a choice, choose the format you can sustain, and if that is a group, choose a small one, four to six children at similar levels, with a teacher who gives each child a turn every session. Also worth saying: siblings close in age and at a similar level can share a small group well, and it turns practice into something the household does together. Siblings at very different levels should not share a class at all; one of them will be bored and the other lost, every single week.",
+        ],
+      },
+      {
+        heading: "7. The Hybrid Most Families End Up With",
+        paragraphs: [
+          "Here is what a lot of families actually do, and it is the setup I would suggest to most parents who ask me. Start one-on-one for the first three to six months, while pronunciation is being formed. That is when correction matters most and when bad habits are cheapest to prevent. Once the reading is solid and the child can be trusted to read a page without inventing half of it, move some or all of the sessions to a small group for revision. The cost drops, the company arrives, and the habit gets easier to keep for years.",
+          "The move works in the other direction too, and this is the part nobody writes about. A child who started in a group and is falling behind should be moved to private lessons, and it should not be presented as a punishment. Watch for the signs: they dread class, they recite from memory instead of reading the page, the same mistake appears week after week, or the teacher's only feedback is a vague doing well. Any one of those is a reason to ask for a private slot for a term. A format that was right at the start of hifz is not automatically right two years later, so revisit the decision every few months, not once and never again.",
+        ],
+      },
+      {
+        heading: "8. The Trial Class: What to Watch in Ten Minutes",
+        paragraphs: [
+          "A trial class tells you more than any article, but only if you watch it properly. Sit where you can hear, not just see, and keep your eyes on four things. First, count the minutes your child actually reads aloud. In a private lesson it should be most of the lesson. In a group, ask yourself whether your child got a real turn or just listened. Second, watch what happens when your child gets stuck. A good teacher waits, gives a small hint, and lets the child try again. A poor one reads the word for them and moves on.",
+          "Third, listen for whether the teacher corrects the same mistake twice. If they do, and the child gets it right the second time, that is teaching. If the mistake is ignored both times, it will still be there next month. Fourth, check whether the class is what it claims to be. Some academies sell a private lesson while the teacher quietly juggles two or three students, or fold siblings into one slot. If the teacher's attention is anywhere but on your child, you are not getting what you are paying for.",
+        ],
+        bullets: [
+          "Minutes reading aloud: most of the lesson one-on-one, a real turn every session in a group.",
+          "When your child gets stuck: a hint and a second try, not the teacher reading it for them.",
+          "The same mistake twice: corrected both times, and understood, not just repeated.",
+          "Attention: the teacher's eyes and ears on your child for the whole lesson, not split across screens.",
+          "After the lesson: specific feedback about what your child did well and what to practise, not just doing well.",
+        ],
+      },
+      {
+        heading: "9. Five Mistakes Parents Make When Choosing",
+        paragraphs: [
+          "Most of these come from good intentions, and all five are easy to avoid once you can see them.",
+          "If you catch yourself in one of these, it is not a disaster. Change the format, tell your child why in plain words, and give the new setup a month before judging it.",
+        ],
+        bullets: [
+          "Choosing a group for a total beginner's first memorisation because it is cheaper, then paying for months of private lessons to undo the habits the group never caught.",
+          "Assuming a private class is working just because it costs more. A private teacher with a poor style still loses to a well-run small group, so judge the teaching, not the price.",
+          "Putting a shy child straight into a large group and reading their silence as laziness, when it is discomfort at being corrected in front of others.",
+          "Keeping siblings at very different levels in the same class because one slot is simpler. One child will be bored and the other lost, and both will resent the lesson.",
+          "Never revisiting the decision. The format that suited a seven-year-old beginner may not suit the same child at ten, halfway through hifz.",
+        ],
+      },
+      {
+        heading: "10. Decide Tonight: Five Questions",
+        paragraphs: [
+          "You do not need a spreadsheet. Answer these five questions honestly and the choice usually makes itself. What is the goal right now: learning to read, fixing tajweed, memorising, or understanding? How does your child react to attention: do they shine in it or shrink from it? How old are they, and how long can they really focus? Are there siblings involved, and are their levels close or far apart? And what can you afford every month for at least six months, without stopping? If the answer points to private lessons for the first few months, that is where to start. If it points to a small group, pick the smallest one you can find, with children at a similar level.",
+          "Whichever you choose, start with a trial. Al Kahaf's classes are one-on-one, live, with a teacher matched to your child's level, and the first three days are free, so you can watch a real lesson before deciding anything. The trial is also the test in the section above: count the reading minutes, watch the corrections, and see whether your child comes out of the lesson wanting the next one. A child who wants to come back is the best sign any format is working. Regular classes run at $30 for 2 days a week, $40 for 3 days a week, and $55 for 5 days a week, with a free 3-day trial. The most beloved deed to Allah is the most regular and constant, even if it is little (Sahih al-Bukhari 6464). Pick the format your family will actually keep, and keep it.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Are 1-on-1 Quran classes better than group classes?",
+        answer:
+          "For learning to read, tajweed and hifz, usually yes, because your child reads aloud for most of the lesson and every mistake is corrected straight away. For revision, tafseer and Islamic studies, a small group can be just as good, and the company often helps children keep going.",
+      },
+      {
+        question: "How much does a child actually read aloud in 1-on-1 vs group Quran classes?",
+        answer:
+          "Not much. In a 60-minute group of eight, each child reads for around six minutes. In a 30-minute one-on-one lesson, the same child reads for 20 to 25 minutes. That is why private students usually move faster through the Qaida.",
+      },
+      {
+        question: "What group size is acceptable for Quran classes?",
+        answer:
+          "Four to six children at a similar level is workable. Past eight, each child's share of reading and correction drops fast, and a quiet child can go unnoticed for weeks. Ask the academy the exact number before you enrol, and check it in the trial class.",
+      },
+      {
+        question: "Can my child switch from group classes to one-on-one later?",
+        answer:
+          "Yes, and many families do. Start private while pronunciation is forming, move to a group for revision once reading is solid, and move back to private if your child starts falling behind. Revisit the choice every few months.",
+      },
+      {
+        question: "Are group Quran classes worth it if my child is shy?",
+        answer:
+          "Usually not at first. A shy child often reads less in a group, not more, because they avoid taking a turn. Start one-on-one until they are confident reading aloud, then try a small group once they ask for company rather than hiding from it.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPostData | undefined {

@@ -122,6 +122,7 @@ export default function AdminSidebar({ admin, badges }: AdminSidebarProps) {
               alt="Al Kahaf Academy"
               width={250}
               height={280}
+              sizes="40px"
               className="object-contain w-full h-full"
             />
           </div>

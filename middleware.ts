@@ -1,39 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { updateSession } from "@/utils/supabase/middleware";
-import { createServerClient } from "@supabase/ssr";
-
-
-
-async function getSupabaseUser(request: NextRequest) {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
-
-  if (!supabaseUrl || !supabaseKey) {
-    return null;
-  }
-
-  try {
-    const supabase = createServerClient(
-      supabaseUrl,
-      supabaseKey,
-      {
-        cookies: {
-          getAll() {
-            return request.cookies.getAll();
-          },
-          setAll() {},
-        },
-      },
-    );
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    return user;
-  } catch (error) {
-    console.error("Supabase user error in middleware:", error);
-    return null;
-  }
-}
+import { updateSessionWithUser } from "@/utils/supabase/middleware";
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
@@ -45,7 +11,22 @@ export async function middleware(request: NextRequest) {
     );
     const cookieToken = request.cookies.get(ADMIN_SESSION_COOKIE_NAME)?.value;
     const localSession = await verifySessionToken(cookieToken);
-    const supabaseUser = localSession ? null : await getSupabaseUser(request);
+
+    let supabaseUser = null;
+    let supabaseResponse: NextResponse | null = null;
+
+    if (!localSession) {
+      const hasSupabaseCookie = request.cookies
+        .getAll()
+        .some((c) => c.name.startsWith("sb-"));
+
+      if (hasSupabaseCookie) {
+        const result = await updateSessionWithUser(request);
+        supabaseUser = result.user;
+        supabaseResponse = result.response;
+      }
+    }
+
     const isAuthenticated = Boolean(localSession || supabaseUser);
 
     // Already logged in → redirect away from login page to dashboard
@@ -58,9 +39,8 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(new URL("/admin/login", request.url));
     }
 
-    // Refresh Supabase session when using Supabase Auth, or proceed cleanly
-    if (supabaseUser) {
-      return await updateSession(request);
+    if (supabaseResponse) {
+      return supabaseResponse;
     }
     return NextResponse.next();
   }

@@ -14,6 +14,7 @@ import {
   RotateCcw,
   Loader2,
   Users,
+  Trash2,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { toast } from "sonner";
@@ -54,6 +55,8 @@ export default function LeadsClient({
   const [loading, setLoading] = useState(false);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [confirmDeleteLead, setConfirmDeleteLead] = useState<LeadRecord | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   // Add Manual Lead modal state
   const [showAddModal, setShowAddModal] = useState(false);
@@ -131,6 +134,27 @@ export default function LeadsClient({
       setTimeout(() => setCopiedId((prev) => (prev === lead.id ? null : prev)), 2000);
     } catch {
       toast.error("Unable to copy phone number.");
+    }
+  };
+
+  const handleDeleteLead = async (lead: LeadRecord) => {
+    setDeletingId(lead.id);
+    try {
+      const res = await fetch(`/api/admin/leads/${lead.id}`, {
+        method: "DELETE",
+      });
+      const data = (await res.json()) as { error?: string };
+      if (!res.ok) {
+        toast.error(data.error || "Failed deleting lead.");
+        return;
+      }
+      setLeads((prev) => prev.filter((item) => item.id !== lead.id));
+      setConfirmDeleteLead(null);
+      toast.success(`Lead ${lead.lead_code} deleted`);
+    } catch {
+      toast.error("Network error deleting lead.");
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -362,13 +386,13 @@ export default function LeadsClient({
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-[#FAF7F2] border-b border-[#EAE3D6] text-[11px] font-bold uppercase tracking-wider text-[#6B5E55]">
-                    <th className="py-3.5 px-4">Customer Name</th>
-                    <th className="py-3.5 px-4">Phone Number</th>
-                    <th className="py-3.5 px-4">Topic</th>
-                    <th className="py-3.5 px-4">Source</th>
-                    <th className="py-3.5 px-4">Status</th>
-                    <th className="py-3.5 px-4">Date</th>
-                    <th className="py-3.5 px-4 text-right">Actions</th>
+                    <th className="py-3.5 px-3 xl:px-4">Customer Name</th>
+                    <th className="py-3.5 px-3 xl:px-4">Phone Number</th>
+                    <th className="py-3.5 px-3 xl:px-4">Topic</th>
+                    <th className="py-3.5 px-3 xl:px-4">Source</th>
+                    <th className="py-3.5 px-3 xl:px-4">Status</th>
+                    <th className="py-3.5 px-3 xl:px-4">Date</th>
+                    <th className="py-3.5 px-3 xl:px-4 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#F0E9DC] text-sm">
@@ -377,7 +401,7 @@ export default function LeadsClient({
                       key={lead.id}
                       className="hover:bg-[#FCFBF8] transition-colors"
                     >
-                      <td className="py-3.5 px-4">
+                      <td className="py-3.5 px-3 xl:px-4">
                         <Link
                           href={`/admin/leads/${lead.id}`}
                           className="font-semibold text-[#2D1C13] hover:text-[#532c1b] hover:underline block"
@@ -388,18 +412,18 @@ export default function LeadsClient({
                           {lead.lead_code}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 font-mono text-xs text-[#2D1C13]">
+                      <td className="py-3.5 px-3 xl:px-4 font-mono text-xs text-[#2D1C13] whitespace-nowrap">
                         {lead.phone}
                       </td>
-                      <td className="py-3.5 px-4 text-xs text-[#5C4A3E] max-w-[200px] truncate">
+                      <td className="py-3.5 px-3 xl:px-4 text-xs text-[#5C4A3E] max-w-[180px] truncate">
                         {lead.topic || "General Inquiry"}
                       </td>
-                      <td className="py-3.5 px-4">
-                        <span className="inline-flex px-2 py-0.5 rounded-md bg-[#FAF7F2] border border-[#EAE3D6] text-[11px] font-medium text-[#5C4A3E]">
+                      <td className="py-3.5 px-3 xl:px-4">
+                        <span className="inline-flex px-2 py-0.5 rounded-md bg-[#FAF7F2] border border-[#EAE3D6] text-[11px] font-medium text-[#5C4A3E] whitespace-nowrap">
                           {lead.source}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4">
+                      <td className="py-3.5 px-3 xl:px-4">
                         <div className="flex items-center gap-2">
                           <select
                             value={lead.status}
@@ -411,7 +435,7 @@ export default function LeadsClient({
                               )
                             }
                             aria-label={`Update status for ${lead.customer_name}`}
-                            className="px-2.5 py-1 rounded-lg border border-[#EAE3D6] bg-white text-xs font-semibold text-[#2D1C13] focus:outline-none focus:border-[#C5A059] cursor-pointer disabled:opacity-50"
+                            className="px-2 py-1 rounded-lg border border-[#EAE3D6] bg-white text-xs font-semibold text-[#2D1C13] focus:outline-none focus:border-[#C5A059] cursor-pointer disabled:opacity-50"
                           >
                             {LEAD_STATUSES.map((st) => (
                               <option key={st} value={st}>
@@ -421,15 +445,15 @@ export default function LeadsClient({
                           </select>
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-xs text-[#6B5E55] whitespace-nowrap">
+                      <td className="py-3.5 px-3 xl:px-4 text-xs text-[#6B5E55] whitespace-nowrap">
                         {formatAdminDateTime(lead.created_at)}
                       </td>
-                      <td className="py-3.5 px-4">
-                        <div className="flex items-center justify-end gap-1.5">
+                      <td className="py-3.5 px-3 xl:px-4">
+                        <div className="flex items-center justify-end gap-1">
                           <Link
                             href={`/admin/leads/${lead.id}`}
                             title="Open lead details"
-                            className="p-2 rounded-lg border border-[#EAE3D6] bg-white hover:bg-[#FAF7F2] text-[#2D1C13]"
+                            className="p-1.5 rounded-lg border border-[#EAE3D6] bg-white hover:bg-[#FAF7F2] text-[#2D1C13]"
                           >
                             <Eye className="w-3.5 h-3.5" />
                           </Link>
@@ -437,7 +461,7 @@ export default function LeadsClient({
                             type="button"
                             onClick={() => void handleCopyPhone(lead)}
                             title="Copy phone number"
-                            className="p-2 rounded-lg border border-[#EAE3D6] bg-white hover:bg-[#FAF7F2] text-[#2D1C13] cursor-pointer"
+                            className="p-1.5 rounded-lg border border-[#EAE3D6] bg-white hover:bg-[#FAF7F2] text-[#2D1C13] cursor-pointer"
                           >
                             {copiedId === lead.id ? (
                               <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -448,7 +472,7 @@ export default function LeadsClient({
                           <a
                             href={`tel:${lead.phone}`}
                             title="Call customer"
-                            className="p-2 rounded-lg border border-[#EAE3D6] bg-white hover:bg-[#FAF7F2] text-[#2D1C13]"
+                            className="p-1.5 rounded-lg border border-[#EAE3D6] bg-white hover:bg-[#FAF7F2] text-[#2D1C13]"
                           >
                             <Phone className="w-3.5 h-3.5" />
                           </a>
@@ -457,10 +481,20 @@ export default function LeadsClient({
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Open WhatsApp chat with customer"
-                            className="p-2 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700"
+                            className="p-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700"
                           >
                             <FaWhatsapp className="w-3.5 h-3.5" />
                           </a>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteLead(lead)}
+                            disabled={deletingId === lead.id}
+                            title="Delete lead"
+                            aria-label={`Delete lead ${lead.customer_name}`}
+                            className="p-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 cursor-pointer disabled:opacity-50"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -544,6 +578,16 @@ export default function LeadsClient({
                       <FaWhatsapp className="w-3.5 h-3.5" />
                       <span>WhatsApp</span>
                     </a>
+
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteLead(lead)}
+                      disabled={deletingId === lead.id}
+                      className="px-2.5 py-1.5 rounded-lg bg-red-50 border border-red-200 text-red-600 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Delete</span>
+                    </button>
                   </div>
                 </div>
               ))}
@@ -634,6 +678,60 @@ export default function LeadsClient({
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {confirmDeleteLead && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="w-full max-w-sm rounded-2xl bg-[#FCFBF8] border border-[#EAE3D6] shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 bg-[#1a0a05] text-[#FCFBF8] flex items-center justify-between">
+              <h2 className="font-serif text-base font-bold">Delete Lead</h2>
+              <button
+                type="button"
+                onClick={() => setConfirmDeleteLead(null)}
+                disabled={deletingId === confirmDeleteLead.id}
+                className="p-1 rounded-lg hover:bg-white/10"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-5 space-y-4">
+              <p className="text-sm text-[#2D1C13]">
+                Are you sure you want to remove{" "}
+                <strong className="font-semibold">{confirmDeleteLead.customer_name}</strong>{" "}
+                <span className="font-mono text-xs text-[#6B5E55]">
+                  ({confirmDeleteLead.lead_code})
+                </span>
+                ? This will also remove its notes and activity history.
+              </p>
+              <div className="flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setConfirmDeleteLead(null)}
+                  disabled={deletingId === confirmDeleteLead.id}
+                  className="px-4 py-2 rounded-xl border border-[#EAE3D6] text-xs font-semibold text-[#6B5E55] cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleDeleteLead(confirmDeleteLead)}
+                  disabled={deletingId === confirmDeleteLead.id}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
+                >
+                  {deletingId === confirmDeleteLead.id ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <Trash2 className="w-3.5 h-3.5" />
+                  )}
+                  <span>
+                    {deletingId === confirmDeleteLead.id ? "Deleting..." : "Delete Lead"}
+                  </span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}

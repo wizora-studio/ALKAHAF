@@ -338,12 +338,27 @@ export interface LeadFilterOptions {
   dateFrom?: string;
   dateTo?: string;
   limit?: number;
+  includeMessage?: boolean;
+}
+
+const LEAD_LIST_COLUMNS =
+  "id, lead_code, customer_name, phone, phone_digits, email, country, city, topic, source, status, assigned_admin_id, last_contacted_at, created_at, updated_at";
+
+export function extractLeadTopicsFromRows(rows: Pick<LeadRecord, "topic">[]): string[] {
+  const topicSet = new Set<string>(DEFAULT_ACADEMY_TOPICS);
+  for (const row of rows) {
+    if (row.topic && String(row.topic).trim()) {
+      topicSet.add(String(row.topic).trim());
+    }
+  }
+  return Array.from(topicSet);
 }
 
 export async function listLeads(
   filters: LeadFilterOptions = {},
 ): Promise<LeadRecord[]> {
   const limit = Math.min(Math.max(filters.limit ?? 200, 1), 500);
+  const selectColumns = filters.includeMessage === false ? LEAD_LIST_COLUMNS : "*";
   const search = filters.search?.trim() || "";
   const status =
     filters.status &&
@@ -366,7 +381,7 @@ export async function listLeads(
     const supabase = await getSupabaseAdmin();
     let query = supabase
       .from("leads")
-      .select("*")
+      .select(selectColumns)
       .order("created_at", { ascending: false })
       .limit(limit);
 
@@ -384,7 +399,10 @@ export async function listLeads(
 
     const { data, error } = await query;
     if (error || !data) return [];
-    return data as LeadRecord[];
+    return (data as unknown as Record<string, unknown>[]).map((row) => ({
+      ...(row as unknown as LeadRecord),
+      message: row.message ? String(row.message) : null,
+    }));
   }
 
   const db = getSqliteDb();
@@ -422,7 +440,7 @@ export async function listLeads(
   const whereSql = clauses.length > 0 ? `WHERE ${clauses.join(" AND ")}` : "";
   const rows = db
     .prepare(
-      `SELECT * FROM leads ${whereSql} ORDER BY created_at DESC LIMIT ?`,
+      `SELECT ${selectColumns} FROM leads ${whereSql} ORDER BY created_at DESC LIMIT ?`,
     )
     .all<Record<string, unknown>>(...params, limit);
 
@@ -744,6 +762,31 @@ export async function addLeadNote(
   return note;
 }
 
+export async function deleteLead(
+  leadId: string,
+): Promise<{ id: string; lead_code: string }> {
+  const existing = await getLeadById(leadId);
+  if (!existing) {
+    throw new Error("Lead not found.");
+  }
+
+  if (getDbBackendMode() === "supabase") {
+    const supabase = await getSupabaseAdmin();
+    const { error } = await supabase.from("leads").delete().eq("id", leadId);
+    if (error) {
+      throw new Error(`Failed deleting lead: ${error.message}`);
+    }
+    return { id: existing.id, lead_code: existing.lead_code };
+  }
+
+  const db = getSqliteDb();
+  const result = db.prepare("DELETE FROM leads WHERE id = ?").run(leadId);
+  if (!result.changes) {
+    throw new Error("Lead not found.");
+  }
+  return { id: existing.id, lead_code: existing.lead_code };
+}
+
 export interface RecentActivityItem extends LeadActivityRecord {
   lead_code?: string;
   customer_name?: string;
@@ -762,47 +805,69 @@ export interface DashboardOverviewData {
   };
 }
 
+export interface SidebarBadgesCount {
+  newLeads: number;
+  unreadMessages: number;
+  unreadNotifications: number;
+}
+
+export const getSidebarBadges = cache(
+  async (): Promise<SidebarBadgesCount> => {
+    if (getDbBackendMode() === "supabase") {
+      const supabase = await getSupabaseAdmin();
+      const [newRes, unreadNotifsRes, unreadWaRes] = await Promise.all([
+        supabase
+          .from("leads")
+          .select("id", { count: "exact", head: true })
+          .eq("status", "New"),
+        supabase
+          .from("notifications")
+          .select("id", { count: "exact", head: true })
+          .eq("is_read", false),
+        supabase
+          .from("whatsapp_conversations")
+          .select("unread_count")
+          .gt("unread_count", 0),
+      ]);
+
+      const unreadMessages = (unreadWaRes.data || []).reduce(
+        (sum: number, item: { unread_count?: number | null }) =>
+          sum + Number(item.unread_count || 0),
+        0,
+      );
+
+      return {
+        newLeads: newRes.count || 0,
+        unreadMessages,
+        unreadNotifications: unreadNotifsRes.count || 0,
+      };
+    }
+
+    const db = getSqliteDb();
+    const row = db
+      .prepare(
+        `SELECT
+           (SELECT COUNT(*) FROM leads WHERE status = 'New') AS new_leads,
+           (SELECT COUNT(*) FROM notifications WHERE is_read = 0) AS unread_notifications,
+           (SELECT COALESCE(SUM(unread_count), 0) FROM whatsapp_conversations) AS unread_messages`,
+      )
+      .get<Record<string, number | null>>();
+
+    return {
+      newLeads: Number(row?.new_leads || 0),
+      unreadMessages: Number(row?.unread_messages || 0),
+      unreadNotifications: Number(row?.unread_notifications || 0),
+    };
+  },
+);
+
 export const getDashboardStats = cache(async (): Promise<DashboardStats> => {
   const todayStartIso = `${new Date().toISOString().slice(0, 10)}T00:00:00.000Z`;
 
   if (getDbBackendMode() === "supabase") {
     const supabase = await getSupabaseAdmin();
-    const [
-      totalRes,
-      newRes,
-      todayRes,
-      contactedRes,
-      qualifiedRes,
-      convertedRes,
-      closedRes,
-      unreadNotifsRes,
-      unreadWaRes,
-    ] = await Promise.all([
-      supabase.from("leads").select("id", { count: "exact", head: true }),
-      supabase
-        .from("leads")
-        .select("id", { count: "exact", head: true })
-        .eq("status", "New"),
-      supabase
-        .from("leads")
-        .select("id", { count: "exact", head: true })
-        .gte("created_at", todayStartIso),
-      supabase
-        .from("leads")
-        .select("id", { count: "exact", head: true })
-        .eq("status", "Contacted"),
-      supabase
-        .from("leads")
-        .select("id", { count: "exact", head: true })
-        .eq("status", "Qualified"),
-      supabase
-        .from("leads")
-        .select("id", { count: "exact", head: true })
-        .eq("status", "Converted"),
-      supabase
-        .from("leads")
-        .select("id", { count: "exact", head: true })
-        .eq("status", "Closed"),
+    const [leadRowsRes, unreadNotifsRes, unreadWaRes] = await Promise.all([
+      supabase.from("leads").select("status, created_at").limit(5000),
       supabase
         .from("notifications")
         .select("id", { count: "exact", head: true })
@@ -813,6 +878,40 @@ export const getDashboardStats = cache(async (): Promise<DashboardStats> => {
         .gt("unread_count", 0),
     ]);
 
+    let newLeads = 0;
+    let leadsToday = 0;
+    let contactedLeads = 0;
+    let qualifiedLeads = 0;
+    let convertedLeads = 0;
+    let closedLeads = 0;
+    const rows = (leadRowsRes.data || []) as Array<{
+      status?: string | null;
+      created_at?: string | null;
+    }>;
+
+    for (const row of rows) {
+      if (row.created_at && row.created_at >= todayStartIso) {
+        leadsToday += 1;
+      }
+      switch (row.status) {
+        case "New":
+          newLeads += 1;
+          break;
+        case "Contacted":
+          contactedLeads += 1;
+          break;
+        case "Qualified":
+          qualifiedLeads += 1;
+          break;
+        case "Converted":
+          convertedLeads += 1;
+          break;
+        case "Closed":
+          closedLeads += 1;
+          break;
+      }
+    }
+
     const unreadWhatsAppMessages = (unreadWaRes.data || []).reduce(
       (sum: number, item: { unread_count?: number | null }) =>
         sum + Number(item.unread_count || 0),
@@ -820,13 +919,13 @@ export const getDashboardStats = cache(async (): Promise<DashboardStats> => {
     );
 
     return {
-      totalLeads: totalRes.count || 0,
-      newLeads: newRes.count || 0,
-      leadsToday: todayRes.count || 0,
-      contactedLeads: contactedRes.count || 0,
-      qualifiedLeads: qualifiedRes.count || 0,
-      convertedLeads: convertedRes.count || 0,
-      closedLeads: closedRes.count || 0,
+      totalLeads: rows.length,
+      newLeads,
+      leadsToday,
+      contactedLeads,
+      qualifiedLeads,
+      convertedLeads,
+      closedLeads,
       unreadNotifications: unreadNotifsRes.count || 0,
       unreadWhatsAppMessages,
     };
@@ -868,7 +967,10 @@ export const getDashboardStats = cache(async (): Promise<DashboardStats> => {
   };
 });
 
-export async function getDashboardOverview(): Promise<DashboardOverviewData> {
+export async function getDashboardOverview(options?: {
+  includeAcademyStats?: boolean;
+}): Promise<DashboardOverviewData> {
+  const includeAcademyStats = options?.includeAcademyStats ?? true;
   let latestConversations: WhatsAppConversationRecord[] = [];
   let recentActivities: RecentActivityItem[] = [];
   const academyStats = {
@@ -879,19 +981,9 @@ export async function getDashboardOverview(): Promise<DashboardOverviewData> {
 
   if (getDbBackendMode() === "supabase") {
     const supabase = await getSupabaseAdmin();
-    const [
-      stats,
-      recentLeads,
-      recentNotifications,
-      convRes,
-      actRes,
-      onlineCount,
-      physicalCount,
-      contactCount,
-      newsCount,
-    ] = await Promise.all([
+    const corePromises = [
       getDashboardStats(),
-      listLeads({ limit: 6 }),
+      listLeads({ limit: 6, includeMessage: false }),
       listNotifications({ limit: 8 }),
       supabase
         .from("whatsapp_conversations")
@@ -903,19 +995,32 @@ export async function getDashboardOverview(): Promise<DashboardOverviewData> {
         .select("*, leads(lead_code, customer_name)")
         .order("created_at", { ascending: false })
         .limit(10),
-      supabase
-        .from("online_enrollments")
-        .select("id", { count: "exact", head: true }),
-      supabase
-        .from("physical_enrollments")
-        .select("id", { count: "exact", head: true }),
-      supabase
-        .from("contact_inquiries")
-        .select("id", { count: "exact", head: true })
-        .eq("status", "new"),
-      supabase
-        .from("newsletter")
-        .select("id", { count: "exact", head: true }),
+    ] as const;
+
+    const academyPromises = includeAcademyStats
+      ? ([
+          supabase
+            .from("online_enrollments")
+            .select("id", { count: "exact", head: true }),
+          supabase
+            .from("physical_enrollments")
+            .select("id", { count: "exact", head: true }),
+          supabase
+            .from("contact_inquiries")
+            .select("id", { count: "exact", head: true })
+            .eq("status", "new"),
+          supabase
+            .from("newsletter")
+            .select("id", { count: "exact", head: true }),
+        ] as const)
+      : null;
+
+    const [
+      [stats, recentLeads, recentNotifications, convRes, actRes],
+      academyResults,
+    ] = await Promise.all([
+      Promise.all(corePromises),
+      academyPromises ? Promise.all(academyPromises) : Promise.resolve(null),
     ]);
 
     latestConversations = (convRes.data || []) as WhatsAppConversationRecord[];
@@ -932,10 +1037,14 @@ export async function getDashboardOverview(): Promise<DashboardOverviewData> {
       },
     );
 
-    academyStats.totalEnrollments =
-      (onlineCount.count || 0) + (physicalCount.count || 0);
-    academyStats.pendingContacts = contactCount.count || 0;
-    academyStats.newsletterSubscribers = newsCount.count || 0;
+    if (academyResults) {
+      const [onlineCount, physicalCount, contactCount, newsCount] =
+        academyResults;
+      academyStats.totalEnrollments =
+        (onlineCount.count || 0) + (physicalCount.count || 0);
+      academyStats.pendingContacts = contactCount.count || 0;
+      academyStats.newsletterSubscribers = newsCount.count || 0;
+    }
 
     return {
       stats,
@@ -949,7 +1058,7 @@ export async function getDashboardOverview(): Promise<DashboardOverviewData> {
 
   const [stats, recentLeads, recentNotifications] = await Promise.all([
     getDashboardStats(),
-    listLeads({ limit: 6 }),
+    listLeads({ limit: 6, includeMessage: false }),
     listNotifications({ limit: 8 }),
   ]);
     const db = getSqliteDb();

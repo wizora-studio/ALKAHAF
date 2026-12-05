@@ -1,5 +1,9 @@
 import { requireAdminPage } from "@/lib/admin-auth";
-import { listLeads, listLeadTopics } from "@/services/leads.service";
+import {
+  extractLeadTopicsFromRows,
+  listLeads,
+  listLeadTopics,
+} from "@/services/leads.service";
 import LeadsClient from "./LeadsClient";
 
 export const dynamic = "force-dynamic";
@@ -26,10 +30,20 @@ export default async function AdminLeadsPage({
     dateTo: params.dateTo || "",
   };
 
-  const [leads, topics] = await Promise.all([
-    listLeads(initialFilters),
-    listLeadTopics(),
+  const hasFilters = Boolean(
+    initialFilters.search ||
+      initialFilters.status !== "all" ||
+      initialFilters.topic !== "all" ||
+      initialFilters.dateFrom ||
+      initialFilters.dateTo,
+  );
+
+  const [leads, fetchedTopics] = await Promise.all([
+    listLeads({ ...initialFilters, includeMessage: false }),
+    hasFilters ? listLeadTopics() : Promise.resolve(null),
   ]);
+
+  const topics = fetchedTopics ?? extractLeadTopicsFromRows(leads);
 
   return (
     <LeadsClient

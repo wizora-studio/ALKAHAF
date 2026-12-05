@@ -17,16 +17,21 @@ export default async function AdminInboxPage({
   await requireAdminPage();
   const params = await searchParams;
 
-  const [leads, conversations, envStatus] = await Promise.all([
-    listLeads({ limit: 100 }),
+  const [leads, conversations, preloadedDetail, envStatus] = await Promise.all([
+    listLeads({ limit: 100, includeMessage: false }),
     listWhatsAppConversations(),
+    params.conversation
+      ? getWhatsAppConversationDetail(params.conversation, true)
+      : Promise.resolve(null),
     Promise.resolve(getWhatsAppApiEnvStatus()),
   ]);
 
   const selectedConvId = params.conversation || conversations[0]?.id || null;
-  const initialDetail = selectedConvId
-    ? await getWhatsAppConversationDetail(selectedConvId, true)
-    : null;
+  const initialDetail =
+    preloadedDetail ??
+    (selectedConvId && !params.conversation
+      ? await getWhatsAppConversationDetail(selectedConvId, true)
+      : null);
 
   return (
     <InboxClient

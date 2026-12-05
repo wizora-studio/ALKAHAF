@@ -4,7 +4,7 @@ import { Toaster } from "sonner";
 import "../globals.css";
 import AdminDashboardShell from "./components/AdminDashboardShell";
 import { getAuthenticatedAdmin } from "@/lib/admin-auth";
-import { getDashboardStats } from "@/services/leads.service";
+import { getSidebarBadges } from "@/services/leads.service";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -55,12 +55,7 @@ export default async function AdminLayout({
 
   let badges = { newLeads: 0, unreadMessages: 0, unreadNotifications: 0 };
   try {
-    const stats = await getDashboardStats();
-    badges = {
-      newLeads: stats.newLeads,
-      unreadMessages: stats.unreadWhatsAppMessages,
-      unreadNotifications: stats.unreadNotifications,
-    };
+    badges = await getSidebarBadges();
   } catch {
     // Keep layout resilient if DB stats query fails transiently.
   }

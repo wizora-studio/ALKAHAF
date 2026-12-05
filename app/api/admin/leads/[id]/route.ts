@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/admin-auth";
 import { LEAD_STATUSES, type LeadStatus } from "@/lib/crm-types";
-import { getLeadDetails, updateLeadStatus } from "@/services/leads.service";
+import {
+  deleteLead,
+  getLeadDetails,
+  updateLeadStatus,
+} from "@/services/leads.service";
 
 export async function GET(
   _request: Request,
@@ -43,6 +47,26 @@ export async function PATCH(
     return NextResponse.json({ lead: updated });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Failed updating lead.";
+    return NextResponse.json(
+      { error: msg },
+      { status: msg.includes("not found") ? 404 : 400 },
+    );
+  }
+}
+
+export async function DELETE(
+  _request: Request,
+  context: { params: Promise<{ id: string }> },
+) {
+  const auth = await requireAdminApi();
+  if (auth.errorResponse) return auth.errorResponse;
+
+  const { id } = await context.params;
+  try {
+    const deleted = await deleteLead(id);
+    return NextResponse.json({ deleted });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "Failed deleting lead.";
     return NextResponse.json(
       { error: msg },
       { status: msg.includes("not found") ? 404 : 400 },

@@ -69,42 +69,75 @@ export async function findAdminUserByEmail(
   };
 }
 
+const ADMIN_USER_CACHE_TTL_MS = 30_000;
+const globalForAdminCache = globalThis as unknown as {
+  __alkahafAdminUserCache?: Map<
+    string,
+    { expiresAt: number; user: AdminUserRecord }
+  >;
+};
+
 export async function findActiveAdminUserById(
   userId: string,
 ): Promise<AdminUserRecord | null> {
   if (!userId) return null;
 
-  if (getDbBackendMode() === "supabase") {
+  const mode = getDbBackendMode();
+  const dbScope =
+    mode === "sqlite" ? process.env.SQLITE_DB_PATH?.trim() || "default" : "sb";
+  const cacheKey = `${mode}:${dbScope}:${userId}`;
+  const cacheMap =
+    globalForAdminCache.__alkahafAdminUserCache ??
+    (globalForAdminCache.__alkahafAdminUserCache = new Map());
+  const cached = cacheMap.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.user;
+  }
+
+  if (mode === "supabase") {
     const supabase = await getSupabaseAdmin();
     const { data, error } = await supabase
       .from("admin_users")
-      .select("*")
+      .select("id, email, name, role, is_active, last_login_at, created_at, updated_at")
       .eq("id", userId)
       .eq("is_active", true)
       .maybeSingle();
     if (error || !data) return null;
-    return {
+    const record = {
       ...data,
+      password_hash: "",
       is_active: Boolean(data.is_active),
     } as AdminUserRecord;
+    cacheMap.set(cacheKey, {
+      expiresAt: Date.now() + ADMIN_USER_CACHE_TTL_MS,
+      user: record,
+    });
+    return record;
   }
 
   const db = getSqliteDb();
   const row = db
-    .prepare("SELECT * FROM admin_users WHERE id = ? AND is_active = 1")
+    .prepare(
+      "SELECT id, email, name, role, is_active, last_login_at, created_at, updated_at FROM admin_users WHERE id = ? AND is_active = 1",
+    )
     .get<Record<string, unknown>>(userId);
   if (!row) return null;
-  return {
+  const record: AdminUserRecord = {
     id: String(row.id),
     email: String(row.email),
     name: String(row.name),
-    password_hash: String(row.password_hash),
+    password_hash: "",
     role: row.role === "super_admin" ? "super_admin" : "admin",
     is_active: true,
     last_login_at: row.last_login_at ? String(row.last_login_at) : null,
     created_at: String(row.created_at),
     updated_at: String(row.updated_at),
   };
+  cacheMap.set(cacheKey, {
+    expiresAt: Date.now() + ADMIN_USER_CACHE_TTL_MS,
+    user: record,
+  });
+  return record;
 }
 
 export async function recordAdminLoginTimestamp(userId: string): Promise<void> {

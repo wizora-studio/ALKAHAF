@@ -25,7 +25,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
   const admin = await requireAdminPage();
-  const overview = await getDashboardOverview();
+  const overview = await getDashboardOverview({ includeAcademyStats: false });
   const { stats } = overview;
 
   const kpiCards = [

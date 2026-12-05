@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   Phone,
@@ -17,6 +18,7 @@ import {
   Loader2,
   Mail,
   MapPin,
+  Trash2,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { toast } from "sonner";
@@ -39,6 +41,7 @@ export default function LeadDetailClient({
 }: {
   initialDetails: LeadDetailsBundle;
 }) {
+  const router = useRouter();
   const [lead, setLead] = useState<LeadRecord>(initialDetails.lead);
   const [notes, setNotes] = useState<LeadNoteRecord[]>(initialDetails.notes);
   const [activities, setActivities] = useState<LeadActivityRecord[]>(
@@ -48,6 +51,7 @@ export default function LeadDetailClient({
   const [savingNote, setSavingNote] = useState(false);
   const [updatingStatus, setUpdatingStatus] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   const refreshDetails = async () => {
     const res = await fetch(`/api/admin/leads/${lead.id}`);
@@ -123,6 +127,30 @@ export default function LeadDetailClient({
     }
   };
 
+  const handleDelete = async () => {
+    if (!confirm(`Delete lead ${lead.customer_name} (${lead.lead_code})?`)) {
+      return;
+    }
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/admin/leads/${lead.id}`, {
+        method: "DELETE",
+      });
+      const data = (await res.json()) as { error?: string };
+      if (!res.ok) {
+        toast.error(data.error || "Failed deleting lead.");
+        return;
+      }
+      toast.success(`Lead ${lead.lead_code} deleted`);
+      router.push("/admin/leads");
+      router.refresh();
+    } catch {
+      toast.error("Network error deleting lead.");
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Breadcrumb & Quick Actions */}
@@ -180,6 +208,20 @@ export default function LeadDetailClient({
             <FaWhatsapp className="w-4 h-4" />
             <span>WhatsApp Customer</span>
           </a>
+
+          <button
+            type="button"
+            onClick={() => void handleDelete()}
+            disabled={deleting}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold cursor-pointer disabled:opacity-60"
+          >
+            {deleting ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <Trash2 className="w-3.5 h-3.5" />
+            )}
+            <span>{deleting ? "Deleting..." : "Delete"}</span>
+          </button>
         </div>
       </div>
 

@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { toast } from "sonner";
+import { adminHref } from "@/lib/admin-routes";
 import {
   LEAD_STATUSES,
   type LeadActivityRecord,
@@ -142,7 +143,7 @@ export default function LeadDetailClient({
         return;
       }
       toast.success(`Lead ${lead.lead_code} deleted`);
-      router.push("/admin/leads");
+      router.push(adminHref("/leads"));
       router.refresh();
     } catch {
       toast.error("Network error deleting lead.");
@@ -157,7 +158,7 @@ export default function LeadDetailClient({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1">
           <Link
-            href="/admin/leads"
+            href={adminHref("/leads")}
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#532c1b] hover:underline"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -345,7 +346,7 @@ export default function LeadDetailClient({
               </h2>
               {initialDetails.conversation && (
                 <Link
-                  href={`/admin/inbox?conversation=${initialDetails.conversation.id}`}
+                  href={adminHref(`/inbox?conversation=${initialDetails.conversation.id}`)}
                   className="text-xs font-semibold text-[#532c1b] hover:underline"
                 >
                   Open Chat →

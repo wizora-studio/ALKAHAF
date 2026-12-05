@@ -76,7 +76,7 @@ async function run() {
   });
 
   try {
-    await waitForServer(`${BASE_URL}/admin/login`);
+    await waitForServer(`${BASE_URL}/noor-desk-9402/login`);
 
     console.log("3. Verifying public pages still return 200 & Al Kahaf content...");
     for (const route of ["/", "/contact", "/admissions"]) {
@@ -89,15 +89,20 @@ async function run() {
       );
     }
 
-    console.log("4. Verifying route & API access protection without auth...");
-    const unauthPage = await fetch(`${BASE_URL}/admin`, { redirect: "manual" });
+    console.log("4. Verifying legacy /admin returns 404 & secret route / API protection without auth...");
+    for (const hiddenRoute of ["/admin", "/admin/login", "/admin/leads"]) {
+      const hiddenRes = await fetch(`${BASE_URL}${hiddenRoute}`, { redirect: "manual" });
+      assert.equal(hiddenRes.status, 404, `Expected 404 on hidden ${hiddenRoute}, got ${hiddenRes.status}`);
+    }
+
+    const unauthPage = await fetch(`${BASE_URL}/noor-desk-9402`, { redirect: "manual" });
     assert.ok(
       [307, 308, 302, 303].includes(unauthPage.status),
-      `Expected redirect on unauth /admin, got ${unauthPage.status}`,
+      `Expected redirect on unauth /noor-desk-9402, got ${unauthPage.status}`,
     );
     assert.ok(
-      unauthPage.headers.get("location")?.includes("/admin/login"),
-      "Unauthenticated /admin must redirect to /admin/login",
+      unauthPage.headers.get("location")?.includes("/noor-desk-9402/login"),
+      "Unauthenticated /noor-desk-9402 must redirect to /noor-desk-9402/login",
     );
 
     for (const apiPath of [
@@ -171,23 +176,27 @@ async function run() {
       "Login must issue signed HttpOnly session cookie",
     );
 
-    console.log("7. Verifying authenticated CRM overview, all admin pages, lead filters, status updates, notes & notifications...");
+    console.log("7. Verifying authenticated CRM overview, all secret admin pages, lead filters, status updates, notes & notifications...");
     for (const adminRoute of [
-      "/admin",
-      "/admin/leads",
-      `/admin/leads/${goodLeadJson.lead.id}`,
-      "/admin/inbox",
-      "/admin/notifications",
-      "/admin/settings",
-      "/admin/enrollments",
-      "/admin/contacts",
-      "/admin/newsletter",
+      "/noor-desk-9402",
+      "/noor-desk-9402/leads",
+      `/noor-desk-9402/leads/${goodLeadJson.lead.id}`,
+      "/noor-desk-9402/inbox",
+      "/noor-desk-9402/notifications",
+      "/noor-desk-9402/settings",
+      "/noor-desk-9402/enrollments",
+      "/noor-desk-9402/contacts",
+      "/noor-desk-9402/newsletter",
     ]) {
       const pageRes = await fetch(`${BASE_URL}${adminRoute}`, {
         headers: { Cookie: sessionCookie },
         redirect: "manual",
       });
       assert.equal(pageRes.status, 200, `Expected 200 on ${adminRoute}, got ${pageRes.status}`);
+      assert.ok(
+        pageRes.headers.get("x-robots-tag")?.includes("noindex"),
+        `Expected X-Robots-Tag noindex on ${adminRoute}`,
+      );
     }
 
     const overviewRes = await fetch(`${BASE_URL}/api/admin/overview`, {

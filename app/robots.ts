@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin/", "/api/"], // Protecting sensitive or internal routes
+      disallow: ["/api/"], // Protecting internal API routes without exposing admin URL
     },
     sitemap: "https://www.alkahafacademy.com/sitemap.xml",
   };

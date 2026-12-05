@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { Resend } from "resend";
 import { getAuthenticatedAdmin } from "@/lib/admin-auth";
+import { ADMIN_BASE_PATH, adminHref } from "@/lib/admin-routes";
 import { isSupabaseServiceConfigured } from "@/lib/db/backend";
 import { createAdminClient } from "@/utils/supabase/admin";
 
@@ -58,8 +59,8 @@ export async function updateEnrollmentStatus(
     }
   }
 
-  revalidatePath("/admin/enrollments");
-  revalidatePath("/admin");
+  revalidatePath(adminHref("/enrollments"));
+  revalidatePath(ADMIN_BASE_PATH);
   return { success: true };
 }
 
@@ -76,8 +77,8 @@ export async function updateContactStatus(id: string, status: string) {
     .update({ status })
     .eq("id", id);
   if (error) return { success: false, error: error.message };
-  revalidatePath("/admin/contacts");
-  revalidatePath("/admin");
+  revalidatePath(adminHref("/contacts"));
+  revalidatePath(ADMIN_BASE_PATH);
   return { success: true };
 }
 
@@ -91,6 +92,6 @@ export async function deleteNewsletterSub(id: string) {
   const supabase = await createAdminClient();
   const { error } = await supabase.from("newsletter").delete().eq("id", id);
   if (error) return { success: false, error: error.message };
-  revalidatePath("/admin/newsletter");
+  revalidatePath(adminHref("/newsletter"));
   return { success: true };
 }

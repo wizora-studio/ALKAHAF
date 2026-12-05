@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { toast } from "sonner";
+import { adminHref } from "@/lib/admin-routes";
 import {
   LEAD_STATUSES,
   type LeadRecord,
@@ -449,7 +450,7 @@ export default function InboxClient({
                     </a>
 
                     <Link
-                      href={`/admin/leads/${selectedLead.id}`}
+                      href={adminHref(`/leads/${selectedLead.id}`)}
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#2D1C13] text-white text-xs font-semibold hover:bg-[#1a0a05]"
                     >
                       <span>Lead Profile</span>

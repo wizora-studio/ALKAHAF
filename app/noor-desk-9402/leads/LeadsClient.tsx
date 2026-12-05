@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { toast } from "sonner";
+import { adminHref } from "@/lib/admin-routes";
 import {
   LEAD_STATUSES,
   type LeadRecord,
@@ -403,7 +404,7 @@ export default function LeadsClient({
                     >
                       <td className="py-3.5 px-3 xl:px-4">
                         <Link
-                          href={`/admin/leads/${lead.id}`}
+                          href={adminHref(`/leads/${lead.id}`)}
                           className="font-semibold text-[#2D1C13] hover:text-[#532c1b] hover:underline block"
                         >
                           {lead.customer_name}
@@ -451,7 +452,7 @@ export default function LeadsClient({
                       <td className="py-3.5 px-3 xl:px-4">
                         <div className="flex items-center justify-end gap-1">
                           <Link
-                            href={`/admin/leads/${lead.id}`}
+                            href={adminHref(`/leads/${lead.id}`)}
                             title="Open lead details"
                             className="p-1.5 rounded-lg border border-[#EAE3D6] bg-white hover:bg-[#FAF7F2] text-[#2D1C13]"
                           >
@@ -510,7 +511,7 @@ export default function LeadsClient({
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <Link
-                        href={`/admin/leads/${lead.id}`}
+                        href={adminHref(`/leads/${lead.id}`)}
                         className="font-semibold text-sm text-[#2D1C13] hover:underline"
                       >
                         {lead.customer_name}
@@ -548,7 +549,7 @@ export default function LeadsClient({
                     </select>
 
                     <Link
-                      href={`/admin/leads/${lead.id}`}
+                      href={adminHref(`/leads/${lead.id}`)}
                       className="px-3 py-1.5 rounded-lg bg-[#2D1C13] text-white text-xs font-semibold"
                     >
                       Details

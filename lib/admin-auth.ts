@@ -10,6 +10,7 @@ import {
   isSupabasePublicAuthConfigured,
 } from "@/lib/db/backend";
 import { getSqliteDb } from "@/lib/db/local-sqlite";
+import { ADMIN_LOGIN_PATH } from "@/lib/admin-routes";
 import { verifyPassword } from "@/lib/password";
 import { ADMIN_SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/session";
 import { createClient as createSupabaseServerClient } from "@/utils/supabase/server";
@@ -363,7 +364,7 @@ export const getAuthenticatedAdmin = cache(
 export async function requireAdminPage(): Promise<SafeAdminUser> {
   const admin = await getAuthenticatedAdmin();
   if (!admin) {
-    redirect("/admin/login");
+    redirect(ADMIN_LOGIN_PATH);
   }
   return admin;
 }

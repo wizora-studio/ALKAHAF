@@ -19,6 +19,11 @@ import {
   FileText,
 } from "lucide-react";
 import { toast } from "sonner";
+import {
+  ADMIN_BASE_PATH,
+  ADMIN_LOGIN_PATH,
+  adminHref,
+} from "@/lib/admin-routes";
 import type { SafeAdminUser } from "@/lib/crm-types";
 
 export interface SidebarBadges {
@@ -43,7 +48,7 @@ export default function AdminSidebar({ admin, badges }: AdminSidebarProps) {
     try {
       await fetch("/api/auth/logout", { method: "POST" });
       toast.success("Signed out safely");
-      router.push("/admin/login");
+      router.push(ADMIN_LOGIN_PATH);
       router.refresh();
     } catch {
       toast.error("Failed signing out");
@@ -54,35 +59,35 @@ export default function AdminSidebar({ admin, badges }: AdminSidebarProps) {
 
   const primaryItems = [
     {
-      href: "/admin",
+      href: ADMIN_BASE_PATH,
       label: "Dashboard",
       icon: LayoutDashboard,
       exact: true,
       badge: 0,
     },
     {
-      href: "/admin/leads",
+      href: adminHref("/leads"),
       label: "Leads",
       icon: Users,
       exact: false,
       badge: badges.newLeads,
     },
     {
-      href: "/admin/inbox",
+      href: adminHref("/inbox"),
       label: "WhatsApp Chats",
       icon: MessageSquare,
       exact: false,
       badge: badges.unreadMessages,
     },
     {
-      href: "/admin/notifications",
+      href: adminHref("/notifications"),
       label: "Notifications",
       icon: Bell,
       exact: false,
       badge: badges.unreadNotifications,
     },
     {
-      href: "/admin/settings",
+      href: adminHref("/settings"),
       label: "Settings",
       icon: Settings,
       exact: false,
@@ -92,17 +97,17 @@ export default function AdminSidebar({ admin, badges }: AdminSidebarProps) {
 
   const legacyAcademyItems = [
     {
-      href: "/admin/enrollments",
+      href: adminHref("/enrollments"),
       label: "Enrollments",
       icon: GraduationCap,
     },
     {
-      href: "/admin/contacts",
+      href: adminHref("/contacts"),
       label: "Contact Forms",
       icon: FileText,
     },
     {
-      href: "/admin/newsletter",
+      href: adminHref("/newsletter"),
       label: "Newsletter",
       icon: Mail,
     },
@@ -115,7 +120,7 @@ export default function AdminSidebar({ admin, badges }: AdminSidebarProps) {
     <div className="flex flex-col h-full bg-[#1a0a05] text-[#F5EFE6]">
       {/* Brand Header */}
       <div className="px-5 py-5 border-b border-[#341d14] flex items-center justify-between">
-        <Link href="/admin" className="flex items-center gap-3 group">
+        <Link href={ADMIN_BASE_PATH} className="flex items-center gap-3 group">
           <div className="relative h-10 w-10 rounded-xl bg-[#FCFBF8] p-1.5 shadow-sm shrink-0 overflow-hidden">
             <Image
               src="/images/al-kahaf-academy-emblem.avif"
@@ -267,7 +272,7 @@ export default function AdminSidebar({ admin, badges }: AdminSidebarProps) {
         <div className="flex items-center gap-2">
           {badges.unreadNotifications > 0 && (
             <Link
-              href="/admin/notifications"
+              href={adminHref("/notifications")}
               className="relative p-2 rounded-lg bg-white/10 text-[#C5A059]"
               aria-label="Unread notifications"
             >

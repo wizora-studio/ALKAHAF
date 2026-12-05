@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Bell, CheckCheck, Check, Sparkles, MessageSquare } from "lucide-react";
 import { toast } from "sonner";
+import { adminHref } from "@/lib/admin-routes";
 import type { NotificationRecord } from "@/lib/crm-types";
 import { formatAdminDateTime } from "@/components/admin/StatusBadge";
 
@@ -185,7 +186,7 @@ export default function NotificationsClient({
                 <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
                   {notif.lead_id && (
                     <Link
-                      href={`/admin/leads/${notif.lead_id}`}
+                      href={adminHref(`/leads/${notif.lead_id}`)}
                       className="px-3 py-1.5 rounded-lg border border-[#EAE3D6] bg-white hover:bg-[#FAF7F2] text-xs font-semibold text-[#2D1C13]"
                     >
                       Open Lead
@@ -193,7 +194,7 @@ export default function NotificationsClient({
                   )}
                   {notif.conversation_id && (
                     <Link
-                      href={`/admin/inbox?conversation=${notif.conversation_id}`}
+                      href={adminHref(`/inbox?conversation=${notif.conversation_id}`)}
                       className="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800"
                     >
                       Open Chat

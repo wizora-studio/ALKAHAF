@@ -1,11 +1,15 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { ADMIN_BASE_PATH, ADMIN_LOGIN_PATH } from "@/lib/admin-routes";
 import { updateSessionWithUser } from "@/utils/supabase/middleware";
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
-  // ── Admin Routes ──────────────────────────────────────────────
-  if (pathname.startsWith("/admin")) {
+  // ── Secret Admin Portal (/noor-desk-9402) ──────────────────────
+  if (
+    pathname === ADMIN_BASE_PATH ||
+    pathname.startsWith(`${ADMIN_BASE_PATH}/`)
+  ) {
     const { ADMIN_SESSION_COOKIE_NAME, verifySessionToken } = await import(
       "@/lib/session"
     );
@@ -28,24 +32,24 @@ export async function middleware(request: NextRequest) {
     }
 
     const isAuthenticated = Boolean(localSession || supabaseUser);
+    const isLoginPage = pathname === ADMIN_LOGIN_PATH;
 
-    // Already logged in → redirect away from login page to dashboard
-    if (pathname === "/admin/login" && isAuthenticated) {
-      return NextResponse.redirect(new URL("/admin", request.url));
+    // Already logged in → redirect away from login page to secret dashboard
+    if (isLoginPage && isAuthenticated) {
+      return NextResponse.redirect(new URL(ADMIN_BASE_PATH, request.url));
     }
 
-    // Not logged in → redirect to login (except login page itself)
-    if (pathname !== "/admin/login" && !isAuthenticated) {
-      return NextResponse.redirect(new URL("/admin/login", request.url));
+    // Not logged in → redirect to secret login page
+    if (!isLoginPage && !isAuthenticated) {
+      return NextResponse.redirect(new URL(ADMIN_LOGIN_PATH, request.url));
     }
 
-    if (supabaseResponse) {
-      return supabaseResponse;
-    }
-    return NextResponse.next();
+    const response = supabaseResponse ?? NextResponse.next();
+    response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    return response;
   }
 
-  // ── Redirect legacy /fr and /en URLs to root clean URLs ───────
+  // ── Redirect legacy /fr and /en URLs to root clean URLs ────────
   if (
     pathname === "/fr" ||
     pathname === "/en" ||

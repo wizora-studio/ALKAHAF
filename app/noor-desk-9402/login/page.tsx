@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Loader2, Lock, Mail, Eye, EyeOff, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
+import { ADMIN_BASE_PATH } from "@/lib/admin-routes";
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
@@ -42,7 +43,7 @@ export default function AdminLoginPage() {
       }
 
       toast.success(`Welcome back, ${data.user?.name || "Admin"}!`);
-      window.location.href = "/admin";
+      window.location.href = ADMIN_BASE_PATH;
     } catch {
       const msg = "Network error while signing in. Please try again.";
       setErrorMsg(msg);

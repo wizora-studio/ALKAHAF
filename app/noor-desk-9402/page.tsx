@@ -13,6 +13,7 @@ import {
   Clock,
 } from "lucide-react";
 import { requireAdminPage } from "@/lib/admin-auth";
+import { adminHref } from "@/lib/admin-routes";
 import { getDashboardOverview } from "@/services/leads.service";
 import {
   LeadStatusBadge,
@@ -34,42 +35,42 @@ export default async function AdminDashboardPage() {
       value: stats.totalLeads,
       icon: Users,
       accent: "bg-[#F8F1E1] text-[#2D1C13] border-[#EAE3D6]",
-      href: "/admin/leads",
+      href: adminHref("/leads"),
     },
     {
       label: "New Leads",
       value: stats.newLeads,
       icon: Sparkles,
       accent: "bg-amber-50 text-amber-800 border-amber-200",
-      href: "/admin/leads?status=New",
+      href: adminHref("/leads?status=New"),
     },
     {
       label: "Leads Received Today",
       value: stats.leadsToday,
       icon: CalendarCheck,
       accent: "bg-[#FAF7F2] text-[#532c1b] border-[#EAE3D6]",
-      href: "/admin/leads",
+      href: adminHref("/leads"),
     },
     {
       label: "Contacted Leads",
       value: stats.contactedLeads,
       icon: PhoneCall,
       accent: "bg-sky-50 text-sky-800 border-sky-200",
-      href: "/admin/leads?status=Contacted",
+      href: adminHref("/leads?status=Contacted"),
     },
     {
       label: "Qualified Leads",
       value: stats.qualifiedLeads,
       icon: UserCheck,
       accent: "bg-purple-50 text-purple-800 border-purple-200",
-      href: "/admin/leads?status=Qualified",
+      href: adminHref("/leads?status=Qualified"),
     },
     {
       label: "Converted Leads",
       value: stats.convertedLeads,
       icon: Award,
       accent: "bg-emerald-50 text-emerald-800 border-emerald-200",
-      href: "/admin/leads?status=Converted",
+      href: adminHref("/leads?status=Converted"),
     },
   ];
 
@@ -91,14 +92,14 @@ export default async function AdminDashboardPage() {
 
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
-            href="/admin/leads"
+            href={adminHref("/leads")}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2D1C13] text-[#FCFBF8] text-xs font-semibold hover:bg-[#1a0a05] transition-colors shadow-sm"
           >
             <Users className="w-4 h-4 text-[#C5A059]" />
             <span>Manage Leads</span>
           </Link>
           <Link
-            href="/admin/inbox"
+            href={adminHref("/inbox")}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#EAE3D6] text-[#2D1C13] text-xs font-semibold hover:bg-[#FAF7F2] transition-colors shadow-sm"
           >
             <MessageSquare className="w-4 h-4 text-[#25D366]" />
@@ -131,7 +132,7 @@ export default async function AdminDashboardPage() {
             </div>
           </div>
           <Link
-            href="/admin/notifications"
+            href={adminHref("/notifications")}
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2D1C13] hover:text-[#532c1b] bg-white px-3.5 py-2 rounded-xl border border-[#EAE3D6] shrink-0 self-start sm:self-center"
           >
             <span>Open Notifications</span>
@@ -182,7 +183,7 @@ export default async function AdminDashboardPage() {
               </h2>
             </div>
             <Link
-              href="/admin/leads"
+              href={adminHref("/leads")}
               className="text-xs font-semibold text-[#532c1b] hover:underline flex items-center gap-1"
             >
               <span>View all</span>
@@ -199,7 +200,7 @@ export default async function AdminDashboardPage() {
               overview.recentLeads.map((lead) => (
                 <Link
                   key={lead.id}
-                  href={`/admin/leads/${lead.id}`}
+                  href={adminHref(`/leads/${lead.id}`)}
                   className="block px-5 py-3.5 hover:bg-[#FCFBF8] transition-colors"
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -239,7 +240,7 @@ export default async function AdminDashboardPage() {
               </h2>
             </div>
             <Link
-              href="/admin/inbox"
+              href={adminHref("/inbox")}
               className="text-xs font-semibold text-[#532c1b] hover:underline flex items-center gap-1"
             >
               <span>Open WhatsApp Chats</span>
@@ -252,7 +253,7 @@ export default async function AdminDashboardPage() {
               overview.latestConversations.map((conv) => (
                 <Link
                   key={conv.id}
-                  href={`/admin/inbox?conversation=${conv.id}`}
+                  href={adminHref(`/inbox?conversation=${conv.id}`)}
                   className="block px-5 py-3.5 hover:bg-[#FCFBF8] transition-colors"
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -296,7 +297,7 @@ export default async function AdminDashboardPage() {
                 >
                   <div className="min-w-0">
                     <Link
-                      href={`/admin/leads/${lead.id}`}
+                      href={adminHref(`/leads/${lead.id}`)}
                       className="font-semibold text-sm text-[#2D1C13] hover:underline truncate block"
                     >
                       {lead.customer_name}
@@ -353,7 +354,7 @@ export default async function AdminDashboardPage() {
                       <span>{formatAdminDateTime(act.created_at)}</span>
                       {act.lead_id && (
                         <Link
-                          href={`/admin/leads/${act.lead_id}`}
+                          href={adminHref(`/leads/${act.lead_id}`)}
                           className="text-[#532c1b] font-medium hover:underline"
                         >
                           {act.lead_code || "View Lead"}
@@ -377,7 +378,7 @@ export default async function AdminDashboardPage() {
               </h2>
             </div>
             <Link
-              href="/admin/notifications"
+              href={adminHref("/notifications")}
               className="text-xs font-semibold text-[#532c1b] hover:underline flex items-center gap-1"
             >
               <span>Manage alerts</span>
@@ -419,8 +420,8 @@ export default async function AdminDashboardPage() {
                       <Link
                         href={
                           notif.conversation_id
-                            ? `/admin/inbox?conversation=${notif.conversation_id}`
-                            : `/admin/leads/${notif.lead_id}`
+                            ? adminHref(`/inbox?conversation=${notif.conversation_id}`)
+                            : adminHref(`/leads/${notif.lead_id}`)
                         }
                         className="text-[11px] font-semibold text-[#532c1b] hover:underline"
                       >

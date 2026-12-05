@@ -42,7 +42,7 @@ export function OrganizationJsonLd() {
         telephone: "+923222597066",
         sameAs: [
           "https://www.facebook.com/share/177ec7697Z/",
-          "https://www.instagram.com/alkahafacademy",
+          "https://www.instagram.com/alkahafacademyy",
         ],
         areaServed: [
           { "@type": "Country", name: "United States" },

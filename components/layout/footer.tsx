@@ -46,7 +46,7 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
     available: "100% Online Quran Academy Worldwide",
     social: {
       facebook: "https://www.facebook.com/profile.php?id=61573956185952",
-      instagram: "https://www.instagram.com/academiealkahafacademy",
+      instagram: "https://www.instagram.com/alkahafacademyy",
     },
   };
 
@@ -173,7 +173,7 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
               <a
                 href={
                   footerDict.social?.instagram ||
-                  "https://www.instagram.com/academiealkahafacademy"
+                  "https://www.instagram.com/alkahafacademyy"
                 }
                 target="_blank"
                 rel="noopener noreferrer"

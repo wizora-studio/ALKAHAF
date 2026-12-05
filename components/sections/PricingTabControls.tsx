@@ -33,9 +33,9 @@ export function usePricingSelection(forcedCurrency?: Currency) {
         setCategory("languages");
       }
 
-      if (programParam === "urdu") {
+      if (programParam === "arabic" || programParam === "urdu") {
         setCategory("languages");
-        setLanguageTrack("urdu");
+        setLanguageTrack(programParam);
       }
     });
     return () => {
@@ -77,8 +77,9 @@ export function PricingTabControls({
   const activeQuranPrices = quranPrices ?? getQuranPrices("USD");
   const activeLanguagePrices = languagePrices ?? getLanguagePrices("USD");
   const quranLabel = dict?.tabs?.quran || "Quran Courses";
-  const languagesLabel = dict?.tabs?.languages || "Urdu";
+  const languagesLabel = dict?.tabs?.languages || "Urdu & Arabic";
   const urduLabel = dict?.plusUrdu || "Urdu";
+  const arabicLabel = dict?.plusArabic || "Arabic";
 
   return (
     <div id="languages" className="flex flex-col items-center gap-5 mb-12">
@@ -144,8 +145,37 @@ export function PricingTabControls({
       {/* Language Track Selector when Languages tab is active */}
       {category === "languages" && (
         <div className="flex flex-col items-center gap-2.5">
+          <div
+            role="group"
+            aria-label="Select language track"
+            className="inline-flex items-center gap-2 p-1 rounded-full bg-white border border-[#C69E4B]/40 shadow-2xs"
+          >
+            {(
+              [
+                { id: "urdu", label: `${urduLabel} Language` },
+                { id: "arabic", label: `${arabicLabel} Language` },
+              ] as const
+            ).map((option) => {
+              const active = languageTrack === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onLanguageTrackChange(option.id)}
+                  className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    active
+                      ? "bg-[#0B362A] text-[#E7C675] shadow-sm"
+                      : "text-[#354B43] hover:text-[#0B362A]"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
           <p className="text-xs sm:text-sm text-[#354B43] font-medium text-center">
-            Dedicated 1-on-1 live Urdu classes —{" "}
+            Dedicated 1-on-1 live {languageTrack === "urdu" ? "Urdu" : "Arabic"} classes —{" "}
             <strong className="text-[#0B362A]">
               {symbol}
               {activeLanguagePrices[0]} / {symbol}
@@ -176,14 +206,14 @@ export function PricingCategoryPrompt({
     <div className="mt-10 text-center">
       {category === "quran" ? (
         <div className="inline-flex flex-wrap items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white border border-[#E6DFCE] text-xs sm:text-sm text-[#354B43] font-medium shadow-2xs">
-          <span>Looking for standalone Urdu language classes?</span>
+          <span>Looking for standalone Urdu or Arabic language classes?</span>
           <button
             type="button"
             onClick={() => onCategoryChange("languages")}
             className="inline-flex items-center gap-1 text-[#0B362A] hover:text-[#9F7A38] font-bold underline decoration-[#C69E4B]/70 underline-offset-4 cursor-pointer transition-colors"
           >
             <span>
-              View Urdu Plans ({symbol}
+              View Urdu &amp; Arabic Plans ({symbol}
               {activeLanguagePrices[0]}–{symbol}
               {activeLanguagePrices[2]}/mo)
             </span>
@@ -192,7 +222,7 @@ export function PricingCategoryPrompt({
         </div>
       ) : (
         <div className="inline-flex flex-wrap items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white border border-[#E6DFCE] text-xs sm:text-sm text-[#354B43] font-medium shadow-2xs">
-          <span>Taking Quran + Urdu together?</span>
+          <span>Taking Quran + Urdu/Arabic together?</span>
           <Link
             href="/admissions#admission-form"
             className="text-[#0B362A] hover:text-[#9F7A38] font-bold underline decoration-[#C69E4B]/70 underline-offset-4 transition-colors"

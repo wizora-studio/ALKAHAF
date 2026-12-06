@@ -109,24 +109,19 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
           <div className="lg:col-span-4 space-y-6">
             <Link
               href={getLocalizedHref("/")}
-              className="group inline-flex items-center gap-3"
+              className="group relative inline-flex items-center"
             >
-              <span className="relative inline-flex items-center justify-center shrink-0 -translate-y-[4px]">
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 rounded-full bg-[#E7C675]/18 blur-xl pointer-events-none"
-                />
-                <Image
-                  src="/images/al-kahaf-academy-emblem.avif"
-                  alt="Al Kahaf Academy, Online Quran & Islamic Education"
-                  width={250}
-                  height={280}
-                  className="relative h-14 sm:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                />
-              </span>
-              <span className="font-serif font-bold text-[20px] sm:text-[23px] text-white leading-none tracking-tight whitespace-nowrap">
-                Al Kahaf <span className="text-[#E7C675]">Academy</span>
-              </span>
+              <span
+                aria-hidden="true"
+                className="absolute -inset-2 rounded-full bg-[#E7C675]/16 blur-xl pointer-events-none"
+              />
+              <Image
+                src="/images/alkahaf-logo.webp"
+                alt="Al Kahaf Academy - Nurturing Faith, Inspiring Knowledge"
+                width={1280}
+                height={932}
+                className="relative h-22 sm:h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              />
             </Link>
 
             <p className="text-[#CDE0D6] max-w-sm font-sans text-sm leading-relaxed">

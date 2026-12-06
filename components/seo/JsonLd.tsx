@@ -11,7 +11,7 @@ export const SITE_URL = "https://www.alkahafacademy.com";
 export const SITE_NAME = "Al Kahaf Academy";
 export const ENTITY_STATEMENT =
   "Al Kahaf Academy, online Quran and Islamic education for children and adults, official website: www.alkahafacademy.com.";
-const LOGO_URL = `${SITE_URL}/images/al-kahaf-academy-emblem.png`;
+const LOGO_URL = `${SITE_URL}/images/alkahaf-logo.png`;
 
 // ──────────────────────────────────────────────────────────
 // Organization + WebSite (render once in layout)
@@ -32,8 +32,8 @@ export function OrganizationJsonLd() {
           "@type": "ImageObject",
           "@id": `${SITE_URL}/#logo`,
           url: LOGO_URL,
-          width: 250,
-          height: 280,
+          width: 1280,
+          height: 932,
           caption: SITE_NAME,
         },
         image: { "@id": `${SITE_URL}/#logo` },

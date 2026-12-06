@@ -52,14 +52,14 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
             href="/"
             className="inline-flex items-center gap-2 sm:gap-2.5 lg:gap-3 group shrink-0"
           >
-            <span className="relative inline-flex items-center justify-center shrink-0 -translate-y-[5px] md:-translate-y-[6px] lg:-translate-y-[7px]">
+            <span className="relative inline-flex items-center justify-center shrink-0">
               <Image
-                src="/images/al-kahaf-academy-emblem.avif"
+                src="/images/alkahaf-emblem.webp"
                 alt="Al Kahaf Academy - Online Quran Classes"
-                width={250}
-                height={280}
+                width={256}
+                height={256}
                 priority
-                className="relative h-12 md:h-11 lg:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className="relative h-11 md:h-11 lg:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </span>
             <span

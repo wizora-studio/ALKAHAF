@@ -56,12 +56,12 @@ export default function AdminLoginPage() {
     <div className="min-h-screen flex flex-col justify-center items-center px-4 py-10 bg-gradient-to-br from-[#1a0a05] via-[#2D1C13] to-[#120703]">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-3">
-          <div className="mx-auto w-20 h-20 rounded-2xl bg-[#FCFBF8] p-2.5 shadow-xl border border-[#C5A059]/40 flex items-center justify-center">
+          <div className="mx-auto w-32 h-24 rounded-2xl bg-[#FCFBF8] px-3 py-2 shadow-xl border border-[#C5A059]/40 flex items-center justify-center">
             <Image
               src="/images/alkahaf-logo.webp"
               alt="Al Kahaf Academy"
-              width={64}
-              height={64}
+              width={128}
+              height={93}
               className="object-contain w-full h-full"
               priority
             />

@@ -2,6 +2,7 @@ export interface BlogSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  table?: { headers: string[]; rows: string[][] };
 }
 
 export interface BlogPostData {
@@ -302,14 +303,14 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "how-long-to-memorize-quran",
     title: "How Long Does It Take to Memorize the Quran Online? Realistic Hifz Timelines",
-    seoTitle: "How Long to Memorize the Quran Online",
+    seoTitle: "How Long Does Hifz Take? Real Timelines",
     metaDescription: "How long to memorize the Quran? Realistic timelines for kids and adults, how the Sabaq, Sabaqi and Manzil method works, and a plan that fits your life.",
     excerpt:
       "From memorizing Juz Amma in 4–6 months to completing all 30 Juz in 2.5–4 years alongside regular school, discover how structured online Hifz schedules work.",
     category: "Hifz & Memorization",
     readTime: "8 min read",
     datePublished: "2025-09-15",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-06",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Hifz-ul-Quran Department",
     reviewerName: "Senior Hafiz Supervisor, Al Kahaf Academy",
@@ -332,6 +333,14 @@ export const BLOG_POSTS: BlogPostData[] = [
           "Balanced School-Friendly Hifz (Half page/day, 5 days/week): Memorizes roughly 5–6 Juz per year, completing the entire Quran in 3.5 to 4.5 years.",
           "Intensive Hifz Track (1 full page/day, 5–6 days/week): Memorizes 10–12 Juz per year, completing all 30 Juz in 2.5 to 3 years.",
         ],
+        table: {
+          headers: ["Track", "Daily pace", "Time to finish"],
+          rows: [
+            ["Juz Amma track", "3-5 lines a day, 3 days a week", "30th Juz in 5-8 months"],
+            ["Balanced (school-friendly)", "Half a page a day, 5 days a week", "5-6 Juz a year, whole Quran in 3.5-4.5 years"],
+            ["Intensive", "1 full page a day, 5-6 days a week", "10-12 Juz a year, whole Quran in 2.5-3 years"],
+          ],
+        },
       },
       {
         heading: "2. Why Revision (Sabaqi & Manzil) Is 70% of Successful Hifz",
@@ -1022,7 +1031,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Tajweed & Recitation",
     readTime: "8 min read",
     datePublished: "2026-11-12",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-06",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
@@ -1046,7 +1055,7 @@ export const BLOG_POSTS: BlogPostData[] = [
       {
         heading: "2. Makharij, Where Each Letter Comes From",
         paragraphs: [
-          "Every Arabic letter is produced at a specific point called a Makhraj (articulation point). There are 17 of them, spread across the throat, the tongue, the lips, and the nasal passage. This is the first rule family to learn, because almost every other Tajweed rule depends on it.",
+          "Every Arabic letter is produced at a specific point called a Makhraj (articulation point). There are 17 of them, spread across the throat, the tongue, the lips, and the nasal passage. This is the first rule family to learn, because almost every other Tajweed rule depends on it. See our [Makharij al-Huroof guide for beginners](/blog/makharij-al-huroof-for-beginners) for the full map of all 17 points.",
           "A few pairs that beginners mix up most often: ح (Haa, deep in the throat) with ه (haa, a light breath); ع (Ayn, mid-throat) with ء (Hamzah, a short stop); and ص (Saad, heavy) with س (Seen, light). A teacher listening live can hear the difference in a second and show you exactly where your tongue or throat should be. This is why Tajweed is best learned with a teacher, not from a book alone.",
         ],
         bullets: [
@@ -1089,7 +1098,7 @@ export const BLOG_POSTS: BlogPostData[] = [
       {
         heading: "6. Madd, How Long to Stretch a Sound",
         paragraphs: [
-          "Madd means elongation: stretching a vowel sound for a counted length. The basic rule, Madd Tabee'i (natural Madd), stretches the long vowels (ا, و, ي) for two counts, about the time it takes to say two short beats. Most other Madd rules are extensions of this one:",
+          "Madd means elongation: stretching a vowel sound for a counted length. The basic rule, Madd Tabee'i (natural Madd), stretches the long vowels (ا, و, ي) for two counts, about the time it takes to say two short beats. Most other Madd rules are extensions of this one. See our [Madd rules guide for beginners](/blog/madd-rules-in-tajweed-for-beginners) for every Madd type and its counts:",
         ],
         bullets: [
           "Madd Tabee'i (natural): Two counts, the default stretch for Alif, Waw, and Ya after a matching short vowel.",
@@ -1632,7 +1641,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     slug: "makharij-al-huroof-for-beginners",
     title:
       "Makharij al-Huroof for Beginners: Simple Guide to Arabic Letter Pronunciation",
-    seoTitle: "Makharij al-Huroof for Beginners, Guide",
+    seoTitle: "Makharij al-Huroof Guide (17 Points)",
     metaDescription:
       "Makharij al-huroof for beginners, learn the 5 articulation areas and 17 points of every Arabic letter, with simple examples and a 7-day practice plan.",
     excerpt:
@@ -1640,7 +1649,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Tajweed & Recitation",
     readTime: "9 min read",
     datePublished: "2026-11-14",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-06",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
@@ -1681,6 +1690,16 @@ export const BLOG_POSTS: BlogPostData[] = [
           "Ash-Shafatan (الشَّفَتَان), the two lips: 2 points, 4 letters (ف, ب, م, و).",
           "Al-Khayshum (الخَيْشُوم), the nasal passage: 1 point, the Ghunnah sound of ن and م.",
         ],
+        table: {
+          headers: ["Area", "Points", "Letters / Sound"],
+          rows: [
+            ["Al-Jawf (empty space of the mouth)", "1", "3 long vowels: ا, و, ي"],
+            ["Al-Halq (throat)", "3", "6 letters: ء, ه, ع, ح, غ, خ"],
+            ["Al-Lisan (tongue)", "10", "18 letters: ق, ك, ج, ش, ي, ض, ل, ن, ر, ط, د, ت, ص, ز, س, ظ, ذ, ث"],
+            ["Ash-Shafatan (lips)", "2", "4 letters: ف, ب, م, و"],
+            ["Al-Khayshum (nose)", "1", "Ghunnah sound of ن and م"],
+          ],
+        },
       },
       {
         heading: "4. Area 1, Al-Jawf: The Empty Space of the Mouth",
@@ -2281,7 +2300,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     category: "Hifz & Memorization",
     readTime: "9 min read",
     datePublished: "2026-11-18",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-06",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Hifz-ul-Quran Department",
     reviewerName: "Senior Hafiz Supervisor, Al Kahaf Academy",
@@ -2317,7 +2336,7 @@ export const BLOG_POSTS: BlogPostData[] = [
       {
         heading: "3. Sabaq: How to Memorize Today's New Lesson",
         paragraphs: [
-          "Start with a portion you can finish well. A common starting point is half a page a day for adults, a quarter page for children, and a full page for advanced students. Do not over-promise: a consistent half page a day finishes the whole Quran in about three and a half years, while an ambitious two pages a day for one month and then nothing memorizes nothing at all.",
+          "Start with a portion you can finish well. A common starting point is half a page a day for adults, a quarter page for children, and a full page for advanced students. Do not over-promise: a consistent half page a day finishes the whole Quran in about three and a half years, while an ambitious two pages a day for one month and then nothing memorizes nothing at all. For the full timelines at each pace, see our guide on [how long it takes to memorize the Quran](/blog/how-long-to-memorize-quran).",
           "Before you memorize a single ayah, read the portion correctly. Listen to a reciter, read it yourself with Tajweed, and make sure every letter is right. Memorizing a mistake is easy; un-memorizing it is hard, and a wrong sound practised a hundred times takes a hundred corrections to fix.",
           "Most teachers set Sabaq for the early morning, after Fajr, when the mind is fresh and the house is quiet. Pick one time and one quiet place, keep them the same every day, and use the same printed Mushaf every time, your memory records the page layout, so changing Mushafs weakens it. The 15-line Madani Mushaf, in which every juz begins on a new page, is the one most Huffaz use.",
         ],
@@ -2573,14 +2592,14 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "madd-rules-in-tajweed-for-beginners",
     title: "Madd Rules in Tajweed for Beginners: When to Stretch 2, 4, or 6 Beats",
-    seoTitle: "Madd Rules in Tajweed for Beginners",
+    seoTitle: "Madd Rules in Tajweed (2, 4 & 6 Beats)",
     metaDescription: "Madd rules in Tajweed for beginners: the Madd letters, natural Madd at 2 counts, and when Hamzah or Sukoon stretches it to 4, 5 or 6 counts, with examples.",
     excerpt:
       "Madd is the rule that tells you how long to hold a vowel sound in the Quran. Once you know the three Madd letters and the two things that stretch them, Hamzah and Sukoon, the 2, 4 and 6 count rules fall into place.",
     category: "Tajweed & Recitation",
     readTime: "8 min read",
     datePublished: "2026-11-20",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-06",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
@@ -2620,6 +2639,26 @@ export const BLOG_POSTS: BlogPostData[] = [
           "That is why teachers warn against counting in seconds. The counts keep their relationship to each other, a four-count Madd is twice as long as a two-count Madd, whatever speed you recite at. Practise with a steady rhythm, and let the counts follow your tempo instead of forcing a fixed speed.",
           "The natural length is two counts. Every longer Madd in this guide is the natural two counts stretched further for a specific reason. There are only two reasons, and they divide all of Madd into two families.",
         ],
+      },
+      {
+        heading: "Quick-Reference Table",
+        paragraphs: [
+          "Every Madd type in this guide, with its counts and the cause that sets the length. The two families are split by what follows the Madd letter: a Hamzah or a Sukoon.",
+        ],
+        table: {
+          headers: ["Madd type", "Counts", "When it happens"],
+          rows: [
+            ["Madd Asli (natural)", "2", "Nothing follows the Madd letter"],
+            ["Madd Badal", "2", "Hamzah comes before the Madd letter"],
+            ["Madd Iwad", "2", "Stopping on a word ending in Tanween with Fathah"],
+            ["Silah Sughra", "2", "Small joining of a pronoun Haa"],
+            ["Madd Muttasil", "4 or 5", "Hamzah follows in the same word"],
+            ["Madd Munfasil", "4 or 5", "Hamzah follows in the next word"],
+            ["Madd Lazim", "6", "A permanent Sukoon follows the Madd letter"],
+            ["Madd Aarid", "2, 4 or 6", "Sukoon appears only because you stopped"],
+            ["Madd Leen", "2, 4 or 6", "Soft letter (Waw or Yaa after Fathah) when you stop"],
+          ],
+        },
       },
       {
         heading: "4. Madd Asli: The Natural Two-Count Madd",

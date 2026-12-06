@@ -237,6 +237,8 @@ export const COURSES_DATA: CourseDetail[] = [
     extraGuides: [
       { slug: "tajweed-rules-for-beginners", title: "Tajweed Rules for Beginners" },
       { slug: "meem-sakinah-rules-in-tajweed", title: "Meem Sakinah Rules in Tajweed" },
+      { slug: "makharij-al-huroof-for-beginners", title: "Makharij al-Huroof for Beginners" },
+      { slug: "madd-rules-in-tajweed-for-beginners", title: "Madd Rules in Tajweed for Beginners" },
     ],
   },
   {

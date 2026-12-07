@@ -306,7 +306,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     seoTitle: "How Long Does Hifz Take? Real Timelines",
     metaDescription: "How long to memorize the Quran? Realistic timelines for kids and adults, how the Sabaq, Sabaqi and Manzil method works, and a plan that fits your life.",
     excerpt:
-      "From memorizing Juz Amma in 4–6 months to completing all 30 Juz in 2.5–4 years alongside regular school, discover how structured online Hifz schedules work.",
+      "From memorizing Juz Amma in 5–8 months to completing all 30 Juz in 2.5–4 years alongside regular school, discover how structured online Hifz schedules work.",
     category: "Hifz & Memorization",
     readTime: "8 min read",
     datePublished: "2025-09-15",
@@ -2650,7 +2650,7 @@ export const BLOG_POSTS: BlogPostData[] = [
           rows: [
             ["Madd Asli (natural)", "2", "Nothing follows the Madd letter"],
             ["Madd Badal", "2", "Hamzah comes before the Madd letter"],
-            ["Madd Iwad", "2", "Stopping on a word ending in Tanween with Fathah"],
+            ["Madd Iwad", "2", "Stopping on a word ending in Tanween with Fathah (only when stopping)"],
             ["Silah Sughra", "2", "Small joining of a pronoun Haa"],
             ["Madd Muttasil", "4 or 5", "Hamzah follows in the same word"],
             ["Madd Munfasil", "4 or 5", "Hamzah follows in the next word"],

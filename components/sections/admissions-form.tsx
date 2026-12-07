@@ -23,7 +23,6 @@ export default function AdmissionsForm({
     url: string;
     studentName: string;
     program: string;
-    parentName: string;
     phone: string;
   } | null>(null);
 
@@ -53,13 +52,10 @@ export default function AdmissionsForm({
     const studentName = (formData.get("studentName") as string)?.trim() || "";
     const age = (formData.get("age") as string)?.trim() || "";
     const genderKey = (formData.get("gender") as string)?.trim() || "";
-    const parentName = (formData.get("parentName") as string)?.trim() || "";
     const phone = (formData.get("phone") as string)?.trim() || "";
     const country = (formData.get("country") as string)?.trim() || "";
     const city = (formData.get("city") as string)?.trim() || "";
     const programKey = (formData.get("program") as string)?.trim() || "";
-    const preferredDaysKey = (formData.get("preferredDays") as string)?.trim() || "";
-    const preferredTimeKey = (formData.get("preferredTime") as string)?.trim() || "";
     const message = (formData.get("message") as string)?.trim() || "";
 
     const genderLabels: Record<string, string> = {
@@ -76,22 +72,8 @@ export default function AdmissionsForm({
       islamic_studies: dict?.islamicStudies || "Islamic Studies",
     };
 
-    const daysLabels: Record<string, string> = {
-      weekdays: dict?.weekdays || "Weekdays (Mon - Fri)",
-      weekend: dict?.weekends || "Weekends (Sat - Sun)",
-      flexible: dict?.flexible || "Flexible Schedule",
-    };
-
-    const timeLabels: Record<string, string> = {
-      morning: dict?.morning || "Morning",
-      afternoon: dict?.afternoon || "Afternoon",
-      evening: dict?.evening || "Evening",
-    };
-
     const genderDisplay = genderLabels[genderKey] || genderKey;
     const programDisplay = programLabels[programKey] || programKey;
-    const daysDisplay = daysLabels[preferredDaysKey] || preferredDaysKey;
-    const timeDisplay = timeLabels[preferredTimeKey] || preferredTimeKey;
     const locationDisplay = [city, country].filter(Boolean).join(", ");
 
     const whatsappMessage = `*New Admission Application - Al Kahaf Academy*
@@ -102,14 +84,11 @@ export default function AdmissionsForm({
 • *Gender:* ${genderDisplay}
 
 👨‍👩‍👧 *Contact Details:*
-• *Parent / Guardian:* ${parentName}
 • *Phone / WhatsApp:* ${phone}
 • *Location:* ${locationDisplay || "Not specified"}
 
 📖 *Program & Schedule:*
 • *Program:* ${programDisplay}
-• *Preferred Days:* ${daysDisplay}
-• *Time Slot:* ${timeDisplay}
 • *Mode:* Online Classes
 
 ${message ? `💬 *Notes / Questions :*\n${message}\n━━━━━━━━━━━━━━━━━━━━━━\n` : "━━━━━━━━━━━━━━━━━━━━━━\n"}Assalamu Alaikum Al Kahaf Academy, I have submitted my admission application. Please schedule my 3-day free trial session.`;
@@ -120,7 +99,6 @@ ${message ? `💬 *Notes / Questions :*\n${message}\n━━━━━━━━━
       url: waUrl,
       studentName,
       program: programDisplay,
-      parentName,
       phone,
     });
 
@@ -225,10 +203,6 @@ ${message ? `💬 *Notes / Questions :*\n${message}\n━━━━━━━━━
                 <div className="flex justify-between items-center py-1 border-b border-[#E6DFCE]">
                   <span className="text-[#5C726A]">Program:</span>
                   <span className="font-bold text-[#0B362A]">{submittedData.program}</span>
-                </div>
-                <div className="flex justify-between items-center py-1 border-b border-[#E6DFCE]">
-                  <span className="text-[#5C726A]">Parent / Contact:</span>
-                  <span className="font-semibold text-[#0B362A]">{submittedData.parentName}</span>
                 </div>
                 <div className="flex justify-between items-center py-1">
                   <span className="text-[#5C726A]">Phone:</span>
@@ -344,23 +318,6 @@ ${message ? `💬 *Notes / Questions :*\n${message}\n━━━━━━━━━
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label
-                      htmlFor="parentName"
-                      className="text-sm font-semibold text-[#0B362A]"
-                    >
-                      {dict.parentName || "Parent / Guardian / Contact Name"}
-                    </label>
-                    <input
-                      type="text"
-                      id="parentName"
-                      name="parentName"
-                      required
-                      className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] bg-[#F9F6EE] text-[#0B362A] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all placeholder:text-[#7D9089]"
-                      placeholder={dict.parentNamePlaceholder || "Enter contact name"}
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <label
                       htmlFor="phone"
                       className="text-sm font-semibold text-[#0B362A]"
                     >
@@ -456,49 +413,6 @@ ${message ? `💬 *Notes / Questions :*\n${message}\n━━━━━━━━━
                     </div>
                   </div>
 
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="preferredDays"
-                      className="text-sm font-semibold text-[#0B362A]"
-                    >
-                      {dict.preferredDays || "Preferred Days"}
-                    </label>
-                    <div className="relative">
-                      <select
-                        id="preferredDays"
-                        name="preferredDays"
-                        required
-                        className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] bg-[#F9F6EE] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all appearance-none text-[#0B362A]"
-                      >
-                        <option value="weekdays">{dict.weekdays || "Weekdays (Mon - Fri)"}</option>
-                        <option value="weekend">{dict.weekends || "Weekends (Sat - Sun)"}</option>
-                        <option value="flexible">{dict.flexible || "Flexible Schedule"}</option>
-                      </select>
-                      <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#0B362A] pointer-events-none" />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="preferredTime"
-                      className="text-sm font-semibold text-[#0B362A]"
-                    >
-                      {dict.preferredTime || "Preferred Time Slot"}
-                    </label>
-                    <div className="relative">
-                      <select
-                        id="preferredTime"
-                        name="preferredTime"
-                        required
-                        className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] bg-[#F9F6EE] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all appearance-none text-[#0B362A]"
-                      >
-                        <option value="morning">{dict.morning || "Morning"}</option>
-                        <option value="afternoon">{dict.afternoon || "Afternoon"}</option>
-                        <option value="evening">{dict.evening || "Evening"}</option>
-                      </select>
-                      <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#0B362A] pointer-events-none" />
-                    </div>
-                  </div>
                 </div>
               </div>
 

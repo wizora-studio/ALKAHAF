@@ -89,7 +89,6 @@ function generateEmailHtml(
 
 export async function sendEnrollmentEmail(formData: FormData) {
   const studentName = formData.get("studentName") as string;
-  const parentName = formData.get("parentName") as string;
   const email = (formData.get("email") as string) || "N/A";
   const phone = formData.get("phone") as string;
   const age = formData.get("age") as string;
@@ -103,13 +102,10 @@ export async function sendEnrollmentEmail(formData: FormData) {
     : city;
   const program = formData.get("program") as string;
   const learningMode = formData.get("learningMode") as string;
-  const preferredDays = formData.get("preferredDays") as string;
-  const preferredTime = formData.get("preferredTime") as string;
   const message = formData.get("message") as string;
 
   console.log("--- NEW ENROLLMENT ATTEMPT ---");
   console.log("Student:", studentName);
-  console.log("Parent:", parentName);
   console.log("Phone:", phone);
   console.log("Country:", country);
   console.log("Program:", program);
@@ -123,15 +119,12 @@ export async function sendEnrollmentEmail(formData: FormData) {
     const { error: dbError } = await supabase.from(tableName).insert([
       {
         student_name: studentName,
-        parent_name: parentName,
         email,
         phone,
         age: parseInt(age) || null,
         gender,
         city: locationCombined,
         program,
-        preferred_days: preferredDays,
-        preferred_time: preferredTime,
         message,
         status: "pending",
       },
@@ -156,15 +149,12 @@ export async function sendEnrollmentEmail(formData: FormData) {
             { label: "Student Name", value: studentName },
             { label: "Age", value: age },
             { label: "Gender", value: gender },
-            { label: "Parent Name", value: parentName },
             { label: "Email", value: email },
             { label: "Phone", value: phone },
             { label: "Country", value: country || "N/A" },
             { label: "City", value: city || "N/A" },
             { label: "Learning Mode", value: learningMode },
             { label: "Program", value: program },
-            { label: "Preferred Days", value: preferredDays },
-            { label: "Preferred Time", value: preferredTime },
             { label: "Message", value: message },
           ],
           "This enrollment has been processed.",

@@ -198,7 +198,7 @@ export default async function ProgramsPage() {
                         : "text-[#0B362A] group-hover:text-[#0F4536]"
                     }`}
                   >
-                    <Link href={`/courses/${program.id}`}>
+                    <Link href={program.href || `/courses/${program.id}`}>
                       {program.title}
                     </Link>
                   </h2>
@@ -272,7 +272,7 @@ export default async function ProgramsPage() {
                           isFeatured ? "text-white" : "text-[#0B362A]"
                         }`}
                       >
-                        <LocalizedCourseStartingPrice startingPrice={program.price} sarAmount={program.id === "arabic" ? 140 : undefined} />
+                        <LocalizedCourseStartingPrice startingPrice={program.price} sarAmount={program.id === "arabic" || program.id === "urdu" ? 140 : undefined} />
                       </span>
                       <span
                         className={`font-medium text-sm ${
@@ -295,14 +295,14 @@ export default async function ProgramsPage() {
                         <ArrowRight className="w-4 h-4" />
                       </Link>
                       <Link
-                        href={`/courses/${program.id}`}
+                        href={program.href || `/courses/${program.id}`}
                         className={`inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl font-bold text-sm transition-all ${
                           isFeatured
                             ? "bg-white/10 text-white border border-[#C69E4B]/40 hover:bg-white/20"
                             : "bg-white text-[#0B362A] border border-[#E6DFCE] hover:border-[#0B362A]"
                         }`}
                       >
-                        <span>View Course Syllabus</span>
+                        <span>{program.ctaLabel || "View Course Syllabus"}</span>
                       </Link>
                     </div>
                     <p

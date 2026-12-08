@@ -25,6 +25,16 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
     { label: navigation?.contact || "Contact", href: "/contact" },
   ];
 
+  // Mobile drawer only: 4 extra links the desktop bar has no room for.
+  // Teachers is intentionally NOT added here.
+  const mobileNavLinks = [
+    ...navLinks,
+    { label: "Pricing", href: "/pricing" },
+    { label: "Schedule", href: "/schedule" },
+    { label: "FAQ", href: "/faq" },
+    { label: "Blog", href: "/blog" },
+  ];
+
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -140,7 +150,7 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
             }`}
           >
             <ul className="flex flex-col gap-1.5">
-              {navLinks.map((item) => (
+              {mobileNavLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}

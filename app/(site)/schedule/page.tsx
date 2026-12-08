@@ -108,6 +108,19 @@ export default async function SchedulePage() {
             </p>
           </div>
 
+          <div className="mt-10 text-center">
+            <p className="text-[#5C4A3E] mb-4">
+              Book a free trial and our team will set your class time with you
+              on WhatsApp.
+            </p>
+            <Link
+              href="/free-trial"
+              className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#0B362A] hover:bg-[#08291F] text-white font-bold text-sm shadow-[0_10px_24px_rgba(11,54,42,0.2)] hover:-translate-y-0.5 active:scale-[0.98] transition-all"
+            >
+              Book a Free Trial
+            </Link>
+          </div>
+
           <div className="mt-12 text-center text-[#5C4A3E] font-medium">
             <p>{dict.schedulePage.note || "Note: Online classes can be scheduled at any custom time that suits your family."}</p>
           </div>

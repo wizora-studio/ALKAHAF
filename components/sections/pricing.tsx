@@ -15,7 +15,13 @@ import {
   usePricingSelection,
 } from "@/components/sections/PricingTabControls";
 
-const PricingSection = ({ dict }: { dict: any }) => {
+const PricingSection = ({
+  dict,
+  hideHeader = false,
+}: {
+  dict: any;
+  hideHeader?: boolean;
+}) => {
   const {
     currency,
     symbol,
@@ -39,19 +45,23 @@ const PricingSection = ({ dict }: { dict: any }) => {
 
       <div className="max-w-7xl mx-auto px-5 sm:px-10 md:px-12 lg:px-5 relative z-10">
         <div className="flex flex-col space-y-10">
-          <div className="flex gap-4 flex-col items-center">
-            <div className="mx-auto max-w-3xl text-center space-y-4">
-              <span className="text-[#C5A059] font-bold tracking-wider uppercase text-sm">
-                {dict.highlight}
-              </span>
-              <h2 className="text-3xl md:text-4xl xl:text-5xl text-[#2D1C13] font-bold font-serif">
-                {dict.title} {dict.highlight}
-              </h2>
+          {!hideHeader && (
+            <div className="flex gap-4 flex-col items-center">
+              <div className="mx-auto max-w-3xl text-center space-y-4">
+                <span className="text-[#C5A059] font-bold tracking-wider uppercase text-sm">
+                  {dict.highlight}
+                </span>
+                <h2 className="text-3xl md:text-4xl xl:text-5xl text-[#2D1C13] font-bold font-serif">
+                  {dict.title}
+                  {"\u00A0"}
+                  {dict.highlight}
+                </h2>
+              </div>
+              <p className="text-[#5C4A3E] text-center max-w-2xl mx-auto font-medium">
+                {dict.description}
+              </p>
             </div>
-            <p className="text-[#5C4A3E] text-center max-w-2xl mx-auto font-medium">
-              {dict.description}
-            </p>
-          </div>
+          )}
 
           <PricingTabControls
             category={category}

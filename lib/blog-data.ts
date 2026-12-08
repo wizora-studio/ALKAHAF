@@ -2,6 +2,7 @@ export interface BlogSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  table?: { headers: string[]; rows: string[][] };
 }
 
 export interface BlogPostData {
@@ -229,9 +230,9 @@ export const BLOG_POSTS: BlogPostData[] = [
     excerpt:
       "Skipping foundational phonics is the #1 reason students struggle with hesitant Quran reading years later. Use our 4-point diagnostic checklist to choose the right starting track.",
     category: "Beginner Foundations",
-    readTime: "6 min read",
+    readTime: "7 min read",
     datePublished: "2025-09-12",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-09",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Foundational Qaida & Early Learners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
@@ -240,7 +241,7 @@ export const BLOG_POSTS: BlogPostData[] = [
     relatedCourseTitle: "Foundational Noorani Qaida Online Course",
     keyTakeaways: [
       "Noorani Qaida teaches the building blocks of Quranic script in 17 progressive lessons.",
-      "Students who complete Noorani Qaida transition into Juz Amma reading 3x faster and with far fewer pronunciation habits to unlearn.",
+      "Students who complete Noorani Qaida transition into Juz Amma reading faster and with far fewer pronunciation habits to unlearn.",
       "Most children ages 4–10 and adult beginners complete Noorani Qaida in 3 to 6 months.",
     ],
     sections: [
@@ -268,6 +269,48 @@ export const BLOG_POSTS: BlogPostData[] = [
         paragraphs: [
           "When beginners jump directly into the Mushaf without mastering letter forms and vowel timing, they often rely on memorizing the sound of a Surah rather than decoding the Arabic script on the page.",
           "Spending 12 to 20 weeks completing Noorani Qaida builds genuine reading independence so the student can open any page of the Holy Quran and read with confidence.",
+        ],
+      },
+      {
+        heading: "4. Noorani Qaida vs Direct Mushaf Reading, Side by Side",
+        paragraphs: [
+          "Put the two paths next to each other and the choice gets simple. One path teaches a single skill at a time. The other asks a beginner to use every skill at once, on the very first page.",
+          "Take the opening of Surah Al-Baqarah. Alif Lam Meem sits there with no vowels to sound out, and the next lines stack joining, vowels and stopping rules in one breath. A child who only knows the alphabet song has no tools for that page yet. A child who finished the Qaida does. That is the whole difference, and the table below shows it plainly.",
+        ],
+        table: {
+          headers: ["", "Noorani Qaida first", "Straight into the Mushaf"],
+          rows: [
+            ["What you read", "Letters, syllables and short Quranic words", "Full verses from page one"],
+            ["How rules arrive", "One rule at a time, across 17 lessons", "All rules at once, in every line"],
+            ["Pace for a beginner", "Slow at first, then quick once the code clicks", "Slow for months, with frequent stalls"],
+            ["Who it suits", "Children from age 4 or 5, adults, and reverts", "Readers who already sound out Arabic words"],
+            ["Biggest risk", "Boredom if the early drills are rushed", "Guessing words from memory instead of reading them"],
+            ["When you finish", "You open Juz Amma and read real verses", "You can read, but often with errors to unlearn"],
+          ],
+        },
+      },
+      {
+        heading: "5. What the 17 Lessons Actually Teach",
+        paragraphs: [
+          "The Qaida is short. Seventeen lessons, and each one adds a single skill. Lesson 1 is the single letters, said from the right place in the mouth and throat. Lesson 2 joins them, because a letter at the start of a word looks nothing like the same letter standing on its own. Then come the short vowels, Fatha, Kasrah and Dammah, and Tanween, the double vowel that adds a small n sound at the end.",
+          "After that the book slows your child down on purpose. Sukoon teaches a letter to rest. Madd teaches a vowel to stretch. Leen softens two letters that often trip beginners. Then Shaddah doubles a letter, and the last lessons add the stopping signs, Waqf, and the first Tajweed rules, like the Noon Saakin and Meem Saakin rules. Nothing in this list is hard on its own. It only feels hard when all of it lands in one verse.",
+          "Want to know which track your child is on? Open Surah Al-Masad, verse 4, and ask your child to read it aloud. Wamra'atuhu hammaalatal-hatab. Four small checks hide in that one line. Did they skip the silent Alif after Wa and land cleanly on the resting Meem? Did they stretch the small Madd after the final Hu for two beats? Did they hold the doubled Meem in Hammaalata with a clear nasal sound? And when they stopped on Al-Hatab, did they drop the final Kasrah and let the Baa bounce? If three or four of those went wrong, start at Lesson 1. If only the joining rules slipped, a short refresher on the later lessons is enough. If all four were right, your child is ready for the Mushaf.",
+          "One question comes up in almost every trial class. Does my child have to wait months before reciting anything real? No. A common way teachers handle this is to split the 30-minute class, about 20 minutes on the Qaida and 10 minutes learning a short Surah by ear, so your child can pray with Surah Al-Fatiha and the short Surahs of Juz Amma while the reading catches up. Our [Noorani Qaida course](/courses/noorani-qaida) follows that shape. For the timeline week by week, read our guide on [how long it takes to learn to read the Quran](/blog/how-long-to-learn-to-read-quran).",
+        ],
+      },
+      {
+        heading: "6. 5 Mistakes That Slow Beginners Down, and the Fix for Each",
+        paragraphs: [
+          "Most slow progress is not a slow child. It is a small habit nobody spotted. Here are the five I see most often.",
+          "Example, not a real student. Take a 7-year-old in Karachi who reads three days a week. Monday, Wednesday and Friday, 30 minutes after Asr. The first 20 minutes are Qaida, the last 10 are Surah Al-Ikhlas by ear. At home, his mother listens for 10 minutes right after Fajr, same page, no new lesson. In six weeks he finishes the vowel lessons. In twelve weeks he reads the first page of Juz Amma slowly, without guessing. Nothing in that week is fancy. Same time, same page, same 10 minutes at home.",
+          "If you want the same shape at home, our guide on how to [teach Noorani Qaida at home](/blog/how-to-teach-kids-noorani-qaida-at-home) gives you the daily routine, and our [Quran classes for kids](/quran-classes-for-kids) page shows how the classes run. Or start with a [free 3-day trial](/free-trial) and let a teacher hear your child read before you choose a plan.",
+        ],
+        bullets: [
+          "Mistake: Your child can sing the alphabet but cannot read a word. Fix: Singing is memory, not reading. Point at letters out of order and ask for the sound. If they stall, go back to Lesson 1 and Lesson 2.",
+          "Mistake: Jumping to the Mushaf because your child memorised Surah Al-Fatiha by ear. Fix: Memory hides weak reading. Cover the page, say a word from the Surah, and ask your child to find it and read it. If they cannot, stay in the Qaida a little longer.",
+          "Mistake: Drilling vowels for weeks without joining letters. Fix: Vowels only matter inside words. Once Fatha and Kasrah are steady, move to joined words the same week. Reading is joining.",
+          "Mistake: Stopping your child after every single error. Fix: Let them finish the line, then go back to one error only. A child who is stopped five times in one line stops trying.",
+          "Mistake: One long class a week and nothing between classes. Fix: Ten minutes a day beats one hour on Sunday. Read right after Fajr or right after school, while the lesson is still fresh.",
         ],
       },
     ],
@@ -531,9 +574,9 @@ export const BLOG_POSTS: BlogPostData[] = [
     excerpt:
       "From accidentally stretching short vowels (Harakat) into Madd letters to confusing similar throat and tongue sounds, here are the 7 most frequent beginner Tajweed errors and how to fix them.",
     category: "Tajweed & Recitation",
-    readTime: "7 min read",
+    readTime: "8 min read",
     datePublished: "2025-09-24",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-09",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
@@ -560,11 +603,65 @@ export const BLOG_POSTS: BlogPostData[] = [
           "Mistake 6, Mixing Up Throat Letters: Pronouncing ع ('Ayn) as ء (Hamzah) or ح (Haa) as ه (haa).",
           "Mistake 7, Reciting Too Fast to Apply Madd Timing: Rushing 4-count obligatory elongations (Madd Muttasil/Munfasil) down to 1 or 2 counts.",
         ],
+        table: {
+          headers: ["Mistake", "What it sounds like", "The correct sound", "Quick fix"],
+          rows: [
+            ["Stretching short vowels", "Al-haamdu (stretching the short Fatha on Haa)", "Short, crisp Fatha, one beat", "Read Al-Fatihah slowly, one tap per short vowel"],
+            ["Heavy letters read light", "Saad sounds like seen, taa like ta, qaf like kaf", "Full and heavy, back of the tongue raised", "Say each pair aloud: seen then saad, ta then taa, kaf then qaf"],
+            ["Qalqalah dropped", "Ahad ends flat, no bounce", "A small echo on qaf, taa, ba, jeem and daal", "Stop on five qalqalah words, one bounce each"],
+            ["Ghunnah rushed", "Inna with no hum", "A soft nasal hold for two counts", "Pinch your nose: if it stops, the ghunnah is real"],
+            ["Extra vowel when stopping", "Rahmatun instead of rahmah", "Final vowel drops to a clean Sukoon", "Stop only at verse ends for now"],
+            ["Throat letters mixed", "Haa like ha, ayn like hamzah", "Haa middle of the throat, ha deepest part", "Repeat ayn and haa with each vowel ten times"],
+            ["Madd rushed", "A 4-count stretch squeezed into 2", "2 for natural Madd, 4 to 5 for Muttasil and Munfasil, 6 for Lazim", "Count on your fingers as you hold each stretch"],
+          ],
+        },
       },
       {
         heading: "2. How to Correct These Habits Gently",
         paragraphs: [
           "Do not try to fix all seven habits in a single sitting. In our 1-on-1 Tajweed classes, your instructor focuses on one rule family per week (such as perfecting throat letters first, then mastering vowel length) while reciting Surah Al-Fatihah and Juz Amma.",
+        ],
+      },
+      {
+        heading: "3. Why These Mistakes Stick in Your Mouth (and How to Unlearn Them)",
+        paragraphs: [
+          "You know the rule. You can even explain it. Then you open the Mushaf and your mouth does the old thing anyway. That is not a lack of effort. It is muscle memory. Your tongue has said haa as ha a thousand times, so it takes the same path every time. Knowing a rule lives in your head. Reciting lives in your mouth. The two only meet when you practise the sound itself, slowly and out loud.",
+          "There is a second reason mistakes stick. You hear what you meant to say, not what you actually said. Your ear learned your own version first, so your version sounds right to you. A recording helps. Record one minute of Surah Al-Fatihah, wait an hour, then play it back next to a slow Qari you trust. Most beginners hear one letter they thought was right. That gap is the whole job. Close it one letter at a time.",
+          "Unlearning has an order. Fix the mistakes that change a word first. Scholars call these clear mistakes, Lahn Jali. Swapping qaf for kaf turns qalb, heart, into kalb, dog. That comes before the finer points, Lahn Khafi, like a Madd held one count short. One rule a week, not seven. Pick your worst letter pair, drill it ten minutes a day, and do not move on until your teacher hears it right three times. Slow down if you are memorising too. A memorised mistake has to be unlearned twice, so get the reading right before you add new verses. Our [Makharij al-Huroof](/blog/makharij-al-huroof-for-beginners) guide walks through all 17 articulation points, the best place to start if the throat letters are your weak spot. For the full learning order, see our step-by-step guide to [learn Quran with Tajweed](/blog/how-to-learn-quran-with-tajweed).",
+        ],
+      },
+      {
+        heading: "4. A 10-Minute Daily Drill That Actually Fixes Them",
+        paragraphs: [
+          "Ten minutes is enough if the ten minutes have a shape. Do this right after Fajr, when the house is quiet. Same time, same Surahs, every day. The drill uses Surah Al-Fatihah and Surah Al-Ikhlas because you know them already, so you can focus on sound, not memory.",
+          "If the counts feel new, read our [Madd rules for beginners](/blog/madd-rules-in-tajweed-for-beginners) guide first. It explains when a stretch is 2, 4 or 6 counts.",
+        ],
+        bullets: [
+          "Minutes 0 to 2, warm up the pair. Pick one pair you mix up, like saad and seen or qaf and kaf. Say each letter ten times slowly, then read one word with each. Read صَبَرَ, then سَبَرَ. Read قَالَ, then كَالَ. If the two words sound the same, you have found your work for the week.",
+          "Minutes 2 to 5, one slow verse. Read the first three verses of Surah Al-Fatihah at half speed and count every Madd on your fingers. Two taps for a natural Madd, four for a longer one. If a stretch feels rushed, read the verse again. Slow is the point.",
+          "Minutes 5 to 8, the nasal and the bounce. Read Innaa aataynaakal Kawthar and hold the noon for two full counts. Then read Qul huwallaahu ahad and stop on ahad with a small bounce on the daal. Pinch your nose on the noon: if the sound stops, your Ghunnah is real.",
+          "Minutes 8 to 10, record and compare. Record the same two verses, play them back, and write one thing to fix tomorrow. One line a day in a notebook beats a long list you never look at again.",
+        ],
+      },
+      {
+        heading: "5. Five Signs You Need a Live Teacher Listening to You",
+        paragraphs: [
+          "Some mistakes you can fix alone. Some you cannot, because you cannot hear them.",
+          "A teacher does one thing no app can do. They hear your recitation as it happens, stop you on the exact word, and make you say it right before the wrong version repeats. In our [online Tajweed course](/courses/tajweed), every class is 1-on-1, so the whole 30 minutes is your recitation and your corrections. If your child is the learner, our [Quran classes for kids](/quran-classes-for-kids) works the same way.",
+        ],
+        bullets: [
+          "The same mistake is still there after three weeks of daily practice. Your ear has not learned the sound yet, and you need someone else's ear.",
+          "Your recording sounds fine to you, but a Qari's version of the same verse sounds different and you cannot say how. A teacher closes that gap in one session.",
+          "You are memorising new Surahs while the mistakes are still there. Every verse memorised with an error has to be fixed twice.",
+          "Your child rushes every verse and gets upset when you correct them. A teacher takes the pressure off you and makes correction normal.",
+          "You are about to start Hifz, or you teach others. Hifz on shaky Tajweed is a long repair job later.",
+        ],
+      },
+      {
+        heading: "6. What Three Weeks of Fixing One Mistake Looks Like",
+        paragraphs: [
+          "This is an example, not a real student. A 9-year-old girl in Manchester reads Surah Al-Fatihah every day, but her haa always comes out as ha, so Alhamdu sounds like al-hamd with a light h. Her mum books a free trial, and the teacher gives her one job: the haa and ha pair, ten minutes a day after Fajr.",
+          "Week one, she reads haa with each vowel ten times every morning, her mum listening from the kitchen. Week two, she reads Alhamdu lillaahi slowly, and the teacher checks it in class. Week three, she reads all of Surah Al-Fatihah, and the haa holds. One letter, three weeks, ten minutes a day. That is how most Tajweed mistakes get fixed: small daily reps with someone listening. You can start the same way with a [free 3-day trial](/free-trial) and find your starting letter.",
         ],
       },
     ],

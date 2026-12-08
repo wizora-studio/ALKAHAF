@@ -1,8 +1,17 @@
 import React from "react";
 import { Metadata } from "next";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Clock,
+  ShieldCheck,
+  Sparkles,
+  Users,
+} from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import Navbar from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
-import Pricing from "@/components/sections/pricing";
+import PricingPlans from "@/components/sections/PricingPlans";
 import Newsletter from "@/components/sections/newsletter";
 import FAQSection from "@/components/sections/faq";
 import ContactForm from "@/components/sections/contact-form";
@@ -23,28 +32,149 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
+const PRICING_TRUST_PILLARS = [
+  {
+    icon: Sparkles,
+    title: "3-Day Free Trial",
+    sub: "Zero upfront card needed",
+  },
+  {
+    icon: Users,
+    title: "1-on-1 Live Classes",
+    sub: "Male & female tutors",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Sibling Discounts",
+    sub: "Family multi-child rates",
+  },
+  {
+    icon: Clock,
+    title: "24/7 Rescheduling",
+    sub: "No long-term lock-in",
+  },
+] as const;
+
 export default async function PricingPage() {
   const dict = await getDictionary();
 
   return (
-    <main className="bg-white dark:bg-gray-950 overflow-hidden min-h-screen">
+    <main className="bg-[#FCFBF8] text-[#0B362A] overflow-x-clip min-h-screen">
       <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs items={[{ name: "Pricing & Plans", href: "/pricing" }]} />
 
-      <section className="py-14 md:py-16 bg-gray-50 dark:bg-gray-900 relative overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[100px] -translate-y-1/2 pointer-events-none"></div>
-        <div className="mx-auto lg:max-w-7xl px-5 sm:px-10 md:px-12 lg:px-5 text-center relative z-10">
-          <h1 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 dark:text-white mb-6">
+      {/* Emerald & Gold Pricing Page Hero */}
+      <section className="relative py-12 sm:py-16 md:py-20 bg-gradient-to-br from-[#FCFBF8] via-[#F9F6EE] to-[#F3ECD9]/60 border-b border-[#E6DFCE] overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 opacity-[0.045]"
+          style={{
+            backgroundImage: "radial-gradient(#C69E4B 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-1/4 w-[420px] h-[420px] bg-[#0B362A]/[0.05] rounded-full blur-[110px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-1/4 w-[380px] h-[380px] bg-[#C69E4B]/[0.11] rounded-full blur-[100px]"
+        />
+
+        <div className="mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-10 text-center relative z-10">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B362A] border border-[#C69E4B]/55 text-[#E7C675] text-[11px] sm:text-xs font-bold uppercase tracking-[0.15em] shadow-[0_6px_18px_rgba(11,54,42,0.16)] mb-5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E7C675]" />
+            <span>{dict.pricing.badge || "Affordable & Flexible"}</span>
+          </div>
+
+          <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-serif font-bold text-[#0B362A] leading-[1.14] tracking-tight mb-4">
             {dict.pricing.title}{" "}
-            <span className="text-accent italic">{dict.pricing.highlight}</span>
+            <span className="text-[#C69E4B] italic">{dict.pricing.highlight}</span>
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto font-sans">
+
+          <div className="flex items-center justify-center gap-2.5 my-4">
+            <span className="w-10 h-[1.5px] bg-gradient-to-r from-transparent to-[#C69E4B]/65 rounded-full" />
+            <span className="w-2 h-2 rotate-45 border border-[#C69E4B] bg-[#F9F6EE]" />
+            <span className="w-10 h-[1.5px] bg-gradient-to-l from-transparent to-[#C69E4B]/65 rounded-full" />
+          </div>
+
+          <p className="text-sm sm:text-lg text-[#354B43] max-w-2xl mx-auto font-sans leading-relaxed">
             {dict.pricing.description}
           </p>
+
+          {/* Compact Trust Pillars — clean 2x2 grid on iOS/mobile, 4 cols on desktop */}
+          <div className="mt-8 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto text-left">
+            {PRICING_TRUST_PILLARS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="flex items-start gap-2.5 sm:gap-3 p-3.5 sm:p-4 rounded-2xl bg-white/90 border border-[#E6DFCE] shadow-[0_6px_18px_rgba(11,54,42,0.04)]"
+                >
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#0B362A] text-[#E7C675] border border-[#C69E4B]/45 flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs sm:text-sm font-bold font-serif text-[#0B362A] leading-tight">
+                      {item.title}
+                    </p>
+                    <p className="text-[11px] sm:text-xs text-[#4A5E57] mt-0.5 leading-snug">
+                      {item.sub}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      <Pricing dict={dict.pricing} />
+      <PricingPlans dict={dict.pricing} hideHeader />
+
+      {/* Emerald Family Savings & Free Trial Banner */}
+      <section className="py-12 sm:py-16 bg-[#FCFBF8] border-b border-[#E6DFCE]">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-8 lg:px-10">
+          <div className="relative rounded-[28px] overflow-hidden bg-gradient-to-br from-[#0F4536] via-[#0B362A] to-[#062119] border border-[#C69E4B]/65 p-6 sm:p-10 text-white shadow-[0_22px_52px_rgba(11,54,42,0.22)]">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[7px] rounded-[21px] border border-[#C69E4B]/24"
+            />
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              <div className="space-y-2.5 max-w-2xl">
+                <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#E7C675]">
+                  Try Before Paying Anything
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white leading-tight">
+                  Start Your 3-Day Free 1-on-1 Evaluation Trial
+                </h2>
+                <p className="text-sm sm:text-base text-[#D9E5DF] leading-relaxed">
+                  Meet your certified teacher live, test class timings, and ask about multi-sibling or Quran + Urdu/Arabic combo savings with zero registration fees.
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                <Link
+                  href="/free-trial"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#E7C675] to-[#C69E4B] hover:from-[#F2D388] hover:to-[#D4AD58] text-[#07241B] text-sm font-bold shadow-[0_10px_24px_rgba(198,158,75,0.3)] transition-all active:scale-95 touch-manipulation"
+                >
+                  <span>Book 3-Day Free Trial</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a
+                  href="https://wa.me/923222597066?text=Assalamu%20Alaikum%20Al%20Kahaf%20Academy!%20I%20would%20like%20to%20ask%20about%20tuition%20plans%20and%20sibling%20discounts."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-sm font-bold shadow-[0_8px_20px_rgba(37,211,102,0.3)] transition-all active:scale-95 touch-manipulation"
+                >
+                  <FaWhatsapp className="w-4 h-4 shrink-0" />
+                  <span>Ask on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <FAQSection dict={dict.faq} />
       <ContactForm dict={dict.contact} />

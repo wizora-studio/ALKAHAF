@@ -2,6 +2,7 @@ export interface BlogSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  table?: { headers: string[]; rows: string[][] };
 }
 
 export interface BlogPostData {
@@ -384,9 +385,9 @@ export const BLOG_POSTS: BlogPostData[] = [
     excerpt:
       "See what happens inside a live 30-minute 1-on-1 online Quran class, from screen-shared digital Qaida and Mushaf annotations to monthly parent progress reports.",
     category: "Online Learning Guide",
-    readTime: "6 min read",
+    readTime: "8 min read",
     datePublished: "2025-09-18",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-09",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Student Success & Academic Coordination",
     reviewerName: "Director of Online Learning, Al Kahaf Academy",
@@ -422,6 +423,47 @@ export const BLOG_POSTS: BlogPostData[] = [
           "Parents are welcome to sit beside their child or observe any session. Our academic coordinator also shares monthly progress updates covering attendance, completed lessons, and Tajweed milestones. If your family lives in Saudi Arabia, a fixed AST routine helps even more. See our [Quran routine for kids in Saudi Arabia](/blog/quran-routine-for-kids-in-saudi-arabia) for school-day and weekend timings.",
         ],
       },
+      {
+        heading: "4. What Your Child Learns First, and What Comes Next",
+        paragraphs: [
+          "Most parents ask the same question before the first class. Where does my child actually start, and how long before they read the Quran? The honest answer is that it depends on one thing: what your child can already do. A child who cannot name a single Arabic letter starts in a different place from a child who already reads short surahs in Salah. Both children end up in the same place. They just take different roads to get there.",
+          "Almost every child starts with Noorani Qaida. That is the small book that teaches the 28 Arabic letters, their sounds, and how they join together. Your child learns alif, ba, ta, then the short vowels, then two-letter and three-letter words. It sounds slow. It is not. A child who rushes past the letters pays for it later, because every reading mistake in the Quran traces back to a letter that was never learned properly. Our [Noorani Qaida](/courses/noorani-qaida) course is built for exactly this stage, and our [Quran classes for kids](/quran-classes-for-kids) page shows how the pace changes by age.",
+          "Once the Qaida is finished, your child moves to reading from the Mushaf itself, usually starting with the short surahs of Juz Amma. Surah Al-Fatihah, Surah Al-Ikhlas, Surah An-Nas. These are surahs your child already hears in Salah, so the words feel familiar. Tajweed rules come in here too, one at a time, while your child reads. Not as theory. As correction. The teacher hears a noon sakin read wrong and fixes it on the spot. Hifz comes last, and only when reading is fluent. Memorising before fluent reading is like building a roof before the walls.",
+        ],
+        table: {
+          headers: ["Stage", "Starting point", "What the teacher works on", "Typical pace at 3 classes a week"],
+          rows: [
+            ["1. Noorani Qaida", "Cannot read Arabic letters yet", "28 letters, vowels, joining, short words", "4 to 8 months"],
+            ["2. Quran reading (Nazra)", "Finished the Qaida", "Juz Amma, then fluent reading from the Mushaf", "About 1.5 to 2 years to read independently"],
+            ["3. Tajweed", "Reads, but makes pronunciation mistakes", "Makharij, noon and meem rules, madd, stopping places", "Grows with reading; formal study from about age 10"],
+            ["4. Hifz", "Reads fluently", "Sabaq, Sabaqi and Manzil every day", "3 to 7 years for the full Quran"],
+          ],
+        },
+      },
+      {
+        heading: "5. Your First Week: What the 3-Day Free Trial Actually Looks Like",
+        paragraphs: [
+          "A free trial sounds simple. Three free classes, then you decide. But most parents do not know what to look for in those three days, so they watch the first class, feel unsure, and guess. Here is what each day is for.",
+          "Day 1 is the assessment. The teacher greets your child, asks a few gentle questions, and listens to them read. If your child knows no letters at all, the teacher starts with alif and ba and watches how quickly they copy the sound. If your child already reads, the teacher asks them to read a few lines from Juz Amma and notes where the mistakes sit. Nothing is graded. The point is to find the right starting page, not to impress anyone.",
+          "Day 2 is the first real lesson. The teacher teaches from the level found on day 1, and this is the day you learn the most. Watch how the teacher corrects your child. Do they wait for your child to finish the word, or cut them off mid-sound? Do they praise the effort before fixing the mistake? A good teacher does both. If you want a checklist for this, our guide on [how to choose a Quran teacher](/blog/how-to-choose-a-quran-teacher) lists exactly what to watch for.",
+          "Day 3 is the plan. The teacher tells you where your child stands, which course fits, and how many days a week make sense. Three days a week suits most children. Five days suits a child who wants to move fast. Two days works if the week is already full, but progress will be slower, so go in with your eyes open.",
+          "Example, not a real student. Take an 8-year-old in Toronto who reads a little but mixes up similar letters. On day 1 the teacher hears her read Surah Al-Falaq and notices she swaps seen and saad. Day 2 is spent on those two letters, with the teacher showing her where the tongue sits for each one. By day 3 the teacher can tell her mother the plan: three classes a week, Qaida revision first, then back to Juz Amma. Her mother did not need a sales call to decide. She had watched three real lessons.",
+        ],
+      },
+      {
+        heading: "6. 5 Mistakes That Slow Children Down",
+        paragraphs: [
+          "Most slow progress is not a slow child. It is a small mistake in the routine, repeated every week. Five come up again and again.",
+          "If any of this sounds familiar, you are not behind. Every family makes one or two of these in the first month. Fix one this week, and the next month looks different. The simplest way to start is a [free 3-day trial](/free-trial). Three real classes, no payment, and you will know by day 3 whether the routine fits your child.",
+        ],
+        bullets: [
+          "Mistake: Changing the class time every week. Fix: Pick fixed days and protect them. A child who has class every Monday, Wednesday and Friday at the same time stops asking when class is. A child whose class moves around never settles into it.",
+          "Mistake: Practising only in class and never at home. Fix: 10 minutes right after Fajr, or 10 minutes before bed. Just the last lesson, read once to a parent. That one short repeat does more than an hour of weekend catch-up. Our guide on how to [teach kids Noorani Qaida at home](/blog/how-to-teach-kids-noorani-qaida-at-home) shows what that home practice looks like.",
+          "Mistake: Starting Hifz before your child reads fluently. Fix: Finish the Qaida and read Juz Amma first. Memorising with weak reading bakes the mistakes in, and unlearning them takes twice as long.",
+          "Mistake: Correcting every mistake yourself between classes. Fix: Let your child read, praise the effort, and leave the corrections to the teacher. A parent who corrects every word turns practice into a test, and children stop wanting to read aloud.",
+          "Mistake: Giving up in week six when the excitement fades. Fix: Expect it. Around six to eight weeks in, most children hit a flat patch. Keep the routine exactly the same for two more weeks. The dip passes. Changing teachers or quitting in that patch throws away the progress already made.",
+        ],
+      },
     ],
     faqs: [
       {
@@ -442,7 +484,7 @@ export const BLOG_POSTS: BlogPostData[] = [
       {
         question: "How long is an online Quran class?",
         answer:
-          "Classes are 30 minutes or 1 hour, 2, 3 or 5 days a week. Most families start with 30-minute classes, which is enough for steady progress when the student also practises a little at home.",
+          "All classes are 30 minutes, 2, 3 or 5 days a week. Most families start with 3 days a week, which is enough for steady progress when the student also practises a little at home.",
       },
       {
         question: "How do I know if my child is making progress?",
@@ -459,9 +501,9 @@ export const BLOG_POSTS: BlogPostData[] = [
     excerpt:
       "Not every fluent Arabic speaker is trained to teach children or non-native beginners online. Use these 6 criteria to evaluate an online Quran tutor during your trial class.",
     category: "Parent & Student Advice",
-    readTime: "6 min read",
+    readTime: "8 min read",
     datePublished: "2025-09-20",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-09",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Faculty Vetting & Quality Assurance",
     reviewerName: "Head of Faculty Standards, Al Kahaf Academy",
@@ -492,6 +534,59 @@ export const BLOG_POSTS: BlogPostData[] = [
         heading: "2. What to Watch for During Your 3-Day Free Trial",
         paragraphs: [
           "During your trial sessions at Al Kahaf Academy, observe how the teacher greets your child, whether they wait patiently for the student to sound out words, and how clearly they summarize what was covered at the end of class.",
+        ],
+      },
+      {
+        heading: "3. Match the Teacher to the Goal First",
+        paragraphs: [
+          "Start with the goal, not the teacher. A teacher who is brilliant with Hifz students can still be the wrong pick for a six-year-old who cannot tell Alif from Baa yet. Your child needs a different kind of teacher at each stage, and most families skip this step. They find a nice teacher first, then hope the lessons fit. Flip it round. Decide what your child is working towards, then look for the teacher who does that stage every day.",
+          "A beginner needs patience and plain English. The teacher should know how to hold a small child's attention for 30 minutes and explain where the tongue goes for each new letter. A Tajweed student needs a sharper ear. The teacher must hear the gap between ص and س, or ط and ت, the moment it happens, and fix it on the spot. A Hifz student needs a Hafiz who can run new Sabaq beside old Sabaqi and Manzil without letting revision slide. One teacher can do all three, but only if they have actually taught all three. Ask which stage they teach most, and listen to the answer.",
+          "If Tajweed is the reason you are looking, say so early. A teacher who mostly teaches Qaida may still read beautifully, but correcting Tajweed all day is a different skill. Our [Tajweed course](/courses/tajweed) is built for families in exactly that spot, and the trial lets you hear the teacher correct your child's reading before you pay anything.",
+        ],
+        table: {
+          headers: ["Your child's goal", "Ask for a teacher who", "Listen for in the trial"],
+          rows: [
+            ["Still learning letters (Noorani Qaida)", "Teaches young beginners every week and explains in clear English", "Slow, friendly drills and praise after each small win"],
+            ["Reading but wants correct Tajweed", "Holds formal Tajweed certification and corrects on the spot", "The teacher hears ص read as س and stops to fix it"],
+            ["Memorising (Hifz)", "Is a Hafiz and manages new lessons plus daily revision", "A clear plan for Sabaq, Sabaqi and Manzil in each 30-minute class"],
+          ],
+        },
+      },
+      {
+        heading: "4. Five Questions Worth Asking Before You Book",
+        paragraphs: [
+          "A short call before the trial saves you weeks of doubt. You do not need to sound like an expert. Five plain questions tell you almost everything.",
+          "If your daughter learns better with a female teacher, ask for one before the trial starts, not after. It is a normal request, and a good academy treats it that way. Our guide to [how private 1-on-1 classes for sisters work](/blog/quran-classes-for-sisters-with-female-teacher) explains how private 1-on-1 lessons with a certified Qariah work.",
+          "If you are new to online learning itself, read [how online Quran classes work](/blog/how-online-quran-classes-work) first. It covers formats, scheduling and what a lesson looks like, so you walk into the trial knowing what to expect.",
+        ],
+        bullets: [
+          "What qualifications do you hold, and where did you study? A good answer names the certificate and the teacher or institute behind it. A vague answer is your warning sign.",
+          "What does a typical 30-minute lesson look like? Listen for a shape: revision first, then new reading, then a short recap. If there is no shape, the lessons will drift.",
+          "How do you correct mistakes? You want to hear that the teacher models the sound, then the child tries again. Shouting, sarcasm, or letting errors slide are all signs to walk away.",
+          "How will I know my child is making progress? The teacher should mention a lesson log, monthly notes, or a short update after class. Guessing is not a plan.",
+          "What happens if the fit is wrong? At Al Kahaf Academy you can ask for a different male or female tutor through the academic coordinator, at any time. Any academy should have a clear answer here.",
+        ],
+      },
+      {
+        heading: "5. 4 Mistakes Parents Make When Picking a Teacher",
+        paragraphs: [
+          "Most bad picks come from the same four mistakes. They are easy to make, and easy to avoid once you see them.",
+          "If you are still comparing schools rather than single teachers, our guide to [choosing an online Quran academy](/blog/how-to-choose-online-quran-academy) covers fees, safeguarding and trial terms side by side.",
+        ],
+        bullets: [
+          "Mistake: Picking the cheapest teacher you can find. Fix: A low price often means no training, no plan, and no backup if the teacher disappears. Compare what the fee covers instead. At Al Kahaf Academy, monthly plans are $30 for 2 days a week, $40 for 3 days, and $55 for 5 days, and every plan includes a qualified teacher, a lesson plan, and progress notes. See the full [pricing](/pricing) page before you decide.",
+          "Mistake: Choosing the teacher with the most beautiful voice. Fix: A lovely voice can still hide weak Tajweed. Listen for accuracy, not melody. Ask the teacher to read a passage cold, then explain one rule they just used.",
+          "Mistake: Judging everything on day one. Fix: Day one is always polite and nervous, for the child and the teacher. Use all three trial days. Watch day two and day three, when the real teaching style shows.",
+          "Mistake: Believing a promise to finish the Quran by a fixed date. Fix: No honest teacher can promise that. Progress depends on the child, the practice at home, and the weeks when life gets in the way. A teacher who guarantees a date is selling you a date, not a plan.",
+        ],
+      },
+      {
+        heading: "6. What a Good 3-Day Trial Actually Looks Like",
+        paragraphs: [
+          "Here is an example of how one family used the trial well. This is an example, not a real Al Kahaf student, but every step in it is one you can copy.",
+          "Take a family in Manchester with an 8-year-old daughter who reads slowly and mixes up ص and س. On day one of the trial, the teacher listened to her read Surah Al-Fatihah, then Surah Al-Ikhlas, and noted exactly which letters tripped her up. She did not start a new lesson. She listened first.",
+          "On day two, the teacher drilled just two letters for ten minutes, then read a few short lines from Juz Amma with her. The girl read each line twice, and the teacher praised the second try when the ص came out right. After class, the teacher told her mum the plan: two weeks on throat and tongue letters, then Tajweed rules one at a time.",
+          "On day three, mum sat nearby for the first ten minutes and watched. Her daughter smiled when the teacher greeted her by name. After class, mum asked one question: did you enjoy reading with your teacher today? The girl said yes before mum had finished asking. That yes mattered more than any certificate on a profile page. If you want the same kind of trial for your child, start with a [free 3-day trial](/free-trial). Our [Quran classes for kids](/quran-classes-for-kids) page explains how lessons work for young learners.",
         ],
       },
     ],

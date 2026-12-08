@@ -222,6 +222,45 @@ export default async function BlogDetailPage({
                     ))}
                   </ul>
                 )}
+                {sec.table && (
+                  <div className="overflow-x-auto rounded-2xl border border-[#EAE3D6] bg-white">
+                    <table className="w-full min-w-[560px] border-collapse text-left text-sm sm:text-base">
+                      <thead>
+                        <tr className="bg-[#FAF5EC]">
+                          {sec.table.headers.map((h, hIdx) => (
+                            <th
+                              key={hIdx}
+                              className="px-4 sm:px-5 py-3 font-bold text-[#2D1C13] border-b border-[#EAE3D6]"
+                            >
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {sec.table.rows.map((row, rIdx) => (
+                          <tr
+                            key={rIdx}
+                            className={rIdx % 2 === 1 ? "bg-[#FAF7F2]" : ""}
+                          >
+                            {row.map((cell, cIdx) => (
+                              <td
+                                key={cIdx}
+                                className={`px-4 sm:px-5 py-3 border-b border-[#EAE3D6] align-top ${
+                                  cIdx === 0
+                                    ? "font-bold text-[#2D1C13]"
+                                    : "text-[#4A3A2F]"
+                                }`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </section>
             ))}
           </div>

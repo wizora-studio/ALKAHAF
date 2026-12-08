@@ -28,10 +28,13 @@ export function LocalizedPriceText({
   const symbol = getCurrencySymbol(currency);
   const amount =
     currency === "SAR" ? (sarAmount ?? SAR_AMOUNT_MAP[usdAmount] ?? 120) : usdAmount;
+  // Keep a visible gap after a word prefix like "From": a plain trailing
+  // space can collapse at render time ("From$30"), a non-breaking space cannot.
+  const safePrefix = prefix.replace(/ +$/, "\u00A0");
 
   return (
     <>
-      {prefix}
+      {safePrefix}
       {symbol}
       {amount}
       {suffix}

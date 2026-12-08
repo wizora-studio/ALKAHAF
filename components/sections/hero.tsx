@@ -244,7 +244,7 @@ const HeroSection: React.FC<HeroSectionProps> = () => {
               </svg>
 
               {/* Transparent Frosted Emerald Card with Inner Gold Hairline Frame */}
-              <div className="absolute bottom-[5%] left-1/2 -translate-x-1/2 w-[74%] max-w-[240px] text-center md:left-auto md:translate-x-0 md:-left-3 lg:-left-10 md:bottom-[5%] lg:bottom-[7%] md:w-auto md:max-w-[216px] lg:max-w-[244px] md:text-left z-20 rounded-2xl bg-[#0B362A]/68 backdrop-blur-md border border-[#C69E4B]/70 px-3.5 py-2.5 md:px-4 md:py-3 lg:px-5 lg:py-4 shadow-[0_18px_40px_rgba(11,54,42,0.24)]">
+              <div className="absolute bottom-[7%] left-1/2 -translate-x-1/2 w-[74%] max-w-[260px] text-center md:left-auto md:translate-x-0 md:-left-3 lg:-left-10 md:bottom-[5%] lg:bottom-[7%] md:w-auto md:max-w-[216px] lg:max-w-[244px] md:text-left z-20 rounded-2xl bg-[#0B362A]/68 backdrop-blur-md border border-[#C69E4B]/70 px-4 py-3.5 md:px-4 md:py-3 lg:px-5 lg:py-4 shadow-[0_18px_40px_rgba(11,54,42,0.24)]">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-[5px] rounded-xl border border-[#C69E4B]/45"

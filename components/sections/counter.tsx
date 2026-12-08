@@ -45,9 +45,9 @@ const StatItem: React.FC<StatItemProps> = ({
       initial={{ opacity: 0, y: 20 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
       transition={{ duration: 0.55, delay }}
-      className="group relative flex flex-col items-center justify-center text-center px-6 py-8 sm:py-10 transition-colors duration-300"
+      className="group relative flex flex-col items-center justify-center text-center px-6 py-5 sm:py-10 transition-colors duration-300"
     >
-      <div className="w-13 h-13 rounded-2xl bg-[#C69E4B]/14 border border-[#C69E4B]/45 flex items-center justify-center text-[#E7C675] mb-4 shadow-[0_6px_18px_rgba(0,0,0,0.18)] group-hover:bg-gradient-to-br group-hover:from-[#E7C675] group-hover:to-[#C69E4B] group-hover:text-[#07241B] group-hover:scale-105 transition-all duration-300">
+      <div className="w-13 h-13 rounded-2xl bg-[#C69E4B]/14 border border-[#C69E4B]/45 flex items-center justify-center text-[#E7C675] mb-3 shadow-[0_6px_18px_rgba(0,0,0,0.18)] group-hover:bg-gradient-to-br group-hover:from-[#E7C675] group-hover:to-[#C69E4B] group-hover:text-[#07241B] group-hover:scale-105 transition-all duration-300">
         {icon}
       </div>
 
@@ -87,7 +87,7 @@ export const StatCounter: React.FC<{
     impactWords.length > 1 ? impactWords.slice(1).join(" ") : rawImpact;
 
   return (
-    <section className="py-16 sm:py-22 bg-[#F9F6EE] relative overflow-hidden border-y border-[#E6DFCE]">
+    <section className="py-12 sm:py-22 bg-[#F9F6EE] relative overflow-hidden border-y border-[#E6DFCE]">
       {/* Subtle Ambient Glows */}
       <div
         aria-hidden="true"
@@ -105,7 +105,7 @@ export const StatCounter: React.FC<{
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-10 sm:mb-12"
+          className="text-center mb-8 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-white text-[#0B362A] text-[11px] font-bold border border-[#C69E4B]/45 tracking-[0.16em] uppercase shadow-2xs mb-3.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C69E4B]" />

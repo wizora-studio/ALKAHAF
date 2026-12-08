@@ -503,6 +503,23 @@
           "Word-by-Word Quran Meaning",
           "Reading Comprehension"
         ]
+      },
+      {
+        "id": "urdu",
+        "title": "Urdu Language",
+        "price": "From $35",
+        "period": "/month",
+        "schedule": "2, 3 or 5 Days/Week",
+        "mode": "100% Online Live",
+        "description": "Learn Urdu reading, grammar, vocabulary, and everyday speaking.",
+        "features": [
+          "Urdu Reading & Speaking",
+          "Grammar & Vocabulary",
+          "Everyday Conversation Practice",
+          "Live 1-on-1 Classes"
+        ],
+        "href": "/pricing?tab=languages",
+        "ctaLabel": "View Language Plans"
       }
     ]
   },
@@ -642,7 +659,7 @@
       "messagePlaceholder": "Tell us about your learning goals...",
       "notes": "Questions or Special Notes (Optional)",
       "notesPlaceholder": "Tell us about your learning goals...",
-      "submit": "Submit Admission Application",
+      "submit": "Apply Now",
       "submitting": "Processing Application...",
       "sending": "Processing Application...",
       "confMsg": "Your information is protected. We will never share your details.",

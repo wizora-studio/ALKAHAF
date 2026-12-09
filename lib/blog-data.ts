@@ -2,7 +2,7 @@ export interface BlogSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
-  table?: { headers: string[]; rows: string[][] };
+  table?: { headers: string[]; rows: string[][]; note?: string };
 }
 
 export interface BlogPostData {
@@ -150,9 +150,9 @@ export const BLOG_POSTS: BlogPostData[] = [
     excerpt:
       "Mastering Tajweed does not require memorizing complex terminology first. Learn the practical 5-step sequence used by certified Qaris and Qariahs to build accurate, melodious recitation.",
     category: "Tajweed & Recitation",
-    readTime: "7 min read",
+    readTime: "8 min read",
     datePublished: "2025-09-10",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-09",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
@@ -184,12 +184,53 @@ export const BLOG_POSTS: BlogPostData[] = [
           "Stage 4, Rules of Madd (Elongation): Distinguishing natural elongation (Madd Tabee'i, 2 counts) from secondary elongations (4–6 counts).",
           "Stage 5, Waqf (Stopping & Starting) & Continuous Mushaf Recitation: Applying all rules smoothly across Juz Amma and the complete Holy Quran.",
         ],
+        table: {
+          headers: ["Stage", "What to practise", "How long it usually takes"],
+          rows: [
+            ["Stage 1: Makharij", "Say each letter from its right place. Drill the pairs that cause the most trouble: ح and ه, ص and س, ق and ك.", "2 to 3 weeks"],
+            ["Stage 2: Vowels and doubling", "Short vowels, Sukoon, Qalqalah letters قطب جد, and heavy and light letters.", "2 to 3 weeks"],
+            ["Stage 3: Noon and Meem Sakinah", "Izhar, Idgham, Iqlab, Ikhfa, and Ghunnah held for two counts.", "3 to 4 weeks"],
+            ["Stage 4: Madd", "Natural Madd at 2 counts, then connected and separated Madd at 4 or 5 counts.", "3 to 4 weeks"],
+            ["Stage 5: Waqf and full reading", "Stop signs, starting again cleanly, and smooth reading across Juz Amma.", "Ongoing, it keeps growing"],
+          ],
+        },
       },
       {
         heading: "3. Why Live 1-on-1 Feedback Matters More Than Pre-Recorded Videos",
         paragraphs: [
           "Historic Quranic education has always relied on Talaqqi, sitting with a teacher who listens to your recitation and gently models the exact tongue or throat placement when an error occurs.",
           "In a live 1-on-1 online classroom via Zoom or Google Meet, your tutor shares a high-definition color-coded Tajweed Mushaf on screen, highlights the exact letter you are reading, and gives immediate corrective feedback.",
+        ],
+      },
+      {
+        heading: "4. Your First Month: A Week-by-Week Plan",
+        paragraphs: [
+          "A plan beats a pile of rules. Four weeks is enough to fix the sounds that matter most and to build a habit that sticks. You do not need long sessions. Three classes a week, 30 minutes each, plus 10 minutes of practice a day, will do it. Here is the order we use with new students.",
+          "Week 1 is Makharij. You learn where each letter comes from, and you drill the pairs that cause the most trouble: ح and ه, ص and س, ق and ك. Your practice surah is Al-Fatihah, read slowly, letter by letter. If a letter still sounds wrong by the end of the week, that is normal. It means your ear is starting to hear the difference. Our guide to [Makharij al-Huroof for beginners](/blog/makharij-al-huroof-for-beginners) goes through each point with practice drills.",
+          "Week 2 adds heavy and light letters and Qalqalah. The seven heavy letters in خص ضغط قظ get the full-mouth sound. The five Qalqalah letters in قطب جد get a small bounce when they carry a Sukoon, never a full vowel. Practise on Surah Al-Ikhlas, Al-Falaq and An-Nas. You already know these surahs, so your brain can focus on the sound instead of the words.",
+          "Week 3 is Noon Sakinah and Tanween. Four rules, and they show up on almost every page. Start with Izhar and Iqlab, then Idgham and Ikhfa. Read Surah Al-Kawthar and Surah Al-Asr and mark every Noon Sakinah with a pencil before you recite. Say the rule out loud first, then read the word.",
+          "Week 4 is Madd. Natural Madd gets 2 counts, every time. Connected and separated Madd get 4 or 5 counts, and you pick one length and keep it the same through the whole surah. Our guide to [Madd rules for beginners](/blog/madd-rules-in-tajweed-for-beginners) lists each type with examples. End the week by recording yourself reading Al-Fatihah and playing it back. You will hear the change.",
+        ],
+      },
+      {
+        heading: "5. 5 Mistakes That Slow Beginners Down",
+        paragraphs: [
+          "Most beginners do not fail at Tajweed. They stall. The same five habits show up in almost every first month, and each one has a simple fix. If you want the full list with more examples, our guide to [common Tajweed mistakes beginners make](/blog/common-tajweed-mistakes-beginners-make) covers them in detail.",
+        ],
+        bullets: [
+          "Mistake: Reading fast to finish the page. Fix: Slow down until the rules come without thinking. Speed is the last thing you add, not the first.",
+          "Mistake: Stretching every Madd for a different length. Fix: Count. Natural Madd is 2, connected and separated Madd are 4 or 5. Pick one number per type and hold it steady.",
+          "Mistake: Saying ح like a plain h and ص like a plain s. Fix: Drill the pairs for five minutes a day. ح comes from the middle of the throat, and ص fills the mouth. Your teacher can hear the difference in one line.",
+          "Mistake: Skipping the Ghunnah on نّ and مّ. Fix: Hold the nasal sound for two counts. Pinch your nose while you say إِنَّ. If the sound stops, you are doing it right.",
+          "Mistake: Learning rules from a chart and never reciting them to a teacher. Fix: Read one short surah to your teacher every week. A chart cannot hear you, and your own ear forgives your own mistakes.",
+        ],
+      },
+      {
+        heading: "6. What a Real Practice Week Looks Like",
+        paragraphs: [
+          "Here is an example, not a real student. Take a 10-year-old in Toronto who reads Arabic slowly and wants to fix her Tajweed before starting Hifz. She takes three 30-minute classes a week, on Monday, Wednesday and Friday, after school. Her teacher works through one rule at a time on the [Tajweed course](/courses/tajweed), and her practice surahs are the short ones from Juz Amma.",
+          "Her daily practice takes 10 minutes, right after Fajr. She listens to one verse from a slow reciter, repeats it, then reads it herself. On class days she reads the new rule to her teacher. On the other days she reads yesterday's page again. Her mother listens for two minutes on Friday and marks the letters that still need work. Nothing fancy. Just the same small loop, every day.",
+          "After four weeks she reads Al-Fatihah and the last ten surahs with the rules in place, and her teacher moves her to the next stage. Your week can look different. The shape is what matters: short daily practice, one rule at a time, and a teacher who hears you every week. Children learn the same way in our [Quran classes for kids](/quran-classes-for-kids), with the pace set to their age. You can start with a [free 3-day trial](/free-trial) and meet the teacher before you choose a monthly plan.",
         ],
       },
     ],
@@ -345,14 +386,14 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "how-long-to-memorize-quran",
     title: "How Long Does It Take to Memorize the Quran Online? Realistic Hifz Timelines",
-    seoTitle: "How Long to Memorize the Quran Online",
+    seoTitle: "How Long Does Hifz Take? Real Timelines",
     metaDescription: "How long to memorize the Quran? Realistic timelines for kids and adults, how the Sabaq, Sabaqi and Manzil method works, and a plan that fits your life.",
     excerpt:
-      "From memorizing Juz Amma in 4–6 months to completing all 30 Juz in 2.5–4 years alongside regular school, discover how structured online Hifz schedules work.",
+      "From memorizing Juz Amma in 5-8 months to completing all 30 Juz in 2.5–4 years alongside regular school, discover how structured online Hifz schedules work.",
     category: "Hifz & Memorization",
     readTime: "8 min read",
     datePublished: "2025-09-15",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-09",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Hifz-ul-Quran Department",
     reviewerName: "Senior Hafiz Supervisor, Al Kahaf Academy",
@@ -375,6 +416,15 @@ export const BLOG_POSTS: BlogPostData[] = [
           "Balanced School-Friendly Hifz (Half page/day, 5 days/week): Memorizes roughly 5–6 Juz per year, completing the entire Quran in 3.5 to 4.5 years.",
           "Intensive Hifz Track (1 full page/day, 5–6 days/week): Memorizes 10–12 Juz per year, completing all 30 Juz in 2.5 to 3 years.",
         ],
+        table: {
+          headers: ["Track", "Daily pace", "Time to finish"],
+          rows: [
+            ["Juz Amma track", "3-5 lines a day, 3 days a week", "30th Juz in 5-8 months"],
+            ["Balanced (school-friendly)", "Half a page a day, 5 days a week", "5-6 Juz a year, whole Quran in 3.5-4.5 years"],
+            ["Intensive", "1 full page a day, 5-6 days a week", "10-12 Juz a year, whole Quran in 2.5-3 years"],
+          ],
+          note: "Typical steady-pace range; holidays and revision-only weeks add extra months.",
+        },
       },
       {
         heading: "2. Why Revision (Sabaqi & Manzil) Is 70% of Successful Hifz",
@@ -389,6 +439,44 @@ export const BLOG_POSTS: BlogPostData[] = [
           "Consistency beats marathon weekend sessions. A fixed 25-minute morning window right after Fajr or before school (combined with listening to a clear Qari audio recording of the next day's verses) dramatically reduces memorization effort. Families in Saudi Arabia can follow the same idea on a fixed AST timetable. See our [Quran routine for kids in Saudi Arabia](/blog/quran-routine-for-kids-in-saudi-arabia) for school-day and weekend timings.",
         ],
       },
+      {
+        heading: "4. What Slows Hifz Down (And How to Fix Each One)",
+        paragraphs: [
+          "Most Hifz plans do not fail because the child is slow. They fail because something small keeps breaking the routine. A missed week here, a skipped revision there, and six months later the child is relearning pages they once knew. Here are the four slowdowns we see most, and the fix for each one.",
+          "The first is starting Hifz before reading is fluent. A child who still stops on every second word spends the whole lesson decoding, not memorizing. The lesson feels long, the child dreads it, and the timeline stretches. If your child still reads slowly, fix the reading first. A few months of Qaida work now saves a year of struggle later.",
+          "One last thing about the table in section 1. It counts new pages only. Holidays, sick days and revision-only weeks stretch every timeline, so read those numbers as the fast end of the range, not a promise.",
+        ],
+        bullets: [
+          "Skipped revision. The child learns new lines every day and never looks back. Within a month the old pages are gone. Fix: protect revision time first. New Sabaq gets whatever time is left after Sabaqi and Manzil, not the other way round.",
+          "Long breaks with no plan. Summer holidays and travel weeks wipe out months of work when nothing is revised. Fix: agree on a light revision-only plan before the break. Ten minutes a day keeps the old Juz alive.",
+          "Too much new work, too soon. A page a day sounds brave. Two months later the child cannot recite Juz 30 without help. Fix: cut the new portion in half for two weeks and put the time into Manzil. Speed comes back on its own once the old work is firm.",
+          "No one listens at home. The teacher hears the child for 30 minutes, and nobody else hears a single ayah all week. Mistakes settle in unnoticed. Fix: listen for 10 minutes after Maghrib. You do not need to read Arabic. Just ask your child to recite yesterday's Sabaq and last week's Sabaqi while you follow along in the Mushaf.",
+        ],
+      },
+      {
+        heading: "5. How the Revision System Works Day to Day",
+        paragraphs: [
+          "Here is what a normal Hifz day actually looks like. It has three parts, and the order matters. Sabaq is today's new lesson. Sabaqi is revision of the last 7 to 10 pages. Manzil is revision of everything older. A 30-minute class cannot fit all three in full, so the class and the home revision share the work.",
+          "The teacher starts the class by listening to yesterday's Sabaq, then teaches the new lines, then hears a short Sabaqi. The Manzil mostly happens at home, with a parent listening. That is the part families skip, and it is the part that decides whether the Hifz lasts. Our guide to the [Sabaq, Sabaqi and Manzil method](/blog/sabaq-sabaqi-manzil-hifz-method) explains each part in detail, and the [Hifz course syllabus](/courses/hifz) shows how the three parts are weighted at each stage.",
+        ],
+        bullets: [
+          "Listen to tomorrow's Sabaq once before bed. Just listen. Ten minutes right after Fajr will feel easier when the words are already familiar.",
+          "Recite yesterday's Sabaq to your teacher at the start of class. If it has mistakes, it stays as Sabaqi for another day. That is not a failure.",
+          "Learn the new Sabaq in small pieces. Read one line 10 times, then say it without looking. Add the next line the same way, then join the two.",
+          "Recite the new Sabaq three times from memory before the class ends. If the third time is clean, it counts. If it is not, it does not.",
+          "After Maghrib, recite the Sabaqi to a parent for 10 minutes. The last 7 to 10 pages, out loud, from memory.",
+          "Pick one older Juz for Manzil each day and recite a part of it. Monday Juz 30, Tuesday Juz 29, and so on. The rotation means no Juz sits unheard for weeks.",
+          "Once a week, do a cold check. Ask your child to recite a page from three months ago with no warm-up. If it comes out clean, the system is working. If it stalls, add Manzil time and cut the new Sabaq for a week.",
+        ],
+      },
+      {
+        heading: "6. What to Expect at Each Age",
+        paragraphs: [
+          "Age changes the pace, not the goal. A 7-year-old memorizes fast and forgets fast. Short lines, short sessions, and a parent sitting nearby work best. A 10-year-old who reads fluently can hold half a page a day and revise on their own with a reminder. A teenager can carry a full page a day when school allows it, and an adult with a job should plan for fewer lines and a longer road. None of that is a verdict on your child. It is a starting point, and the teacher adjusts it after the first two weeks.",
+          "Take one example, not a real student. A 9-year-old starts Hifz in September, three days a week, with 3 to 5 lines a day. By May he has finished Juz Amma and started Juz 29. His mother listens to his Sabaqi for 10 minutes after Maghrib, and his Manzil is one older Surah a day, usually An-Naba or An-Nazi'at. Nothing dramatic happened. He just showed up, three days a week, for eight months.",
+          "If your child is still young, read our guide on the [best age to start Hifz](/blog/best-age-to-start-hifz) before you decide when to begin. Our [Quran classes for kids](/quran-classes-for-kids) sets the pace by age, and our [online Hifz classes](/online-hifz-classes) run 2, 3 or 5 days a week around school. Try a [free 3-day trial](/free-trial) and let the teacher set the first month's pace with your child.",
+        ],
+      },
     ],
     faqs: [
       {
@@ -399,12 +487,12 @@ export const BLOG_POSTS: BlogPostData[] = [
       {
         question: "What if an adult only wants to memorize selected Surahs?",
         answer:
-          "We offer a Modular Surah Memorization track focusing on Juz Amma, Surah Al-Mulk, Surah Yaseen, Surah Al-Kahf, and Surah Ar-Rahman at your own pace.",
+          "We offer a selected-Surahs memorization plan focusing on Juz Amma, Surah Al-Mulk, Surah Yaseen, Surah Al-Kahf, and Surah Ar-Rahman at your own pace.",
       },
       {
         question: "How long does it take to memorize the whole Quran?",
         answer:
-          "For most students it takes 3 to 4 years with steady daily lessons and revision. Children who study full-time may finish sooner, and adults with jobs often take longer. The honest answer depends on daily time, not talent alone.",
+          "For most students it takes 2.5 to 4.5 years depending on daily pace and revision consistency. Children who study full-time may finish sooner, and adults with jobs often take longer. The honest answer depends on daily time, not talent alone.",
       },
       {
         question: "How many lines should I memorize each day?",

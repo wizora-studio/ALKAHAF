@@ -259,6 +259,11 @@ export default async function BlogDetailPage({
                         ))}
                       </tbody>
                     </table>
+                    {sec.table.note && (
+                      <p className="px-4 sm:px-5 py-3 text-xs sm:text-sm text-[#4A3A2F] italic border-t border-[#EAE3D6]">
+                        {sec.table.note}
+                      </p>
+                    )}
                   </div>
                 )}
               </section>

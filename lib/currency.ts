@@ -1,9 +1,10 @@
-export type Currency = "USD" | "EUR" | "SAR";
+export type Currency = "USD" | "EUR" | "SAR" | "AED";
 
 export function getCurrencyForCountry(countryCode?: string | null): Currency {
   const code = countryCode?.trim().toUpperCase();
   if (!code) return "USD";
   if (code === "SA") return "SAR";
+  if (code === "AE") return "AED";
   return "USD";
 }
 
@@ -12,12 +13,15 @@ function getExplicitCurrencyOverride(): Currency | undefined {
   try {
     const params = new URLSearchParams(window.location.search);
     const rawCurrency = params.get("currency")?.trim().toUpperCase();
-    if (rawCurrency === "SAR" || rawCurrency === "USD") {
+    if (rawCurrency === "SAR" || rawCurrency === "USD" || rawCurrency === "AED") {
       return rawCurrency;
     }
     const rawCountry = params.get("country")?.trim().toUpperCase();
     if (rawCountry === "SA" || rawCountry === "KSA") {
       return "SAR";
+    }
+    if (rawCountry === "AE" || rawCountry === "UAE") {
+      return "AED";
     }
   } catch {
     // Ignore malformed search params
@@ -31,7 +35,7 @@ export function getStoredGeoCurrency(): Currency | undefined {
   if (typeof window === "undefined") return undefined;
   try {
     const stored = window.sessionStorage.getItem(GEO_SESSION_KEY)?.toUpperCase();
-    if (stored === "SAR" || stored === "USD") {
+    if (stored === "SAR" || stored === "USD" || stored === "AED") {
       return stored;
     }
   } catch {
@@ -76,10 +80,12 @@ export function getAutomaticCurrency(): Currency {
 
   const region = getBrowserRegion();
   if (region === "SA") return "SAR";
+  if (region === "AE") return "AED";
 
   try {
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     if (timeZone === "Asia/Riyadh") return "SAR";
+    if (timeZone === "Asia/Dubai") return "AED";
   } catch {
   }
 

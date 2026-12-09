@@ -1123,9 +1123,9 @@ export const BLOG_POSTS: BlogPostData[] = [
     excerpt:
       "Dozens of academies promise the best Quran classes online. These seven checks, from teacher credentials to a real trial class, separate a serious academy from a sales page.",
     category: "Choosing an Academy",
-    readTime: "8 min read",
+    readTime: "9 min read",
     datePublished: "2026-11-11",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-09",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Admissions & Academic Standards",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
@@ -1173,6 +1173,41 @@ export const BLOG_POSTS: BlogPostData[] = [
           "Finally, look for signs of a real institution: a proper website with named programs, real contact details, visible reviews from families, and structured curricula for Noorani Qaida, Tajweed, Hifz and Arabic. If the only evidence of quality is the academy's own advertising, keep looking.",
         ],
       },
+      {
+        heading: "5. Score Each Academy Out of 7 Before You Decide",
+        paragraphs: [
+          "A checklist only helps if you use it the same way for every academy. Give one point for each check below, and write the score down. Two friendly sales calls blur together by evening, but two scores on one page stay clear. Six or seven points means the academy has earned your trust. Four or five means ask the missing questions in writing before you pay. Three or fewer means walk away, even if the price looks tempting.",
+          "Example: a mother in the UK compares two academies for her 8-year-old son. Academy A assigns your child's real teacher for the trial, keeps that same teacher after enrolment, and sends a written plan the next day. It scores 6 out of 7. Academy B runs the trial with whoever is free, switches teachers after payment, and asks for three months of fees upfront. It scores 2 out of 7. The mother picks Academy A, even though Academy B costs less each month. Six months later her son reads Surah Al-Mulk with his teacher each week.",
+          "Price belongs in the score, not beside it. A cheap plan with a rotating teacher costs more in the end than a clear plan with one teacher who stays. At Al Kahaf, Quran and Arabic plans are $30 a month for 2 days a week, $40 for 3 days, and $55 for 5 days. Urdu plans are $35, $45 and $60. In Saudi Arabia the same Quran plans are SAR 100, 130 and 150. You can see every plan on our [pricing](/pricing) page. For younger children, our [Quran classes for kids](/quran-classes-for-kids) page explains how lessons work at each age.",
+        ],
+        table: {
+          headers: ["Check", "What good looks like", "Red flag"],
+          rows: [
+            ["Meet your real teacher in the trial", "You meet the exact certified teacher assigned to your child before paying", "A different teacher in the trial than the one assigned after you pay"],
+            ["Same teacher every week", "One teacher follows your child and knows last week's lesson", "Tutors change without warning"],
+            ["Live 1-on-1 classes", "Teacher listens live and corrects each letter", "Recorded videos, or groups sold as private"],
+            ["Free trial with assessment", "Teacher checks your child's level and sends a written plan", "A sales call with no assessment and no plan"],
+            ["Clear pricing in writing", "Days, class length and monthly fee stated plainly", "Prices hidden, or long contracts upfront"],
+            ["Monthly progress reports", "Short written update on what improved and what needs work", "No reports, only a feeling things are going well"],
+            ["A plan for your child's goal", "Qaida, Tajweed or Hifz, with clear next steps", "Same general class for every student"],
+          ],
+        },
+      },
+      {
+        heading: "6. What to Ask on the Trial Call, and the Mistakes That Waste It",
+        paragraphs: [
+          "The trial call is your best test, so use it well. Ask these four questions before the lesson starts. Who will teach my child, and what are their qualifications? Will my child keep that same teacher every week? What will the first month cover for my child's level? How will you tell me about progress, and how often? Write the answers down. An academy that answers plainly has nothing to hide.",
+          "Then watch the lesson itself. In the first five minutes the teacher should listen to your child read, not talk about fees. When your child misreads a letter, the teacher should stop, model the sound slowly, and let your child try again. Surah Al-Fatiha is a good test here. Nearly every child knows it, so you can hear at once whether the teacher corrects the throat letters or lets mistakes slide. At the end, ask for the plan in writing. If it arrives within a day, the academy runs a real system.",
+          "Before the call, look at a real course page so you know what a structured plan looks like. Our [Tajweed course](/courses/tajweed) page shows the path from Makharij to fluent reading with Tajweed rules applied. If the teacher is your main worry, our guide on [how to choose a Quran teacher](/blog/how-to-choose-a-quran-teacher) goes deeper on credentials and trial lessons. And [how online Quran classes work](/blog/how-online-quran-classes-work) shows what a first lesson looks like.",
+          "You do not need the perfect academy. You need one that lets you meet your real teacher in the trial, teaches live, and reports honestly. Score two or three academies, take a trial with the best one, and trust the lesson. Start with a [free 3-day trial](/free-trial) and use the questions in this guide during the call.",
+        ],
+        bullets: [
+          "Mistake: Judging by the website alone. Fix: A polished homepage says nothing about the teacher. Book the trial and judge the lesson, not the design.",
+          "Mistake: Picking the cheapest plan without checking what it includes. Fix: Ask how many days a week, how long each class is, and whether progress reports cost extra. A low fee with no reports and a rotating teacher is the dearest option.",
+          "Mistake: Enrolling two children with one teacher at the same time to save money. Fix: Each child needs the teacher's full attention for their own level. Book separate slots.",
+          "Mistake: Waiting months to judge progress. Fix: Ask for the first written update after four weeks. If the teacher cannot say what improved, change the plan or change the academy.",
+        ],
+      },
     ],
     faqs: [
       {
@@ -1210,9 +1245,9 @@ export const BLOG_POSTS: BlogPostData[] = [
     excerpt:
       "From the Arabic alphabet to fluent Mushaf reading: how long it really takes children, adults and new Muslims to learn to read the Quran, and what speeds it up.",
     category: "Beginner Foundations",
-    readTime: "7 min read",
+    readTime: "8 min read",
     datePublished: "2026-11-11",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-09",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Foundational Qaida & Early Learners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
@@ -1243,6 +1278,15 @@ export const BLOG_POSTS: BlogPostData[] = [
           "Adults starting from zero: Noorani Qaida in 8 to 12 weeks at an analytical pace, then Nazra reading, fluent reading with basic Tajweed in roughly 9 to 12 months.",
           "New Muslims who already know the Arabic alphabet: often reading short Surahs within 2 to 3 months, then building fluency and Tajweed over the following year.",
         ],
+        table: {
+          headers: ["Starting point", "Daily practice", "Typical timeline"],
+          rows: [
+            ["Child, ages 4 to 7", "3 to 5 classes a week, 10 to 15 minutes a day", "Fluent Mushaf reading in about 12 to 18 months"],
+            ["Child, ages 8 to 12", "3 to 5 classes a week, 10 to 15 minutes a day", "Fluent Mushaf reading in about 9 to 15 months"],
+            ["Adult starting from zero", "3 to 5 classes a week, 10 to 15 minutes a day", "Fluent reading with basic Tajweed in about 9 to 12 months"],
+            ["New Muslim who knows the alphabet", "3 to 5 classes a week, 10 to 15 minutes a day", "Short Surahs in 2 to 3 months, fluency over the following year"],
+          ],
+        },
       },
       {
         heading: "3. What Speeds It Up, and What Slows It Down",
@@ -1255,6 +1299,41 @@ export const BLOG_POSTS: BlogPostData[] = [
         heading: "4. From Reading to Tajweed",
         paragraphs: [
           "Once a student reads words smoothly, the Tajweed course begins, Makharij (articulation points), Noon Sakinah and Madd rules, and Waqf (stopping and starting). Most students need 3 to 6 months of Tajweed study after basic fluency before their recitation sounds polished. That is normal: Tajweed is a refinement of reading, not a separate subject, and it is best learned while reading real Surahs with a teacher listening.",
+        ],
+      },
+      {
+        heading: "5. A 15-Minute Daily Reading Routine That Actually Works",
+        paragraphs: [
+          "Fifteen minutes a day sounds too small to matter. It is not. Reading is a skill your tongue learns by repetition, and your tongue forgets fast. A short daily session keeps yesterday's letters fresh, so the next class starts with learning instead of remembering. That is why the same student moves faster on 15 minutes a day than on one long weekend session.",
+          "Here is a routine that works for a child and for an adult. It fits after Fajr, after school, or before bed. Pick one slot and keep it for a month before you judge it.",
+          "If you miss a day, don't double up the next day. Just start again. Two missed days in a row is where the habit breaks, so the rule is simple: never miss twice. If your child is learning through our [Quran classes for kids](/quran-classes-for-kids), the teacher sets the daily page for you, so home practice is never a guessing game. Adults starting from zero begin in [Noorani Qaida](/courses/noorani-qaida), and the same 15 minutes applies.",
+        ],
+        bullets: [
+          "Minutes 1 to 3: Read yesterday's page again, out loud. If a word still sticks, that word is your revision for the week.",
+          "Minutes 4 to 10: Read today's new page with your teacher's notes in mind. Go slow. Say every letter. Speed comes later on its own.",
+          "Minutes 11 to 13: Read the same page a second time. The second read is always smoother, and that smooth feeling is what builds confidence.",
+          "Minutes 14 to 15: Read one short Surah you already know, like Al-Fatihah or Al-Ikhlas. End on something easy so the session finishes with a win.",
+        ],
+      },
+      {
+        heading: "6. 5 Mistakes That Slow Reading Down, and How to Fix Them",
+        paragraphs: [
+          "Section 3 covered the big slow-downs: long gaps between classes, jumping ahead to the Mushaf too early, and practising mistakes without correction. These five are smaller and sneakier. They look harmless, and that is why they cost months.",
+          "If you are unsure whether your child should still be in Qaida or has moved on to reading, our guide on [Noorani Qaida vs Quran reading](/blog/noorani-qaida-vs-quran-reading) explains the difference. And if you want to help at home without confusing your child, read [how to teach your child Noorani Qaida at home](/blog/how-to-teach-kids-noorani-qaida-at-home) first.",
+        ],
+        bullets: [
+          "Mistake: Reading silently. Fix: Read every word out loud, even at home. Silent reading hides wrong sounds. Your ear cannot catch what your mouth never said.",
+          "Mistake: Guessing a word from memory instead of reading it. Fix: If your child recites a line from memory, cover the page and point at one word. Ask them to read just that word. Memory is not reading.",
+          "Mistake: Skipping the hard pages. Fix: Sukoon and shaddah pages feel slow, so families rush past them. Spend an extra week there. Those two rules appear on almost every page of the Quran.",
+          "Mistake: Practising only on class days. Fix: Put the Qaida next to the prayer mat or the bed. A 5-minute read after Maghrib counts. Three class days plus four small home days beats five class days with nothing between them.",
+          "Mistake: Comparing your child with a cousin or a sibling. Fix: Compare your child with last month's version of your child. One child finishes Qaida in 3 months, another in 6, and both read the Quran in the end.",
+        ],
+      },
+      {
+        heading: "7. What Six Months of Steady Reading Looks Like",
+        paragraphs: [
+          "Here is an example, not a real student. Take an 8-year-old who starts Noorani Qaida in January with three classes a week and 15 minutes of home practice after school. By March she reads joined letters with short vowels and starts Al-Fatihah. By May she finishes the Qaida and reads short Surahs from Juz Amma. By July she reads a page of the Mushaf slowly, with her teacher correcting the long vowels. She is not fluent yet. She is reading, and that is the point. Six months of small daily steps took her from zero to a real page of the Quran.",
+          "Your child's months will look different. A 5-year-old may take a year to reach the same page, and an adult may get there in four months. The shape is the same: a little every day, a teacher who corrects, and no long breaks. If you want to find out where your child would start, try a [free 3-day trial](/free-trial) and let the teacher set the first page.",
         ],
       },
     ],
@@ -1272,12 +1351,12 @@ export const BLOG_POSTS: BlogPostData[] = [
       {
         question: "How long does it take a child to learn to read the Quran?",
         answer:
-          "Most children who practise a little every day read fluently within 6 to 12 months, starting from Noorani Qaida. Children who only read in class, without home practice, take much longer.",
+          "Most children who practise a little every day read fluently within 9 to 18 months, starting from Noorani Qaida. Younger children take longer, older children move faster, and children who only read in class, without home practice, take much longer.",
       },
       {
-        question: "Can I learn to read the Quran as an adult beginner?",
+        question: "How long does Noorani Qaida take?",
         answer:
-          "Yes. Adults often learn faster than children because they understand the rules, and many read their first surah within a few weeks. The key is a patient teacher and a short daily habit.",
+          "Most children finish Noorani Qaida in 3 to 6 months and most adults in 8 to 12 weeks, with 3 to 5 classes a week plus a few minutes of daily practice.",
       },
       {
         question: "Do I need to learn Arabic to read the Quran?",
@@ -1294,9 +1373,9 @@ export const BLOG_POSTS: BlogPostData[] = [
     excerpt:
       "There is no single perfect age for Hifz, but there are readiness signs. How to tell if your child is ready, what to expect at each age, and why daily revision matters more than starting early.",
     category: "Hifz & Memorization",
-    readTime: "7 min read",
+    readTime: "8 min read",
     datePublished: "2026-11-11",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-09",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Hifz-ul-Quran Department",
     reviewerName: "Senior Hafiz Supervisor, Al Kahaf Academy",
@@ -1332,14 +1411,51 @@ export const BLOG_POSTS: BlogPostData[] = [
         heading: "3. Realistic Expectations by Age",
         paragraphs: [
           "A child starting at age 5 or 6 on the Juz Amma track typically completes the 30th Juz in 5 to 8 months, then moves into Juz Tabarak. A child starting at 8 or 9 on the balanced track (half a page a day, 5 days a week) memorizes about 5 to 6 Juz a year and can complete the full Quran in 3.5 to 4.5 years alongside school. An adult on the same balanced track follows a similar timeline, while an intensive student memorizing a full page a day can finish in 2.5 to 3 years.",
-          "Whatever the age, the rule is the same: revision is most of the work. A student who memorizes quickly but revises rarely will forget faster than a slower student with a strict Sabaq, Sabqi and Manzil routine. Progress reports should show revision strength, not just new pages.",
+          "Whatever the age, the rule is the same: revision is most of the work. A student who memorizes quickly but revises rarely will forget faster than a slower student with a strict Sabaq, Sabaqi and Manzil routine. Progress reports should show revision strength, not just new pages.",
         ],
+        table: {
+          headers: ["Age band", "Readiness signs", "Daily pace", "What to expect"],
+          rows: [
+            ["Ages 3 to 4", "Hums short surahs, sits briefly", "A few minutes of listening", "Short surahs by ear, no targets"],
+            ["Ages 5 to 7", "Fluent reader after Noorani Qaida", "3 to 5 lines a day, 3 to 5 days a week", "Juz Amma in about 5 to 8 months"],
+            ["Ages 8 to 12", "Fluent, focused, willing", "Half a page a day, 5 days a week", "About 5 to 6 Juz a year"],
+            ["Teens 13 to 17", "Reads well, busy week", "Half a page a day around school", "Steady, slower in exams"],
+            ["Adults", "Fluent, understands meaning", "A few lines to half a page a day", "Slower start, stronger retention"],
+          ],
+        },
       },
       {
         heading: "4. What Matters More Than Age",
         paragraphs: [
           "Parents often ask whether starting at 5 is better than starting at 9. In our experience, the starting age matters far less than three other things: a qualified Hafiz teacher who corrects Tajweed from day one, a daily revision habit that never slips, and a child who feels proud of each Juz rather than pressured by it. A 10-year-old who starts with a good teacher and a steady routine will overtake a 6-year-old who started early but practises irregularly.",
           "If your child is ready, the best time to start is now, with a free trial class to check reading fluency, agree a realistic target, and let your child meet the teacher first.",
+        ],
+      },
+      {
+        heading: "5. Starting Hifz as a Teenager or an Adult",
+        paragraphs: [
+          "A six-year-old starts Hifz because you signed them up. A teenager starts because they decided to, and that decision carries the whole journey. School is the real obstacle here, not memory. A 14-year-old with exams and homework has less free time than a 7-year-old, so the plan has to fit around school. Half a page a day, five days a week, works for most teens. Teens have one edge: they understand what they read, and meaning holds words in place.",
+          "Adults start slower, and that is fine. Each new page takes you longer than it takes your child, but you keep what you learn, because you revise like an adult. You can protect a fixed slot. Ten minutes right after Fajr works for most adults we teach: quiet, before work, and the day never steals it. Start with Juz Amma, even if you know parts of it already. Short surahs like Al-Ikhlas let you practise revision before the pages get longer. Our [online Hifz classes](/online-hifz-classes) run the same Sabaq, Sabaqi and Manzil routine for adults as for children, at a pace set with you, not for you.",
+        ],
+      },
+      {
+        heading: "6. The First 30 Days After Starting",
+        paragraphs: [
+          "The first month sets the pattern for everything after it. Week one is mostly a reading check: the teacher listens to your child read, spots the rough edges in Tajweed, and picks a starting point. Most children start with surahs they half know, like Al-Ikhlas. Weeks two and three add the rhythm: new Sabaq, Sabaqi revision of recent days, Manzil revision of older surahs. Week four reviews the whole month. If your child can recite the month's surahs without the Mushaf open, the pace is right. If not, the fix is almost never more new lines: it is more revision.",
+          "Here is what that month can look like for one child. This is an example, not a real student. An 8-year-old starts Hifz on a Monday, already reading fluently and knowing Al-Ikhlas by heart. His class is 30 minutes, three days a week. Each class starts with new lines from Surah An-Naba, then yesterday's lines, then Al-Ikhlas again. At home he spends 10 minutes right after Fajr listening to tomorrow's lines first. By the end of week four he can recite the first ten verses of An-Naba from memory, and he still knows Al-Ikhlas word for word. He showed up, revised, and repeated.",
+          "Four mistakes show up in almost every first month. Catch them early and they cost you a week. Miss them and they cost you months.",
+        ],
+        bullets: [
+          "Mistake: Starting Hifz before your child reads fluently. Fix: Spend a few more months on reading first. A child who still sounds out every word memorises mistakes too. Our [Noorani Qaida course](/courses/noorani-qaida) builds fluency letter by letter.",
+          "Mistake: Pushing too many new lines to feel like progress. Fix: Cut the Sabaq in half and keep the session the same length. The extra time goes to revision, where memory forms.",
+          "Mistake: Skipping revision when the week gets busy. Fix: Treat Sabaqi and Manzil as half the lesson, not homework you can drop. A page never revised is a page you will relearn.",
+          "Mistake: Comparing your child with another child. Fix: Judge progress against last month, not against a cousin. For realistic timelines at each pace, read our guide on [how long it takes to memorize the Quran](/blog/how-long-to-memorize-quran).",
+        ],
+      },
+      {
+        heading: "7. Try a Trial Class Before You Decide",
+        paragraphs: [
+          "If you are still unsure whether your child is ready, a trial class answers it in half an hour. The teacher checks reading, tries a few lines, and tells you honestly whether to start now or wait. You can book a [free 3-day trial](/free-trial) and let your child meet the teacher first.",
         ],
       },
     ],
@@ -1362,7 +1478,7 @@ export const BLOG_POSTS: BlogPostData[] = [
       {
         question: "Should my child finish reading the Quran before starting Hifz?",
         answer:
-          "Yes, fluent reading with Tajweed should come first. A child who still struggles to read will memorize slowly and with mistakes. Most teachers move a child into Hifz once their Nazra reading is smooth.",
+          "Yes, fluent reading with Tajweed should come first. A child who still struggles to read will memorize slowly and with mistakes. Most teachers move a child into Hifz once their Nazra reading is smooth. A teacher may still start short surahs by ear while reading fluency is being built.",
       },
       {
         question: "How do I know if my child is ready for Hifz?",

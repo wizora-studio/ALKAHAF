@@ -80,7 +80,7 @@ const PricingSection = ({ dict }: { dict: any }) => {
             category={category}
             onCategoryChange={setCategory}
             symbol={symbol}
-            languagePrices={languagePrices}
+            currency={currency}
           />
 
           {/* Timezone Note */}

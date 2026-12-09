@@ -107,7 +107,7 @@ const HeroSection: React.FC<HeroSectionProps> = () => {
 
             {/* Editorial Serif Headline */}
             <h1 className="font-serif font-bold text-[#0B362A] text-[31px] min-[390px]:text-[34px] md:text-[34px] lg:text-[48px] xl:text-[58px] leading-[1.06] tracking-tight mb-3.5 md:mb-4 lg:mb-5">
-              <span className="whitespace-nowrap">Online Quran Classes</span>
+              <span className="whitespace-nowrap">Online Quran Classes</span>{" "}
               <span className="block italic font-semibold text-[#C69E4B] mt-0.5">
                 for Kids &amp; Adults
               </span>
@@ -214,8 +214,8 @@ const HeroSection: React.FC<HeroSectionProps> = () => {
                   fill
                   priority
                   fetchPriority="high"
-                  quality={85}
-                  sizes="(max-width: 767px) 385px, (max-width: 1024px) 360px, 505px"
+                  quality={75}
+                  sizes="(max-width: 768px) 100vw, 1200px"
                   className="object-cover object-[center_58%]"
                 />
               </div>

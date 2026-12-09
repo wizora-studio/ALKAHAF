@@ -32,7 +32,7 @@ export default function ThreeStepsAway({ dict }: ThreeStepsProps) {
       {
         title: "Start taking your first class",
         description:
-          "After you are satisfied, you can make a payment as we discussed in the trial session. Start taking your first online class with one of our Quran Teacher.",
+          "After you are satisfied, you can make a payment as we discussed in the trial session. Start taking your first online class with one of our Quran Teachers.",
       },
     ],
     button: "TAKE YOUR FIRST STEP NOW",

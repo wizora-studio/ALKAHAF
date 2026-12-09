@@ -236,6 +236,7 @@ const PricingPlans = ({
           languageTrack={languageTrack}
           onLanguageTrackChange={setLanguageTrack}
           symbol={symbol}
+          currency={currency}
           quranPrices={quranPrices}
           languagePrices={languagePrices}
           dict={dict}
@@ -257,7 +258,7 @@ const PricingPlans = ({
           category={category}
           onCategoryChange={setCategory}
           symbol={symbol}
-          languagePrices={languagePrices}
+          currency={currency}
         />
 
         {/* Global Timezones Support Badge */}

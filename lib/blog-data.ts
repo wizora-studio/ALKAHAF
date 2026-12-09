@@ -37,9 +37,9 @@ export const BLOG_POSTS: BlogPostData[] = [
     excerpt:
       "A simple daily Quran routine that fits Saudi school hours and AST prayer times, built for expat kids in Riyadh, Jeddah and beyond. No guesswork, just a timetable that survives real life.",
     category: "Parent & Student Advice",
-    readTime: "8 min read",
+    readTime: "9 min read",
     datePublished: "2026-12-01",
-    dateModified: "2026-12-01",
+    dateModified: "2026-12-09",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Senior Tajweed & Qira'at Department",
     reviewerName: "Head of Tajweed Studies, Al Kahaf Academy",
@@ -71,6 +71,15 @@ export const BLOG_POSTS: BlogPostData[] = [
           "Morning, before school: 10 to 15 minutes of revision only, usually right after Fajr, for children who memorise best early.",
           "Friday and Saturday: flexible slots all day, best used for Hifz and Tajweed revision, since these are the Saudi weekend days.",
         ],
+        table: {
+          headers: ["Age group", "Best class slot (AST)", "Home revision", "Daily total"],
+          rows: [
+            ["Ages 5 to 7", "4:00-4:30 PM or 7:00-7:30 PM", "10 minutes after Fajr", "About 40 minutes"],
+            ["Ages 8 to 10", "4:30-5:00 PM or 7:30-8:00 PM", "10-15 minutes of Sabaqi after Maghrib", "About 40-45 minutes"],
+            ["Ages 11 to 13", "5:00-5:30 PM or 8:00-8:30 PM", "15-20 minutes of Manzil after Isha", "About 45-50 minutes"],
+            ["Friday and Saturday", "10:00-10:30 AM, flexible", "Longer Manzil session", "About 45 minutes"],
+          ],
+        },
       },
       {
         heading: "3. Sabaq, Sabaqi and Manzil: The Daily Revision Cycle",
@@ -111,6 +120,32 @@ export const BLOG_POSTS: BlogPostData[] = [
           "A short weekly check with the teacher about what improved and what needs work.",
           "A lighter plan agreed in advance for travel, Umrah and Ramadan.",
           "Praise for effort every day, named clearly, so your child wants to come back tomorrow.",
+        ],
+      },
+      {
+        heading: "6. Adjusting the Routine for Ramadan, Umrah and Saudi School Holidays",
+        paragraphs: [
+          "Ramadan changes the whole day, so the Quran routine has to change with it. In Ramadan 2026, schools in Riyadh started at 9:00 AM, and pupils had only 11 school days before the Eid break, which ran from 6 to 28 March. Times change by region and year. What stays the same is the rule: keep the class, shrink it. A 15-minute Sabaq after Suhoor and Fajr, a short class before Iftar, and revision during Taraweeh is enough for the month. That is about 45 minutes a day.",
+          "Umrah works the same way. Agree on a 10-minute revision plan with the teacher before you travel, and restart the full routine the day you return. School holidays need the same thinking. The autumn break, the mid-year break and the long summer break, from late June to late August, are when most memorisation is lost. Use the first week of a break to catch up on Manzil, then keep two light days a week. If a term moves your child's free hours, move the class slot instead of cancelling it. You can see every AST slot on our [online Quran classes in Saudi Arabia](/online-quran-classes-saudi-arabia) page.",
+        ],
+      },
+      {
+        heading: "7. 4 Routine Mistakes Expat Parents in Saudi Arabia Make",
+        paragraphs: [
+          "Expat life in Saudi Arabia has its own traps.",
+          "If your child reads slowly, start with [Noorani Qaida](/courses/noorani-qaida) before you add Hifz to the routine. Our [Quran classes for kids](/quran-classes-for-kids) page explains how the learning path and daily pace change by age.",
+        ],
+        bullets: [
+          "Mistake: Booking class during Jumu'ah on Friday. Fix: Keep Friday light. Jumu'ah and family time come first, and use Saturday morning for revision.",
+          "Mistake: Keeping the timetable from back home and never converting it to AST. Fix: Pakistan is two hours ahead of Saudi Arabia, so a 6:00 PM slot back home is 4:00 PM in Riyadh. Write every slot in AST.",
+          "Mistake: Leaving the driver or helper to sit with the child during class. Fix: A child alone with a laptop mutes the mic and opens a game. Sit nearby for the first ten minutes.",
+          "Mistake: Cancelling classes for the whole summer break. Fix: Late June to late August is about eight weeks, and eight weeks off wipes out months of Hifz. Keep two light days a week, revision only.",
+        ],
+      },
+      {
+        heading: "8. What a School-Day Tuesday Looks Like for a 9-Year-Old in Riyadh",
+        paragraphs: [
+          "Take a 9-year-old in Riyadh. School runs from 7:30 AM to about 2:30 PM, and he is home by 3:00 PM. He eats, rests, and class starts at 4:30 PM. The class is 30 minutes: 10 minutes of new Sabaq, 10 of Sabaqi, and 10 of Manzil with the teacher listening. Homework follows, then dinner after Maghrib. At 7:45 PM his father listens to the Sabaqi again for 10 minutes. Before bed, he reads tomorrow's Sabaq once, just to see the words. That is 45 minutes of Quran in a normal school day. You can copy the same shape for your own child and start with a [free 3-day trial](/free-trial) to find the slot that fits.",
         ],
       },
     ],

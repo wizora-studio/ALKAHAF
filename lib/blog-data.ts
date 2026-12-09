@@ -885,9 +885,9 @@ export const BLOG_POSTS: BlogPostData[] = [
     excerpt:
       "For many sisters, privacy makes all the difference when learning the Quran. Here is how private 1-on-1 classes with a certified female teacher work, what privacy covers, and how to choose the right teacher for your daughter or yourself.",
     category: "Sisters & Female Teachers",
-    readTime: "6 min read",
+    readTime: "7 min read",
     datePublished: "2026-11-11",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-09",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Sisters' Learning & Female Faculty Division",
     reviewerName: "Senior Qariah Supervisor, Al Kahaf Academy",
@@ -898,6 +898,7 @@ export const BLOG_POSTS: BlogPostData[] = [
       "Sisters can request a certified female teacher (Qariah or Hafiza) for every class, at no extra step in the admission process.",
       "Live 1-on-1 lessons keep the classroom private. There are no group strangers in the session, and parents may observe at any time.",
       "A free 3-day trial lets a sister or parent meet the teacher first and agree the schedule before enrolling.",
+      "Privacy in a 1-on-1 class means only your teacher is in the session, nothing is recorded, and a parent may observe at any time.",
     ],
     sections: [
       {
@@ -914,16 +915,54 @@ export const BLOG_POSTS: BlogPostData[] = [
         ],
         bullets: [
           "Free 3-day trial: Three 30-minute live sessions to meet the teacher, check the student's current level, and agree on class days and times.",
-          "Personal schedule: Classes run 2, 3, or 5 days per week in 30-minute or 1-hour sessions, at any hour that suits the family, including evenings and weekends.",
+          "Personal schedule: Classes run 2, 3, or 5 days per week in focused 30-minute 1-on-1 sessions, at any hour that suits the family, including evenings and weekends.",
           "Lesson format: The teacher shares a digital Mushaf or Noorani Qaida on screen, listens to the student's recitation, and corrects pronunciation gently in real time.",
           "Progress updates: Parents and adult students receive monthly progress notes covering reading fluency, Tajweed application, and next goals.",
         ],
+        table: {
+          headers: ["Check before you book", "What to ask", "Good sign"],
+          rows: [
+            ["Teacher", "Is the teacher a certified Qariah or Hafiza?", "Yes, and she teaches your level"],
+            ["Privacy", "Who else is in the session?", "Only you and your teacher, no recording"],
+            ["Schedule", "Can I pick my own days and times?", "Same slot each week, 2, 3 or 5 days"],
+            ["Trial", "Can I meet the teacher before paying?", "Free 3-day trial, three 30-minute classes"],
+          ],
+        },
       },
       {
         heading: "3. How to Choose the Right Female Teacher",
         paragraphs: [
           "When you apply, tell our coordinator the student's age, current level, and learning goal, for example, finishing Noorani Qaida, improving Tajweed, or starting Hifz. We match the student with a female teacher whose experience fits that goal, and the trial class confirms the match before any payment.",
           "If the fit is not right after the trial, you can request a different female teacher. The aim is a teacher the student trusts and looks forward to learning with, because consistency matters more than speed in Quranic learning.",
+        ],
+      },
+      {
+        heading: "4. What Privacy Actually Covers in a 1-on-1 Class",
+        paragraphs: [
+          "Privacy is the main reason most sisters ask for a female teacher. It is not a small detail. It decides whether you read aloud at full volume or mumble through the verse. In a 1-on-1 class, privacy means three plain things. Only your teacher is in the session. Nobody else listens, nobody else watches, and nothing is recorded. That is the whole room.",
+          "Your teacher needs to see your mouth when she corrects Tajweed. A letter like ص sounds different from س, and she can only catch that slip if she sees how you shape it. So the camera stays on during the lesson. But only she sees you. There is no group, no gallery of faces, no stranger dropping in. A parent may sit nearby and listen, and that is your choice, not a rule. If you want to know how the live class itself runs, our guide to [how online Quran classes work](/blog/how-online-quran-classes-work) walks through the screen, the Mushaf share, and the monthly progress note.",
+          "Privacy also covers your home. You learn from your own room, at a time that fits your day. A mother with small children often picks a morning slot while they are at school. A working sister often picks an evening slot after dinner. You do not travel, you do not wait for a hall to open, and you do not rearrange your whole week around one class. Our [Quran classes for sisters](/quran-classes-for-sisters) page lists the same privacy points in one place, so you can check them before you book.",
+        ],
+      },
+      {
+        heading: "5. Your First Week with a Female Teacher: A Simple Plan for Tajweed or Hifz",
+        paragraphs: [
+          "The first week is not about finishing a Surah. It is about finding your level and building a habit you can keep. In the first trial class, your teacher listens to you read. She hears where you are strong and where you slip. Then she sets the plan. If you are new to reading, you start with Noorani Qaida. If you read but your Tajweed is shaky, you start with Surah Al-Fatihah and work rule by rule. If you want Hifz, you start small, with short Surahs from Juz Amma, and build from there.",
+          "Here is an example of how that first week can look. Take a sister in Birmingham who reads fluently but never learned Tajweed. This is an illustrative example, not a real student. On day one, her teacher hears her read Surah Al-Fatihah and spots the same two mistakes in every line: the heavy letters come out light, and the madd is held too short. On day two, they work on just those two points, on one page of Surah Al-Baqarah. On day three, she reads the same page again, and the mistakes are half gone. Her homework is simple. Ten minutes right after Fajr, reading the same page aloud, every day.",
+          "That is the shape of a good first week. Small target, daily repetition, and a teacher who hears every line. Classes run 2, 3 or 5 days a week, and every class is 30 minutes. Plans start at $30 a month for 2 days a week, and you can see all the plans on our [pricing](/pricing) page. If Tajweed is your goal, our [Tajweed course](/courses/tajweed) covers Makharij, Madd, Ghunnah and Waqf one rule at a time, with your teacher correcting you as you read.",
+        ],
+      },
+      {
+        heading: "6. 4 Mistakes Sisters Make When Choosing a Female Teacher",
+        paragraphs: [
+          "Most sisters do not pick a bad teacher. They pick a good teacher in the wrong way. These four mistakes come up again and again, and each one has a simple fix.",
+          "If you are still unsure, start with the trial. Three free 30-minute classes, a teacher you chose, and no payment until you know it fits. Book your [free 3-day trial](/free-trial) and tell the coordinator you want a female teacher. Our guide on [how to choose a Quran teacher](/blog/how-to-choose-a-quran-teacher) lists five plain questions and trial checks you can use before you commit, so you decide with facts, not a guess.",
+        ],
+        bullets: [
+          "Mistake: Picking the cheapest option without a trial class. Fix: Meet the teacher first. A free trial shows you how she corrects you, and that matters more than the monthly price.",
+          "Mistake: Choosing a teacher who mainly teaches children when you are an adult learner. Fix: Tell the coordinator your age and goal before the trial, so the match fits you, not just any free slot.",
+          "Mistake: Judging the teacher after one class. Fix: Give it the full 3-day trial. The first class is a level check. The real teaching starts on day two.",
+          "Mistake: Quitting after two weeks because Tajweed feels slow. Fix: Keep the daily 10 minutes going. Tajweed improves in small steps, and the steps only show up if you read aloud every day.",
         ],
       },
     ],
@@ -965,9 +1004,9 @@ export const BLOG_POSTS: BlogPostData[] = [
     excerpt:
       "You do not need to be a scholar to help your child start Noorani Qaida at home. Short, patient daily practice, plus a qualified tutor when needed, builds a confident young reader.",
     category: "Beginner Foundations",
-    readTime: "7 min read",
+    readTime: "8 min read",
     datePublished: "2026-11-11",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-09",
     authorName: "Al Kahaf Academic Council",
     authorRole: "Foundational Qaida & Early Learners Division",
     reviewerName: "Senior Curriculum Coordinator, Al Kahaf Academy",
@@ -978,6 +1017,7 @@ export const BLOG_POSTS: BlogPostData[] = [
       "Keep home practice short and daily, 10 to 15 minutes of focused revision beats one long weekly session for young children.",
       "Teach one Qaida concept at a time, in order: letter sounds, joined forms, vowels, then simple words.",
       "A qualified tutor in a free trial class can check your child's level and correct pronunciation habits early, before they become fixed.",
+      "Fifteen minutes a day, five days a week, with yesterday's page revised first, takes a child through the Qaida faster than one long weekend session.",
     ],
     sections: [
       {
@@ -1004,6 +1044,46 @@ export const BLOG_POSTS: BlogPostData[] = [
         paragraphs: [
           "Parents can take a child a long way with patient daily practice, but a trained teacher hears mistakes a parent may miss, especially the throat letters (ح, ع) and the heavy letters (ص, ط, ق). A tutor also keeps the pace steady so the child finishes the Qaida instead of stalling halfway.",
           "A good moment to involve a tutor is when your child knows the letter sounds but struggles to join words, or when practice at home has become a daily struggle. In our free 3-day trial, a tutor assesses your child's exact level and shows you a simple home-practice plan that matches it.",
+        ],
+      },
+      {
+        heading: "4. A 15-Minute Daily Practice Plan That Fits a Real Week",
+        paragraphs: [
+          "Fifteen minutes is enough. It really is. The plan below works because it is short enough to happen every day, even on a school day, and it never asks your child to sit still for half an hour. Pick one fixed slot and keep it. Even ten minutes right after Fajr works for early risers. After Asr, once school homework is done, works for most families. The slot matters less than the habit. Same time, same place, same Qaida, five days a week.",
+          "Each session has four parts. First, revise yesterday's page for three minutes. Do not skip this. Yesterday's letters are still fresh, and a quick second look is what moves them into long-term memory. Next, teach the new bit for about six minutes. Two or three new letters, or one new rule. No more. Then let your child read the page alone for four minutes while you listen. Note the mistakes quietly and go over them at the end, not in the middle of the line. Finish with two minutes on a page your child already knows well. The lesson should end with a win, not a struggle. If you want a teacher to set this plan for your child, our [Noorani Qaida](/courses/noorani-qaida) course starts with a level check and builds the weekly plan from there.",
+          "Here is what one week can look like. This is an example, not a real student. Ayesha is six. She practises at 4:30 PM, right after Asr and a snack. Monday she revises ب ت ث, then learns ج ح خ. Tuesday she reads Monday's page alone while her mother listens from the kitchen. Wednesday is the same shape with new letters. Thursday she reads the whole week's letters from the start, slowly. Friday is a rest day. By Sunday she can point to any of the week's letters without thinking. Nothing fancy happened. The same 15 minutes, five times, in the same corner of the living room.",
+        ],
+        table: {
+          headers: ["Stage", "What to practise", "Typical time"],
+          rows: [
+            ["1. Single letters", "Sounds and shapes of the 29 letters, two or three at a time", "3-6 weeks"],
+            ["2. Joined forms", "The same letters at the start, middle and end of words", "2-4 weeks"],
+            ["3. Short vowels", "Fatha, kasra and damma on every letter, kept short and crisp", "2-4 weeks"],
+            ["4. Long vowels and Tanween", "Madd with alif, waw and ya; double vowels", "3-5 weeks"],
+            ["5. Sukoon and Shaddah", "Letters with no vowel; doubled letters, read as two sounds", "4-6 weeks"],
+            ["6. Practice lines and short surahs", "Quranic words, then Al-Fatihah and the short surahs", "4-8 weeks"],
+          ],
+        },
+      },
+      {
+        heading: "5. 5 Mistakes Parents Make When Teaching at Home",
+        paragraphs: [
+          "Most home teaching stalls for the same few reasons. None of them mean you are doing a bad job. They just need a small fix.",
+        ],
+        bullets: [
+          "Mistake: Teaching the whole alphabet in the first week. Fix: Two or three letters per session. A child who knows ten letters properly reads better than one who has seen all 29 and remembers none of them.",
+          "Mistake: Correcting every sound the second it goes wrong. Fix: Listen to the whole line first, then go back over two or three mistakes at the end. Stopping mid-line breaks your child's flow and makes them afraid to read aloud.",
+          "Mistake: Letting the short vowels stretch. Fix: بَ is 'ba', quick and light, not 'baa'. If your child stretches Fatha into a long vowel, go back to بَ بِ بُ in a column until the short sound is clean. This one mistake, left alone, follows a child into the Quran.",
+          "Mistake: Practising once a week for an hour. Fix: Fifteen minutes, five days a week. A long weekend session feels productive and teaches almost nothing, because the child forgets most of it by Wednesday.",
+          "Mistake: Comparing your child with a sibling or a cousin. Fix: Do not. One child finishes the Qaida in four months, another takes eight, and both are normal. Comparison turns Quran time into a race, and nobody wins a race they did not ask to run. If progress has truly stopped for weeks, our [Quran classes for kids](/quran-classes-for-kids) page explains how a teacher picks up where home practice leaves off.",
+        ],
+      },
+      {
+        heading: "6. How to Know Your Child Is Ready to Move On",
+        paragraphs: [
+          "You will know. The signs are plain, and you do not need a test to see them. Your child reads any line in the last exercises of the Qaida slowly but without stopping at every letter. Madd, Sukoon, Shaddah and Tanween come out right without you reminding them. And they spot words they already know, like the words of Al-Fatihah, inside the practice lines. When all three are true, the Qaida has done its job.",
+          "Start with what your child already knows by heart. Surah Al-Fatihah first, then Al-Ikhlas, Al-Falaq and An-Nas. Hearing a familiar surah while reading it for the first time is the moment most children realise they can actually read the Quran. It is a big moment. Let them enjoy it. After the short surahs, move to Juz Amma, one page at a time, slowly. Speed comes later. Right now, accuracy is everything. If you want a sense of the road ahead, our guide on [how long it takes to learn to read the Quran](/blog/how-long-to-learn-to-read-quran) gives realistic timelines for children.",
+          "One warning. Do not jump into Tajweed rules the week the Qaida ends. Your child needs a few weeks of plain, steady Mushaf reading first, just getting used to the script and the flow of real verses. Then Tajweed comes naturally, one rule at a time. Our guide on [how to learn Quran with Tajweed](/blog/how-to-learn-quran-with-tajweed) explains that next step. And if you would like a teacher to check your child's reading before the move to the Mushaf, start with a [free 3-day trial](/free-trial). If you decide to continue after the trial, [plans](/pricing) start at $30 a month for 2 days a week, and every class is 30 minutes.",
         ],
       },
     ],

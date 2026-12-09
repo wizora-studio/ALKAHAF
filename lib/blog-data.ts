@@ -520,6 +520,7 @@ export const BLOG_POSTS: BlogPostData[] = [
         heading: "1. The 6 Criteria Every Qualified Quran Tutor Should Meet",
         paragraphs: [
           "Choosing the right Quran teacher shapes whether a student looks forward to every lesson or feels discouraged. When evaluating an online academy, look for these six pillars:",
+          "At Al Kahaf Academy, we check a teacher before they take a single class. First, we hear their recitation in a live test, so we know how they actually read, not just what their CV says. Then we check their certificates and formal Tajweed or Hifz training. A teacher starts teaching here only after both checks.",
         ],
         bullets: [
           "1. Verified Tajweed & Makharij Mastery: The tutor must model authentic articulation points and immediately spot subtle errors.",

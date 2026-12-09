@@ -10,7 +10,7 @@ import { ChevronRight, Home } from "lucide-react";
 export const SITE_URL = "https://www.alkahafacademy.com";
 export const SITE_NAME = "Al Kahaf Academy";
 export const ENTITY_STATEMENT =
-  "Al Kahaf Academy, online Quran and Islamic education for children and adults, official website: www.alkahafacademy.com.";
+  "Learn the Quran online with a live 1-on-1 teacher. Tajweed, Hifz and Noorani Qaida for kids and adults, with a free 3-day trial class.";
 const LOGO_URL = `${SITE_URL}/images/alkahaf-logo.png`;
 
 // ──────────────────────────────────────────────────────────
@@ -27,7 +27,6 @@ export function OrganizationJsonLd() {
         name: SITE_NAME,
         alternateName: ["Alkahaf Academy", "alkahafacademy"],
         url: SITE_URL,
-        foundingDate: "2015",
         logo: {
           "@type": "ImageObject",
           "@id": `${SITE_URL}/#logo`,

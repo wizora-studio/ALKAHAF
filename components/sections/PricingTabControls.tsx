@@ -61,6 +61,7 @@ export function PricingTabControls({
   languageTrack,
   onLanguageTrackChange,
   symbol,
+  currency,
   quranPrices,
   languagePrices,
   dict,
@@ -70,12 +71,17 @@ export function PricingTabControls({
   languageTrack: LanguageTrack;
   onLanguageTrackChange: (next: LanguageTrack) => void;
   symbol: CurrencySymbol;
+  currency?: Currency;
   quranPrices?: readonly [number, number, number];
   languagePrices?: readonly [number, number, number];
   dict?: any;
 }) {
   const activeQuranPrices = quranPrices ?? getQuranPrices("USD");
   const activeLanguagePrices = languagePrices ?? getLanguagePrices("USD");
+  const arabicPrices = getLanguagePrices(currency ?? "USD", "arabic");
+  const urduPrices = getLanguagePrices(currency ?? "USD", "urdu");
+  const languageRangeMin = Math.min(arabicPrices[0], urduPrices[0]);
+  const languageRangeMax = Math.max(arabicPrices[2], urduPrices[2]);
   const quranLabel = dict?.tabs?.quran || "Quran Courses";
   const languagesLabel = dict?.tabs?.languages || "Urdu & Arabic";
   const urduLabel = dict?.plusUrdu || "Urdu";
@@ -140,8 +146,8 @@ export function PricingTabControls({
             }`}
           >
             {symbol}
-            {activeLanguagePrices[0]}–{symbol}
-            {activeLanguagePrices[2]}
+            {languageRangeMin}–{symbol}
+            {languageRangeMax}
           </span>
         </button>
       </div>
@@ -198,14 +204,15 @@ export function PricingCategoryPrompt({
   category,
   onCategoryChange,
   symbol,
-  languagePrices,
+  currency,
 }: {
   category: PricingCategory;
   onCategoryChange: (next: PricingCategory) => void;
   symbol: CurrencySymbol;
-  languagePrices?: readonly [number, number, number];
+  currency?: Currency;
 }) {
-  const activeLanguagePrices = languagePrices ?? getLanguagePrices("USD");
+  const arabicPrices = getLanguagePrices(currency ?? "USD", "arabic");
+  const urduPrices = getLanguagePrices(currency ?? "USD", "urdu");
   return (
     <div className="mt-10 text-center">
       {category === "quran" ? (
@@ -217,9 +224,11 @@ export function PricingCategoryPrompt({
             className="inline-flex items-center gap-1 text-[#0B362A] hover:text-[#9F7A38] font-bold underline decoration-[#C69E4B]/70 underline-offset-4 cursor-pointer touch-manipulation transition-colors"
           >
             <span>
-              View Urdu &amp; Arabic Plans ({symbol}
-              {activeLanguagePrices[0]}–{symbol}
-              {activeLanguagePrices[2]}/mo)
+              View Urdu &amp; Arabic Plans (Arabic {symbol}
+              {arabicPrices[0]}–{symbol}
+              {arabicPrices[2]}, Urdu {symbol}
+              {urduPrices[0]}–{symbol}
+              {urduPrices[2]}/mo)
             </span>
             <ArrowRight className="w-3.5 h-3.5 text-[#C69E4B]" />
           </button>

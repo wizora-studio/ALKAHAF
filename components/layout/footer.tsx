@@ -35,7 +35,7 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
 
   const footerDict = dict?.footer || {
     mission:
-      "Al Kahaf Academy, online Quran and Islamic education for children and adults, official website: www.alkahafacademy.com. Shaping hearts and minds in the light of the Qur'an since 2015.",
+      "Learn the Quran online with a live 1-on-1 teacher. Tajweed, Hifz and Noorani Qaida for kids and adults, with a free 3-day trial class. Shaping hearts and minds in the light of the Qur'an.",
     programsTitle: "Our Programs",
     quickLinksTitle: "Quick Links",
     stayConnectedTitle: "Stay Connected",

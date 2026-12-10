@@ -21,10 +21,20 @@ export const URDU_PRICES = [35, 45, 60] as const;
 export const SAUDI_QURAN_PRICES = [100, 130, 150] as const;
 export const SAUDI_LANGUAGE_PRICES = [140, 185, 230] as const;
 
-export type CurrencySymbol = "$" | "€" | "SAR ";
+// UAE dirham prices: the Saudi riyal prices converted at 1 SAR = 0.9793 AED
+// (both currencies are pegged to USD: 3.75 SAR and 3.6725 AED per USD),
+// rounded to whole dirhams. Quran: 100→98, 130→127, 150→147.
+// Languages: 140→137, 185→181, 230→225.
+export const SAR_TO_AED = 0.9793;
+export const UAE_QURAN_PRICES = [98, 127, 147] as const;
+export const UAE_LANGUAGE_PRICES = [137, 181, 225] as const;
+
+export type CurrencySymbol = "$" | "€" | "SAR " | "AED ";
 
 export function getQuranPrices(currency: Currency): readonly [number, number, number] {
-  return currency === "SAR" ? SAUDI_QURAN_PRICES : QURAN_PRICES;
+  if (currency === "SAR") return SAUDI_QURAN_PRICES;
+  if (currency === "AED") return UAE_QURAN_PRICES;
+  return QURAN_PRICES;
 }
 
 export function getLanguagePrices(
@@ -32,12 +42,14 @@ export function getLanguagePrices(
   language: LanguageTrack = "urdu",
 ): readonly [number, number, number] {
   if (currency === "SAR") return SAUDI_LANGUAGE_PRICES;
+  if (currency === "AED") return UAE_LANGUAGE_PRICES;
   return language === "arabic" ? LANGUAGE_PRICES : URDU_PRICES;
 }
 
 export function getCurrencySymbol(currency: Currency): CurrencySymbol {
   if (currency === "EUR") return "€";
   if (currency === "SAR") return "SAR ";
+  if (currency === "AED") return "AED ";
   return "$";
 }
 

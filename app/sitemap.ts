@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/online-quran-classes-uk", priority: 0.85, changeFrequency: "weekly", lastModified: "2026-11-11T17:46:21+05:00" },
     { path: "/online-quran-classes-usa", priority: 0.85, changeFrequency: "weekly", lastModified: "2026-11-11T17:46:21+05:00" },
     { path: "/online-quran-classes-canada", priority: 0.85, changeFrequency: "weekly", lastModified: "2026-11-11T17:46:21+05:00" },
-    { path: "/online-quran-classes-australia", priority: 0.85, changeFrequency: "weekly", lastModified: "2026-11-11T17:46:21+05:00" },
+    { path: "/online-quran-classes-australia", priority: 0.85, changeFrequency: "weekly", lastModified: "2026-12-11T21:56:00+05:00" },
     { path: "/online-quran-classes-europe", priority: 0.85, changeFrequency: "weekly", lastModified: "2026-11-11T18:45:18+05:00" },
     { path: "/online-quran-classes-germany", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-11-11T17:46:21+05:00" },
     { path: "/online-quran-classes-france", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-11-11T17:46:21+05:00" },

@@ -412,7 +412,7 @@ export default async function OnlineQuranClassesCanadaPage() {
           "Live 1-on-1 Quran lessons for Canadian Muslim families, from Mississauga and Calgary to Surrey and Montreal. Tajweed, Hifz and Noorani Qaida with certified male and female teachers, at after-school times in your own time zone.",
         badgeText: "For Families Across Canada",
         imageSrc: "/images/mosques/canada.webp",
-        imageAlt: "Baitun Nur Mosque Calgary — Online Quran Classes Canada, Al Kahaf Academy",
+        imageAlt: "Baitun Nur Mosque Calgary, Online Quran Classes Canada, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Monthly Fee Plans", href: "/pricing" },
       }}

@@ -51,6 +51,7 @@ function ensureGeoDetected() {
       if (
         data?.currency === "SAR" ||
         data?.currency === "EUR" ||
+        data?.currency === "CAD" ||
         data?.currency === "USD"
       ) {
         resolvedGeoCurrency = data.currency;

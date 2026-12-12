@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo-metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Online Quran Classes in Canada",
   description:
-    "Live 1-on-1 online Quran classes in Canada for kids and adults, from $30/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida in every time zone.",
+    "Live 1-on-1 online Quran classes in Canada for kids and adults, from CAD 35/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida in every time zone.",
   path: "/online-quran-classes-canada",
   keywords: [
     "online Quran classes Canada",
@@ -38,7 +38,7 @@ const CANADA_FAQS = [
   {
     question: "How much do online Quran classes cost in Canada?",
     answer:
-      "Plans are $30 a month for 2 days a week, $40 a month for 3 days, and $55 a month for 5 days. Every class is a 30-minute live 1-on-1 session with the same teacher. You can pay in Canadian dollars by card or bank transfer, or in USD if you prefer, and there is no long-term contract. Every new student starts with a free 3-day trial before paying anything.",
+      "Plans are CAD 35 a month for 2 days a week, CAD 45 a month for 3 days, and CAD 60 a month for 5 days. Every class is a 30-minute live 1-on-1 session with the same teacher. You pay in Canadian dollars by card or bank transfer, and there is no long-term contract. Every new student starts with a free 3-day trial before paying anything.",
   },
   {
     question: "Do classes run during March break, winter break and summer?",
@@ -431,14 +431,14 @@ export default async function OnlineQuranClassesCanadaPage() {
           "Female Qariahs and Hafizas for girls and sisters, male teachers for boys and men",
           "A free 3-day trial of live classes before you pay anything, no card needed",
           "Monthly progress updates on Tajweed, fluency and memorisation",
-          "Pay in Canadian dollars or USD, $30, $40 or $55 a month, with no long-term contract",
+          "Pay in Canadian dollars, CAD 35, CAD 45 or CAD 60 a month, with no long-term contract",
           "Pause or move classes around March break, summer holidays, family travel and Ramadan",
         ],
       }}
       timingsCard={{
         eyebrow: "Class Timings, Canadian Time",
-        priceText: "From $30/month",
-        priceNote: "Payable in CAD or USD • Includes 3-Day Free Trial • No long-term contract",
+        priceText: "From CAD 35/month",
+        priceNote: "Payable in CAD • Includes 3-Day Free Trial • No long-term contract",
         slots: CANADA_TIMINGS,
         ctaText: "Book 3-Day Free Trial",
         ctaHref: "/free-trial",

@@ -11,15 +11,26 @@ const SAR_AMOUNT_MAP: Record<number, number> = {
   55: 150,
 };
 
+const CAD_AMOUNT_MAP: Record<number, number> = {
+  30: 35,
+  35: 40,
+  40: 45,
+  45: 50,
+  55: 60,
+  60: 65,
+};
+
 export function LocalizedPriceText({
   usdAmount,
   sarAmount,
+  cadAmount,
   prefix = "",
   suffix = "",
   forcedCurrency,
 }: {
   usdAmount: number;
   sarAmount?: number;
+  cadAmount?: number;
   prefix?: string;
   suffix?: string;
   forcedCurrency?: Currency;
@@ -27,7 +38,11 @@ export function LocalizedPriceText({
   const currency = useAutoCurrency(forcedCurrency);
   const symbol = getCurrencySymbol(currency);
   const amount =
-    currency === "SAR" ? (sarAmount ?? SAR_AMOUNT_MAP[usdAmount] ?? 120) : usdAmount;
+    currency === "SAR"
+      ? (sarAmount ?? SAR_AMOUNT_MAP[usdAmount] ?? 120)
+      : currency === "CAD"
+        ? (cadAmount ?? CAD_AMOUNT_MAP[usdAmount] ?? usdAmount)
+        : usdAmount;
 
   return (
     <>
@@ -42,10 +57,12 @@ export function LocalizedPriceText({
 export function LocalizedCourseStartingPrice({
   startingPrice,
   sarAmount,
+  cadAmount,
   forcedCurrency,
 }: {
   startingPrice: string;
   sarAmount?: number;
+  cadAmount?: number;
   forcedCurrency?: Currency;
 }) {
   const match = startingPrice.match(/^(.*?)\$(\d+)(.*)$/);
@@ -55,6 +72,7 @@ export function LocalizedCourseStartingPrice({
     <LocalizedPriceText
       usdAmount={Number(rawAmount)}
       sarAmount={sarAmount}
+      cadAmount={cadAmount}
       prefix={prefix}
       suffix={suffix}
       forcedCurrency={forcedCurrency}

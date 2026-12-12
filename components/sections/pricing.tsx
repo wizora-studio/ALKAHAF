@@ -59,6 +59,7 @@ const PricingSection = ({ dict }: { dict: any }) => {
             languageTrack={languageTrack}
             onLanguageTrackChange={setLanguageTrack}
             symbol={symbol}
+            currency={currency}
             quranPrices={quranPrices}
             languagePrices={languagePrices}
             dict={dict}

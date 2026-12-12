@@ -21,10 +21,16 @@ export const URDU_PRICES = [35, 45, 60] as const;
 export const SAUDI_QURAN_PRICES = [100, 130, 150] as const;
 export const SAUDI_LANGUAGE_PRICES = [140, 185, 230] as const;
 
-export type CurrencySymbol = "$" | "€" | "SAR ";
+export const CANADA_QURAN_PRICES = [35, 45, 60] as const;
+export const CANADA_URDU_PRICES = [40, 50, 65] as const;
+export const CANADA_ARABIC_PRICES = [35, 45, 60] as const;
+
+export type CurrencySymbol = "$" | "€" | "SAR " | "CAD ";
 
 export function getQuranPrices(currency: Currency): readonly [number, number, number] {
-  return currency === "SAR" ? SAUDI_QURAN_PRICES : QURAN_PRICES;
+  if (currency === "SAR") return SAUDI_QURAN_PRICES;
+  if (currency === "CAD") return CANADA_QURAN_PRICES;
+  return QURAN_PRICES;
 }
 
 export function getLanguagePrices(
@@ -32,12 +38,16 @@ export function getLanguagePrices(
   language: LanguageTrack = "urdu",
 ): readonly [number, number, number] {
   if (currency === "SAR") return SAUDI_LANGUAGE_PRICES;
+  if (currency === "CAD") {
+    return language === "arabic" ? CANADA_ARABIC_PRICES : CANADA_URDU_PRICES;
+  }
   return language === "arabic" ? LANGUAGE_PRICES : URDU_PRICES;
 }
 
 export function getCurrencySymbol(currency: Currency): CurrencySymbol {
   if (currency === "EUR") return "€";
   if (currency === "SAR") return "SAR ";
+  if (currency === "CAD") return "CAD ";
   return "$";
 }
 

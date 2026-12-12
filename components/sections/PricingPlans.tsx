@@ -209,7 +209,9 @@ const PricingPlans = ({
               <span>
                 {currency === "SAR"
                   ? "Saudi Arabia Monthly Tuition (SAR)"
-                  : "Flexible Monthly Tuition"}
+                  : currency === "CAD"
+                    ? "Canada Monthly Tuition (CAD)"
+                    : "Flexible Monthly Tuition"}
               </span>
             </span>
 

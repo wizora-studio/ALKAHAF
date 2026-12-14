@@ -416,12 +416,12 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
           <div className="flex items-center gap-2">
             <span>{footerDict.developedBy}</span>
             <a
-              href="https://wizora.studio"
+              href="https://wizorastudio.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#E7C675] hover:text-white font-bold transition-colors"
             >
-              wizora.studio
+              wizorastudio.com
             </a>
           </div>
 

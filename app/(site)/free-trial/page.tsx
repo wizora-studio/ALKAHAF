@@ -12,9 +12,9 @@ import { buildPageMetadata } from "@/lib/seo-metadata";
 import { Sparkles, Check, Calendar, ShieldCheck, Users, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Book a 3-Day Free Online Quran Trial, No Credit Card Required",
+  title: "Free 3-Day Online Quran Trial Class",
   description:
-    "Try 3 free live 1-on-1 online Quran classes at Al Kahaf Academy with certified male or female teachers. Includes level assessment, Tajweed evaluation, and custom study plan.",
+    "Book three free live 1-on-1 online Quran classes. Meet your teacher, check your level and Tajweed, and get a study plan before you pay anything at all.",
   path: "/free-trial",
   keywords: [
     "Free online Quran trial",

@@ -20,9 +20,9 @@ import { Breadcrumbs } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Pricing & Plans, Affordable Online Quran Classes ($30–$55/mo)",
+  title: "Online Quran Class Pricing & Plans",
   description:
-    "Transparent, affordable online Quran and Islamic studies fee plans starting from $30/month. Choose 2, 3, or 5 days/week with sibling discounts and a 3-day free trial.",
+    "Online Quran class fees from $30/month for 2 days a week, $40 for 3 days and $55 for 5 days. Sibling discounts available. Start with a free 3-day trial.",
   path: "/pricing",
   keywords: [
     "Online Quran classes pricing",

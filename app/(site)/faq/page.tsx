@@ -14,7 +14,7 @@ import { HelpCircle, ArrowRight, BookOpen, Clock, CreditCard, Users } from "luci
 export const metadata: Metadata = buildPageMetadata({
   title: "Online Quran Classes FAQs & Trial Info",
   description:
-    "Find answers to common questions about Al Kahaf Academy's live 1-on-1 online Quran classes, 3-day free trial, certified male & female teachers, pricing plans, and flexible scheduling.",
+    "Answers about our live 1-on-1 online Quran classes: the free 3-day trial, male and female teachers, monthly fees, class times and how lessons run online.",
   path: "/faq",
   keywords: [
     "Online Quran classes FAQ",
@@ -273,6 +273,33 @@ export default async function FaqHubPage() {
               <span>Browse All Courses</span>
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="py-14 bg-white border-t border-[#E6DFCE]">
+        <div className="mx-auto max-w-4xl px-4 sm:px-8 text-center">
+          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#0B362A] mb-3">
+            Still Deciding? Start With a Free Trial
+          </h2>
+          <p className="text-sm sm:text-base text-[#4A5E57] leading-relaxed">
+            Compare our{" "}
+            <Link href="/courses" className="font-bold text-[#0B362A] underline decoration-[#C69E4B] underline-offset-4">
+              online Quran courses
+            </Link>
+            , read about{" "}
+            <Link href="/quran-classes-for-sisters" className="font-bold text-[#0B362A] underline decoration-[#C69E4B] underline-offset-4">
+              classes for sisters with a female teacher
+            </Link>{" "}
+            or{" "}
+            <Link href="/online-hifz-classes" className="font-bold text-[#0B362A] underline decoration-[#C69E4B] underline-offset-4">
+              online Hifz classes
+            </Link>
+            , and check the{" "}
+            <Link href="/pricing" className="font-bold text-[#0B362A] underline decoration-[#C69E4B] underline-offset-4">
+              monthly fees
+            </Link>{" "}
+            before you book.
+          </p>
         </div>
       </section>
 

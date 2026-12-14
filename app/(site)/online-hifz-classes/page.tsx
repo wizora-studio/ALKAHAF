@@ -34,7 +34,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Online Hifz Classes, Memorize the Quran Online",
   description:
-    "Live 1-on-1 online Hifz classes with certified Hafiz & Hafiza teachers, Sabaq, Sabqi & Manzil method, Juz Amma to full 30 Juz, for kids & adults. Start a free 3-day trial.",
+    "Live 1-on-1 online Hifz classes with Hafiz and Hafiza teachers using Sabaq, Sabqi and Manzil revision, from Juz Amma to the full Quran. Free 3-day trial.",
   path: "/online-hifz-classes",
   keywords: [
     "online hifz classes",

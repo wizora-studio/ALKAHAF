@@ -12,9 +12,9 @@ import { Breadcrumbs } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Class Schedule, Flexible 24/7 Online Quran Class Timings",
+  title: "Online Quran Class Schedule & Timings",
   description:
-    "View Al Kahaf Academy's 24/7 global online class schedule. Flexible morning, afternoon, evening, and weekend slots across UK, USA, Canada, Australia & Europe time zones.",
+    "See how our 24/7 online Quran class schedule works across UK, USA, Canada, Australia and Europe time zones, with morning, evening and weekend slots.",
   path: "/schedule",
   keywords: [
     "Online Quran class schedule",

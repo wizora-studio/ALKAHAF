@@ -12,9 +12,9 @@ import { Breadcrumbs } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact Us, Get in Touch with Al Kahaf Academy (24/7 WhatsApp)",
+  title: "Contact Our Online Quran Academy",
   description:
-    "Contact Al Kahaf Academy for inquiries about online Quran classes, free trial scheduling, fee plans, or course selection. Available 24/7 via WhatsApp (+92 322 2597066).",
+    "Contact Al Kahaf Academy about online Quran classes, free trial times, fees or course choice. Message us on WhatsApp any time, day or night, for a reply.",
   path: "/contact",
   keywords: [
     "Contact Al Kahaf Academy",

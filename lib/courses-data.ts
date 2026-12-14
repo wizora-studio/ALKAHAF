@@ -47,7 +47,7 @@ export const COURSES_DATA: CourseDetail[] = [
     shortTitle: "Noorani Qaida & Nazra",
     metaTitle: "Online Noorani Qaida Course for Kids & Beginners",
     metaDescription:
-      "Learn Noorani Qaida online with certified male and female Quran tutors at Al Kahaf Academy. Step-by-step Arabic alphabet, Makharij, and beginner Quran reading. 3-day free trial.",
+      "Learn Noorani Qaida online with male and female Quran teachers. Arabic letters, Makharij and first Quran reading, step by step. Start a free 3-day trial.",
     heroBadge: "Foundational Course • Kids & Beginners",
     heroSubtitle:
       "Master the Arabic alphabet, exact letter articulation points (Makharij), vowels (Harakat), and word-joining rules to read the Holy Quran fluently from scratch.",
@@ -335,7 +335,7 @@ export const COURSES_DATA: CourseDetail[] = [
     shortTitle: "Quranic Arabic Language",
     metaTitle: "Online Quranic Arabic Course",
     metaDescription:
-      "Learn Quranic Arabic online at Al Kahaf Academy. Understand high-frequency Quranic words, root letters, Nahu & Sarf basics, and verse meanings in live 1-on-1 classes.",
+      "Learn Quranic Arabic online in live 1-on-1 classes: common Quran words, root letters, basic Nahu and Sarf, and the meaning of verses you recite daily.",
     heroBadge: "Quranic Understanding • Kids & Adults",
     heroSubtitle:
       "Unlock the direct meaning of the Holy Quran during Salah and Tilawah by mastering high-frequency Quranic vocabulary, root words, and essential Arabic grammar.",

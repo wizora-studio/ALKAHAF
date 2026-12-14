@@ -31,7 +31,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Online Quran Classes for Adults",
   description:
-    "Live 1-on-1 online Quran classes for adults, start from the Arabic alphabet even if you never learned to read, or perfect Tajweed and memorise with Hifz. New Muslims welcome. Flexible evening & weekend timings. Free 3-day trial.",
+    "Live 1-on-1 online Quran classes for adults, from the Arabic alphabet to Tajweed and Hifz. New Muslims welcome, with evening and weekend times. Free trial.",
   path: "/quran-classes-for-adults",
   keywords: [
     "online Quran classes for adults",

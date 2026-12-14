@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo-metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "Al Kahaf Academy's privacy policy. Learn how we collect, use, and safeguard your personal information when using our online Quran education services at www.alkahafacademy.com.",
+    "How Al Kahaf Academy collects, uses and protects your personal information when you use our online Quran classes and website. Read our privacy policy here.",
   path: "/privacy-policy",
 });
 
@@ -24,7 +24,7 @@ export default async function PrivacyPolicy() {
       <section className="pt-32 pb-16 bg-gray-50 dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800">
         <div className="max-w-4xl mx-auto px-5 sm:px-10">
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 dark:text-white mb-6">
-            Privacy Policy
+            Privacy Policy for Online Quran Students
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-400">
             Last updated:{" "}

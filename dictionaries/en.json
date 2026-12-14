@@ -61,7 +61,7 @@
     "impact": "Impact"
   },
   "programs": {
-    "title": "Our Programs",
+    "title": "Online Quran Programs for Kids & Adults",
     "subtitle": "Designed for students of all ages and levels, accessible online from anywhere with live qualified teachers.",
     "offerings": "Our Offerings",
     "learnMore": "Learn more",
@@ -408,17 +408,17 @@
       "primaryAction": "Join our Academy"
     },
     "history": {
-      "title": "Our Journey",
+      "title": "Our Journey as an Online Quran Academy",
       "p1": "Al Kahaf Academy, online Quran and Islamic education for children and adults, official website: www.alkahafacademy.com. Founded in 2015 to meet the global need for high-quality, structured Quranic education, we serve students across the UK, USA, Canada, Australia, Europe, and worldwide through live 1-on-1 and interactive online classes.",
       "p2": "Inspired by the light of the Quran and the Sunnah, Al Kahaf Academy is an independent global online Quran academy striving to embody a legacy of authentic Tajweed scholarship, compassion, and Islamic Tarbiyah.",
       "stat": "Years of Excellence (Since 2015)"
     },
     "mission": {
-      "title": "Our Mission",
+      "title": "Our Mission for Quran Students",
       "desc": "To provide high-quality, accessible Quranic education that empowers students of all ages to connect with their faith, understand the Holy Book, and embody its teachings in their daily lives."
     },
     "vision": {
-      "title": "Our Vision",
+      "title": "Our Vision for Online Quran Learning",
       "desc": "A world where every Muslim has the opportunity to learn the Quran with love, proper Tajweed, and deep understanding, building a strong foundation of faith."
     },
     "learningWay": {
@@ -451,7 +451,7 @@
   },
   "programsPage": {
     "hero": {
-      "title": "Our Programs",
+      "title": "Online Quran Programs for Kids & Adults",
       "description": "Comprehensive Quranic education tailored to your spiritual journey. Choose the path that fits your goals and schedule.",
       "badge": "Admissions Open"
     },
@@ -580,7 +580,7 @@
       "action": "Apply Now"
     },
     "howToEnroll": {
-      "title": "How to Enroll",
+      "title": "How to Enroll in Online Quran Classes",
       "subtitle": "Follow these simple steps to join our academy",
       "steps": [
         {
@@ -656,7 +656,7 @@
   },
   "contact": {
     "hero": {
-      "title": "Contact Us",
+      "title": "Contact Our Online Quran Academy",
       "description": "We are here to answer your questions and help you start your Quranic journey.",
       "badge": "Get in Touch"
     },

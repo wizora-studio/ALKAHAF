@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo-metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Terms & Conditions",
   description:
-    "Terms and conditions for using Al Kahaf Academy's online Quran education services at www.alkahafacademy.com. Read about enrollment, tuition fees, attendance, and policies.",
+    "The terms for using Al Kahaf Academy online Quran classes, covering enrolment, monthly tuition fees, attendance, cancellations and student conduct.",
   path: "/terms-conditions",
 });
 
@@ -23,7 +23,7 @@ export default async function TermsConditions() {
       <section className="pt-32 pb-16 bg-gray-50 dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800">
         <div className="max-w-4xl mx-auto px-5 sm:px-10">
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 dark:text-white mb-6">
-            Terms & Conditions
+            Terms & Conditions for Online Quran Classes
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-400">
             Last updated:{" "}

@@ -30,6 +30,10 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 85, 95, 100],
+    // Cap delivered widths at the largest size any hero actually displays,
+    // so large source files are not sent to browsers at full resolution.
+    deviceSizes: [360, 480, 640, 750, 828, 1080, 1200],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
   async redirects() {
     return [

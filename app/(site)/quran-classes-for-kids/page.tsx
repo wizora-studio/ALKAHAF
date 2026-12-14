@@ -31,7 +31,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Online Quran Classes for Kids",
   description:
-    "Live 1-on-1 online Quran classes for kids ages 5–15, Noorani Qaida, Tajweed & Hifz with patient certified teachers, female teachers for girls, after-school timings and monthly progress reports for parents. Free 3-day trial.",
+    "Live 1-on-1 online Quran classes for kids aged 5 to 15: Noorani Qaida, Tajweed and Hifz, female teachers for girls and progress reports. Free 3-day trial.",
   path: "/quran-classes-for-kids",
   keywords: [
     "online Quran classes for kids",

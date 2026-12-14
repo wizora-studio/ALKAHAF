@@ -23,9 +23,9 @@ import { Breadcrumbs, ENTITY_STATEMENT } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About Al Kahaf Academy, Mission, Vision & Official Identity",
+  title: "About Us, Online Quran Academy & Mission",
   description:
-    "Established since 2015, Al Kahaf Academy delivers live 1-on-1 online Quran & Islamic education worldwide. Learn about our mission, certified tutors & teaching methodology.",
+    "Al Kahaf Academy has taught live 1-on-1 online Quran classes since 2015. Read about our mission, teachers and how our online lessons work for families.",
   path: "/about",
   keywords: [
     "Al Kahaf Academy",

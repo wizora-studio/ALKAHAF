@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   ...buildPageMetadata({
     title: "Al Kahaf Academy | Online Quran Classes for Kids & Adults",
     description:
-      "Al Kahaf Academy offers live 1-on-1 online Quran classes with Tajweed, Hifz and Noorani Qaida. Certified male and female teachers, flexible 24/7 timings. Start a free 3-day trial.",
+      "Live 1-on-1 online Quran classes for kids and adults: Tajweed, Hifz and Noorani Qaida with male and female teachers. Start your free 3-day trial today.",
     path: "/",
     keywords: [
       "Al Kahaf Academy",

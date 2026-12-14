@@ -14,9 +14,9 @@ import { Breadcrumbs } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Admissions, Enroll for Online Quran Classes & Free Trial",
+  title: "Admissions for Online Quran Classes",
   description:
-    "Apply for Al Kahaf Academy's online Quran classes. Simple 4-step enrollment process with a 3-day free trial. Flexible 24/7 scheduling for kids and adults worldwide.",
+    "Apply for online Quran classes in four simple steps. Start with a free 3-day trial, then choose class times that suit your family, anywhere in the world.",
   path: "/admissions",
   keywords: [
     "Online Quran admissions",

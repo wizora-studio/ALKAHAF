@@ -321,6 +321,29 @@ export default async function ProgramsPage() {
       </section>
 
       <FAQSection dict={dict.faq} />
+      <section className="py-14 bg-white border-t border-[#E6DFCE]">
+        <div className="mx-auto max-w-4xl px-4 sm:px-8 text-center">
+          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#0B362A] mb-3">
+            Not Sure Which Program Fits Your Family?
+          </h2>
+          <p className="text-sm sm:text-base text-[#4A5E57] leading-relaxed">
+            Sisters and girls can learn privately in our{" "}
+            <Link href="/quran-classes-for-sisters" className="font-bold text-[#0B362A] underline decoration-[#C69E4B] underline-offset-4">
+              Quran classes for sisters
+            </Link>{" "}
+            with a female teacher. Students memorising the Quran can see how our{" "}
+            <Link href="/online-hifz-classes" className="font-bold text-[#0B362A] underline decoration-[#C69E4B] underline-offset-4">
+              online Hifz classes
+            </Link>{" "}
+            work, then{" "}
+            <Link href="/free-trial" className="font-bold text-[#0B362A] underline decoration-[#C69E4B] underline-offset-4">
+              book a free 3-day trial
+            </Link>{" "}
+            to meet a teacher before choosing.
+          </p>
+        </div>
+      </section>
+
       <ContactForm dict={dict.contact} />
       <Newsletter lang="en" />
       <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />

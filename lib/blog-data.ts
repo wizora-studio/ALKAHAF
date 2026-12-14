@@ -30,7 +30,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "quran-routine-for-kids-in-saudi-arabia",
     title:
-      "Quran Routine for Kids in Saudi Arabia: AST Timings and Parent Tips for Expat Families",
+      "Quran Routine for Kids in Saudi Arabia: AST Timings & Tips",
     seoTitle: "Quran Routine for Kids in Saudi Arabia",
     metaDescription:
       "Quran routine for kids in Saudi Arabia with AST timings, a daily Sabaq and revision plan, and simple parent tips for expat families. Free 3-day trial.",
@@ -179,7 +179,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   },
   {
     slug: "how-to-learn-quran-with-tajweed",
-    title: "How to Learn Quran With Tajweed Online: Step-by-Step Guide for Kids & Adults",
+    title: "How to Learn Quran With Tajweed Online: A Step-by-Step Guide",
     seoTitle: "Learn Quran with Tajweed for Beginners",
     metaDescription: "Learn Quran with Tajweed online, step by step: Makharij, Noon Sakinah and Madd, with live 1-on-1 feedback from a qualified Qari. Start with a free 3-day trial.",
     excerpt:
@@ -420,7 +420,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   },
   {
     slug: "how-long-to-memorize-quran",
-    title: "How Long Does It Take to Memorize the Quran Online? Realistic Hifz Timelines",
+    title: "How Long Does It Take to Memorize the Quran? Hifz Timelines",
     seoTitle: "How Long Does Hifz Take? Real Timelines",
     metaDescription: "How long to memorize the Quran? Realistic timelines for kids and adults, how the Sabaq, Sabaqi and Manzil method works, and a plan that fits your life.",
     excerpt:
@@ -1402,7 +1402,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   },
   {
     slug: "best-age-to-start-hifz",
-    title: "Best Age to Start Hifz: When Should Your Child Begin Memorizing the Quran?",
+    title: "Best Age to Start Hifz: When Should Your Child Begin?",
     seoTitle: "Best Age to Start Hifz for Your Child",
     metaDescription: "Best age to start Hifz? Readiness signs for ages 5 to 12, honest expectations for teens and adults, and why steady daily practice matters more than age.",
     excerpt:
@@ -1687,7 +1687,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "learn-noorani-qaida-online-for-beginners",
     title:
-      "Learn Noorani Qaida Online for Beginners: Step-by-Step Lesson Breakdown",
+      "Learn Noorani Qaida Online: Step-by-Step Lesson Breakdown",
     seoTitle:
       "Learn Noorani Qaida Online for Beginners",
     metaDescription: "Learn Noorani Qaida online for beginners, step by step: alphabet, Makharij, Harakat and joining letters, with practice for kids and adults. Free 3-day trial.",
@@ -1835,7 +1835,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "how-to-learn-quran-as-an-adult-beginner",
     title:
-      "How to Learn Quran as an Adult Beginner (Without Feeling Shy or Overwhelmed)",
+      "How to Learn Quran as an Adult Beginner, Without Feeling Shy",
     seoTitle:
       "How to Learn Quran as an Adult Beginner",
     metaDescription:
@@ -1989,7 +1989,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "noon-sakinah-and-tanween-rules",
     title:
-      "Noon Sakinah and Tanween Rules: Izhar, Idgham, Iqlab & Ikhfa With Examples",
+      "Noon Sakinah and Tanween Rules: Izhar, Idgham, Iqlab, Ikhfa",
     seoTitle: "Noon Sakinah and Tanween Rules, Guide",
     metaDescription:
       "Noon Sakinah and Tanween rules explained simply, Izhar, Idgham, Iqlab and Ikhfa with Quranic examples, a 7-day practice plan and a 3-second rule check.",
@@ -2142,7 +2142,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "makharij-al-huroof-for-beginners",
     title:
-      "Makharij al-Huroof for Beginners: Simple Guide to Arabic Letter Pronunciation",
+      "Makharij al-Huroof for Beginners: Arabic Letter Pronunciation",
     seoTitle: "Makharij al-Huroof for Beginners, Guide",
     metaDescription:
       "Makharij al-huroof for beginners, learn the 5 articulation areas and 17 points of every Arabic letter, with simple examples and a 7-day practice plan.",
@@ -2326,7 +2326,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "how-to-teach-quran-to-kids-at-home",
     title:
-      "How to Teach Quran to Kids at Home: A Practical Daily Routine for Parents",
+      "How to Teach Quran to Kids at Home: A Daily Routine",
     seoTitle: "Teach Quran to Kids at Home, Daily Guide",
     metaDescription: "Teach Quran to kids at home with a daily routine: listening first, Noorani Qaida, pronunciation and short surahs, with revision that sticks. No Arabic needed.",
     excerpt:
@@ -2486,7 +2486,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "online-quran-classes-for-sisters-with-female-tutor",
     title:
-      "Online Quran Classes for Sisters With a Female Tutor: How Private Learning Works",
+      "Online Quran Classes for Sisters With a Female Tutor",
     seoTitle: "What Sisters Study in Quran Classes",
     metaDescription: "What sisters study in Quran classes with a female tutor, from Noorani Qaida to Hifz, plus a daily routine that fits family life. Book a free 3-day trial.",
     excerpt:
@@ -2783,7 +2783,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   },
   {
     slug: "sabaq-sabaqi-manzil-hifz-method",
-    title: "Sabaq, Sabaqi, and Manzil Hifz Method: How to Memorize Quran Without Forgetting",
+    title: "Sabaq, Sabaqi and Manzil: Memorize Quran Without Forgetting",
     seoTitle: "Sabaq Sabaqi Manzil Hifz Method, Guide",
     metaDescription:
       "The sabaq sabaqi manzil hifz method is the three-part daily system that keeps memorized Quran in memory. Learn what each part covers and how much to revise.",
@@ -2922,7 +2922,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "qalqalah-rules-in-tajweed",
     title:
-      "Qalqalah Rules in Tajweed: The 5 Echoing Letters (Qutb Jad) Explained Simply",
+      "Qalqalah Rules in Tajweed: The 5 Echoing Letters Explained",
     seoTitle: "Qalqalah Rules in Tajweed, Simple Guide",
     metaDescription: "Qalqalah rules in Tajweed explained simply: the 5 echoing letters, Sughra vs Kubra with Quran examples, and a 10-minute daily practice plan. Start today.",
     excerpt:
@@ -3228,7 +3228,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   },
   {
     slug: "meem-sakinah-rules-in-tajweed",
-    title: "Meem Sakinah Rules in Tajweed: Ikhfa Shafawi, Idgham Shafawi and Izhar Shafawi",
+    title: "Meem Sakinah Rules in Tajweed: Ikhfa, Idgham and Izhar Shafawi",
     seoTitle: "Meem Sakinah Rules in Tajweed, Guide",
     metaDescription: "Meem Sakinah rules in Tajweed: Ikhfa before Baa, Idgham before Meem, and Izhar before the other 26 letters, with Quranic examples and a daily practice plan.",
     excerpt:
@@ -3390,7 +3390,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   },
   {
     slug: "surah-al-fatihah-tajweed-mistakes",
-    title: "Surah Al-Fatihah Tajweed Mistakes: How to Correct Your Recitation for Daily Salah",
+    title: "Surah Al-Fatihah Tajweed Mistakes and How to Correct Them",
     seoTitle: "Surah Al-Fatihah Tajweed Mistakes, Fixes",
     metaDescription:
       "Surah Al-Fatihah tajweed mistakes, corrected ayah by ayah: the shaddah in Iyyaka, an'amta not an'amtu, heavy and light letters, plus a 7-day fix plan.",
@@ -3542,7 +3542,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   },
   {
     slug: "what-to-expect-in-your-first-online-quran-class",
-    title: "What to Expect in Your Child's First Online Quran Class: A Free Trial Guide for Parents",
+    title: "What to Expect in Your Child's First Online Quran Class",
     seoTitle: "What to Expect in Your First Quran Class",
     metaDescription:
       "What to expect in your first online Quran class: how to book the free trial, what the teacher checks, what your child does in 30 minutes, and what happens next.",
@@ -3681,7 +3681,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   },
   {
     slug: "most-common-words-in-the-quran-for-beginners",
-    title: "Most Common Words in the Quran for Beginners: How to Understand 70% of Quranic Arabic",
+    title: "Most Common Words in the Quran for Beginners, Explained",
     seoTitle: "Most Common Quran Words for Beginners",
     metaDescription:
       "Learn the most common words in the Quran for beginners: the 10 words to learn first, the 300 words behind about 70% of the text, and a simple 4-week plan.",
@@ -3818,7 +3818,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   },
   {
     slug: "daily-islamic-duas-and-salah-guide-for-kids",
-    title: "Daily Islamic Duas and Salah Guide for Kids: Step-by-Step Prayer and an Age-by-Age Plan",
+    title: "Daily Islamic Duas and Salah Guide for Kids, Age by Age",
     seoTitle: "Daily Duas and Salah Guide for Kids",
     metaDescription:
       "Daily Islamic duas and salah guide for kids: the 8 first duas with words and meanings, a step-by-step prayer walkthrough, and an age-by-age plan for parents.",
@@ -4106,7 +4106,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "quranic-arabic-vs-modern-standard-arabic",
     title:
-      "Quranic Arabic vs Modern Standard Arabic: Which One Should You Learn First?",
+      "Quranic Arabic vs Modern Standard Arabic: Which to Learn?",
     seoTitle: "Quranic Arabic vs Modern Standard Arabic",
     metaDescription:
       "Quranic Arabic vs Modern Standard Arabic: same language, different job. Real differences with Quranic examples, and which one to learn first for your goal.",
@@ -4253,7 +4253,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "how-much-practice-hifz-daily",
     title:
-      "How Much Daily Practice Does Hifz Need? A Straight Answer for Kids and Adults",
+      "How Much Daily Practice Does Hifz Need? A Straight Answer",
     seoTitle: "How Much Practice Does Hifz Need Daily",
     metaDescription:
       "How much practice does Hifz need daily? Most learners need 30 to 90 minutes, split between new lessons and revision. Numbers by age, for kids and adults.",
@@ -4580,7 +4580,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "one-on-one-vs-group-quran-classes",
     title:
-      "Online Quran Classes: 1-on-1 vs Group Classes, Which One Is Right for Your Child?",
+      "Online Quran Classes: 1-on-1 vs Group, Which Suits Your Child?",
     seoTitle: "Online Quran Classes: 1-on-1 vs Group",
     metaDescription:
       "1-on-1 vs group Quran classes compared: reading minutes, correction, cost, and a trial-class checklist to help you choose the right format for your child.",

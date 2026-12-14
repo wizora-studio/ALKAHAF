@@ -29,9 +29,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Quran Classes for Sisters | Female Quran Teacher Online",
+  title: "Quran Classes for Sisters Online",
   description:
-    "Live 1-on-1 Quran classes for sisters and girls with certified female Quran teachers (Qariah & Hafiza), Tajweed, Hifz & Noorani Qaida, private and safe, flexible timings in your time zone. Free 3-day trial.",
+    "Private live 1-on-1 Quran classes for sisters and girls with female Quran teachers. Tajweed, Hifz and Noorani Qaida at times that suit you. Free trial.",
   path: "/quran-classes-for-sisters",
   keywords: [
     "female Quran teacher online",

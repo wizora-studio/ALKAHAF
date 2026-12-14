@@ -12,9 +12,9 @@ import { buildPageMetadata } from "@/lib/seo-metadata";
 import { BookOpen, ArrowRight, Clock, Calendar, UserCheck } from "lucide-react";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Quran & Tajweed Learning Guides, Al Kahaf Academy Educational Blog",
+  title: "Quran & Tajweed Learning Guides",
   description:
-    "Read scholar-reviewed guides on learning Quran with Tajweed, Noorani Qaida for beginners, realistic Hifz memorization timelines, and choosing a qualified online Quran tutor.",
+    "Guides on learning Quran with Tajweed, Noorani Qaida for beginners, Hifz timelines and choosing an online Quran teacher, written for parents and students.",
   path: "/blog",
   keywords: [
     "Quran learning blog",

@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo-metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Online Quran Classes in Australia",
   description:
-    "Live 1-on-1 online Quran classes in Australia for kids and adults, from $30/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida in AEST, ACST and AWST.",
+    "Live 1-on-1 online Quran classes in Australia for kids and adults, from $30/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida, AEST to AWST.",
   path: "/online-quran-classes-australia",
   keywords: [
     "online Quran classes Australia",

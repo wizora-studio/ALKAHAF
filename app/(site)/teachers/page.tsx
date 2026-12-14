@@ -23,9 +23,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Our Quran Teachers, Certified Male & Female Tutors & Safeguarding",
+  title: "Our Male & Female Quran Teachers",
   description:
-    "Learn about Al Kahaf Academy's certified male and female Quran teachers (Qaris, Qariahs, Huffaz). Discover our 5-step teacher selection process, teaching methodology, and child safeguarding standards.",
+    "Meet our male and female Quran teachers and read how we select them, how lessons are taught, and the safeguarding standards that protect every student.",
   path: "/teachers",
   keywords: [
     "Online Quran teachers",

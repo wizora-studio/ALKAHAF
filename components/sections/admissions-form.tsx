@@ -95,6 +95,36 @@ ${message ? `💬 *Notes / Questions :*\n${message}\n━━━━━━━━━
 
     const waUrl = `https://wa.me/923222597066?text=${encodeURIComponent(whatsappMessage)}`;
 
+    // Save the lead in the admin CRM first, so it is not lost if the
+    // visitor never sends the WhatsApp message.
+    let leadSaved = false;
+    try {
+      const leadDetails = [
+        age ? `Age: ${age}` : "",
+        genderDisplay ? `Gender: ${genderDisplay}` : "",
+        programDisplay ? `Program: ${programDisplay}` : "",
+        message ? `Notes: ${message}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n");
+      const leadResponse = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customerName: studentName,
+          phone,
+          topic: programDisplay || "Free Trial",
+          message: leadDetails || null,
+          country: country || null,
+          city: city || null,
+          source: "Website",
+        }),
+      });
+      leadSaved = leadResponse.ok;
+    } catch (e) {
+      console.error("Lead save error:", e);
+    }
+
     setSubmittedData({
       url: waUrl,
       studentName,
@@ -112,7 +142,7 @@ ${message ? `💬 *Notes / Questions :*\n${message}\n━━━━━━━━━
 
     try {
       const result = await sendEnrollmentEmail(formData);
-      if (result.success) {
+      if (leadSaved || result.success) {
         toast.success("Application submitted! Opening WhatsApp...");
         formElement.reset();
         setSelectedProgram("");

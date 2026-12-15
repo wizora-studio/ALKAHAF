@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Globe, Phone, ArrowRight, Sparkles } from "lucide-react";
-import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 
 interface FooterProps {
   lang?: string;
@@ -45,7 +45,6 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
     termsOfService: "Terms of Service",
     available: "100% Online Quran Academy Worldwide",
     social: {
-      facebook: "https://www.facebook.com/profile.php?id=61573956185952",
       instagram: "https://www.instagram.com/alkahafacademyy",
     },
   };
@@ -152,19 +151,6 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
 
             {/* Socials & Official Site Pill */}
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
-              <a
-                href={
-                  footerDict.social?.facebook ||
-                  "https://www.facebook.com/profile.php?id=61573956185952"
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Al Kahaf Academy Official Facebook Page"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.08] border border-[#C69E4B]/35 text-xs font-bold text-white hover:bg-[#C69E4B] hover:text-[#07241B] hover:border-[#E7C675] transition-all"
-              >
-                <FaFacebookF className="w-3 h-3" />
-                <span>Facebook</span>
-              </a>
               <a
                 href={
                   footerDict.social?.instagram ||

@@ -40,7 +40,6 @@ export function OrganizationJsonLd() {
         email: "info@alkahafacademy.com",
         telephone: "+923222597066",
         sameAs: [
-          "https://www.facebook.com/share/177ec7697Z/",
           "https://www.instagram.com/alkahafacademyy",
         ],
         areaServed: [

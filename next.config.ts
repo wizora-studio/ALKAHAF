@@ -44,6 +44,39 @@ const nextConfig: NextConfig = {
         destination: "/admissions",
         permanent: true,
       },
+      // Old blog slugs that Google still ranks/shows but now 404 because the
+      // slug changed. Permanently redirect each old URL to its current post
+      // so rankings and visitors are not lost (found via GSC 16 Dec 2026).
+      {
+        source: "/blog/how-to-learn-makharij-al-huroof",
+        destination: "/blog/makharij-al-huroof-for-beginners",
+        permanent: true,
+      },
+      {
+        source: "/blog/best-age-to-start-hifz-for-kids",
+        destination: "/blog/best-age-to-start-hifz",
+        permanent: true,
+      },
+      {
+        source: "/blog/how-long-does-it-take-to-memorize-quran",
+        destination: "/blog/how-long-to-memorize-quran",
+        permanent: true,
+      },
+      {
+        source: "/blog/learn-noorani-qaida-online-beginners",
+        destination: "/blog/learn-noorani-qaida-online-for-beginners",
+        permanent: true,
+      },
+      {
+        source: "/blog/quran-classes-for-sisters-guide",
+        destination: "/blog/quran-classes-for-sisters-with-female-teacher",
+        permanent: true,
+      },
+      {
+        source: "/blog/ramadan-quran-routine-for-kids",
+        destination: "/blog",
+        permanent: true,
+      },
     ];
   },
   async headers() {

@@ -77,6 +77,31 @@ const nextConfig: NextConfig = {
         destination: "/blog",
         permanent: true,
       },
+      {
+        source: "/book-trial",
+        destination: "/free-trial",
+        permanent: true,
+      },
+      {
+        source: "/saudi-arabia",
+        destination: "/online-quran-classes-saudi-arabia",
+        permanent: true,
+      },
+      {
+        source: "/courses/adults",
+        destination: "/quran-classes-for-adults",
+        permanent: true,
+      },
+      {
+        source: "/courses/quranic-arabic",
+        destination: "/courses/arabic",
+        permanent: true,
+      },
+      {
+        source: "/courses/urdu",
+        destination: "/pricing",
+        permanent: true,
+      },
     ];
   },
   async headers() {

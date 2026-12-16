@@ -1,6 +1,8 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import AdminSidebar, { type SidebarBadges } from "./AdminSidebar";
+import { adminHref } from "@/lib/admin-routes";
 import type { SafeAdminUser } from "@/lib/crm-types";
 
 interface AdminDashboardShellProps {
@@ -14,6 +16,15 @@ export default function AdminDashboardShell({
   admin,
   badges,
 }: AdminDashboardShellProps) {
+  const pathname = usePathname();
+  const isFullViewportTool =
+    pathname === adminHref("/builder") ||
+    pathname?.startsWith(adminHref("/builder/"));
+
+  if (isFullViewportTool) {
+    return <div className="min-h-screen bg-[#FCFBF8] text-[#2D1C13]">{children}</div>;
+  }
+
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#FCFBF8] text-[#2D1C13]">
       <AdminSidebar admin={admin} badges={badges} />

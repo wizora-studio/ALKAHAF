@@ -4,25 +4,29 @@ import Link from "next/link";
 import CountryLandingPage from "@/components/sections/country-landing-page";
 import { getDictionary } from "@/lib/dictionary";
 import { getCourseBySlug } from "@/lib/courses-data";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata } from "@/lib/cms-public";
 import type { CountryKey } from "@/components/ui/country-visuals";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes in Europe",
-  description:
-    "Live 1-on-1 online Quran classes across Europe for kids and adults, from $30/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida in CET and GMT.",
-  path: "/online-quran-classes-europe",
-  keywords: [
-    "online Quran classes Europe",
-    "Quran teacher Europe",
-    "online Quran classes for kids Europe",
-    "female Quran teacher Europe",
-    "online Hifz classes Europe",
-    "Quran classes Germany",
-    "Quran classes France",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("online-quran-classes-europe", {
+    title: "Online Quran Classes in Europe",
+    description:
+      "Live 1-on-1 online Quran classes across Europe for kids and adults, from $30/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida in CET and GMT.",
+    path: "/online-quran-classes-europe",
+    keywords: [
+      "online Quran classes Europe",
+      "Quran teacher Europe",
+      "online Quran classes for kids Europe",
+      "female Quran teacher Europe",
+      "online Hifz classes Europe",
+      "Quran classes Germany",
+      "Quran classes France",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const EU_FAQS = [
   {

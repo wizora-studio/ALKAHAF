@@ -9,22 +9,29 @@ import AdmissionsForm from "@/components/sections/admissions-form";
 import Newsletter from "@/components/sections/newsletter";
 import { CheckCircle } from "lucide-react";
 import { Breadcrumbs } from "@/components/seo/JsonLd";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata, getPublicCmsPage } from "@/lib/cms-public";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Enroll Now for Online Quran Classes",
-  description:
-    "Register for live 1-on-1 online Quran classes: Noorani Qaida, Tajweed, Hifz, Islamic Studies or Arabic. Begin with a free 3-day trial, no card needed.",
-  path: "/enroll",
-  keywords: [
-    "Enroll online Quran classes",
-    "Register Al Kahaf Academy",
-    "Book free Quran trial",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("enroll", {
+    title: "Enroll Now for Online Quran Classes",
+    description:
+      "Register for live 1-on-1 online Quran classes: Noorani Qaida, Tajweed, Hifz, Islamic Studies or Arabic. Begin with a free 3-day trial, no card needed.",
+    path: "/enroll",
+    keywords: [
+      "Enroll online Quran classes",
+      "Register Al Kahaf Academy",
+      "Book free Quran trial",
+    ],
+  });
+}
 
 export default async function EnrollPage() {
-  const dict = await getDictionary();
+  const [dict, cmsPage] = await Promise.all([
+    getDictionary(),
+    getPublicCmsPage("enroll"),
+  ]);
 
   return (
     <main className="bg-white dark:bg-gray-950 overflow-hidden min-h-screen">
@@ -32,16 +39,16 @@ export default async function EnrollPage() {
       <Breadcrumbs items={[{ name: "Enroll Now", href: "/enroll" }]} />
 
       <PagesHero
-        title="Enroll in Online Quran Classes"
-        description={dict.admissions.hero.description}
-        imageSrc="/images/boy-quran-admissions.webp"
-        imageAlt="Young student holding the Holy Quran"
-        badge={{ text: dict.admissions.hero.badge, icon: CheckCircle }}
+        title={cmsPage?.h1 || "Enroll in Online Quran Classes"}
+        description={cmsPage?.subtitle || dict.admissions.hero.description}
+        imageSrc={cmsPage?.hero_image_url || "/images/boy-quran-admissions.webp"}
+        imageAlt={cmsPage?.hero_image_alt || "Young student holding the Holy Quran"}
+        badge={{ text: cmsPage?.hero_badge || dict.admissions.hero.badge, icon: CheckCircle }}
       />
 
-      <AdmissionsForm dict={dict.admissions.form} lang="en" />
+      <AdmissionsForm dict={dict.admissions.form} lang="en" cmsSections={cmsPage?.sections} />
 
-      <FAQSection dict={dict.faq} />
+      <FAQSection dict={dict.faq} cmsSections={cmsPage?.sections} />
 
       <Newsletter lang="en" />
       <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />

@@ -24,6 +24,9 @@ const poppins = Poppins({
   display: "swap",
 });
 
+import { getPublicGlobalSections, isAuthenticatedBuilderPreview } from "@/lib/cms-public";
+import { SiteCmsProvider } from "@/components/context/site-cms-context";
+
 export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL("https://www.alkahafacademy.com"),
@@ -103,11 +106,16 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const [isBuilderPreview, globalSections] = await Promise.all([
+    isAuthenticatedBuilderPreview(),
+    getPublicGlobalSections(),
+  ]);
+
   return (
     <html
       lang="en"
@@ -130,27 +138,33 @@ export default function RootLayout({
         </a>
         <MotionProvider>
           <UltraModeProvider>
-            {children}
-            <DeferredLiveChat />
+            <SiteCmsProvider initialGlobalSections={globalSections}>
+              {children}
+              {!isBuilderPreview && <DeferredLiveChat />}
+            </SiteCmsProvider>
           </UltraModeProvider>
         </MotionProvider>
         <Toaster position="top-center" richColors />
-        <Analytics />
-        <SpeedInsights />
-        <Script
-          strategy="lazyOnload"
-          src="https://www.googletagmanager.com/gtag/js?id=G-9283Z62J9W"
-        />
-        <Script id="google-analytics" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
+        {!isBuilderPreview && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+            <Script
+              strategy="lazyOnload"
+              src="https://www.googletagmanager.com/gtag/js?id=G-9283Z62J9W"
+            />
+            <Script id="google-analytics" strategy="lazyOnload">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
 
-            gtag('config', 'G-9283Z62J9W');
-            gtag('config', 'G-V6B9LM38BJ');
-          `}
-        </Script>
+                gtag('config', 'G-9283Z62J9W');
+                gtag('config', 'G-V6B9LM38BJ');
+              `}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

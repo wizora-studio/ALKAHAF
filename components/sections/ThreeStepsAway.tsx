@@ -9,14 +9,16 @@ import {
   GraduationCap,
   ArrowRight,
 } from "lucide-react";
+import { cmsHref, cmsText } from "@/lib/cms-sections";
 
 interface ThreeStepsProps {
   lang?: string;
   dict?: any;
+  cmsSections?: Record<string, string> | null;
 }
 
-export default function ThreeStepsAway({ dict }: ThreeStepsProps) {
-  const t = dict?.threeSteps || {
+export default function ThreeStepsAway({ dict, cmsSections }: ThreeStepsProps) {
+  const baseT = dict?.threeSteps || {
     title: "You Are Only 3 Steps Away!",
     steps: [
       {
@@ -36,6 +38,21 @@ export default function ThreeStepsAway({ dict }: ThreeStepsProps) {
       },
     ],
     button: "TAKE YOUR FIRST STEP NOW",
+  };
+
+  const t = {
+    eyebrow: cmsText(cmsSections, "threeSteps.eyebrow", "Simple & Fast Process"),
+    title: cmsText(cmsSections, "threeSteps.title", baseT.title),
+    button: cmsText(cmsSections, "threeSteps.ctaLabel", baseT.button),
+    ctaHref: cmsHref(cmsSections, "threeSteps.ctaHref", "/admissions"),
+    steps: (baseT.steps || []).map((st: any, idx: number) => ({
+      title: cmsText(cmsSections, `threeSteps.step${idx}.title`, st.title),
+      description: cmsText(
+        cmsSections,
+        `threeSteps.step${idx}.desc`,
+        st.description,
+      ),
+    })),
   };
 
   const stepIcons = [
@@ -67,11 +84,14 @@ export default function ThreeStepsAway({ dict }: ThreeStepsProps) {
         >
           <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white text-[#0B362A] text-[11px] sm:text-xs font-bold border border-[#C69E4B]/50 tracking-[0.16em] uppercase shadow-2xs mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C69E4B]" />
-            <span>Simple &amp; Fast Process</span>
+            <span data-cms="threeSteps.eyebrow">{t.eyebrow}</span>
           </span>
 
-          <h2 className="text-3xl sm:text-4xl md:text-[44px] font-serif font-bold text-[#0B362A] tracking-tight">
-            {t.title.includes("3 Steps") ? (
+          <h2
+            data-cms="threeSteps.title"
+            className="text-3xl sm:text-4xl md:text-[44px] font-serif font-bold text-[#0B362A] tracking-tight"
+          >
+            {t.title === "You Are Only 3 Steps Away!" ? (
               <>
                 {t.title.split("3 Steps")[0]}
                 <span className="text-[#C69E4B] italic">3 Steps</span>
@@ -149,6 +169,7 @@ export default function ThreeStepsAway({ dict }: ThreeStepsProps) {
                   </div>
 
                   <h3
+                    data-cms={`threeSteps.step${index}.title`}
                     className={`relative z-10 text-xl sm:text-2xl font-bold font-serif mb-3 leading-snug transition-colors ${
                       isCenter
                         ? "text-white group-hover:text-[#F2D388]"
@@ -158,6 +179,7 @@ export default function ThreeStepsAway({ dict }: ThreeStepsProps) {
                     {step.title}
                   </h3>
                   <p
+                    data-cms={`threeSteps.step${index}.desc`}
                     className={`relative z-10 text-sm sm:text-[15px] leading-relaxed font-sans ${
                       isCenter ? "text-[#D9E5DF]" : "text-[#4A5E57]"
                     }`}
@@ -179,10 +201,12 @@ export default function ThreeStepsAway({ dict }: ThreeStepsProps) {
           className="flex justify-center"
         >
           <Link
-            href="/admissions"
+            href={t.ctaHref}
             className="group inline-flex items-center justify-center gap-3 px-9 py-4 rounded-2xl bg-gradient-to-r from-[#0F4536] via-[#0B362A] to-[#08291F] hover:from-[#135442] hover:to-[#0B362A] text-white border border-[#C69E4B]/55 font-bold text-xs sm:text-sm tracking-[0.12em] uppercase shadow-[0_14px_34px_rgba(11,54,42,0.26)] hover:shadow-[0_18px_40px_rgba(11,54,42,0.34)] hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
           >
-            <span>{t.button}</span>
+            <span data-cms="threeSteps.ctaLabel" data-cms-href="threeSteps.ctaHref">
+              {t.button}
+            </span>
             <span className="w-7 h-7 rounded-lg bg-[#C69E4B] text-[#07241B] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
               <ArrowRight className="w-4 h-4" />
             </span>

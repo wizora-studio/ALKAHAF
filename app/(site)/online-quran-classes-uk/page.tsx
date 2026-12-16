@@ -4,26 +4,30 @@ import Link from "next/link";
 import CountryLandingPage from "@/components/sections/country-landing-page";
 import { getDictionary } from "@/lib/dictionary";
 import { getCourseBySlug } from "@/lib/courses-data";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata } from "@/lib/cms-public";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes in the UK",
-  description:
-    "Live 1-on-1 online Quran classes in the UK for kids and adults, from $30/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida in GMT and BST.",
-  path: "/online-quran-classes-uk",
-  keywords: [
-    "online Quran classes UK",
-    "Quran teacher UK",
-    "online Quran classes for kids UK",
-    "female Quran teacher UK",
-    "online Hifz classes UK",
-    "Quran classes London",
-    "Quran classes Birmingham",
-    "Quran classes Manchester",
-    "Quran classes Bradford",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("online-quran-classes-uk", {
+    title: "Online Quran Classes in the UK",
+    description:
+      "Live 1-on-1 online Quran classes in the UK for kids and adults, from $30/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida in GMT and BST.",
+    path: "/online-quran-classes-uk",
+    keywords: [
+      "online Quran classes UK",
+      "Quran teacher UK",
+      "online Quran classes for kids UK",
+      "female Quran teacher UK",
+      "online Hifz classes UK",
+      "Quran classes London",
+      "Quran classes Birmingham",
+      "Quran classes Manchester",
+      "Quran classes Bradford",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const UK_FAQS = [
   {

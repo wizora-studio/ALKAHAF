@@ -17,6 +17,11 @@ import {
   GraduationCap,
   Mail,
   FileText,
+  Paintbrush,
+  Image as ImageIcon,
+  SearchCheck,
+  BookOpen,
+  Compass,
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -92,6 +97,34 @@ export default function AdminSidebar({ admin, badges }: AdminSidebarProps) {
       icon: Settings,
       exact: false,
       badge: 0,
+    },
+  ];
+
+  const cmsAndSeoItems = [
+    {
+      href: adminHref("/workspace"),
+      label: "Entry Hub",
+      icon: Compass,
+    },
+    {
+      href: adminHref("/builder"),
+      label: "Visual Page Builder",
+      icon: Paintbrush,
+    },
+    {
+      href: adminHref("/blogs"),
+      label: "Blog Management",
+      icon: BookOpen,
+    },
+    {
+      href: adminHref("/media"),
+      label: "Media Library",
+      icon: ImageIcon,
+    },
+    {
+      href: adminHref("/seo"),
+      label: "Technical SEO",
+      icon: SearchCheck,
     },
   ];
 
@@ -189,6 +222,36 @@ export default function AdminSidebar({ admin, badges }: AdminSidebarProps) {
                     {item.badge > 99 ? "99+" : item.badge}
                   </span>
                 )}
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* CMS, Blog & SEO Tools */}
+        <div className="space-y-1 pt-2 border-t border-[#341d14]">
+          <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#9D8D7F]">
+            Builder, Blog &amp; SEO
+          </p>
+          {cmsAndSeoItems.map((item) => {
+            const Icon = item.icon;
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                  active
+                    ? "bg-[#C5A059] text-[#1a0a05] font-semibold shadow-sm"
+                    : "text-[#E5DCD2] hover:text-white hover:bg-white/8"
+                }`}
+              >
+                <Icon
+                  className={`w-4 h-4 shrink-0 ${
+                    active ? "text-[#1a0a05]" : "text-[#C5A059]"
+                  }`}
+                />
+                <span className="truncate">{item.label}</span>
               </Link>
             );
           })}

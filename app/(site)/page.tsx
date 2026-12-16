@@ -5,9 +5,9 @@ import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import Navbar from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import HomeContent from "@/components/sections/HomeContent";
+import { buildCmsMergedMetadata, getPublicCmsPage } from "@/lib/cms-public";
 import { getDictionary } from "@/lib/dictionary";
 import { FAQPageJsonLd } from "@/components/seo/JsonLd";
-import { buildPageMetadata } from "@/lib/seo-metadata";
 
 const ProgramsOverview = dynamic(
   () => import("@/components/sections/programs-overview"),
@@ -24,14 +24,15 @@ const FAQSection = dynamic(() => import("@/components/sections/faq"));
 const ContactForm = dynamic(() => import("@/components/sections/contact-form"));
 const Newsletter = dynamic(() => import("@/components/sections/newsletter"));
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
-export const metadata: Metadata = {
-  ...buildPageMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("home", {
     title: "Al Kahaf Academy | Online Quran Classes for Kids & Adults",
     description:
       "Live 1-on-1 online Quran classes for kids and adults: Tajweed, Hifz and Noorani Qaida with male and female teachers. Start your free 3-day trial today.",
     path: "/",
+    absoluteTitle: true,
     keywords: [
       "Al Kahaf Academy",
       "alkahafacademy",
@@ -44,17 +45,15 @@ export const metadata: Metadata = {
       "Noorani Qaida online",
       "female Quran teacher online",
     ],
-  }),
-  // Absolute title: the layout title template ("%s | Al Kahaf Academy")
-  // would otherwise append the brand a second time. This renders exactly
-  // the title above, with no duplication.
-  title: {
-    absolute: "Al Kahaf Academy | Online Quran Classes for Kids & Adults",
-  },
-};
+  });
+}
 
 export default async function Page() {
-  const dict = await getDictionary();
+  const [dict, cmsHome] = await Promise.all([
+    getDictionary(),
+    getPublicCmsPage("home"),
+  ]);
+
   let totalStudents = 0;
   try {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -76,6 +75,32 @@ export default async function Page() {
     answer: item.a,
   }));
 
+  const s = cmsHome?.sections || {};
+  const programsDict = {
+    ...dict.programs,
+    title: s["programs.title"] || dict.programs.title,
+    subtitle: s["programs.subtitle"] || dict.programs.subtitle,
+    offerings: s["programs.offerings"] || dict.programs.offerings,
+  };
+  const whyUsDict = {
+    ...dict.whyUs,
+    title: s["whyUs.title"] || dict.whyUs.title,
+    highlight: s["whyUs.highlight"] || dict.whyUs.highlight,
+    description: s["whyUs.description"] || dict.whyUs.description,
+  };
+  const threeStepsDict = {
+    ...dict.threeSteps,
+    title: s["threeSteps.title"] || dict.threeSteps.title,
+    button: s["threeSteps.ctaLabel"] || dict.threeSteps.button,
+  };
+  const ctaDict = {
+    ...dict.cta,
+    title: s["cta.title"] || dict.cta.title,
+    description: s["cta.description"] || dict.cta.description,
+    enroll: s["cta.enrollLabel"] || dict.cta.enroll,
+    contact: s["cta.contactLabel"] || dict.cta.contact,
+  };
+
   const heroDict = {
     hero: dict.hero,
     stats: dict.stats,
@@ -88,14 +113,19 @@ export default async function Page() {
     >
       {faqItems.length > 0 && <FAQPageJsonLd faqs={faqItems} />}
       <Navbar dict={{ navigation: dict.navigation }} />
-      <HomeContent dict={heroDict} lang="en" totalStudents={totalStudents} />
-      <ProgramsOverview dict={dict.programs} lang="en" />
-      <WhyUs dict={dict.whyUs} />
-      <ThreeStepsAway lang="en" dict={{ threeSteps: dict.threeSteps }} />
-      <PricingPlans dict={dict.pricing} />
-      <CtaBanner dict={dict.cta} />
-      <FAQSection dict={dict.faq} />
-      <ContactForm dict={dict.contact} />
+      <HomeContent
+        dict={heroDict}
+        lang="en"
+        totalStudents={totalStudents}
+        cmsPage={cmsHome}
+      />
+      <ProgramsOverview dict={programsDict} lang="en" cmsSections={s} />
+      <WhyUs dict={whyUsDict} cmsSections={s} />
+      <ThreeStepsAway lang="en" dict={{ threeSteps: threeStepsDict }} cmsSections={s} />
+      <PricingPlans dict={dict.pricing} cmsSections={s} />
+      <CtaBanner dict={ctaDict} cmsSections={s} />
+      <FAQSection dict={dict.faq} cmsSections={s} />
+      <ContactForm dict={dict.contact} cmsSections={s} />
       <Newsletter lang="en" />
       <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>

@@ -5,6 +5,8 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { useUltraMode } from "@/components/context/ultra-mode-context";
+import { useSiteCms } from "@/components/context/site-cms-context";
+import { cmsHref, cmsImage, cmsText, isDynamicImageSrc } from "@/lib/cms-sections";
 
 interface NavbarProps {
   lang?: string;
@@ -14,16 +16,56 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ dict }) => {
   const [openNavbar, setOpenNavbar] = useState(false);
   const { isUltraMode } = useUltraMode();
+  const g = useSiteCms();
 
   const navigation = dict?.navigation;
   const navLinks = [
-    { label: navigation?.home || "Home", href: "/" },
-    { label: navigation?.about || "About", href: "/about" },
-    { label: navigation?.programs || "Programs", href: "/programs" },
-    { label: navigation?.onlineClasses || "Online Classes", href: "/online-classes" },
-    { label: navigation?.admissions || "Admissions", href: "/admissions" },
-    { label: navigation?.contact || "Contact", href: "/contact" },
+    {
+      key: "home",
+      label: cmsText(g, "nav.home.label", navigation?.home || "Home"),
+      href: cmsHref(g, "nav.home.href", "/"),
+    },
+    {
+      key: "about",
+      label: cmsText(g, "nav.about.label", navigation?.about || "About"),
+      href: cmsHref(g, "nav.about.href", "/about"),
+    },
+    {
+      key: "programs",
+      label: cmsText(g, "nav.programs.label", navigation?.programs || "Programs"),
+      href: cmsHref(g, "nav.programs.href", "/programs"),
+    },
+    {
+      key: "onlineClasses",
+      label: cmsText(
+        g,
+        "nav.onlineClasses.label",
+        navigation?.onlineClasses || "Online Classes",
+      ),
+      href: cmsHref(g, "nav.onlineClasses.href", "/online-classes"),
+    },
+    {
+      key: "admissions",
+      label: cmsText(g, "nav.admissions.label", navigation?.admissions || "Admissions"),
+      href: cmsHref(g, "nav.admissions.href", "/admissions"),
+    },
+    {
+      key: "contact",
+      label: cmsText(g, "nav.contact.label", navigation?.contact || "Contact"),
+      href: cmsHref(g, "nav.contact.href", "/contact"),
+    },
   ];
+  const logoSrc = cmsImage(g, "logoUrl", "/images/alkahaf-emblem.webp");
+  const logoAlt = cmsText(g, "logoUrlAlt", "Al Kahaf Academy - Online Quran Classes");
+  const brandName = cmsText(g, "brandName", "Al Kahaf Academy");
+  const desktopCtaLabel = cmsText(g, "nav.ctaLabel", "Free 3-Day Trial");
+  const desktopCtaHref = cmsHref(g, "nav.ctaHref", "/free-trial");
+  const mobileCtaLabel = cmsText(g, "nav.mobileCtaLabel", "Free Trial");
+  const mobileDrawerCtaLabel = cmsText(
+    g,
+    "nav.drawerCtaLabel",
+    "Start Free 3-Day Trial →",
+  );
 
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
@@ -54,8 +96,12 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
           >
             <span className="relative inline-flex items-center justify-center shrink-0">
               <Image
-                src="/images/alkahaf-emblem.webp"
-                alt="Al Kahaf Academy - Online Quran Classes"
+                src={logoSrc}
+                alt={logoAlt}
+                data-cms="global.logoUrl"
+                data-cms-kind="image"
+                data-cms-alt="global.logoUrlAlt"
+                unoptimized={isDynamicImageSrc(logoSrc)}
                 width={256}
                 height={256}
                 priority
@@ -63,11 +109,12 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
               />
             </span>
             <span
+              data-cms="global.brandName"
               className={`font-serif font-bold text-[17px] min-[390px]:text-[19px] md:text-[16px] lg:text-[21px] xl:text-[22px] leading-none tracking-tight whitespace-nowrap transition-colors ${
                 isUltraMode ? "text-white" : "text-[#0B362A]"
               }`}
             >
-              Al Kahaf Academy
+              {brandName}
             </span>
           </Link>
 
@@ -78,14 +125,19 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
             }`}
           >
             {navLinks.map((item) => (
-              <li key={item.href}>
+              <li key={item.key}>
                 <Link
                   href={item.href}
                   className={`relative whitespace-nowrap transition-colors py-1 ${
                     isUltraMode ? "hover:text-[#E5C378]" : "hover:text-[#0B362A]"
                   }`}
                 >
-                  {item.label}
+                  <span
+                    data-cms={`global.nav.${item.key}.label`}
+                    data-cms-href={`global.nav.${item.key}.href`}
+                  >
+                    {item.label}
+                  </span>
                 </Link>
               </li>
             ))}
@@ -94,20 +146,24 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
           {/* DESKTOP RIGHT CTA (>= 768px) */}
           <div className="hidden md:flex items-center shrink-0">
             <Link
-              href="/free-trial"
+              href={desktopCtaHref}
               className="inline-flex items-center justify-center h-9 lg:h-11 px-3.5 lg:px-6 rounded-full bg-[#0B362A] hover:bg-[#08291F] text-white font-semibold text-[11.5px] lg:text-sm whitespace-nowrap shadow-[0_4px_14px_rgba(11,54,42,0.2)] hover:-translate-y-0.5 active:scale-[0.98] transition-all"
             >
-              Free 3-Day Trial
+              <span data-cms="global.nav.ctaLabel" data-cms-href="global.nav.ctaHref">
+                {desktopCtaLabel}
+              </span>
             </Link>
           </div>
 
           {/* MOBILE RIGHT CONTROLS (< 768px) */}
           <div className="flex items-center gap-1.5 min-[390px]:gap-2.5 md:hidden shrink-0">
             <Link
-              href="/free-trial"
+              href={desktopCtaHref}
               className="inline-flex items-center justify-center h-9 px-3.5 min-[390px]:px-4 rounded-full bg-[#0B362A] hover:bg-[#08291F] text-white font-semibold text-xs whitespace-nowrap shadow-xs active:scale-[0.98] transition-all"
             >
-              Free Trial
+              <span data-cms="global.nav.mobileCtaLabel" data-cms-href="global.nav.ctaHref">
+                {mobileCtaLabel}
+              </span>
             </Link>
 
             <button
@@ -141,7 +197,7 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
           >
             <ul className="flex flex-col gap-1.5">
               {navLinks.map((item) => (
-                <li key={item.href}>
+                <li key={item.key}>
                   <Link
                     href={item.href}
                     onClick={() => setOpenNavbar(false)}
@@ -158,11 +214,11 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
             </ul>
 
             <Link
-              href="/free-trial"
+              href={desktopCtaHref}
               onClick={() => setOpenNavbar(false)}
               className="mt-4 flex justify-center items-center h-11 rounded-full bg-[#0B362A] hover:bg-[#08291F] text-white text-sm font-semibold shadow-sm active:scale-[0.98] transition-all"
             >
-              Start Free 3-Day Trial →
+              {mobileDrawerCtaLabel}
             </Link>
           </div>
         )}

@@ -4,26 +4,30 @@ import Link from "next/link";
 import CountryLandingPage from "@/components/sections/country-landing-page";
 import { getDictionary } from "@/lib/dictionary";
 import { getCourseBySlug } from "@/lib/courses-data";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata } from "@/lib/cms-public";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes in the USA",
-  description:
-    "Live 1-on-1 online Quran classes in the USA for kids and adults, from $30/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida, EST to PST.",
-  path: "/online-quran-classes-usa",
-  keywords: [
-    "online Quran classes USA",
-    "Quran teacher USA",
-    "online Quran classes for kids USA",
-    "female Quran teacher USA",
-    "online Hifz classes USA",
-    "Quran classes New York",
-    "Quran classes Houston",
-    "Quran classes Chicago",
-    "Quran classes Dearborn",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("online-quran-classes-usa", {
+    title: "Online Quran Classes in the USA",
+    description:
+      "Live 1-on-1 online Quran classes in the USA for kids and adults, from $30/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida, EST to PST.",
+    path: "/online-quran-classes-usa",
+    keywords: [
+      "online Quran classes USA",
+      "Quran teacher USA",
+      "online Quran classes for kids USA",
+      "female Quran teacher USA",
+      "online Hifz classes USA",
+      "Quran classes New York",
+      "Quran classes Houston",
+      "Quran classes Chicago",
+      "Quran classes Dearborn",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const USA_FAQS = [
   {

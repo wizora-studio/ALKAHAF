@@ -11,44 +11,53 @@ import { CheckCircle, FileText, CreditCard, GraduationCap } from "lucide-react";
 import PricingPlans from "@/components/sections/PricingPlans";
 import ContactForm from "@/components/sections/contact-form";
 import { Breadcrumbs } from "@/components/seo/JsonLd";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata, getPublicCmsPage } from "@/lib/cms-public";
+import { cmsText } from "@/lib/cms-sections";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Admissions for Online Quran Classes",
-  description:
-    "Apply for online Quran classes in four simple steps. Start with a free 3-day trial, then choose class times that suit your family, anywhere in the world.",
-  path: "/admissions",
-  keywords: [
-    "Online Quran admissions",
-    "Enroll online Quran classes",
-    "Free Quran trial class",
-    "Al Kahaf Academy admissions",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("admissions", {
+    title: "Admissions for Online Quran Classes",
+    description:
+      "Apply for online Quran classes in four simple steps. Start with a free 3-day trial, then choose class times that suit your family, anywhere in the world.",
+    path: "/admissions",
+    keywords: [
+      "Online Quran admissions",
+      "Enroll online Quran classes",
+      "Free Quran trial class",
+      "Al Kahaf Academy admissions",
+    ],
+  });
+}
 
 export default async function AdmissionsPage() {
-  const dict = await getDictionary();
+  const [dict, cmsPage] = await Promise.all([
+    getDictionary(),
+    getPublicCmsPage("admissions"),
+  ]);
+  const s = cmsPage?.sections;
 
   const processSteps = [
     {
       icon: FileText,
-      title: dict.admissions.howToEnroll.steps[0].title,
-      desc: dict.admissions.howToEnroll.steps[0].desc,
+      title: cmsText(s, "admissions.step0.title", dict.admissions.howToEnroll.steps[0].title),
+      desc: cmsText(s, "admissions.step0.desc", dict.admissions.howToEnroll.steps[0].desc),
     },
     {
       icon: CheckCircle,
-      title: dict.admissions.howToEnroll.steps[1].title,
-      desc: dict.admissions.howToEnroll.steps[1].desc,
+      title: cmsText(s, "admissions.step1.title", dict.admissions.howToEnroll.steps[1].title),
+      desc: cmsText(s, "admissions.step1.desc", dict.admissions.howToEnroll.steps[1].desc),
     },
     {
       icon: CreditCard,
-      title: dict.admissions.howToEnroll.steps[2].title,
-      desc: dict.admissions.howToEnroll.steps[2].desc,
+      title: cmsText(s, "admissions.step2.title", dict.admissions.howToEnroll.steps[2].title),
+      desc: cmsText(s, "admissions.step2.desc", dict.admissions.howToEnroll.steps[2].desc),
     },
     {
       icon: GraduationCap,
-      title: dict.admissions.howToEnroll.steps[3].title,
-      desc: dict.admissions.howToEnroll.steps[3].desc,
+      title: cmsText(s, "admissions.step3.title", dict.admissions.howToEnroll.steps[3].title),
+      desc: cmsText(s, "admissions.step3.desc", dict.admissions.howToEnroll.steps[3].desc),
     },
   ];
 
@@ -59,14 +68,14 @@ export default async function AdmissionsPage() {
 
       {/* Header */}
       <PagesHero
-        title={dict.admissions.hero.title}
-        description={dict.admissions.hero.description}
-        imageSrc="/images/boy-quran-admissions.webp"
-        imageAlt="Young student holding the Holy Quran"
-        badge={{ text: dict.admissions.hero.badge, icon: CheckCircle }}
+        title={cmsPage?.h1 || dict.admissions.hero.title}
+        description={cmsPage?.subtitle || dict.admissions.hero.description}
+        imageSrc={cmsPage?.hero_image_url || "/images/boy-quran-admissions.webp"}
+        imageAlt={cmsPage?.hero_image_alt || "Young student holding the Holy Quran"}
+        badge={{ text: cmsPage?.hero_badge || dict.admissions.hero.badge, icon: CheckCircle }}
         primaryAction={{
-          text: dict.admissions.hero.action,
-          href: "#admission-form",
+          text: cmsPage?.primary_cta_label || dict.admissions.hero.action,
+          href: cmsPage?.primary_cta_href || "#admission-form",
         }}
       />
 
@@ -76,18 +85,23 @@ export default async function AdmissionsPage() {
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
             <span className="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-[#0B362A] text-[#E7C675] text-[11px] font-bold border border-[#C69E4B]/55 tracking-[0.16em] uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-[#E7C675]" />
-              <span>How to Enroll</span>
+              <span data-cms="admissions.enrollEyebrow">
+                {cmsText(s, "admissions.enrollEyebrow", "How to Enroll")}
+              </span>
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold font-serif text-[#0B362A] tracking-tight">
-              {dict.admissions.howToEnroll.title}
+            <h2
+              data-cms="admissions.enrollTitle"
+              className="text-3xl sm:text-4xl font-bold font-serif text-[#0B362A] tracking-tight"
+            >
+              {cmsText(s, "admissions.enrollTitle", dict.admissions.howToEnroll.title)}
             </h2>
             <div className="flex items-center justify-center gap-2.5 py-1">
               <span className="w-10 h-[1.5px] bg-gradient-to-r from-transparent to-[#C69E4B]/60 rounded-full" />
               <span className="w-2 h-2 rotate-45 border border-[#C69E4B] bg-[#FCFBF8]" />
               <span className="w-10 h-[1.5px] bg-gradient-to-l from-transparent to-[#C69E4B]/60 rounded-full" />
             </div>
-            <p className="text-[#354B43] text-base sm:text-lg">
-              {dict.admissions.howToEnroll.subtitle}
+            <p data-cms="admissions.enrollSubtitle" className="text-[#354B43] text-base sm:text-lg">
+              {cmsText(s, "admissions.enrollSubtitle", dict.admissions.howToEnroll.subtitle)}
             </p>
           </div>
 
@@ -109,10 +123,16 @@ export default async function AdmissionsPage() {
                     0{idx + 1}
                   </span>
                 </div>
-                <h3 className="font-bold font-serif text-lg text-[#0B362A] mb-2">
+                <h3
+                  data-cms={`admissions.step${idx}.title`}
+                  className="font-bold font-serif text-lg text-[#0B362A] mb-2"
+                >
                   {step.title}
                 </h3>
-                <p className="text-sm text-[#4A5E57] leading-relaxed">
+                <p
+                  data-cms={`admissions.step${idx}.desc`}
+                  className="text-sm text-[#4A5E57] leading-relaxed"
+                >
                   {step.desc}
                 </p>
               </div>
@@ -122,13 +142,13 @@ export default async function AdmissionsPage() {
       </section>
 
       {/* Fee Structure */}
-      <PricingPlans dict={dict.pricing} />
+      <PricingPlans dict={dict.pricing} cmsSections={s} />
 
       {/* Form Section */}
-      <AdmissionsForm dict={dict.admissions.form} lang="en" />
+      <AdmissionsForm dict={dict.admissions.form} lang="en" cmsSections={s} />
 
-      <FAQSection dict={dict.faq} />
-      <ContactForm dict={dict.contact} />
+      <FAQSection dict={dict.faq} cmsSections={s} />
+      <ContactForm dict={dict.contact} cmsSections={s} />
       <Newsletter lang="en" />
       <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>

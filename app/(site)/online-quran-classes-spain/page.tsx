@@ -4,25 +4,29 @@ import Link from "next/link";
 import CountryLandingPage from "@/components/sections/country-landing-page";
 import { getDictionary } from "@/lib/dictionary";
 import { getCourseBySlug } from "@/lib/courses-data";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata } from "@/lib/cms-public";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes in Spain",
-  description:
-    "Live 1-on-1 online Quran classes in Spain for kids and adults, from $30/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida in CET and CEST.",
-  path: "/online-quran-classes-spain",
-  keywords: [
-    "online Quran classes Spain",
-    "Quran teacher Spain",
-    "online Quran classes for kids Spain",
-    "female Quran teacher Spain",
-    "online Hifz classes Spain",
-    "Quran classes Madrid",
-    "Quran classes Barcelona",
-    "Quran classes Valencia",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("online-quran-classes-spain", {
+    title: "Online Quran Classes in Spain",
+    description:
+      "Live 1-on-1 online Quran classes in Spain for kids and adults, from $30/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida in CET and CEST.",
+    path: "/online-quran-classes-spain",
+    keywords: [
+      "online Quran classes Spain",
+      "Quran teacher Spain",
+      "online Quran classes for kids Spain",
+      "female Quran teacher Spain",
+      "online Hifz classes Spain",
+      "Quran classes Madrid",
+      "Quran classes Barcelona",
+      "Quran classes Valencia",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const ES_FAQS = [
   {

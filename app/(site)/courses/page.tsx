@@ -10,7 +10,8 @@ import Newsletter from "@/components/sections/newsletter";
 import { getDictionary } from "@/lib/dictionary";
 import { COURSES_DATA } from "@/lib/courses-data";
 import { Breadcrumbs, ENTITY_STATEMENT } from "@/components/seo/JsonLd";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata, getPublicCmsPage } from "@/lib/cms-public";
+import { cmsHref, cmsText } from "@/lib/cms-sections";
 import {
   LocalizedCourseStartingPrice,
   LocalizedPriceText,
@@ -26,23 +27,31 @@ import {
   Users,
 } from "lucide-react";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Courses for Kids & Adults",
-  description:
-    "Explore online Quran and Arabic courses at Al Kahaf Academy: Noorani Qaida for beginners, Quran with Tajweed, Hifz memorization, and Quranic Arabic.",
-  path: "/courses",
-  keywords: [
-    "Online Quran courses",
-    "Noorani Qaida course online",
-    "Online Tajweed course",
-    "Online Hifz course",
-    "Quranic Arabic course",
-    "Al Kahaf Academy courses",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("courses", {
+    title: "Online Quran Courses for Kids & Adults",
+    description:
+      "Explore online Quran and Arabic courses at Al Kahaf Academy: Noorani Qaida for beginners, Quran with Tajweed, Hifz memorization, and Quranic Arabic.",
+    path: "/courses",
+    keywords: [
+      "Online Quran courses",
+      "Noorani Qaida course online",
+      "Online Tajweed course",
+      "Online Hifz course",
+      "Quranic Arabic course",
+      "Al Kahaf Academy courses",
+    ],
+  });
+}
 
 export default async function CoursesHubPage() {
-  const dict = await getDictionary();
+  const [dict, cmsPage] = await Promise.all([
+    getDictionary(),
+    getPublicCmsPage("courses"),
+  ]);
+  const s = cmsPage?.sections;
 
   return (
     <main className="bg-[#FCFBF8] text-[#2D1C13] overflow-hidden min-h-screen">
@@ -50,21 +59,24 @@ export default async function CoursesHubPage() {
       <Breadcrumbs items={[{ name: "Courses", href: "/courses" }]} />
 
       <PagesHero
-        title="Online Quran & Islamic Courses"
-        description="Structured 1-on-1 online courses designed for children, teens, adults, and sisters worldwide. Every course starts with a free 3-day evaluation trial."
-        imageSrc="/images/islamic-academy-hall.webp"
-        imageAlt="Online Quran and Islamic Courses at Al Kahaf Academy"
+        title={cmsPage?.h1 || "Online Quran & Islamic Courses"}
+        description={
+          cmsPage?.subtitle ||
+          "Structured 1-on-1 online courses designed for children, teens, adults, and sisters worldwide. Every course starts with a free 3-day evaluation trial."
+        }
+        imageSrc={cmsPage?.hero_image_url || "/images/islamic-academy-hall.webp"}
+        imageAlt={cmsPage?.hero_image_alt || "Online Quran and Islamic Courses at Al Kahaf Academy"}
         badge={{
-          text: "4 Core Learning Tracks • All Ages",
+          text: cmsPage?.hero_badge || "4 Core Learning Tracks • All Ages",
           icon: BookOpen,
         }}
         primaryAction={{
-          text: "Start 3-Day Free Trial",
-          href: "/free-trial",
+          text: cmsPage?.primary_cta_label || "Start 3-Day Free Trial",
+          href: cmsPage?.primary_cta_href || "/free-trial",
         }}
         secondaryAction={{
-          text: "Compare Fee Plans",
-          href: "/pricing",
+          text: cmsPage?.secondary_cta_label || "Compare Fee Plans",
+          href: cmsPage?.secondary_cta_href || "/pricing",
         }}
       />
 
@@ -73,25 +85,39 @@ export default async function CoursesHubPage() {
         <div className="max-w-7xl mx-auto px-5 sm:px-10">
           <div className="bg-[#FAF7F2] rounded-3xl p-6 sm:p-8 border border-[#EAE3D6] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]">
-                Academic Standards &amp; Official Curriculum
+              <p
+                data-cms="courses.standardsEyebrow"
+                className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]"
+              >
+                {cmsText(s, "courses.standardsEyebrow", "Academic Standards & Official Curriculum")}
               </p>
-              <p className="text-sm sm:text-base text-[#2D1C13] font-medium leading-relaxed">
-                {ENTITY_STATEMENT} Each course below includes a dedicated syllabus, 1-on-1 live instruction via Zoom or Google Meet, certified male and female teachers, and monthly progress tracking.
+              <p
+                data-cms="courses.standardsBody"
+                className="text-sm sm:text-base text-[#2D1C13] font-medium leading-relaxed"
+              >
+                {cmsText(
+                  s,
+                  "courses.standardsBody",
+                  `${ENTITY_STATEMENT} Each course below includes a dedicated syllabus, 1-on-1 live instruction via Zoom or Google Meet, certified male and female teachers, and monthly progress tracking.`,
+                )}
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
-                href="/teachers"
+                href={cmsHref(s, "courses.btn1Href", "/teachers")}
                 className="px-5 py-2.5 rounded-xl bg-white border border-[#EAE3D6] hover:border-[#C5A059] text-xs sm:text-sm font-bold text-[#2D1C13] transition-colors"
               >
-                Teacher Qualifications
+                <span data-cms="courses.btn1Label" data-cms-href="courses.btn1Href">
+                  {cmsText(s, "courses.btn1Label", "Teacher Qualifications")}
+                </span>
               </Link>
               <Link
-                href="/schedule"
+                href={cmsHref(s, "courses.btn2Href", "/schedule")}
                 className="px-5 py-2.5 rounded-xl bg-white border border-[#EAE3D6] hover:border-[#C5A059] text-xs sm:text-sm font-bold text-[#2D1C13] transition-colors"
               >
-                24/7 Class Timings
+                <span data-cms="courses.btn2Label" data-cms-href="courses.btn2Href">
+                  {cmsText(s, "courses.btn2Label", "24/7 Class Timings")}
+                </span>
               </Link>
             </div>
           </div>
@@ -102,11 +128,28 @@ export default async function CoursesHubPage() {
       <section className="py-16 md:py-24 bg-[#FAF7F2]">
         <div className="max-w-7xl mx-auto px-5 sm:px-10">
           <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1C13]">
-              Choose the Right <span className="text-[#C5A059] italic">Learning Path</span>
+            <h2
+              data-cms="courses.gridHeading"
+              className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1C13]"
+            >
+              {cmsText(s, "courses.gridHeading", "Choose the Right Learning Path") ===
+              "Choose the Right Learning Path" ? (
+                <>
+                  Choose the Right <span className="text-[#C5A059] italic">Learning Path</span>
+                </>
+              ) : (
+                cmsText(s, "courses.gridHeading", "Choose the Right Learning Path")
+              )}
             </h2>
-            <p className="text-[#5C4A3E] text-base sm:text-lg font-medium">
-              Click any course below to explore its full module-by-module curriculum, prerequisites, learning outcomes, and frequently asked questions.
+            <p
+              data-cms="courses.gridSub"
+              className="text-[#5C4A3E] text-base sm:text-lg font-medium"
+            >
+              {cmsText(
+                s,
+                "courses.gridSub",
+                "Click any course below to explore its full module-by-module curriculum, prerequisites, learning outcomes, and frequently asked questions.",
+              )}
             </p>
           </div>
 
@@ -186,11 +229,17 @@ export default async function CoursesHubPage() {
         <div className="max-w-7xl mx-auto px-5 sm:px-10 grid md:grid-cols-3 gap-8">
           <div className="p-6 rounded-2xl bg-[#FAF7F2] border border-[#EAE3D6] space-y-2">
             <Users className="w-8 h-8 text-[#C5A059]" />
-            <h3 className="text-lg font-serif font-bold text-[#2D1C13]">
-              Male &amp; Female Certified Tutors
+            <h3 data-cms="courses.pill0.title" className="text-lg font-serif font-bold text-[#2D1C13]">
+              {cmsText(s, "courses.pill0.title", "Male & Female Certified Tutors")}
             </h3>
             <p className="text-sm text-[#5C4A3E] leading-relaxed">
-              Choose a certified male Qari/Hafiz or a dedicated female Qariah/Hafiza for sisters and young girls.{" "}
+              <span data-cms="courses.pill0.desc">
+                {cmsText(
+                  s,
+                  "courses.pill0.desc",
+                  "Choose a certified male Qari/Hafiz or a dedicated female Qariah/Hafiza for sisters and young girls.",
+                )}
+              </span>{" "}
               <Link href="/teachers" className="text-[#9F7A38] font-bold hover:underline">
                 Learn about our teachers →
               </Link>
@@ -198,11 +247,17 @@ export default async function CoursesHubPage() {
           </div>
           <div className="p-6 rounded-2xl bg-[#FAF7F2] border border-[#EAE3D6] space-y-2">
             <Globe className="w-8 h-8 text-[#C5A059]" />
-            <h3 className="text-lg font-serif font-bold text-[#2D1C13]">
-              24/7 Global Time Zones
+            <h3 data-cms="courses.pill1.title" className="text-lg font-serif font-bold text-[#2D1C13]">
+              {cmsText(s, "courses.pill1.title", "24/7 Global Time Zones")}
             </h3>
             <p className="text-sm text-[#5C4A3E] leading-relaxed">
-              Classes are scheduled around your local time zone in the UK, USA, Canada, Australia, and Europe.{" "}
+              <span data-cms="courses.pill1.desc">
+                {cmsText(
+                  s,
+                  "courses.pill1.desc",
+                  "Classes are scheduled around your local time zone in the UK, USA, Canada, Australia, and Europe.",
+                )}
+              </span>{" "}
               <Link href="/schedule" className="text-[#9F7A38] font-bold hover:underline">
                 View class schedule →
               </Link>
@@ -210,8 +265,8 @@ export default async function CoursesHubPage() {
           </div>
           <div className="p-6 rounded-2xl bg-[#FAF7F2] border border-[#EAE3D6] space-y-2">
             <ShieldCheck className="w-8 h-8 text-[#C5A059]" />
-            <h3 className="text-lg font-serif font-bold text-[#2D1C13]">
-              Transparent Monthly Plans
+            <h3 data-cms="courses.pill2.title" className="text-lg font-serif font-bold text-[#2D1C13]">
+              {cmsText(s, "courses.pill2.title", "Transparent Monthly Plans")}
             </h3>
             <p className="text-sm text-[#5C4A3E] leading-relaxed">
               Plans start at{" "}
@@ -225,8 +280,8 @@ export default async function CoursesHubPage() {
         </div>
       </section>
 
-      <FAQSection dict={dict.faq} />
-      <ContactForm dict={dict.contact} />
+      <FAQSection dict={dict.faq} cmsSections={s} />
+      <ContactForm dict={dict.contact} cmsSections={s} />
       <Newsletter lang="en" />
       <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>

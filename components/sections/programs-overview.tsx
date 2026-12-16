@@ -12,13 +12,15 @@ import {
   Check,
   Star,
 } from "lucide-react";
+import { cmsHref, cmsText } from "@/lib/cms-sections";
 
 interface ProgramsOverviewProps {
   dict: any;
   lang?: string;
+  cmsSections?: Record<string, string> | null;
 }
 
-export default function ProgramsOverview({ dict }: ProgramsOverviewProps) {
+export default function ProgramsOverview({ dict, cmsSections }: ProgramsOverviewProps) {
   const languageProgram = {
     title: "Urdu Language",
     description:
@@ -30,7 +32,7 @@ export default function ProgramsOverview({ dict }: ProgramsOverviewProps) {
     ],
   };
 
-  const programs = [
+  const basePrograms = [
     {
       ...(dict?.nazra || dict?.programs?.[0]),
       shortTitle: "Nazra & Qaida",
@@ -69,10 +71,36 @@ export default function ProgramsOverview({ dict }: ProgramsOverviewProps) {
     },
   ].filter((p) => p && p.title);
 
+  const programs = basePrograms.map((p: any, idx: number) => ({
+    ...p,
+    track: cmsText(cmsSections, `programs.card${idx}.track`, p.track),
+    badge: cmsText(cmsSections, `programs.card${idx}.badge`, p.badge),
+    title: cmsText(cmsSections, `programs.card${idx}.title`, p.title),
+    description: cmsText(cmsSections, `programs.card${idx}.desc`, p.description),
+    link: cmsHref(cmsSections, `programs.card${idx}.href`, p.link),
+    ctaLabel: cmsText(
+      cmsSections,
+      `programs.card${idx}.cta`,
+      `Explore ${p.shortTitle || p.title}`,
+    ),
+    features: (p.features || []).map((f: string, fIdx: number) =>
+      cmsText(cmsSections, `programs.card${idx}.f${fIdx}`, f),
+    ),
+  }));
+
   const audiencePills = [
-    { label: "Kids", href: "/quran-classes-for-kids" },
-    { label: "Sisters", href: "/quran-classes-for-sisters" },
-    { label: "Adults", href: "/quran-classes-for-adults" },
+    {
+      label: cmsText(cmsSections, "programs.pill0.label", "Kids"),
+      href: cmsHref(cmsSections, "programs.pill0.href", "/quran-classes-for-kids"),
+    },
+    {
+      label: cmsText(cmsSections, "programs.pill1.label", "Sisters"),
+      href: cmsHref(cmsSections, "programs.pill1.href", "/quran-classes-for-sisters"),
+    },
+    {
+      label: cmsText(cmsSections, "programs.pill2.label", "Adults"),
+      href: cmsHref(cmsSections, "programs.pill2.href", "/quran-classes-for-adults"),
+    },
   ];
 
   return (
@@ -105,11 +133,14 @@ export default function ProgramsOverview({ dict }: ProgramsOverviewProps) {
         >
           <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-[#0B362A] text-[#E7C675] text-[11px] sm:text-xs font-bold border border-[#C69E4B]/55 tracking-[0.16em] uppercase shadow-[0_6px_18px_rgba(11,54,42,0.16)] mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-[#E7C675]" />
-            <span>{dict?.offerings || "Our Offerings"}</span>
+            <span data-cms="programs.offerings">{dict?.offerings || "Our Offerings"}</span>
           </span>
 
-          <h2 className="text-3xl sm:text-4xl md:text-[44px] font-serif font-bold text-[#0B362A] tracking-tight leading-[1.12]">
-            {dict?.title?.includes("Programs") ? (
+          <h2
+            data-cms="programs.title"
+            className="text-3xl sm:text-4xl md:text-[44px] font-serif font-bold text-[#0B362A] tracking-tight leading-[1.12]"
+          >
+            {dict?.title === "Our Programs" ? (
               <>
                 Our <span className="text-[#C69E4B] italic">Programs</span>
               </>
@@ -129,7 +160,10 @@ export default function ProgramsOverview({ dict }: ProgramsOverviewProps) {
             <span className="w-10 h-[1.5px] bg-gradient-to-l from-transparent to-[#C69E4B]/60 rounded-full" />
           </div>
 
-          <p className="text-[#354B43] font-sans text-sm sm:text-base lg:text-[17px] leading-relaxed">
+          <p
+            data-cms="programs.subtitle"
+            className="text-[#354B43] font-sans text-sm sm:text-base lg:text-[17px] leading-relaxed"
+          >
             {dict?.subtitle}
           </p>
         </m.div>
@@ -190,6 +224,7 @@ export default function ProgramsOverview({ dict }: ProgramsOverviewProps) {
                       {program.icon}
                     </div>
                     <span
+                      data-cms={`programs.card${idx}.track`}
                       className={`font-serif text-xs font-bold tracking-widest ${
                         isPopular ? "text-[#E7C675]/85" : "text-[#9F7A38]"
                       }`}
@@ -206,13 +241,14 @@ export default function ProgramsOverview({ dict }: ProgramsOverviewProps) {
                     }`}
                   >
                     {isPopular && <Star className="w-3 h-3 fill-[#07241B]" />}
-                    <span>{program.badge}</span>
+                    <span data-cms={`programs.card${idx}.badge`}>{program.badge}</span>
                   </span>
                 </div>
 
                 {/* Title & Description */}
                 <div className="relative z-10">
                   <h3
+                    data-cms={`programs.card${idx}.title`}
                     className={`text-[21px] font-bold font-serif leading-snug mb-2.5 transition-colors ${
                       isPopular
                         ? "text-white group-hover:text-[#F2D388]"
@@ -223,6 +259,7 @@ export default function ProgramsOverview({ dict }: ProgramsOverviewProps) {
                   </h3>
 
                   <p
+                    data-cms={`programs.card${idx}.desc`}
                     className={`font-sans text-[13.5px] leading-relaxed xl:min-h-[64px] ${
                       isPopular ? "text-[#D9E5DF]" : "text-[#4A5E57]"
                     }`}
@@ -259,7 +296,7 @@ export default function ProgramsOverview({ dict }: ProgramsOverviewProps) {
                         >
                           <Check className="w-3 h-3 stroke-[2.75]" />
                         </span>
-                        <span>{feature}</span>
+                        <span data-cms={`programs.card${idx}.f${fIdx}`}>{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -276,7 +313,12 @@ export default function ProgramsOverview({ dict }: ProgramsOverviewProps) {
                     }`}
                     aria-label={`Explore ${program.title} course at Al Kahaf Academy`}
                   >
-                    <span>Explore {program.shortTitle || program.title}</span>
+                    <span
+                      data-cms={`programs.card${idx}.cta`}
+                      data-cms-href={`programs.card${idx}.href`}
+                    >
+                      {program.ctaLabel}
+                    </span>
                     <span
                       className={`w-7 h-7 rounded-xl flex items-center justify-center transition-all duration-300 shrink-0 ${
                         isPopular
@@ -296,17 +338,25 @@ export default function ProgramsOverview({ dict }: ProgramsOverviewProps) {
         {/* Unified Bottom Audience & Language Strip */}
         <div className="mt-12 sm:mt-14 max-w-4xl mx-auto rounded-3xl bg-white/95 backdrop-blur-sm border border-[#C69E4B]/40 shadow-[0_10px_30px_rgba(11,54,42,0.06)] px-6 py-5 sm:px-8 sm:py-6 flex flex-col lg:flex-row items-center justify-between gap-4">
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-center lg:text-left">
-            <span className="text-xs sm:text-sm font-semibold text-[#0B362A]">
-              Classes tailored for:
+            <span
+              data-cms="programs.audienceIntro"
+              className="text-xs sm:text-sm font-semibold text-[#0B362A]"
+            >
+              {cmsText(cmsSections, "programs.audienceIntro", "Classes tailored for:")}
             </span>
             <div className="flex flex-wrap items-center justify-center gap-2">
-              {audiencePills.map((item) => (
+              {audiencePills.map((item, idx) => (
                 <Link
-                  key={item.href}
+                  key={item.href + idx}
                   href={item.href}
                   className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#F9F6EE] hover:bg-[#0B362A] text-[#0B362A] hover:text-white border border-[#E6DFCE] hover:border-[#0B362A] text-xs font-bold transition-all duration-200"
                 >
-                  {item.label}
+                  <span
+                    data-cms={`programs.pill${idx}.label`}
+                    data-cms-href={`programs.pill${idx}.href`}
+                  >
+                    {item.label}
+                  </span>
                 </Link>
               ))}
             </div>
@@ -315,10 +365,12 @@ export default function ProgramsOverview({ dict }: ProgramsOverviewProps) {
           <div className="hidden lg:block w-px h-7 bg-[#E6DFCE]" />
 
           <Link
-            href="/pricing?tab=languages"
+            href={cmsHref(cmsSections, "programs.langHref", "/pricing?tab=languages")}
             className="group/lang inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0B362A] hover:bg-[#0F4536] text-[#E7C675] border border-[#C69E4B]/50 text-xs sm:text-sm font-bold transition-all duration-200 shrink-0 shadow-xs"
           >
-            <span>Urdu Language Plans</span>
+            <span data-cms="programs.langCta" data-cms-href="programs.langHref">
+              {cmsText(cmsSections, "programs.langCta", "Urdu Language Plans")}
+            </span>
             <ArrowRight className="w-3.5 h-3.5 text-[#E7C675] group-hover/lang:translate-x-0.5 transition-transform" />
           </Link>
         </div>

@@ -4,25 +4,29 @@ import Link from "next/link";
 import CountryLandingPage from "@/components/sections/country-landing-page";
 import { getDictionary } from "@/lib/dictionary";
 import { getCourseBySlug } from "@/lib/courses-data";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata } from "@/lib/cms-public";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes in Canada",
-  description:
-    "Live 1-on-1 online Quran classes in Canada for kids and adults, from CAD 35/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida in every time zone.",
-  path: "/online-quran-classes-canada",
-  keywords: [
-    "online Quran classes Canada",
-    "Quran teacher Canada",
-    "online Quran classes for kids Canada",
-    "female Quran teacher Canada",
-    "online Hifz classes Canada",
-    "Quran classes Toronto",
-    "Quran classes Calgary",
-    "Quran classes Vancouver",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("online-quran-classes-canada", {
+    title: "Online Quran Classes in Canada",
+    description:
+      "Live 1-on-1 online Quran classes in Canada for kids and adults, from CAD 35/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida in every time zone.",
+    path: "/online-quran-classes-canada",
+    keywords: [
+      "online Quran classes Canada",
+      "Quran teacher Canada",
+      "online Quran classes for kids Canada",
+      "female Quran teacher Canada",
+      "online Hifz classes Canada",
+      "Quran classes Toronto",
+      "Quran classes Calgary",
+      "Quran classes Vancouver",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const CANADA_FAQS = [
   {

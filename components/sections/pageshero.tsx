@@ -59,11 +59,14 @@ const PagesHero = ({
           {badge && (
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B362A] border border-[#C69E4B]/55 text-[#E7C675] text-xs sm:text-sm font-bold tracking-wide shadow-[0_6px_18px_rgba(11,54,42,0.16)]">
               <badge.icon className="w-4 h-4 shrink-0" />
-              <span>{badge.text}</span>
+              <span data-cms="hero_badge">{badge.text}</span>
             </div>
           )}
 
-          <h1 className="text-4xl md:text-5xl lg:text-[54px] font-serif font-bold leading-[1.12] tracking-tight text-[#0B362A]">
+          <h1
+            data-cms="h1"
+            className="text-4xl md:text-5xl lg:text-[54px] font-serif font-bold leading-[1.12] tracking-tight text-[#0B362A]"
+          >
             {title}{" "}
             {highlight && (
               <span className="text-[#C69E4B] italic">{highlight}</span>
@@ -77,7 +80,10 @@ const PagesHero = ({
             <span className="w-10 h-[1.5px] bg-gradient-to-r from-[#C69E4B]/60 to-transparent rounded-full" />
           </div>
 
-          <p className="text-base sm:text-lg text-[#354B43] leading-relaxed max-w-xl font-sans">
+          <p
+            data-cms="subtitle"
+            className="text-base sm:text-lg text-[#354B43] leading-relaxed max-w-xl font-sans"
+          >
             {description}
           </p>
 
@@ -88,7 +94,9 @@ const PagesHero = ({
                   href={primaryAction.href}
                   className="group inline-flex items-center gap-2.5 px-7 py-3.5 md:px-8 md:py-4 bg-gradient-to-r from-[#0F4536] via-[#0B362A] to-[#08291F] hover:from-[#135442] hover:to-[#0B362A] text-white border border-[#C69E4B]/55 font-bold rounded-full transition-all shadow-[0_12px_28px_rgba(11,54,42,0.22)] hover:-translate-y-0.5 active:scale-95 text-sm md:text-base"
                 >
-                  <span>{primaryAction.text}</span>
+                  <span data-cms="primary_cta_label" data-cms-href="primary_cta_href">
+                    {primaryAction.text}
+                  </span>
                   <ArrowRight className="w-4 h-4 text-[#E7C675] transition-transform group-hover:translate-x-0.5" />
                 </Link>
               )}
@@ -97,7 +105,9 @@ const PagesHero = ({
                   href={secondaryAction.href}
                   className="inline-flex items-center px-7 py-3.5 md:px-8 md:py-4 bg-white border border-[#C69E4B]/50 text-[#0B362A] font-bold rounded-full hover:bg-[#0B362A] hover:text-white hover:border-[#0B362A] transition-all shadow-sm active:scale-95 text-sm md:text-base"
                 >
-                  {secondaryAction.text}
+                  <span data-cms="secondary_cta_label" data-cms-href="secondary_cta_href">
+                    {secondaryAction.text}
+                  </span>
                 </Link>
               )}
             </div>
@@ -113,6 +123,12 @@ const PagesHero = ({
               <Image
                 src={imageSrc}
                 alt={imageAlt}
+                data-cms="hero_image_url"
+                data-cms-kind="image"
+                data-cms-alt="hero_image_alt"
+                unoptimized={
+                  imageSrc.startsWith("/api/") || imageSrc.startsWith("http")
+                }
                 fill
                 quality={75}
                 sizes="(max-width: 768px) 100vw, 50vw"

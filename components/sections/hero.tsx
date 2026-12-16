@@ -4,10 +4,23 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Users, Clock, Star } from "lucide-react";
+import { cmsText } from "@/lib/cms-sections";
 
 interface HeroSectionProps {
   dict?: any;
   lang?: string;
+  cmsPage?: {
+    h1?: string;
+    subtitle?: string;
+    hero_badge?: string;
+    primary_cta_label?: string;
+    primary_cta_href?: string;
+    secondary_cta_label?: string;
+    secondary_cta_href?: string;
+    hero_image_url?: string;
+    hero_image_alt?: string;
+    sections?: Record<string, string>;
+  } | null;
 }
 
 const AUDIENCE_LINKS = [
@@ -16,7 +29,28 @@ const AUDIENCE_LINKS = [
   { label: "Adults", href: "/quran-classes-for-adults" },
 ];
 
-const HeroSection: React.FC<HeroSectionProps> = () => {
+const HeroSection: React.FC<HeroSectionProps> = ({ cmsPage }) => {
+  const badgeText = cmsPage?.hero_badge || "Al Kahaf Academy, Online Quran Academy";
+  const defaultH1 = "Online Quran Classes for Kids & Adults";
+  const h1Text = cmsPage?.h1 || defaultH1;
+  const isDefaultSplitH1 = h1Text.trim() === defaultH1;
+  const primaryLabel = cmsPage?.primary_cta_label || "Start Free 3-Day Trial →";
+  const primaryHref = cmsPage?.primary_cta_href || "/free-trial";
+  const secondaryLabel = cmsPage?.secondary_cta_label || "Explore Courses";
+  const secondaryHref = cmsPage?.secondary_cta_href || "/courses";
+  const heroImageUrl =
+    cmsPage?.hero_image_url || "/images/hero-quran-sanctuary-v2.webp";
+  const heroImageAlt =
+    cmsPage?.hero_image_alt ||
+    "Open Holy Quran on wooden rehal beside a laptop displaying an Arabic Tajweed lesson under a glowing brass lantern";
+  const s = cmsPage?.sections;
+  const trustText = cmsText(s, "hero.trustBadge", "Rated 4.9/5 by Families");
+  const isDefaultTrust = trustText.trim() === "Rated 4.9/5 by Families";
+  const cardTitle = cmsText(s, "hero.cardTitle", "Certified Male & Female Teachers");
+  const cardSub = cmsText(s, "hero.cardSub", "Noorani Qaida · Tajweed · Hifz");
+  const cardAddon = cmsText(s, "hero.cardAddon", "Optional Arabic & Urdu Add-on");
+  const pill1 = cmsText(s, "hero.pill1", "1-on-1 Live Classes");
+  const pill2 = cmsText(s, "hero.pill2", "24/7 Flexible Timings");
   return (
     <section className="relative w-full bg-[#F9F6EE] text-[#0B362A] border-b border-[#E6DFCE] overflow-hidden">
       {/* Subtle Islamic Geometric Pattern Watermark in Top-Left Corner */}
@@ -100,43 +134,70 @@ const HeroSection: React.FC<HeroSectionProps> = () => {
                   className="object-contain object-center"
                 />
               </div>
-              <p className="text-[10.5px] min-[390px]:text-[11px] sm:text-xs md:text-[10px] lg:text-[12px] xl:text-[13.5px] font-bold tracking-[0.11em] min-[390px]:tracking-[0.13em] sm:tracking-[0.20em] md:tracking-[0.12em] lg:tracking-[0.18em] xl:tracking-[0.22em] uppercase text-[#9F7A38] leading-snug text-center md:text-left">
-                Al Kahaf Academy, Online Quran Academy
+              <p
+                data-cms="hero_badge"
+                className="text-[10.5px] min-[390px]:text-[11px] sm:text-xs md:text-[10px] lg:text-[12px] xl:text-[13.5px] font-bold tracking-[0.11em] min-[390px]:tracking-[0.13em] sm:tracking-[0.20em] md:tracking-[0.12em] lg:tracking-[0.18em] xl:tracking-[0.22em] uppercase text-[#9F7A38] leading-snug text-center md:text-left"
+              >
+                {badgeText}
               </p>
             </div>
 
             {/* Editorial Serif Headline */}
-            <h1 className="font-serif font-bold text-[#0B362A] text-[31px] min-[390px]:text-[34px] md:text-[34px] lg:text-[48px] xl:text-[58px] leading-[1.06] tracking-tight mb-3.5 md:mb-4 lg:mb-5">
-              <span className="whitespace-nowrap">Online Quran Classes</span>{" "}
-              <span className="block italic font-semibold text-[#C69E4B] mt-0.5">
-                for Kids &amp; Adults
-              </span>
+            <h1
+              data-cms="h1"
+              className="font-serif font-bold text-[#0B362A] text-[31px] min-[390px]:text-[34px] md:text-[34px] lg:text-[48px] xl:text-[58px] leading-[1.06] tracking-tight mb-3.5 md:mb-4 lg:mb-5"
+            >
+              {isDefaultSplitH1 ? (
+                <>
+                  <span className="whitespace-nowrap">Online Quran Classes</span>{" "}
+                  <span className="block italic font-semibold text-[#C69E4B] mt-0.5">
+                    for Kids &amp; Adults
+                  </span>
+                </>
+              ) : (
+                h1Text
+              )}
             </h1>
 
             {/* Subtitle (strictly no em-dashes) */}
-            <p className="font-sans text-[#354B43] text-[13.5px] sm:text-sm lg:text-[17px] leading-[1.55] md:leading-[1.6] max-w-[330px] sm:max-w-[440px] md:max-w-[540px] mb-5 md:mb-7 lg:mb-8">
-              Live 1-on-1 Noorani Qaida, Tajweed, and Hifz with certified male
-              and female teachers
-              <span className="md:hidden">.</span>
-              <span className="hidden md:inline">
-                {" "}
-                for families across the USA, UK, Canada, and Australia.
-              </span>
+            <p
+              data-cms="subtitle"
+              className="font-sans text-[#354B43] text-[13.5px] sm:text-sm lg:text-[17px] leading-[1.55] md:leading-[1.6] max-w-[330px] sm:max-w-[440px] md:max-w-[540px] mb-5 md:mb-7 lg:mb-8"
+            >
+              {cmsPage?.subtitle &&
+              cmsPage.subtitle !==
+                "Live 1-on-1 Noorani Qaida, Tajweed, and Hifz with certified male and female teachers for families across the USA, UK, Canada, and Australia." ? (
+                cmsPage.subtitle
+              ) : (
+                <>
+                  Live 1-on-1 Noorani Qaida, Tajweed, and Hifz with certified male
+                  and female teachers
+                  <span className="md:hidden">.</span>
+                  <span className="hidden md:inline">
+                    {" "}
+                    for families across the USA, UK, Canada, and Australia.
+                  </span>
+                </>
+              )}
             </p>
 
             {/* CTA Buttons (Stacked Full-Width on Mobile, Side-by-Side on Desktop) */}
             <div className="flex flex-col md:flex-row items-center justify-center md:justify-start gap-2.5 md:gap-3.5 w-full max-w-[330px] md:max-w-none md:w-auto mb-3.5 md:mb-4">
               <Link
-                href="/free-trial"
+                href={primaryHref}
+                data-cms="primary_cta_label"
+                data-cms-href="primary_cta_href"
                 className="inline-flex items-center justify-center w-full md:w-auto h-11 lg:h-12 px-6 lg:px-7 rounded-full bg-[#0B362A] hover:bg-[#08291F] text-white font-semibold text-sm lg:text-[15px] whitespace-nowrap shadow-[0_8px_20px_rgba(11,54,42,0.22)] hover:-translate-y-0.5 active:scale-[0.98] transition-all"
               >
-                Start Free 3-Day Trial →
+                {primaryLabel}
               </Link>
               <Link
-                href="/courses"
+                href={secondaryHref}
+                data-cms="secondary_cta_label"
+                data-cms-href="secondary_cta_href"
                 className="inline-flex items-center justify-center w-full md:w-auto h-11 lg:h-12 px-6 lg:px-7 rounded-full bg-[#F9F6EE] hover:bg-[#EFE9D8] text-[#0B362A] border border-[#0B362A]/35 font-semibold text-sm lg:text-[15px] whitespace-nowrap hover:-translate-y-0.5 active:scale-[0.98] transition-all"
               >
-                Explore Courses
+                {secondaryLabel}
               </Link>
             </div>
 
@@ -154,8 +215,17 @@ const HeroSection: React.FC<HeroSectionProps> = () => {
                   />
                 ))}
               </div>
-              <span className="text-xs lg:text-[13.5px] font-semibold text-[#0B362A]">
-                Rated <span className="text-[#9F7A38]">4.9/5</span> by Families
+              <span
+                data-cms="hero.trustBadge"
+                className="text-xs lg:text-[13.5px] font-semibold text-[#0B362A]"
+              >
+                {isDefaultTrust ? (
+                  <>
+                    Rated <span className="text-[#9F7A38]">4.9/5</span> by Families
+                  </>
+                ) : (
+                  trustText
+                )}
               </span>
             </div>
 
@@ -184,7 +254,7 @@ const HeroSection: React.FC<HeroSectionProps> = () => {
                   strokeWidth={1.65}
                 />
                 <span className="md:hidden">1-on-1 Live</span>
-                <span className="hidden md:inline">1-on-1 Live Classes</span>
+                <span data-cms="hero.pill1" className="hidden md:inline">{pill1}</span>
               </div>
               <div className="inline-flex items-center gap-2 text-xs lg:text-[13.5px] font-medium text-[#2A3F38]">
                 <Clock
@@ -192,7 +262,7 @@ const HeroSection: React.FC<HeroSectionProps> = () => {
                   strokeWidth={1.65}
                 />
                 <span className="md:hidden">24/7 Slots</span>
-                <span className="hidden md:inline">24/7 Flexible Timings</span>
+                <span data-cms="hero.pill2" className="hidden md:inline">{pill2}</span>
               </div>
             </div>
           </div>
@@ -209,8 +279,15 @@ const HeroSection: React.FC<HeroSectionProps> = () => {
                 }}
               >
                 <Image
-                  src="/images/hero-quran-sanctuary-v2.webp"
-                  alt="Open Holy Quran on wooden rehal beside a laptop displaying an Arabic Tajweed lesson under a glowing brass lantern"
+                  src={heroImageUrl}
+                  alt={heroImageAlt}
+                  data-cms="hero_image_url"
+                  data-cms-kind="image"
+                  data-cms-alt="hero_image_alt"
+                  unoptimized={
+                    heroImageUrl.startsWith("/api/") ||
+                    heroImageUrl.startsWith("http")
+                  }
                   fill
                   priority
                   fetchPriority="high"
@@ -250,14 +327,23 @@ const HeroSection: React.FC<HeroSectionProps> = () => {
                   className="pointer-events-none absolute inset-[5px] rounded-xl border border-[#C69E4B]/45"
                 />
                 <div className="relative z-10">
-                  <p className="font-sans font-semibold text-white text-[12.5px] md:text-[13px] lg:text-[15px] leading-snug drop-shadow-xs">
-                    Certified Male &amp; Female Teachers
+                  <p
+                    data-cms="hero.cardTitle"
+                    className="font-sans font-semibold text-white text-[12.5px] md:text-[13px] lg:text-[15px] leading-snug drop-shadow-xs"
+                  >
+                    {cardTitle}
                   </p>
-                  <p className="font-sans text-[10px] md:text-[10.5px] lg:text-[11px] text-[#EEF4F1] mt-1 md:mt-1.5 lg:mt-2">
-                    Noorani Qaida · Tajweed · Hifz
+                  <p
+                    data-cms="hero.cardSub"
+                    className="font-sans text-[10px] md:text-[10.5px] lg:text-[11px] text-[#EEF4F1] mt-1 md:mt-1.5 lg:mt-2"
+                  >
+                    {cardSub}
                   </p>
-                  <p className="font-sans text-[10px] md:text-[10.5px] lg:text-[11px] font-medium text-[#F0CE7A] mt-0.5">
-                    Optional Arabic &amp; Urdu Add-on
+                  <p
+                    data-cms="hero.cardAddon"
+                    className="font-sans text-[10px] md:text-[10.5px] lg:text-[11px] font-medium text-[#F0CE7A] mt-0.5"
+                  >
+                    {cardAddon}
                   </p>
                 </div>
               </div>

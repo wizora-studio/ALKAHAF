@@ -4,26 +4,30 @@ import Link from "next/link";
 import CountryLandingPage from "@/components/sections/country-landing-page";
 import { getDictionary } from "@/lib/dictionary";
 import { getCourseBySlug } from "@/lib/courses-data";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata } from "@/lib/cms-public";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes in Italy",
-  description:
-    "Live 1-on-1 online Quran classes in Italy for kids and adults, from $30/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida in CET and CEST.",
-  path: "/online-quran-classes-italy",
-  keywords: [
-    "online Quran classes Italy",
-    "Quran teacher Italy",
-    "online Quran classes for kids Italy",
-    "female Quran teacher Italy",
-    "online Hifz classes Italy",
-    "Quran classes Milan",
-    "Quran classes Rome",
-    "Quran classes Turin",
-    "Quran classes Bologna",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("online-quran-classes-italy", {
+    title: "Online Quran Classes in Italy",
+    description:
+      "Live 1-on-1 online Quran classes in Italy for kids and adults, from $30/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida in CET and CEST.",
+    path: "/online-quran-classes-italy",
+    keywords: [
+      "online Quran classes Italy",
+      "Quran teacher Italy",
+      "online Quran classes for kids Italy",
+      "female Quran teacher Italy",
+      "online Hifz classes Italy",
+      "Quran classes Milan",
+      "Quran classes Rome",
+      "Quran classes Turin",
+      "Quran classes Bologna",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const IT_FAQS = [
   {

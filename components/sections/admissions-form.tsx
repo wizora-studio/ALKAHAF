@@ -7,13 +7,16 @@ import { sendEnrollmentEmail } from "@/app/actions/send-email";
 import { toast } from "sonner";
 import PhoneInput from "@/components/ui/phone-input";
 import CountrySelect from "@/components/ui/country-select";
+import { cmsText } from "@/lib/cms-sections";
 
 export default function AdmissionsForm({
   dict,
   lang = "en",
+  cmsSections,
 }: {
   dict: any;
   lang?: string;
+  cmsSections?: Record<string, string> | null;
 }) {
   void lang;
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -175,11 +178,16 @@ ${message ? `💬 *Notes / Questions :*\n${message}\n━━━━━━━━━
         <div className="text-center mb-12 space-y-3">
           <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-[#0B362A] text-[#E7C675] text-[11px] sm:text-xs font-bold border border-[#C69E4B]/55 tracking-[0.16em] uppercase shadow-xs">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Free 3-Day Trial Application</span>
+            <span data-cms="admissionsForm.badge">
+              {cmsText(cmsSections, "admissionsForm.badge", "Free 3-Day Trial Application")}
+            </span>
           </span>
 
-          <h2 className="text-3xl md:text-5xl font-bold font-serif text-[#0B362A] tracking-tight pt-1">
-            {dict.title}
+          <h2
+            data-cms="admissionsForm.title"
+            className="text-3xl md:text-5xl font-bold font-serif text-[#0B362A] tracking-tight pt-1"
+          >
+            {cmsText(cmsSections, "admissionsForm.title", dict.title)}
           </h2>
 
           <div className="flex items-center justify-center gap-2.5 py-1">
@@ -188,8 +196,11 @@ ${message ? `💬 *Notes / Questions :*\n${message}\n━━━━━━━━━
             <span className="w-10 h-[1.5px] bg-gradient-to-l from-transparent to-[#C69E4B]/60 rounded-full" />
           </div>
 
-          <p className="text-[#354B43] text-base sm:text-lg max-w-2xl mx-auto">
-            {dict.description}
+          <p
+            data-cms="admissionsForm.description"
+            className="text-[#354B43] text-base sm:text-lg max-w-2xl mx-auto"
+          >
+            {cmsText(cmsSections, "admissionsForm.description", dict.description)}
           </p>
         </div>
 
@@ -200,11 +211,25 @@ ${message ? `💬 *Notes / Questions :*\n${message}\n━━━━━━━━━
               <Monitor className="w-5 h-5" />
             </div>
             <div className="text-center sm:text-left">
-              <span className="block font-serif text-lg font-bold text-white">
-                {dict.online || "Online Classes"}
+              <span
+                data-cms="admissionsForm.onlineTitle"
+                className="block font-serif text-lg font-bold text-white"
+              >
+                {cmsText(
+                  cmsSections,
+                  "admissionsForm.onlineTitle",
+                  dict.online || "Online Classes",
+                )}
               </span>
-              <span className="text-xs text-[#E7C675] font-medium">
-                {dict.onlineDesc || "Live 1-on-1 Interactive Online Classes"}
+              <span
+                data-cms="admissionsForm.onlineDesc"
+                className="text-xs text-[#E7C675] font-medium"
+              >
+                {cmsText(
+                  cmsSections,
+                  "admissionsForm.onlineDesc",
+                  dict.onlineDesc || "Live 1-on-1 Interactive Online Classes",
+                )}
               </span>
             </div>
           </div>
@@ -475,7 +500,13 @@ ${message ? `💬 *Notes / Questions :*\n${message}\n━━━━━━━━━
                     </>
                   ) : (
                     <>
-                      <span>{dict?.submit || "Submit Admission Application"}</span>
+                      <span data-cms="admissionsForm.submitLabel">
+                        {cmsText(
+                          cmsSections,
+                          "admissionsForm.submitLabel",
+                          dict?.submit || "Submit Admission Application",
+                        )}
+                      </span>
                       <Check className="w-5 h-5 text-[#E7C675]" />
                     </>
                   )}
@@ -483,14 +514,22 @@ ${message ? `💬 *Notes / Questions :*\n${message}\n━━━━━━━━━
 
                 <p className="text-center text-xs sm:text-sm text-[#4A5E57] flex items-center justify-center gap-2 font-medium">
                   <FaWhatsapp className="w-4 h-4 text-[#25D366] shrink-0" />
-                  <span>
-                    Upon submission, your details will be sent to WhatsApp to schedule your 3-day free trial.
+                  <span data-cms="admissionsForm.waHint">
+                    {cmsText(
+                      cmsSections,
+                      "admissionsForm.waHint",
+                      "Upon submission, your details will be sent to WhatsApp to schedule your 3-day free trial.",
+                    )}
                   </span>
                 </p>
               </div>
 
-              <p className="text-center text-xs text-[#6B7F77]">
-                {dict?.confMsg || "Your information is protected. We will never share your details."}
+              <p data-cms="admissionsForm.confMsg" className="text-center text-xs text-[#6B7F77]">
+                {cmsText(
+                  cmsSections,
+                  "admissionsForm.confMsg",
+                  dict?.confMsg || "Your information is protected. We will never share your details.",
+                )}
               </p>
             </form>
           )}

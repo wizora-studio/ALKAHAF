@@ -13,7 +13,8 @@ import {
   CourseJsonLd,
   FAQPageJsonLd,
 } from "@/components/seo/JsonLd";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata, getPublicCmsPage } from "@/lib/cms-public";
+import { cmsHref, cmsText } from "@/lib/cms-sections";
 import {
   LocalizedCourseStartingPrice,
   LocalizedPriceText,
@@ -31,22 +32,26 @@ import {
   Target,
 } from "lucide-react";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Hifz Classes, Memorize the Quran Online",
-  description:
-    "Live 1-on-1 online Hifz classes with Hafiz and Hafiza teachers using Sabaq, Sabqi and Manzil revision, from Juz Amma to the full Quran. Free 3-day trial.",
-  path: "/online-hifz-classes",
-  keywords: [
-    "online hifz classes",
-    "quran memorization online",
-    "online quran memorization",
-    "memorize quran online",
-    "hifz classes for kids",
-    "hifz classes for adults",
-    "online hifz classes for kids",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("online-hifz-classes", {
+    title: "Online Hifz Classes, Memorize the Quran Online",
+    description:
+      "Live 1-on-1 online Hifz classes with Hafiz and Hafiza teachers using Sabaq, Sabqi and Manzil revision, from Juz Amma to the full Quran. Free 3-day trial.",
+    path: "/online-hifz-classes",
+    keywords: [
+      "online hifz classes",
+      "quran memorization online",
+      "online quran memorization",
+      "memorize quran online",
+      "hifz classes for kids",
+      "hifz classes for adults",
+      "online hifz classes for kids",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const HIFZ_FAQS = [
   {
@@ -126,8 +131,16 @@ const HIFZ_TRACKS = [
 ];
 
 export default async function OnlineHifzClassesPage() {
-  const dict = await getDictionary();
+  const [dict, cmsPage] = await Promise.all([
+    getDictionary(),
+    getPublicCmsPage("online-hifz-classes"),
+  ]);
+  const s = cmsPage?.sections;
   const hifzCourse = getCourseBySlug("hifz");
+  const resolvedFaqs = HIFZ_FAQS.map((f, idx) => ({
+    question: cmsText(s, `hifz.faq${idx}.q`, f.question),
+    answer: cmsText(s, `hifz.faq${idx}.a`, f.answer),
+  }));
 
   return (
     <main className="bg-[#FCFBF8] text-[#2D1C13] overflow-hidden min-h-screen">
@@ -140,28 +153,31 @@ export default async function OnlineHifzClassesPage() {
           price: "35",
         }}
       />
-      <FAQPageJsonLd faqs={HIFZ_FAQS} />
+      <FAQPageJsonLd faqs={resolvedFaqs} />
       <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs
         items={[{ name: "Online Hifz Classes", href: "/online-hifz-classes" }]}
       />
 
       <PagesHero
-        title="Online Hifz Classes, Memorize the Quran, Verse by Verse"
-        description="Live 1-on-1 Hifz classes with certified Hafiz & Hafiza teachers, the traditional Sabaq, Sabqi & Manzil method, from Juz Amma to the full 30 Juz, at a pace that fits your life."
-        imageSrc="/images/online-quran-students.webp"
-        imageAlt="Online Hifz Classes, Memorize the Quran Online, Al Kahaf Academy"
+        title={cmsPage?.h1 || "Online Hifz Classes, Memorize the Quran, Verse by Verse"}
+        description={
+          cmsPage?.subtitle ||
+          "Live 1-on-1 Hifz classes with certified Hafiz & Hafiza teachers, the traditional Sabaq, Sabqi & Manzil method, from Juz Amma to the full 30 Juz, at a pace that fits your life."
+        }
+        imageSrc={cmsPage?.hero_image_url || "/images/online-quran-students.webp"}
+        imageAlt={cmsPage?.hero_image_alt || "Online Hifz Classes, Memorize the Quran Online, Al Kahaf Academy"}
         badge={{
-          text: "Juz Amma to Full 30 Juz",
+          text: cmsPage?.hero_badge || "Juz Amma to Full 30 Juz",
           icon: Globe,
         }}
         primaryAction={{
-          text: "Book 3-Day Free Trial",
-          href: "/free-trial",
+          text: cmsPage?.primary_cta_label || "Book 3-Day Free Trial",
+          href: cmsPage?.primary_cta_href || "/free-trial",
         }}
         secondaryAction={{
-          text: "View Hifz Course Details",
-          href: "/courses/hifz",
+          text: cmsPage?.secondary_cta_label || "View Hifz Course Details",
+          href: cmsPage?.secondary_cta_href || "/courses/hifz",
         }}
       />
 
@@ -170,18 +186,18 @@ export default async function OnlineHifzClassesPage() {
         <div className="max-w-7xl mx-auto px-5 sm:px-10 grid lg:grid-cols-3 gap-12">
           <div className="lg:col-span-2 space-y-8">
             <div className="space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]">
-                The Method That Makes Hifz Stick
+              <span data-cms="hifz.methodEyebrow" className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]">
+                {cmsText(s, "hifz.methodEyebrow", "The Method That Makes Hifz Stick")}
               </span>
-              <h2 className="text-3xl font-serif font-bold text-[#2D1C13]">
-                Sabaq, Sabqi &amp; Manzil, Revision Is the Method
+              <h2 data-cms="hifz.methodTitle" className="text-3xl font-serif font-bold text-[#2D1C13]">
+                {cmsText(s, "hifz.methodTitle", "Sabaq, Sabqi & Manzil, Revision Is the Method")}
               </h2>
-              <p className="text-base sm:text-lg text-[#5C4A3E] leading-relaxed">
-                Memorizing new verses is the easy part. Keeping them is the
-                hard part, and it is where most self-taught Hifz fails.
-                Every Al Kahaf Hifz class is divided into three parts, so
-                revision is never left to chance and older Surahs never fade
-                away unnoticed.
+              <p data-cms="hifz.methodBody" className="text-base sm:text-lg text-[#5C4A3E] leading-relaxed">
+                {cmsText(
+                  s,
+                  "hifz.methodBody",
+                  "Memorizing new verses is the easy part. Keeping them is the hard part, and it is where most self-taught Hifz fails. Every Al Kahaf Hifz class is divided into three parts, so revision is never left to chance and older Surahs never fade away unnoticed.",
+                )}
               </p>
             </div>
 
@@ -202,25 +218,25 @@ export default async function OnlineHifzClassesPage() {
                   title: "Manzil, Long-Term Rotation",
                   desc: "Older Juz recited on a rotating cycle, so what you memorized months ago stays as strong as yesterday.",
                 },
-              ].map((step) => (
+              ].map((step, idx) => (
                 <div
                   key={step.title}
                   className="p-6 rounded-3xl bg-[#FAF7F2] border border-[#EAE3D6] space-y-3"
                 >
                   <step.icon className="w-7 h-7 text-[#C5A059]" />
-                  <h3 className="text-lg font-serif font-bold text-[#2D1C13]">
-                    {step.title}
+                  <h3 data-cms={`hifz.step${idx}.title`} className="text-lg font-serif font-bold text-[#2D1C13]">
+                    {cmsText(s, `hifz.step${idx}.title`, step.title)}
                   </h3>
-                  <p className="text-sm text-[#5C4A3E] leading-relaxed">
-                    {step.desc}
+                  <p data-cms={`hifz.step${idx}.desc`} className="text-sm text-[#5C4A3E] leading-relaxed">
+                    {cmsText(s, `hifz.step${idx}.desc`, step.desc)}
                   </p>
                 </div>
               ))}
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-2xl font-serif font-bold text-[#2D1C13]">
-                What Hifz Students Get
+              <h3 data-cms="hifz.getTitle" className="text-2xl font-serif font-bold text-[#2D1C13]">
+                {cmsText(s, "hifz.getTitle", "What Hifz Students Get")}
               </h3>
               <ul className="space-y-3">
                 {[
@@ -237,7 +253,7 @@ export default async function OnlineHifzClassesPage() {
                     <span className="w-5 h-5 rounded-full bg-[#FAF5EC] border border-[#C5A059]/40 flex items-center justify-center text-[#C5A059] shrink-0 mt-0.5">
                       <Check className="w-3 h-3 stroke-[3]" />
                     </span>
-                    <span>{point}</span>
+                    <span data-cms={`hifz.point${idx}`}>{cmsText(s, `hifz.point${idx}`, point)}</span>
                   </li>
                 ))}
               </ul>
@@ -261,24 +277,30 @@ export default async function OnlineHifzClassesPage() {
                 </p>
               </div>
               <div className="space-y-4 pt-4 border-t border-[#EAE3D6] text-sm">
-                {HIFZ_TIMINGS.map((slot) => (
+                {HIFZ_TIMINGS.map((slot, idx) => (
                   <div key={slot.title} className="flex items-start gap-3">
                     <Clock className="w-4 h-4 text-[#C5A059] shrink-0 mt-1" />
                     <div>
-                      <p className="font-bold text-[#2D1C13]">{slot.title}</p>
-                      <p className="text-[#9F7A38] font-semibold text-xs">
-                        {slot.timing}
+                      <p data-cms={`hifz.slot${idx}.title`} className="font-bold text-[#2D1C13]">
+                        {cmsText(s, `hifz.slot${idx}.title`, slot.title)}
                       </p>
-                      <p className="text-[#5C4A3E]">{slot.desc}</p>
+                      <p data-cms={`hifz.slot${idx}.timing`} className="text-[#9F7A38] font-semibold text-xs">
+                        {cmsText(s, `hifz.slot${idx}.timing`, slot.timing)}
+                      </p>
+                      <p data-cms={`hifz.slot${idx}.desc`} className="text-[#5C4A3E]">
+                        {cmsText(s, `hifz.slot${idx}.desc`, slot.desc)}
+                      </p>
                     </div>
                   </div>
                 ))}
               </div>
               <Link
-                href="/free-trial"
+                href={cmsHref(s, "hifz.sidebarCtaHref", "/free-trial")}
                 className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-bold text-white bg-[#C5A059] hover:bg-[#B38F46] transition-all shadow-md"
               >
-                <span>Book 3-Day Free Trial</span>
+                <span data-cms="hifz.sidebarCtaLabel" data-cms-href="hifz.sidebarCtaHref">
+                  {cmsText(s, "hifz.sidebarCtaLabel", "Book 3-Day Free Trial")}
+                </span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -290,37 +312,38 @@ export default async function OnlineHifzClassesPage() {
       <section className="py-16 md:py-24 bg-[#FAF7F2] border-b border-[#EAE3D6]">
         <div className="max-w-7xl mx-auto px-5 sm:px-10">
           <div className="max-w-3xl mb-12 space-y-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]">
-              Realistic Timelines, Honest Targets
+            <span data-cms="hifz.tracksEyebrow" className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]">
+              {cmsText(s, "hifz.tracksEyebrow", "Realistic Timelines, Honest Targets")}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1C13]">
-              Three Hifz Tracks, Pick the Pace That Fits Your Life
+            <h2 data-cms="hifz.tracksTitle" className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1C13]">
+              {cmsText(s, "hifz.tracksTitle", "Three Hifz Tracks, Pick the Pace That Fits Your Life")}
             </h2>
-            <p className="text-[#5C4A3E] text-base">
-              How long Hifz takes depends entirely on how many lines you can
-              memorize and retain each day. These are the timelines our
-              teachers plan around, no overnight promises, just steady
-              progress.
+            <p data-cms="hifz.tracksDesc" className="text-[#5C4A3E] text-base">
+              {cmsText(
+                s,
+                "hifz.tracksDesc",
+                "How long Hifz takes depends entirely on how many lines you can memorize and retain each day. These are the timelines our teachers plan around, no overnight promises, just steady progress.",
+              )}
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {HIFZ_TRACKS.map((track) => (
+            {HIFZ_TRACKS.map((track, idx) => (
               <div
                 key={track.name}
                 className="p-7 rounded-3xl bg-white border border-[#EAE3D6] space-y-3"
               >
-                <h3 className="text-xl font-serif font-bold text-[#2D1C13]">
-                  {track.name}
+                <h3 data-cms={`hifz.track${idx}.name`} className="text-xl font-serif font-bold text-[#2D1C13]">
+                  {cmsText(s, `hifz.track${idx}.name`, track.name)}
                 </h3>
-                <p className="text-sm font-bold text-[#9F7A38]">
-                  {track.pace}
+                <p data-cms={`hifz.track${idx}.pace`} className="text-sm font-bold text-[#9F7A38]">
+                  {cmsText(s, `hifz.track${idx}.pace`, track.pace)}
                 </p>
-                <p className="text-sm font-bold text-[#2D1C13]">
-                  {track.time}
+                <p data-cms={`hifz.track${idx}.time`} className="text-sm font-bold text-[#2D1C13]">
+                  {cmsText(s, `hifz.track${idx}.time`, track.time)}
                 </p>
-                <p className="text-sm text-[#5C4A3E] leading-relaxed">
-                  {track.desc}
+                <p data-cms={`hifz.track${idx}.desc`} className="text-sm text-[#5C4A3E] leading-relaxed">
+                  {cmsText(s, `hifz.track${idx}.desc`, track.desc)}
                 </p>
               </div>
             ))}
@@ -347,16 +370,15 @@ export default async function OnlineHifzClassesPage() {
         <div className="max-w-7xl mx-auto px-5 sm:px-10 grid md:grid-cols-2 gap-8">
           <div className="p-8 rounded-3xl bg-[#FAF7F2] border border-[#EAE3D6] space-y-3">
             <GraduationCap className="w-8 h-8 text-[#C5A059]" />
-            <h3 className="text-2xl font-serif font-bold text-[#2D1C13]">
-              Hifz for Kids &amp; Teens
+            <h3 data-cms="hifz.aud0.title" className="text-2xl font-serif font-bold text-[#2D1C13]">
+              {cmsText(s, "hifz.aud0.title", "Hifz for Kids & Teens")}
             </h3>
-            <p className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
-              Children usually begin with Juz Amma, building memorization
-              stamina with short Surahs before moving to longer ones. Classes
-              are patient and encouraging. We never pressure children with
-              unrealistic targets, and pacing is agreed with parents. Most
-              school-age Hifz students take the balanced track alongside
-              full-time school.
+            <p data-cms="hifz.aud0.desc" className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
+              {cmsText(
+                s,
+                "hifz.aud0.desc",
+                "Children usually begin with Juz Amma, building memorization stamina with short Surahs before moving to longer ones. Classes are patient and encouraging. We never pressure children with unrealistic targets, and pacing is agreed with parents. Most school-age Hifz students take the balanced track alongside full-time school.",
+              )}
             </p>
             <div className="pt-2">
               <Link
@@ -369,16 +391,15 @@ export default async function OnlineHifzClassesPage() {
           </div>
           <div className="p-8 rounded-3xl bg-[#FAF7F2] border border-[#EAE3D6] space-y-3">
             <ShieldCheck className="w-8 h-8 text-[#C5A059]" />
-            <h3 className="text-2xl font-serif font-bold text-[#2D1C13]">
-              Hifz for Adults &amp; Sisters
+            <h3 data-cms="hifz.aud1.title" className="text-2xl font-serif font-bold text-[#2D1C13]">
+              {cmsText(s, "hifz.aud1.title", "Hifz for Adults & Sisters")}
             </h3>
-            <p className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
-              Adults can memorize Juz Amma and selected Surahs (Al-Mulk,
-              Yaseen, Al-Kahf, Ar-Rahman) or work towards full Hifz at their
-              own pace. Sisters learn with qualified female Hafiza teachers
-              in private 1-on-1 classes. If your reading fluency needs work
-              first, your teacher begins with Tajweed and moves you into
-              memorization when you are ready.
+            <p data-cms="hifz.aud1.desc" className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
+              {cmsText(
+                s,
+                "hifz.aud1.desc",
+                "Adults can memorize Juz Amma and selected Surahs (Al-Mulk, Yaseen, Al-Kahf, Ar-Rahman) or work towards full Hifz at their own pace. Sisters learn with qualified female Hafiza teachers in private 1-on-1 classes. If your reading fluency needs work first, your teacher begins with Tajweed and moves you into memorization when you are ready.",
+              )}
             </p>
             <div className="pt-2 space-x-4">
               <Link
@@ -441,15 +462,15 @@ export default async function OnlineHifzClassesPage() {
           </div>
 
           <div className="space-y-4">
-            {HIFZ_FAQS.map((faq, idx) => (
+            {resolvedFaqs.map((faq, idx) => (
               <div
                 key={idx}
                 className="bg-[#FAF7F2] rounded-2xl p-6 border border-[#EAE3D6] space-y-2"
               >
-                <h3 className="text-lg font-serif font-bold text-[#2D1C13]">
+                <h3 data-cms={`hifz.faq${idx}.q`} className="text-lg font-serif font-bold text-[#2D1C13]">
                   {faq.question}
                 </h3>
-                <p className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
+                <p data-cms={`hifz.faq${idx}.a`} className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
                   {faq.answer}
                 </p>
               </div>
@@ -477,7 +498,7 @@ export default async function OnlineHifzClassesPage() {
         </div>
       </section>
 
-      <ContactForm dict={dict.contact} />
+      <ContactForm dict={dict.contact} cmsSections={s} />
       <Newsletter lang="en" />
       <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>

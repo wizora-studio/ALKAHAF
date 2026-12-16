@@ -10,6 +10,9 @@ interface PageMetadataOptions {
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  canonicalUrl?: string;
 }
 
 export function buildPageMetadata({
@@ -21,14 +24,24 @@ export function buildPageMetadata({
   type = "website",
   publishedTime,
   modifiedTime,
+  ogImage,
+  noindex,
+  canonicalUrl: explicitCanonical,
 }: PageMetadataOptions): Metadata {
-  const canonicalUrl = path === "/" || path === "" ? SITE_URL : `${SITE_URL}${path}`;
+  const defaultCanonical = path === "/" || path === "" ? SITE_URL : `${SITE_URL}${path}`;
+  const canonicalUrl = explicitCanonical?.trim() || defaultCanonical;
   const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+  const rawOg = ogImage?.trim() || "/images/og-preview.jpg";
+  const resolvedOg =
+    rawOg.startsWith("http://") || rawOg.startsWith("https://")
+      ? rawOg
+      : `${SITE_URL}${rawOg.startsWith("/") ? rawOg : `/${rawOg}`}`;
 
   return {
     title,
     description,
     ...(keywords ? { keywords } : {}),
+    ...(noindex ? { robots: { index: false, follow: false } } : {}),
     alternates: {
       canonical: canonicalUrl,
       ...(languages ? { languages } : {}),
@@ -44,11 +57,10 @@ export function buildPageMetadata({
       ...(modifiedTime ? { modifiedTime } : {}),
       images: [
         {
-          url: `${SITE_URL}/images/og-preview.jpg`,
-          secureUrl: `${SITE_URL}/images/og-preview.jpg`,
+          url: resolvedOg,
+          secureUrl: resolvedOg.replace(/^http:\/\//i, "https://"),
           width: 1200,
           height: 630,
-          type: "image/jpeg",
           alt: fullTitle,
         },
       ],
@@ -57,7 +69,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [`${SITE_URL}/images/og-preview.jpg`],
+      images: [resolvedOg],
     },
   };
 }

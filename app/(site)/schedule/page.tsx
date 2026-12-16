@@ -9,23 +9,32 @@ import Newsletter from "@/components/sections/newsletter";
 import ContactForm from "@/components/sections/contact-form";
 import { getDictionary } from "@/lib/dictionary";
 import { Breadcrumbs } from "@/components/seo/JsonLd";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata, getPublicCmsPage } from "@/lib/cms-public";
+import { cmsText } from "@/lib/cms-sections";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Class Schedule & Timings",
-  description:
-    "See how our 24/7 online Quran class schedule works across UK, USA, Canada, Australia and Europe time zones, with morning, evening and weekend slots.",
-  path: "/schedule",
-  keywords: [
-    "Online Quran class schedule",
-    "Flexible Quran class timings",
-    "Weekend Quran classes online",
-    "Al Kahaf Academy schedule",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("schedule", {
+    title: "Online Quran Class Schedule & Timings",
+    description:
+      "See how our 24/7 online Quran class schedule works across UK, USA, Canada, Australia and Europe time zones, with morning, evening and weekend slots.",
+    path: "/schedule",
+    keywords: [
+      "Online Quran class schedule",
+      "Flexible Quran class timings",
+      "Weekend Quran classes online",
+      "Al Kahaf Academy schedule",
+    ],
+  });
+}
 
 export default async function SchedulePage() {
-  const dict = await getDictionary();
+  const [dict, cmsPage] = await Promise.all([
+    getDictionary(),
+    getPublicCmsPage("schedule"),
+  ]);
+  const s = cmsPage?.sections;
 
   return (
     <main className="bg-[#FCFBF8] min-h-screen">
@@ -36,13 +45,19 @@ export default async function SchedulePage() {
         <div className="mx-auto lg:max-w-7xl px-5 sm:px-10 md:px-12 lg:px-5 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C5A059]/15 border border-[#C5A059]/30 text-[#9F7A38] text-sm font-bold mb-4">
             <Globe className="w-4 h-4" />
-            <span>24/7 Global Online Class Schedule</span>
+            <span data-cms="hero_badge">{cmsPage?.hero_badge || "24/7 Global Online Class Schedule"}</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-serif font-bold text-[#2D1C13] mb-6">
-            {dict.schedulePage.title}
+          <h1
+            data-cms="h1"
+            className="text-4xl md:text-5xl font-serif font-bold text-[#2D1C13] mb-6"
+          >
+            {cmsPage?.h1 || dict.schedulePage.title}
           </h1>
-          <p className="text-xl text-[#5C4A3E] max-w-3xl mx-auto font-sans font-medium">
-            {dict.schedulePage.description}
+          <p
+            data-cms="subtitle"
+            className="text-xl text-[#5C4A3E] max-w-3xl mx-auto font-sans font-medium"
+          >
+            {cmsPage?.subtitle || dict.schedulePage.description}
           </p>
         </div>
       </section>
@@ -52,43 +67,54 @@ export default async function SchedulePage() {
           <div className="bg-white rounded-3xl shadow-[0_4px_25px_rgba(45,28,19,0.06)] overflow-hidden border border-[#EAE3D6]">
             <div className="bg-[#C5A059] p-6 text-white text-center">
               <Clock className="w-8 h-8 mx-auto mb-2 text-white" />
-              <h2 className="text-2xl font-bold font-serif">
-                {dict.schedulePage.weeklySchedule}
+              <h2 data-cms="schedule.weeklyTitle" className="text-2xl font-bold font-serif">
+                {cmsText(s, "schedule.weeklyTitle", dict.schedulePage.weeklySchedule)}
               </h2>
-              <p className="text-white/90 text-sm font-medium">
-                Live Classes across UK (GMT/BST), USA & Canada (EST/PST), Australia (AEST), Europe (CET), and Saudi Arabia (AST)
+              <p data-cms="schedule.weeklySub" className="text-white/90 text-sm font-medium">
+                {cmsText(
+                  s,
+                  "schedule.weeklySub",
+                  "Live Classes across UK (GMT/BST), USA & Canada (EST/PST), Australia (AEST), Europe (CET), and Saudi Arabia (AST)",
+                )}
               </p>
             </div>
             <div className="divide-y divide-[#EAE3D6]">
               <ScheduleRow
                 day={dict.schedulePage.days.monday}
-                time="Morning, Afternoon & Evening Slots"
+                time={cmsText(s, "schedule.monTime", "Morning, Afternoon & Evening Slots")}
+                cmsKey="schedule.monTime"
               />
               <ScheduleRow
                 day={dict.schedulePage.days.tuesday}
-                time="Morning, Afternoon & Evening Slots"
+                time={cmsText(s, "schedule.tueTime", "Morning, Afternoon & Evening Slots")}
+                cmsKey="schedule.tueTime"
               />
               <ScheduleRow
                 day={dict.schedulePage.days.wednesday}
-                time="Morning, Afternoon & Evening Slots"
+                time={cmsText(s, "schedule.wedTime", "Morning, Afternoon & Evening Slots")}
+                cmsKey="schedule.wedTime"
               />
               <ScheduleRow
                 day={dict.schedulePage.days.thursday}
-                time="Morning, Afternoon & Evening Slots"
+                time={cmsText(s, "schedule.thuTime", "Morning, Afternoon & Evening Slots")}
+                cmsKey="schedule.thuTime"
               />
               <ScheduleRow
                 day={dict.schedulePage.days.friday}
-                time="Flexible Custom Slots Available"
+                time={cmsText(s, "schedule.friTime", "Flexible Custom Slots Available")}
+                cmsKey="schedule.friTime"
                 highlight
               />
               <ScheduleRow
                 day={dict.schedulePage.days.saturday}
-                time="Weekend Batches & Online Classes"
+                time={cmsText(s, "schedule.satTime", "Weekend Batches & Online Classes")}
+                cmsKey="schedule.satTime"
                 highlight
               />
               <ScheduleRow
                 day={dict.schedulePage.days.sunday}
-                time="Weekend Batches & Online Classes"
+                time={cmsText(s, "schedule.sunTime", "Weekend Batches & Online Classes")}
+                cmsKey="schedule.sunTime"
                 highlight
               />
             </div>
@@ -109,20 +135,27 @@ export default async function SchedulePage() {
           </div>
 
           <div className="mt-12 text-center text-[#5C4A3E] font-medium">
-            <p>{dict.schedulePage.note || "Note: Online classes can be scheduled at any custom time that suits your family."}</p>
+            <p data-cms="schedule.note">
+              {cmsText(
+                s,
+                "schedule.note",
+                dict.schedulePage.note ||
+                  "Note: Online classes can be scheduled at any custom time that suits your family.",
+              )}
+            </p>
           </div>
         </div>
       </section>
 
-      <FAQSection dict={dict.faq} />
-      <ContactForm dict={dict.contact} />
+      <FAQSection dict={dict.faq} cmsSections={s} />
+      <ContactForm dict={dict.contact} cmsSections={s} />
       <Newsletter lang="en" />
       <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>
   );
 }
 
-function ScheduleRow({ day, time, highlight = false }: any) {
+function ScheduleRow({ day, time, cmsKey, highlight = false }: any) {
   return (
     <div
       className={`flex justify-between items-center p-6 ${
@@ -148,6 +181,7 @@ function ScheduleRow({ day, time, highlight = false }: any) {
         </span>
       </div>
       <span
+        data-cms={cmsKey}
         className={`font-bold ${
           highlight
             ? "text-[#C5A059]"

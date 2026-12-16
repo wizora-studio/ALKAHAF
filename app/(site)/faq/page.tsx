@@ -8,22 +8,27 @@ import ContactForm from "@/components/sections/contact-form";
 import Newsletter from "@/components/sections/newsletter";
 import { getDictionary } from "@/lib/dictionary";
 import { Breadcrumbs, ENTITY_STATEMENT, FAQPageJsonLd } from "@/components/seo/JsonLd";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata, getPublicCmsPage } from "@/lib/cms-public";
+import { cmsHref, cmsText } from "@/lib/cms-sections";
 import { HelpCircle, ArrowRight, BookOpen, Clock, CreditCard, Users } from "lucide-react";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes FAQs & Trial Info",
-  description:
-    "Answers about our live 1-on-1 online Quran classes: the free 3-day trial, male and female teachers, monthly fees, class times and how lessons run online.",
-  path: "/faq",
-  keywords: [
-    "Online Quran classes FAQ",
-    "Al Kahaf Academy FAQ",
-    "Online Quran tuition questions",
-    "Quran classes free trial questions",
-    "Female Quran tutor FAQ",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("faq", {
+    title: "Online Quran Classes FAQs & Trial Info",
+    description:
+      "Answers about our live 1-on-1 online Quran classes: the free 3-day trial, male and female teachers, monthly fees, class times and how lessons run online.",
+    path: "/faq",
+    keywords: [
+      "Online Quran classes FAQ",
+      "Al Kahaf Academy FAQ",
+      "Online Quran tuition questions",
+      "Quran classes free trial questions",
+      "Female Quran tutor FAQ",
+    ],
+  });
+}
 
 interface FaqCategory {
   id: string;
@@ -148,8 +153,21 @@ const FAQ_CATEGORIES: FaqCategory[] = [
 ];
 
 export default async function FaqHubPage() {
-  const dict = await getDictionary();
-  const allFaqs = FAQ_CATEGORIES.flatMap((cat) => cat.items);
+  const [dict, cmsPage] = await Promise.all([
+    getDictionary(),
+    getPublicCmsPage("faq"),
+  ]);
+  const s = cmsPage?.sections;
+  const resolvedCategories = FAQ_CATEGORIES.map((cat, cIdx) => ({
+    ...cat,
+    title: cmsText(s, `faqPage.cat${cIdx}.title`, cat.title),
+    subtitle: cmsText(s, `faqPage.cat${cIdx}.subtitle`, cat.subtitle),
+    items: cat.items.map((item, iIdx) => ({
+      question: cmsText(s, `faqPage.cat${cIdx}.q${iIdx}`, item.question),
+      answer: cmsText(s, `faqPage.cat${cIdx}.a${iIdx}`, item.answer),
+    })),
+  }));
+  const allFaqs = resolvedCategories.flatMap((cat) => cat.items);
 
   return (
     <main className="bg-[#FCFBF8] text-[#2D1C13] overflow-hidden min-h-screen">
@@ -158,21 +176,24 @@ export default async function FaqHubPage() {
       <Breadcrumbs items={[{ name: "FAQ", href: "/faq" }]} />
 
       <PagesHero
-        title="Frequently Asked Questions"
-        description="Complete answers about our 1-on-1 online Quran courses, 3-day free trial, certified male & female teachers, flexible time zones, and affordable monthly plans."
-        imageSrc="/images/online-quran-students.webp"
-        imageAlt="Frequently Asked Questions, Al Kahaf Academy"
+        title={cmsPage?.h1 || "Frequently Asked Questions"}
+        description={
+          cmsPage?.subtitle ||
+          "Complete answers about our 1-on-1 online Quran courses, 3-day free trial, certified male & female teachers, flexible time zones, and affordable monthly plans."
+        }
+        imageSrc={cmsPage?.hero_image_url || "/images/online-quran-students.webp"}
+        imageAlt={cmsPage?.hero_image_alt || "Frequently Asked Questions, Al Kahaf Academy"}
         badge={{
-          text: "Parent & Student Help Center",
+          text: cmsPage?.hero_badge || "Parent & Student Help Center",
           icon: HelpCircle,
         }}
         primaryAction={{
-          text: "Book 3-Day Free Trial",
-          href: "/free-trial",
+          text: cmsPage?.primary_cta_label || "Book 3-Day Free Trial",
+          href: cmsPage?.primary_cta_href || "/free-trial",
         }}
         secondaryAction={{
-          text: "View Pricing Plans",
-          href: "/pricing",
+          text: cmsPage?.secondary_cta_label || "View Pricing Plans",
+          href: cmsPage?.secondary_cta_href || "/pricing",
         }}
       />
 
@@ -215,13 +236,19 @@ export default async function FaqHubPage() {
       {/* Full Crawlable SSR FAQ Sections */}
       <section className="py-16 md:py-24 bg-[#FAF7F2]">
         <div className="max-w-5xl mx-auto px-5 sm:px-10 space-y-16">
-          {FAQ_CATEGORIES.map((category) => (
+          {resolvedCategories.map((category, cIdx) => (
             <div key={category.id} id={category.id} className="space-y-6 scroll-mt-28">
               <div className="border-b border-[#EAE3D6] pb-4">
-                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#2D1C13]">
+                <h2
+                  data-cms={`faqPage.cat${cIdx}.title`}
+                  className="text-2xl sm:text-3xl font-serif font-bold text-[#2D1C13]"
+                >
                   {category.title}
                 </h2>
-                <p className="text-sm sm:text-base text-[#5C4A3E] mt-1">
+                <p
+                  data-cms={`faqPage.cat${cIdx}.subtitle`}
+                  className="text-sm sm:text-base text-[#5C4A3E] mt-1"
+                >
                   {category.subtitle}
                 </p>
               </div>
@@ -232,10 +259,16 @@ export default async function FaqHubPage() {
                     key={idx}
                     className="bg-white rounded-2xl p-6 sm:p-7 border border-[#EAE3D6] shadow-xs space-y-2.5"
                   >
-                    <h3 className="text-lg sm:text-xl font-serif font-bold text-[#2D1C13]">
+                    <h3
+                      data-cms={`faqPage.cat${cIdx}.q${idx}`}
+                      className="text-lg sm:text-xl font-serif font-bold text-[#2D1C13]"
+                    >
                       {item.question}
                     </h3>
-                    <p className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
+                    <p
+                      data-cms={`faqPage.cat${cIdx}.a${idx}`}
+                      className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed"
+                    >
                       {item.answer}
                     </p>
                   </article>
@@ -250,8 +283,11 @@ export default async function FaqHubPage() {
       <section className="py-14 bg-white border-t border-b border-[#EAE3D6]">
         <div className="max-w-7xl mx-auto px-5 sm:px-10 flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="space-y-2 max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#2D1C13]">
-              Ready to Experience a Free 1-on-1 Quran Class?
+            <h2
+              data-cms="faqPage.bannerTitle"
+              className="text-2xl sm:text-3xl font-serif font-bold text-[#2D1C13]"
+            >
+              {cmsText(s, "faqPage.bannerTitle", "Ready to Experience a Free 1-on-1 Quran Class?")}
             </h2>
             <p className="text-sm sm:text-base text-[#5C4A3E]">
               Explore our specialized <Link href="/courses" className="text-[#9F7A38] font-bold hover:underline">online Quran courses</Link>, meet our <Link href="/teachers" className="text-[#9F7A38] font-bold hover:underline">certified male &amp; female teachers</Link>, or book your 3-day free trial now.
@@ -259,18 +295,22 @@ export default async function FaqHubPage() {
           </div>
           <div className="flex flex-wrap gap-4">
             <Link
-              href="/free-trial"
+              href={cmsHref(s, "faqPage.ctaHref", "/free-trial")}
               className="inline-flex items-center gap-2 px-7 py-4 rounded-xl font-bold text-white bg-[#C5A059] hover:bg-[#B38F46] text-sm transition-all shadow-md"
             >
-              <span>Start 3-Day Free Trial</span>
+              <span data-cms="faqPage.ctaLabel" data-cms-href="faqPage.ctaHref">
+                {cmsText(s, "faqPage.ctaLabel", "Start 3-Day Free Trial")}
+              </span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              href="/courses"
+              href={cmsHref(s, "faqPage.secHref", "/courses")}
               className="inline-flex items-center gap-2 px-7 py-4 rounded-xl font-bold text-[#2D1C13] bg-[#FAF7F2] border border-[#EAE3D6] hover:border-[#C5A059] text-sm transition-all"
             >
               <Clock className="w-4 h-4 text-[#C5A059]" />
-              <span>Browse All Courses</span>
+              <span data-cms="faqPage.secLabel" data-cms-href="faqPage.secHref">
+                {cmsText(s, "faqPage.secLabel", "Browse All Courses")}
+              </span>
             </Link>
           </div>
         </div>
@@ -303,7 +343,7 @@ export default async function FaqHubPage() {
         </div>
       </section>
 
-      <ContactForm dict={dict.contact} />
+      <ContactForm dict={dict.contact} cmsSections={s} />
       <Newsletter lang="en" />
       <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { m } from "framer-motion";
 import { Plus, Minus, HelpCircle } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
+import { cmsHref, cmsText } from "@/lib/cms-sections";
 
 interface FaqEntry {
   q: string;
@@ -12,10 +13,12 @@ interface FaqEntry {
 
 function FaqAccordionItem({
   item,
+  itemIndex,
   isOpen,
   onToggle,
 }: {
   item: FaqEntry;
+  itemIndex: number;
   isOpen: boolean;
   onToggle: () => void;
 }) {
@@ -44,6 +47,7 @@ function FaqAccordionItem({
             <HelpCircle className="w-4 h-4" />
           </span>
           <span
+            data-cms={`faq.q${itemIndex}`}
             className={`text-base sm:text-lg font-bold font-serif leading-snug transition-colors duration-300 ${
               isOpen ? "text-[#0B362A]" : "text-[#1E3A30]"
             }`}
@@ -81,7 +85,10 @@ function FaqAccordionItem({
       >
         <div className="px-5 sm:px-6 pb-6 pt-1">
           <div className="h-px w-full bg-gradient-to-r from-[#C69E4B]/30 via-[#E6DFCE] to-transparent mb-4" />
-          <p className="text-[#354B43] text-sm sm:text-base leading-relaxed font-sans font-normal">
+          <p
+            data-cms={`faq.a${itemIndex}`}
+            className="text-[#354B43] text-sm sm:text-base leading-relaxed font-sans font-normal"
+          >
             {item.a}
           </p>
         </div>
@@ -90,7 +97,13 @@ function FaqAccordionItem({
   );
 }
 
-export default function FAQSection({ dict }: { dict: any }) {
+export default function FAQSection({
+  dict,
+  cmsSections,
+}: {
+  dict: any;
+  cmsSections?: Record<string, string> | null;
+}) {
   const [openItems, setOpenItems] = useState<number[]>([0]);
 
   const toggleItem = (idx: number) => {
@@ -99,10 +112,31 @@ export default function FAQSection({ dict }: { dict: any }) {
     );
   };
 
-  const questions: FaqEntry[] = dict?.questions || [];
+  const baseQuestions: FaqEntry[] = dict?.questions || [];
+  const questions: FaqEntry[] = baseQuestions.map((item, idx) => ({
+    q: cmsText(cmsSections, `faq.q${idx}`, item.q),
+    a: cmsText(cmsSections, `faq.a${idx}`, item.a),
+  }));
   const midPoint = Math.ceil(questions.length / 2);
   const leftColumn = questions.slice(0, midPoint);
   const rightColumn = questions.slice(midPoint);
+
+  const helpTitle = cmsText(
+    cmsSections,
+    "faq.helpTitle",
+    "Have a question not answered here?",
+  );
+  const helpSub = cmsText(
+    cmsSections,
+    "faq.helpSub",
+    "Our support team is available 24/7 on WhatsApp to assist you.",
+  );
+  const helpCtaLabel = cmsText(cmsSections, "faq.helpCtaLabel", "Ask on WhatsApp");
+  const helpCtaHref = cmsHref(
+    cmsSections,
+    "faq.helpCtaHref",
+    "https://wa.me/923222597066?text=Assalamu%20Alaikum%20Al%20Kahaf%20Academy!%20I%20have%20a%20question%20regarding%20your%20online%20Quran%20classes.",
+  );
 
   return (
     <section className="py-20 md:py-28 relative overflow-hidden bg-gradient-to-b from-[#FCFBF8] to-[#F9F6EE] border-b border-[#E6DFCE]">
@@ -117,11 +151,14 @@ export default function FAQSection({ dict }: { dict: any }) {
         <div className="text-center mb-14 md:mb-16 max-w-2xl mx-auto">
           <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white text-[#0B362A] text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] border border-[#C69E4B]/50 shadow-2xs mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C69E4B]" />
-            <span>{dict?.tag || "Got Questions?"}</span>
+            <span data-cms="faq.tag">{cmsText(cmsSections, "faq.tag", dict?.tag || "Got Questions?")}</span>
           </span>
 
-          <h2 className="text-3xl sm:text-4xl md:text-[44px] font-serif font-bold text-[#0B362A] tracking-tight">
-            {dict?.title || "Frequently Asked Questions"}
+          <h2
+            data-cms="faq.title"
+            className="text-3xl sm:text-4xl md:text-[44px] font-serif font-bold text-[#0B362A] tracking-tight"
+          >
+            {cmsText(cmsSections, "faq.title", dict?.title || "Frequently Asked Questions")}
           </h2>
 
           <div className="flex items-center justify-center gap-2.5 my-4">
@@ -130,9 +167,16 @@ export default function FAQSection({ dict }: { dict: any }) {
             <span className="w-10 h-[1.5px] bg-gradient-to-l from-transparent to-[#C69E4B]/60 rounded-full" />
           </div>
 
-          <p className="text-[#354B43] text-base sm:text-lg leading-relaxed font-sans">
-            {dict?.subtitle ||
-              "Everything you need to know about our online classes, tutors, timings, and payments."}
+          <p
+            data-cms="faq.subtitle"
+            className="text-[#354B43] text-base sm:text-lg leading-relaxed font-sans"
+          >
+            {cmsText(
+              cmsSections,
+              "faq.subtitle",
+              dict?.subtitle ||
+                "Everything you need to know about our online classes, tutors, timings, and payments.",
+            )}
           </p>
         </div>
 
@@ -143,6 +187,7 @@ export default function FAQSection({ dict }: { dict: any }) {
               <FaqAccordionItem
                 key={idx}
                 item={item}
+                itemIndex={idx}
                 isOpen={openItems.includes(idx)}
                 onToggle={() => toggleItem(idx)}
               />
@@ -156,6 +201,7 @@ export default function FAQSection({ dict }: { dict: any }) {
                 <FaqAccordionItem
                   key={actualIdx}
                   item={item}
+                  itemIndex={actualIdx}
                   isOpen={openItems.includes(actualIdx)}
                   onToggle={() => toggleItem(actualIdx)}
                 />
@@ -168,21 +214,26 @@ export default function FAQSection({ dict }: { dict: any }) {
         <div className="mt-14 sm:mt-16 text-center">
           <div className="inline-flex flex-col sm:flex-row items-center gap-4 sm:gap-6 p-6 sm:px-8 sm:py-5 rounded-3xl bg-gradient-to-r from-[#0F4536] via-[#0B362A] to-[#08291F] border border-[#C69E4B]/60 shadow-[0_18px_44px_rgba(11,54,42,0.22)] max-w-2xl mx-auto text-white">
             <div className="text-center sm:text-left">
-              <p className="font-bold text-white text-sm sm:text-base font-serif">
-                Have a question not answered here?
+              <p
+                data-cms="faq.helpTitle"
+                className="font-bold text-white text-sm sm:text-base font-serif"
+              >
+                {helpTitle}
               </p>
-              <p className="text-xs sm:text-sm text-[#D9E5DF] mt-0.5">
-                Our support team is available 24/7 on WhatsApp to assist you.
+              <p data-cms="faq.helpSub" className="text-xs sm:text-sm text-[#D9E5DF] mt-0.5">
+                {helpSub}
               </p>
             </div>
             <a
-              href="https://wa.me/923222597066?text=Assalamu%20Alaikum%20Al%20Kahaf%20Academy!%20I%20have%20a%20question%20regarding%20your%20online%20Quran%20classes."
+              href={helpCtaHref}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs sm:text-sm transition-all shadow-[0_8px_20px_rgba(37,211,102,0.35)] active:scale-95 shrink-0"
             >
               <FaWhatsapp className="w-4 h-4" />
-              <span>Ask on WhatsApp</span>
+              <span data-cms="faq.helpCtaLabel" data-cms-href="faq.helpCtaHref">
+                {helpCtaLabel}
+              </span>
             </a>
           </div>
         </div>

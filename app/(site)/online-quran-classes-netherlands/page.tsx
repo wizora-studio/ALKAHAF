@@ -4,26 +4,30 @@ import Link from "next/link";
 import CountryLandingPage from "@/components/sections/country-landing-page";
 import { getDictionary } from "@/lib/dictionary";
 import { getCourseBySlug } from "@/lib/courses-data";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata } from "@/lib/cms-public";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes in the Netherlands",
-  description:
-    "Live 1-on-1 Quran classes in the Netherlands for kids and adults, from $30/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida in CET and CEST.",
-  path: "/online-quran-classes-netherlands",
-  keywords: [
-    "online Quran classes Netherlands",
-    "Quran teacher Netherlands",
-    "online Quran classes for kids Netherlands",
-    "female Quran teacher Netherlands",
-    "online Hifz classes Netherlands",
-    "Quran classes Amsterdam",
-    "Quran classes Rotterdam",
-    "Quran classes The Hague",
-    "Quran classes Utrecht",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("online-quran-classes-netherlands", {
+    title: "Online Quran Classes in the Netherlands",
+    description:
+      "Live 1-on-1 Quran classes in the Netherlands for kids and adults, from $30/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida in CET and CEST.",
+    path: "/online-quran-classes-netherlands",
+    keywords: [
+      "online Quran classes Netherlands",
+      "Quran teacher Netherlands",
+      "online Quran classes for kids Netherlands",
+      "female Quran teacher Netherlands",
+      "online Hifz classes Netherlands",
+      "Quran classes Amsterdam",
+      "Quran classes Rotterdam",
+      "Quran classes The Hague",
+      "Quran classes Utrecht",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const NL_FAQS = [
   {

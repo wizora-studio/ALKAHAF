@@ -10,28 +10,37 @@ import ContactForm from "@/components/sections/contact-form";
 import Newsletter from "@/components/sections/newsletter";
 import { getDictionary } from "@/lib/dictionary";
 import { Breadcrumbs } from "@/components/seo/JsonLd";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata, getPublicCmsPage } from "@/lib/cms-public";
+import { cmsText } from "@/lib/cms-sections";
 import {
   LocalizedCourseStartingPrice,
   LocalizedPriceText,
 } from "@/components/ui/LocalizedPriceText";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Programs, Tajweed, Hifz, Noorani Qaida & Arabic",
-  description:
-    "Explore Al Kahaf Academy's online Quran programs: Noorani Qaida, Quran with Tajweed, Hifz memorization, and Quranic Arabic for kids and adults worldwide.",
-  path: "/programs",
-  keywords: [
-    "Online Quran Programs",
-    "Quran with Tajweed online",
-    "Hifz Quran online",
-    "Quranic Arabic online",
-    "Al Kahaf Academy programs",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("programs", {
+    title: "Programs, Tajweed, Hifz, Noorani Qaida & Arabic",
+    description:
+      "Explore Al Kahaf Academy's online Quran programs: Noorani Qaida, Quran with Tajweed, Hifz memorization, and Quranic Arabic for kids and adults worldwide.",
+    path: "/programs",
+    keywords: [
+      "Online Quran Programs",
+      "Quran with Tajweed online",
+      "Hifz Quran online",
+      "Quranic Arabic online",
+      "Al Kahaf Academy programs",
+    ],
+  });
+}
 
 export default async function ProgramsPage() {
-  const dict = await getDictionary();
+  const [dict, cmsPage] = await Promise.all([
+    getDictionary(),
+    getPublicCmsPage("programs"),
+  ]);
+  const s = cmsPage?.sections;
 
   return (
     <main className="bg-[#FCFBF8] text-[#0B362A] overflow-hidden min-h-screen font-sans selection:bg-[#0B362A] selection:text-[#E7C675]">
@@ -39,20 +48,21 @@ export default async function ProgramsPage() {
       <Breadcrumbs items={[{ name: "Programs", href: "/programs" }]} />
 
       <PagesHero
-        title={dict.programsPage.hero.title}
-        description={dict.programsPage.hero.description}
-        imageSrc="/images/islamic-academy-hall.webp"
+        title={cmsPage?.h1 || dict.programsPage.hero.title}
+        description={cmsPage?.subtitle || dict.programsPage.hero.description}
+        imageSrc={cmsPage?.hero_image_url || "/images/islamic-academy-hall.webp"}
+        imageAlt={cmsPage?.hero_image_alt || "Al Kahaf Academy Programs"}
         badge={{
-          text: "100% Online Worldwide",
+          text: cmsPage?.hero_badge || "100% Online Worldwide",
           icon: Globe,
         }}
         primaryAction={{
-          text: "Book Free Trial",
-          href: "/admissions",
+          text: cmsPage?.primary_cta_label || "Book Free Trial",
+          href: cmsPage?.primary_cta_href || "/admissions",
         }}
         secondaryAction={{
-          text: "View Fee Plans",
-          href: "/pricing",
+          text: cmsPage?.secondary_cta_label || "View Fee Plans",
+          href: cmsPage?.secondary_cta_href || "/pricing",
         }}
       />
 
@@ -71,30 +81,49 @@ export default async function ProgramsPage() {
             <div className="w-full lg:w-2/3 space-y-5">
               <div className="flex flex-wrap gap-2.5">
                 <span className="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#0B362A] text-[#E7C675] border border-[#C69E4B]/50 flex items-center gap-2">
-                  <Users className="w-4 h-4" /> Beginners &amp; Young Children (Ages 4+)
+                  <Users className="w-4 h-4" />
+                  <span data-cms="programsPage.qaida.badge1">
+                    {cmsText(s, "programsPage.qaida.badge1", "Beginners & Young Children (Ages 4+)")}
+                  </span>
                 </span>
                 <span className="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#F9F6EE] text-[#0B362A] border border-[#E6DFCE] flex items-center gap-2">
-                  <Monitor className="w-4 h-4 text-[#C69E4B]" /> 100% Online Live
+                  <Monitor className="w-4 h-4 text-[#C69E4B]" />
+                  <span data-cms="programsPage.qaida.badge2">
+                    {cmsText(s, "programsPage.qaida.badge2", "100% Online Live")}
+                  </span>
                 </span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#0B362A] leading-tight group-hover:text-[#0F4536] transition-colors">
                 <Link href="/courses/noorani-qaida">
-                  Noorani Qaida &amp; Beginner Nazra Reading
+                  <span data-cms="programsPage.qaida.title">
+                    {cmsText(s, "programsPage.qaida.title", "Noorani Qaida & Beginner Nazra Reading")}
+                  </span>
                 </Link>
               </h2>
-              <p className="text-[#354B43] text-base sm:text-lg leading-relaxed">
-                Step-by-step foundational Arabic alphabet, letter recognition, harakat, and word-joining rules designed to build confident Quran reading from day one.
+              <p
+                data-cms="programsPage.qaida.desc"
+                className="text-[#354B43] text-base sm:text-lg leading-relaxed"
+              >
+                {cmsText(
+                  s,
+                  "programsPage.qaida.desc",
+                  "Step-by-step foundational Arabic alphabet, letter recognition, harakat, and word-joining rules designed to build confident Quran reading from day one.",
+                )}
               </p>
 
               <div className="flex flex-wrap gap-y-2 gap-x-8 text-sm font-semibold text-[#4A5E57] pt-2 border-t border-[#E6DFCE]">
                 <div className="flex items-center gap-2">
                   <Calendar className="w-4 h-4 text-[#C69E4B]" />
-                  2, 3 or 5 Days/Week
+                  <span data-cms="programsPage.qaida.schedule">
+                    {cmsText(s, "programsPage.qaida.schedule", "2, 3 or 5 Days/Week")}
+                  </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-[#C69E4B]" />
-                  30 min or 1 hour / Live 1-on-1 Class
+                  <span data-cms="programsPage.qaida.duration">
+                    {cmsText(s, "programsPage.qaida.duration", "30 min or 1 hour / Live 1-on-1 Class")}
+                  </span>
                 </div>
               </div>
 
@@ -109,8 +138,11 @@ export default async function ProgramsPage() {
                     <div className="w-5 h-5 rounded-full bg-[#0B362A]/10 text-[#0B362A] border border-[#0B362A]/20 flex items-center justify-center shrink-0">
                       <Check className="w-3 h-3 stroke-[2.75]" />
                     </div>
-                    <span className="text-[#0B362A] text-sm font-medium">
-                      {feature}
+                    <span
+                      data-cms={`programsPage.qaida.f${i}`}
+                      className="text-[#0B362A] text-sm font-medium"
+                    >
+                      {cmsText(s, `programsPage.qaida.f${i}`, feature)}
                     </span>
                   </div>
                 ))}
@@ -199,15 +231,18 @@ export default async function ProgramsPage() {
                     }`}
                   >
                     <Link href={`/courses/${program.id}`}>
-                      {program.title}
+                      <span data-cms={`programsPage.item${idx}.title`}>
+                        {cmsText(s, `programsPage.item${idx}.title`, program.title)}
+                      </span>
                     </Link>
                   </h2>
                   <p
+                    data-cms={`programsPage.item${idx}.desc`}
                     className={`text-base sm:text-lg leading-relaxed ${
                       isFeatured ? "text-[#D9E5DF]" : "text-[#354B43]"
                     }`}
                   >
-                    {program.description}
+                    {cmsText(s, `programsPage.item${idx}.desc`, program.description)}
                   </p>
 
                   <div
@@ -219,11 +254,13 @@ export default async function ProgramsPage() {
                   >
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4 text-[#E7C675]" />
-                      {program.schedule}
+                      <span data-cms={`programsPage.item${idx}.schedule`}>
+                        {cmsText(s, `programsPage.item${idx}.schedule`, program.schedule)}
+                      </span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Clock className="w-4 h-4 text-[#E7C675]" />
-                      30 min or 1 hour / Live Online Class
+                      <span>30 min or 1 hour / Live Online Class</span>
                     </div>
                   </div>
 
@@ -240,11 +277,12 @@ export default async function ProgramsPage() {
                           <Check className="w-3 h-3 stroke-[2.75]" />
                         </div>
                         <span
+                          data-cms={`programsPage.item${idx}.f${i}`}
                           className={`text-sm font-medium ${
                             isFeatured ? "text-[#F2F7F4]" : "text-[#0B362A]"
                           }`}
                         >
-                          {feature}
+                          {cmsText(s, `programsPage.item${idx}.f${i}`, feature)}
                         </span>
                       </div>
                     ))}
@@ -320,7 +358,7 @@ export default async function ProgramsPage() {
         </div>
       </section>
 
-      <FAQSection dict={dict.faq} />
+      <FAQSection dict={dict.faq} cmsSections={s} />
       <section className="py-14 bg-white border-t border-[#E6DFCE]">
         <div className="mx-auto max-w-4xl px-4 sm:px-8 text-center">
           <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#0B362A] mb-3">
@@ -344,7 +382,7 @@ export default async function ProgramsPage() {
         </div>
       </section>
 
-      <ContactForm dict={dict.contact} />
+      <ContactForm dict={dict.contact} cmsSections={s} />
       <Newsletter lang="en" />
       <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>

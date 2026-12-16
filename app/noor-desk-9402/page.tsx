@@ -92,6 +92,30 @@ export default async function AdminDashboardPage() {
 
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
+            href={adminHref("/builder")}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#C5A059] to-[#b28b42] text-[#1a0a05] text-xs font-bold hover:brightness-105 transition-all shadow-sm"
+          >
+            <span>Visual Page Builder</span>
+          </Link>
+          <Link
+            href={adminHref("/blogs")}
+            className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-[#EAE3D6] text-[#2D1C13] text-xs font-semibold hover:border-[#C5A059] transition-colors"
+          >
+            <span>Blog Management</span>
+          </Link>
+          <Link
+            href={adminHref("/media")}
+            className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-[#EAE3D6] text-[#2D1C13] text-xs font-semibold hover:border-[#C5A059] transition-colors"
+          >
+            <span>Media Library</span>
+          </Link>
+          <Link
+            href={adminHref("/seo")}
+            className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-[#EAE3D6] text-[#2D1C13] text-xs font-semibold hover:border-[#C5A059] transition-colors"
+          >
+            <span>Technical SEO</span>
+          </Link>
+          <Link
             href={adminHref("/leads")}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2D1C13] text-[#FCFBF8] text-xs font-semibold hover:bg-[#1a0a05] transition-colors shadow-sm"
           >

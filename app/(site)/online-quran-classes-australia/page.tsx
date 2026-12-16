@@ -4,26 +4,30 @@ import Link from "next/link";
 import CountryLandingPage from "@/components/sections/country-landing-page";
 import { getDictionary } from "@/lib/dictionary";
 import { getCourseBySlug } from "@/lib/courses-data";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata } from "@/lib/cms-public";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes in Australia",
-  description:
-    "Live 1-on-1 online Quran classes in Australia for kids and adults, from $30/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida, AEST to AWST.",
-  path: "/online-quran-classes-australia",
-  keywords: [
-    "online Quran classes Australia",
-    "Quran teacher Australia",
-    "online Quran classes for kids Australia",
-    "female Quran teacher Australia",
-    "online Hifz classes Australia",
-    "Quran classes Sydney",
-    "Quran classes Melbourne",
-    "Quran classes Brisbane",
-    "Quran classes Perth",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("online-quran-classes-australia", {
+    title: "Online Quran Classes in Australia",
+    description:
+      "Live 1-on-1 online Quran classes in Australia for kids and adults, from $30/month with a free 3-day trial. Tajweed, Hifz and Noorani Qaida, AEST to AWST.",
+    path: "/online-quran-classes-australia",
+    keywords: [
+      "online Quran classes Australia",
+      "Quran teacher Australia",
+      "online Quran classes for kids Australia",
+      "female Quran teacher Australia",
+      "online Hifz classes Australia",
+      "Quran classes Sydney",
+      "Quran classes Melbourne",
+      "Quran classes Brisbane",
+      "Quran classes Perth",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const AU_FAQS = [
   {

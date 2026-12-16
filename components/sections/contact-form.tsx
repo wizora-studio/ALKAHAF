@@ -5,8 +5,15 @@ import { FaWhatsapp } from "react-icons/fa";
 import { sendContactEmail } from "@/app/actions/send-email";
 import { toast } from "sonner";
 import PhoneInput from "@/components/ui/phone-input";
+import { cmsText } from "@/lib/cms-sections";
 
-export default function ContactForm({ dict }: { dict: any }) {
+export default function ContactForm({
+  dict,
+  cmsSections,
+}: {
+  dict: any;
+  cmsSections?: Record<string, string> | null;
+}) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedData, setSubmittedData] = useState<{
     url: string;
@@ -121,11 +128,16 @@ Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Plea
             <div>
               <span className="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-white text-[#0B362A] text-[11px] font-bold border border-[#C69E4B]/50 tracking-[0.16em] uppercase shadow-2xs mb-4">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#C69E4B]" />
-                <span>24/7 Student Support</span>
+                <span data-cms="contact.badge">
+                  {cmsText(cmsSections, "contact.badge", "24/7 Student Support")}
+                </span>
               </span>
 
-              <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#0B362A] mb-3 tracking-tight">
-                {info.title || "Get in Touch"}
+              <h2
+                data-cms="contact.title"
+                className="text-3xl sm:text-4xl font-serif font-bold text-[#0B362A] mb-3 tracking-tight"
+              >
+                {cmsText(cmsSections, "contact.title", info.title || "Get in Touch")}
               </h2>
 
               <div className="flex items-center gap-2.5 my-3.5">
@@ -134,9 +146,16 @@ Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Plea
                 <span className="w-10 h-[1.5px] bg-gradient-to-r from-[#C69E4B]/60 to-transparent rounded-full" />
               </div>
 
-              <p className="text-[#354B43] leading-relaxed text-base sm:text-lg font-sans">
-                {info.description ||
-                  "Have questions about our programs? Reach out to us directly."}
+              <p
+                data-cms="contact.description"
+                className="text-[#354B43] leading-relaxed text-base sm:text-lg font-sans"
+              >
+                {cmsText(
+                  cmsSections,
+                  "contact.description",
+                  info.description ||
+                    "Have questions about our programs? Reach out to us directly.",
+                )}
               </p>
             </div>
 
@@ -146,13 +165,28 @@ Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Plea
                   <Globe className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-lg font-serif text-[#0B362A] mb-1">
-                    {info.visitCampus || "Global Online Academy"}
+                  <h3
+                    data-cms="contact.visitCampus"
+                    className="font-bold text-lg font-serif text-[#0B362A] mb-1"
+                  >
+                    {cmsText(
+                      cmsSections,
+                      "contact.visitCampus",
+                      info.visitCampus || "Global Online Academy",
+                    )}
                   </h3>
                   <p className="text-sm text-[#4A5E57] leading-relaxed">
-                    Live Online Classes
+                    <span data-cms="contact.visitLine1">
+                      {cmsText(cmsSections, "contact.visitLine1", "Live Online Classes")}
+                    </span>
                     <br />
-                    Worldwide Access across all Time Zones
+                    <span data-cms="contact.visitLine2">
+                      {cmsText(
+                        cmsSections,
+                        "contact.visitLine2",
+                        "Worldwide Access across all Time Zones",
+                      )}
+                    </span>
                   </p>
                 </div>
               </div>
@@ -162,8 +196,15 @@ Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Plea
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-lg font-serif text-[#0B362A] mb-1">
-                    {info.callWhatsapp || "Call / WhatsApp"}
+                  <h3
+                    data-cms="contact.callWhatsapp"
+                    className="font-bold text-lg font-serif text-[#0B362A] mb-1"
+                  >
+                    {cmsText(
+                      cmsSections,
+                      "contact.callWhatsapp",
+                      info.callWhatsapp || "Call / WhatsApp",
+                    )}
                   </h3>
                   <p className="text-sm text-[#0B362A]">
                     <a
@@ -178,9 +219,15 @@ Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Plea
                       +92 322 2597066
                     </a>
                   </p>
-                  <p className="text-xs text-[#5C726A] mt-1 font-medium">
-                    {info.availableTime ||
-                      "WhatsApp Support Available 7 Days a Week"}
+                  <p
+                    data-cms="contact.availableTime"
+                    className="text-xs text-[#5C726A] mt-1 font-medium"
+                  >
+                    {cmsText(
+                      cmsSections,
+                      "contact.availableTime",
+                      info.availableTime || "WhatsApp Support Available 7 Days a Week",
+                    )}
                   </p>
                 </div>
               </div>
@@ -194,32 +241,59 @@ Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Plea
               />
               <h3 className="relative z-10 font-bold text-lg text-white font-serif mb-4 flex items-center gap-2">
                 <Clock className="w-5 h-5 text-[#E7C675]" />{" "}
-                <span>{hours.title || "Online Class Availability"}</span>
+                <span data-cms="contact.hoursTitle">
+                  {cmsText(
+                    cmsSections,
+                    "contact.hoursTitle",
+                    hours.title || "Online Class Availability",
+                  )}
+                </span>
               </h3>
               <ul className="relative z-10 space-y-3 text-sm text-[#D9E5DF]">
                 <li className="flex justify-between items-center py-1.5 border-b border-[#C69E4B]/20 gap-3">
-                  <span className="font-medium">
-                    {hours.liveClasses || "Live Online Classes"}
+                  <span data-cms="contact.liveClasses" className="font-medium">
+                    {cmsText(
+                      cmsSections,
+                      "contact.liveClasses",
+                      hours.liveClasses || "Live Online Classes",
+                    )}
                   </span>
-                  <span className="font-bold text-[#E7C675] text-right">
-                    {hours.liveClassesVal || "7 Days a Week"}
+                  <span
+                    data-cms="contact.liveClassesVal"
+                    className="font-bold text-[#E7C675] text-right"
+                  >
+                    {cmsText(
+                      cmsSections,
+                      "contact.liveClassesVal",
+                      hours.liveClassesVal || "7 Days a Week",
+                    )}
                   </span>
                 </li>
                 <li className="flex justify-between items-center py-1.5 border-b border-[#C69E4B]/20 gap-3">
-                  <span className="font-medium">
-                    {hours.timings || "Class Timings"}
+                  <span data-cms="contact.timings" className="font-medium">
+                    {cmsText(cmsSections, "contact.timings", hours.timings || "Class Timings")}
                   </span>
-                  <span className="font-bold text-white text-right">
-                    {hours.timingsVal || "Flexible 24/7 Slots"}
+                  <span data-cms="contact.timingsVal" className="font-bold text-white text-right">
+                    {cmsText(
+                      cmsSections,
+                      "contact.timingsVal",
+                      hours.timingsVal || "Flexible 24/7 Slots",
+                    )}
                   </span>
                 </li>
                 <li className="flex justify-between items-center py-1.5 gap-3">
-                  <span className="font-medium">
-                    {hours.timezones || "Time Zones"}
+                  <span data-cms="contact.timezones" className="font-medium">
+                    {cmsText(cmsSections, "contact.timezones", hours.timezones || "Time Zones")}
                   </span>
-                  <span className="font-bold text-white text-right">
-                    {hours.timezonesVal ||
-                      "UK, USA, Canada, Australia & Worldwide"}
+                  <span
+                    data-cms="contact.timezonesVal"
+                    className="font-bold text-white text-right"
+                  >
+                    {cmsText(
+                      cmsSections,
+                      "contact.timezonesVal",
+                      hours.timezonesVal || "UK, USA, Canada, Australia & Worldwide",
+                    )}
                   </span>
                 </li>
               </ul>
@@ -233,8 +307,11 @@ Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Plea
               className="pointer-events-none absolute top-0 inset-x-10 h-[3px] rounded-b-full bg-gradient-to-r from-transparent via-[#C69E4B]/70 to-transparent"
             />
 
-            <h3 className="text-2xl font-bold font-serif text-[#0B362A] mb-6">
-              {form.title || "Send a Message"}
+            <h3
+              data-cms="contact.formTitle"
+              className="text-2xl font-bold font-serif text-[#0B362A] mb-6"
+            >
+              {cmsText(cmsSections, "contact.formTitle", form.title || "Send a Message")}
             </h3>
 
             {submittedData ? (
@@ -356,7 +433,9 @@ Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Plea
                     </>
                   ) : (
                     <>
-                      <span>{form.submit || "Send Message"}</span>{" "}
+                      <span data-cms="contact.submitLabel">
+                        {cmsText(cmsSections, "contact.submitLabel", form.submit || "Send Message")}
+                      </span>{" "}
                       <Send className="w-4 h-4 text-[#E7C675]" />
                     </>
                   )}

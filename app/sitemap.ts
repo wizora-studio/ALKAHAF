@@ -1,6 +1,9 @@
 import { MetadataRoute } from "next";
 import { COURSES_DATA } from "@/lib/courses-data";
-import { BLOG_POSTS } from "@/lib/blog-data";
+import { listBlogPosts } from "@/services/blog.service";
+import { listCmsPages } from "@/services/cms.service";
+
+export const dynamic = "force-dynamic";
 
 type RouteConfig = {
   path: string;
@@ -9,12 +12,9 @@ type RouteConfig = {
   lastModified?: string;
 };
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.alkahafacademy.com";
 
-  // Per-page lastModified dates are the last git commit touching each page's
-  // file (git log -1 --format=%cI), so Google sees real freshness per URL
-  // instead of one shared hardcoded date.
   const staticRoutes: RouteConfig[] = [
     { path: "", priority: 1.0, changeFrequency: "daily", lastModified: "2026-12-15T04:00:00+05:00" },
     { path: "/courses", priority: 0.95, changeFrequency: "weekly", lastModified: "2026-12-15T04:00:00+05:00" },
@@ -49,32 +49,53 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/terms-conditions", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-12-15T04:00:00+05:00" },
   ];
 
-  const courseRoutes: RouteConfig[] = COURSES_DATA.map((course) => ({
+  const [cmsPages, liveBlogs] = await Promise.all([
+    listCmsPages().catch(() => []),
+    listBlogPosts({ publishedOnly: true }).catch(() => []),
+  ]);
+
+  const cmsByPath = new Map(
+    cmsPages.map((p) => [p.route_path === "/" ? "" : p.route_path, p]),
+  );
+
+  const visibleStatic = staticRoutes
+    .filter((r) => {
+      const cms = cmsByPath.get(r.path);
+      if (!cms) return true;
+      return cms.is_published && !cms.seo.noindex;
+    })
+    .map((r) => {
+      const cms = cmsByPath.get(r.path);
+      return {
+        ...r,
+        lastModified: cms?.updated_at || r.lastModified,
+      };
+    });
+
+  const courseRoutes: RouteConfig[] = COURSES_DATA.filter((course) => {
+    const cms = cmsByPath.get(`/courses/${course.slug}`);
+    return !cms || (cms.is_published && !cms.seo.noindex);
+  }).map((course) => ({
     path: `/courses/${course.slug}`,
     priority: 0.9,
     changeFrequency: "weekly",
-    // All course pages share app/(site)/courses/[slug]/page.tsx
-    lastModified: "2026-10-15T16:27:11+05:00",
+    lastModified: cmsByPath.get(`/courses/${course.slug}`)?.updated_at || "2026-10-15T16:27:11+05:00",
   }));
 
-  const blogRoutes: RouteConfig[] = BLOG_POSTS.map((post) => ({
-    path: `/blog/${post.slug}`,
-    priority: 0.75,
-    changeFrequency: "monthly",
-    lastModified: post.dateModified,
-  }));
+  const blogRoutes: RouteConfig[] = liveBlogs
+    .filter((post) => post.status === "published" && !post.noindex)
+    .map((post) => ({
+      path: `/blog/${post.slug}`,
+      priority: 0.75,
+      changeFrequency: "monthly",
+      lastModified: post.updated_at || post.published_at || new Date().toISOString(),
+    }));
 
-  // Fallback only for routes with no page file: the latest blog date.
-  const latestBlogDate = BLOG_POSTS.reduce(
-    (latest, post) => (post.dateModified > latest ? post.dateModified : latest),
-    BLOG_POSTS[0]?.dateModified ?? "2026-11-14",
-  );
-
-  const allRoutes = [...staticRoutes, ...courseRoutes, ...blogRoutes];
+  const allRoutes = [...visibleStatic, ...courseRoutes, ...blogRoutes];
 
   return allRoutes.map((route) => ({
     url: `${baseUrl}${route.path}`,
-    lastModified: new Date(route.lastModified ?? latestBlogDate),
+    lastModified: route.lastModified ? new Date(route.lastModified) : new Date(),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));

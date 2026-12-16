@@ -14,7 +14,8 @@ import {
   CourseJsonLd,
   FAQPageJsonLd,
 } from "@/components/seo/JsonLd";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata, getPublicCmsPage } from "@/lib/cms-public";
+import { cmsHref, cmsText } from "@/lib/cms-sections";
 import { LocalizedCourseStartingPrice } from "@/components/ui/LocalizedPriceText";
 import {
   BookOpen,
@@ -35,6 +36,8 @@ export async function generateStaticParams() {
   }));
 }
 
+export const revalidate = 60;
+
 export async function generateMetadata({
   params,
 }: {
@@ -43,14 +46,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const course = getCourseBySlug(slug);
   if (!course) {
-    return buildPageMetadata({
+    return buildCmsMergedMetadata(`courses/${slug}`, {
       title: "Course Not Found",
       description: "The requested course could not be found.",
       path: `/courses/${slug}`,
     });
   }
 
-  return buildPageMetadata({
+  return buildCmsMergedMetadata(`courses/${course.slug}`, {
     title: course.metaTitle,
     description: course.metaDescription,
     path: `/courses/${course.slug}`,
@@ -75,7 +78,15 @@ export default async function CourseDetailPage({
     notFound();
   }
 
-  const dict = await getDictionary();
+  const [dict, cmsPage] = await Promise.all([
+    getDictionary(),
+    getPublicCmsPage(`courses/${course.slug}`),
+  ]);
+  const s = cmsPage?.sections;
+  const resolvedCourseFaqs = course.faqs.map((f, idx) => ({
+    question: cmsText(s, `course.faq${idx}.q`, f.question),
+    answer: cmsText(s, `course.faq${idx}.a`, f.answer),
+  }));
   const relatedCourseObjects = course.relatedCourses
     .map((relSlug) => getCourseBySlug(relSlug))
     .filter(Boolean);
@@ -90,7 +101,7 @@ export default async function CourseDetailPage({
           price: course.durationAndFormat.priceNumber,
         }}
       />
-      <FAQPageJsonLd faqs={course.faqs} />
+      <FAQPageJsonLd faqs={resolvedCourseFaqs} />
       <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs
         items={[
@@ -100,21 +111,21 @@ export default async function CourseDetailPage({
       />
 
       <PagesHero
-        title={course.title}
-        description={course.heroSubtitle}
-        imageSrc="/images/islamic-academy-hall.webp"
-        imageAlt={course.title}
+        title={cmsPage?.h1 || course.title}
+        description={cmsPage?.subtitle || course.heroSubtitle}
+        imageSrc={cmsPage?.hero_image_url || "/images/islamic-academy-hall.webp"}
+        imageAlt={cmsPage?.hero_image_alt || course.title}
         badge={{
-          text: course.heroBadge,
+          text: cmsPage?.hero_badge || course.heroBadge,
           icon: BookOpen,
         }}
         primaryAction={{
-          text: "Start 3-Day Free Trial",
-          href: "/free-trial",
+          text: cmsPage?.primary_cta_label || "Start 3-Day Free Trial",
+          href: cmsPage?.primary_cta_href || "/free-trial",
         }}
         secondaryAction={{
-          text: "View Monthly Fee Plans",
-          href: "/pricing",
+          text: cmsPage?.secondary_cta_label || "View Monthly Fee Plans",
+          href: cmsPage?.secondary_cta_href || "/pricing",
         }}
       />
 
@@ -123,20 +134,26 @@ export default async function CourseDetailPage({
         <div className="max-w-7xl mx-auto px-5 sm:px-10 grid lg:grid-cols-3 gap-12">
           <div className="lg:col-span-2 space-y-8">
             <div className="space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]">
-                Course Overview
+              <span
+                data-cms="course.overviewEyebrow"
+                className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]"
+              >
+                {cmsText(s, "course.overviewEyebrow", "Course Overview")}
               </span>
-              <h2 className="text-3xl font-serif font-bold text-[#2D1C13]">
-                About the {course.shortTitle} Course
+              <h2 data-cms="course.overviewHeading" className="text-3xl font-serif font-bold text-[#2D1C13]">
+                {cmsText(s, "course.overviewHeading", `About the ${course.shortTitle} Course`)}
               </h2>
-              <p className="text-base sm:text-lg text-[#5C4A3E] leading-relaxed">
-                {course.overview}
+              <p
+                data-cms="course.overview"
+                className="text-base sm:text-lg text-[#5C4A3E] leading-relaxed"
+              >
+                {cmsText(s, "course.overview", course.overview)}
               </p>
             </div>
 
             <div className="space-y-4 pt-4">
-              <h3 className="text-2xl font-serif font-bold text-[#2D1C13]">
-                Who This Course Is For
+              <h3 data-cms="course.whoHeading" className="text-2xl font-serif font-bold text-[#2D1C13]">
+                {cmsText(s, "course.whoHeading", "Who This Course Is For")}
               </h3>
               <div className="grid sm:grid-cols-2 gap-4">
                 {course.whoIsItFor.map((item, idx) => (
@@ -145,8 +162,11 @@ export default async function CourseDetailPage({
                     className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#EAE3D6] flex items-start gap-3"
                   >
                     <Users className="w-5 h-5 text-[#C5A059] shrink-0 mt-0.5" />
-                    <span className="text-sm font-medium text-[#2D1C13]">
-                      {item}
+                    <span
+                      data-cms={`course.who${idx}`}
+                      className="text-sm font-medium text-[#2D1C13]"
+                    >
+                      {cmsText(s, `course.who${idx}`, item)}
                     </span>
                   </div>
                 ))}
@@ -157,15 +177,15 @@ export default async function CourseDetailPage({
               <p className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]">
                 Prerequisites
               </p>
-              <p className="text-sm text-[#2D1C13] font-medium">
-                {course.prerequisites}
+              <p data-cms="course.prerequisites" className="text-sm text-[#2D1C13] font-medium">
+                {cmsText(s, "course.prerequisites", course.prerequisites)}
               </p>
             </div>
 
             {/* Learning Outcomes */}
             <div className="space-y-4 pt-4">
-              <h3 className="text-2xl font-serif font-bold text-[#2D1C13]">
-                What Students Will Achieve (Learning Outcomes)
+              <h3 data-cms="course.outcomesHeading" className="text-2xl font-serif font-bold text-[#2D1C13]">
+                {cmsText(s, "course.outcomesHeading", "What Students Will Achieve (Learning Outcomes)")}
               </h3>
               <ul className="space-y-3">
                 {course.learningOutcomes.map((outcome, idx) => (
@@ -176,7 +196,9 @@ export default async function CourseDetailPage({
                     <div className="w-5 h-5 rounded-full bg-[#FAF5EC] border border-[#C5A059]/40 flex items-center justify-center text-[#C5A059] shrink-0 mt-0.5">
                       <Check className="w-3 h-3 stroke-[3]" />
                     </div>
-                    <span>{outcome}</span>
+                    <span data-cms={`course.outcome${idx}`}>
+                      {cmsText(s, `course.outcome${idx}`, outcome)}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -234,10 +256,12 @@ export default async function CourseDetailPage({
 
               <div className="space-y-3 pt-4">
                 <Link
-                  href="/free-trial"
+                  href={cmsHref(s, "course.sidebarCtaHref", "/free-trial")}
                   className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-bold text-white bg-[#C5A059] hover:bg-[#B38F46] transition-all shadow-md"
                 >
-                  <span>Book 3-Day Free Trial</span>
+                  <span data-cms="course.sidebarCtaLabel" data-cms-href="course.sidebarCtaHref">
+                    {cmsText(s, "course.sidebarCtaLabel", "Book 3-Day Free Trial")}
+                  </span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
@@ -262,14 +286,18 @@ export default async function CourseDetailPage({
       <section className="py-16 md:py-24 bg-[#FAF7F2] border-b border-[#EAE3D6]">
         <div className="max-w-7xl mx-auto px-5 sm:px-10">
           <div className="max-w-3xl mb-12 space-y-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]">
-              Structured Syllabus
+            <span data-cms="course.syllabusEyebrow" className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]">
+              {cmsText(s, "course.syllabusEyebrow", "Structured Syllabus")}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1C13]">
-              Curriculum Sequence &amp; Learning Modules
+            <h2 data-cms="course.syllabusTitle" className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1C13]">
+              {cmsText(s, "course.syllabusTitle", "Curriculum Sequence & Learning Modules")}
             </h2>
-            <p className="text-[#5C4A3E] text-base">
-              Students progress step by step through each module with regular evaluations and personalized teacher feedback.
+            <p data-cms="course.syllabusDesc" className="text-[#5C4A3E] text-base">
+              {cmsText(
+                s,
+                "course.syllabusDesc",
+                "Students progress step by step through each module with regular evaluations and personalized teacher feedback.",
+              )}
             </p>
           </div>
 
@@ -282,8 +310,8 @@ export default async function CourseDetailPage({
                 <div className="inline-block px-3 py-1 rounded-full bg-[#FAF5EC] border border-[#C5A059]/30 text-xs font-bold text-[#9F7A38]">
                   {mod.moduleNumber}
                 </div>
-                <h3 className="text-xl font-serif font-bold text-[#2D1C13]">
-                  {mod.title}
+                <h3 data-cms={`course.mod${idx}.title`} className="text-xl font-serif font-bold text-[#2D1C13]">
+                  {cmsText(s, `course.mod${idx}.title`, mod.title)}
                 </h3>
                 <ul className="space-y-2.5 pt-2">
                   {mod.topics.map((topic, tIdx) => (
@@ -292,7 +320,9 @@ export default async function CourseDetailPage({
                       className="flex items-start gap-2.5 text-sm text-[#5C4A3E]"
                     >
                       <Check className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" />
-                      <span>{topic}</span>
+                      <span data-cms={`course.mod${idx}.t${tIdx}`}>
+                        {cmsText(s, `course.mod${idx}.t${tIdx}`, topic)}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -307,11 +337,11 @@ export default async function CourseDetailPage({
         <div className="max-w-7xl mx-auto px-5 sm:px-10 grid md:grid-cols-2 gap-8">
           <div className="p-8 rounded-3xl bg-[#FAF7F2] border border-[#EAE3D6] space-y-3">
             <GraduationCap className="w-8 h-8 text-[#C5A059]" />
-            <h3 className="text-2xl font-serif font-bold text-[#2D1C13]">
-              How Our Teachers Deliver This Course
+            <h3 data-cms="course.approachTitle" className="text-2xl font-serif font-bold text-[#2D1C13]">
+              {cmsText(s, "course.approachTitle", "How Our Teachers Deliver This Course")}
             </h3>
-            <p className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
-              {course.teacherApproach}
+            <p data-cms="course.teacherApproach" className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
+              {cmsText(s, "course.teacherApproach", course.teacherApproach)}
             </p>
             <div className="pt-2">
               <Link
@@ -325,11 +355,11 @@ export default async function CourseDetailPage({
 
           <div className="p-8 rounded-3xl bg-[#FAF7F2] border border-[#EAE3D6] space-y-3">
             <ShieldCheck className="w-8 h-8 text-[#C5A059]" />
-            <h3 className="text-2xl font-serif font-bold text-[#2D1C13]">
-              Parent Visibility &amp; Safeguarding
+            <h3 data-cms="course.safeguardingTitle" className="text-2xl font-serif font-bold text-[#2D1C13]">
+              {cmsText(s, "course.safeguardingTitle", "Parent Visibility & Safeguarding")}
             </h3>
-            <p className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
-              {course.safeguardingNote}
+            <p data-cms="course.safeguardingNote" className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
+              {cmsText(s, "course.safeguardingNote", course.safeguardingNote)}
             </p>
             <div className="pt-2">
               <Link
@@ -377,15 +407,15 @@ export default async function CourseDetailPage({
           </div>
 
           <div className="space-y-4">
-            {course.faqs.map((faq, idx) => (
+            {resolvedCourseFaqs.map((faq, idx) => (
               <div
                 key={idx}
                 className="bg-white rounded-2xl p-6 border border-[#EAE3D6] space-y-2"
               >
-                <h3 className="text-lg font-serif font-bold text-[#2D1C13]">
+                <h3 data-cms={`course.faq${idx}.q`} className="text-lg font-serif font-bold text-[#2D1C13]">
                   {faq.question}
                 </h3>
-                <p className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
+                <p data-cms={`course.faq${idx}.a`} className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
                   {faq.answer}
                 </p>
               </div>
@@ -434,7 +464,7 @@ export default async function CourseDetailPage({
         </div>
       </section>
 
-      <ContactForm dict={dict.contact} />
+      <ContactForm dict={dict.contact} cmsSections={s} />
       <Newsletter lang="en" />
       <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>

@@ -21,7 +21,7 @@ export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildCmsMergedMetadata("programs", {
-    title: "Programs, Tajweed, Hifz, Noorani Qaida & Arabic",
+    title: "Programs: Tajweed, Hifz, Qaida & Arabic",
     description:
       "Explore Al Kahaf Academy's online Quran programs: Noorani Qaida, Quran with Tajweed, Hifz memorization, and Quranic Arabic for kids and adults worldwide.",
     path: "/programs",

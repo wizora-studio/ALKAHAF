@@ -28,6 +28,7 @@ import {
   SerpAndSocialPreview,
 } from "@/components/admin/AdminSharedWidgets";
 import { MediaPickerModal } from "@/components/admin/MediaPickerModal";
+import { BuilderPageSwitcher } from "@/components/admin/BuilderPageSwitcher";
 import { adminHref } from "@/lib/admin-routes";
 import type { CmsPageRecord } from "@/lib/cms-types";
 import { evaluateReadability } from "@/lib/readability";
@@ -839,7 +840,7 @@ export default function VisualBuilderClient({
   return (
     <div className="h-dvh w-full flex flex-col bg-[#FAF7F2] text-[#2D1C13] overflow-hidden">
       {/* Top Toolbar */}
-      <header className="bg-[#1a0a05] text-white border-b border-[#C5A059]/30 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <header className="relative z-30 bg-[#1a0a05] text-white border-b border-[#C5A059]/30 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
           <Link
             href={adminHref("/workspace")}
@@ -856,18 +857,12 @@ export default function VisualBuilderClient({
             <ArrowLeft className="w-3.5 h-3.5" /> Admin
           </Link>
 
-          <select
-            aria-label="Select page to edit"
-            value={selectedSlug}
-            onChange={(e) => handleSelectPage(e.target.value)}
-            className="px-3 py-1.5 rounded-xl bg-[#2D1C13] border border-[#C5A059]/45 text-xs font-semibold text-white max-w-[230px]"
-          >
-            {pages.filter(p => p.route_path !== "/enroll").map((p) => (
-              <option key={p.slug} value={p.slug}>
-                {p.title} ({p.route_path})
-              </option>
-            ))}
-          </select>
+          <BuilderPageSwitcher
+            pages={pages}
+            selectedSlug={selectedSlug}
+            disabled={saving}
+            onSelectPage={handleSelectPage}
+          />
 
           <div className="hidden md:flex items-center gap-1 bg-white/8 p-1 rounded-xl border border-white/10">
             <button

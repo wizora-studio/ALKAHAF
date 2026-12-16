@@ -253,6 +253,7 @@ export default function BlogEditorClient({
   const readabilityResult = useMemo(
     () =>
       evaluateReadability({
+        entityType: "blog",
         contentMarkdown: form.content_markdown,
         focusKeyword: form.focus_keyword,
       }),

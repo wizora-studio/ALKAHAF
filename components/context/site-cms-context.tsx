@@ -11,6 +11,12 @@ export function SiteCmsProvider({
   initialGlobalSections?: Record<string, string>;
   children: React.ReactNode;
 }) {
+  React.useEffect(() => {
+    if (window.parent === window || new URLSearchParams(location.search).get("cms_preview") !== "1") return;
+    document.documentElement.dataset.builderReady = "1";
+    window.parent.postMessage("alkahaf:preview-ready", location.origin);
+  }, []);
+
   return (
     <SiteCmsContext.Provider value={initialGlobalSections || {}}>
       {children}

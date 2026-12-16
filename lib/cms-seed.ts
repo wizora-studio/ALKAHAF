@@ -223,6 +223,7 @@ function hydratePageRecord(def: PageSeedDef, now: string): CmsPageRecord {
   });
 
   const readability = evaluateReadability({
+    entityType: "page",
     contentMarkdown: plainCorpus,
     focusKeyword: def.seo.focusKeyword,
   });
@@ -979,6 +980,7 @@ export function buildInitialBlogPostsSeed(): BlogPostRecord[] {
       featuredImageAlt: `${post.title} — Al Kahaf Academy Guide`,
     });
     const readability = evaluateReadability({
+      entityType: "blog",
       contentMarkdown,
       focusKeyword,
     });

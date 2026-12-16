@@ -6,6 +6,7 @@ import {
   AlertTriangle,
   XCircle,
   HelpCircle,
+  Info,
   ChevronDown,
   ChevronUp,
   Globe,
@@ -104,6 +105,9 @@ export function ScoreRing({
 }
 
 function StatusBadgeIcon({ status }: { status: SeoCheckItem["status"] }) {
+  if (status === "advisory") {
+    return <Info className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />;
+  }
   if (status === "pass") {
     return <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />;
   }
@@ -139,9 +143,10 @@ export function ExpandableChecksPanel({
   const failCount = checks.filter((c) => c.status === "fail").length;
   const warnCount = checks.filter((c) => c.status === "warn").length;
   const passCount = checks.filter((c) => c.status === "pass").length;
+  const advisoryCount = checks.filter(c => c.status === "advisory").length;
 
-  const visible =
-    filter === "issues" ? checks.filter((c) => c.status !== "pass") : checks;
+  const issues = checks.filter(c => c.status === "warn" || c.status === "fail");
+  const visible = filter === "issues" ? issues : checks;
 
   return (
     <div className="rounded-2xl border border-[#EAE3D6] bg-white p-4 space-y-3 shadow-2xs">
@@ -166,10 +171,11 @@ export function ExpandableChecksPanel({
       </p>
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-        <div className="flex items-center gap-2 font-semibold">
+        <div className="flex flex-wrap items-center gap-2 font-semibold">
           <span className="text-emerald-700">{passCount} Pass</span>
           <span className="text-amber-700">{warnCount} Warn</span>
           <span className="text-red-700">{failCount} Fail</span>
+          {advisoryCount > 0 && <span className="text-sky-700">{advisoryCount} Advisory</span>}
         </div>
         {expanded && (
           <div className="flex items-center gap-1">
@@ -193,7 +199,7 @@ export function ExpandableChecksPanel({
                   : "bg-[#FAF7F2] text-[#6B5E55]"
               }`}
             >
-              Needs Fix ({checks.filter((c) => c.status !== "pass").length})
+              Needs Fix ({issues.length})
             </button>
           </div>
         )}
@@ -215,7 +221,7 @@ export function ExpandableChecksPanel({
                   </div>
                 </div>
                 <span className="text-[11px] font-mono font-bold text-[#6B5E55] shrink-0">
-                  {item.status === "unavailable"
+                  {item.status === "advisory" ? "Advisory" : item.status === "unavailable"
                     ? "N/A"
                     : `${item.earned}/${item.weight}`}
                 </span>
@@ -246,7 +252,8 @@ export function SerpAndSocialPreview({
   ogImage?: string;
 }) {
   const [tab, setTab] = useState<"desktop" | "mobile" | "social">("desktop");
-  const fullUrl = `https://www.alkahafacademy.com${slugPath.startsWith("/") ? slugPath : `/${slugPath}`}`;
+  const fullUrl = /^https?:\/\//i.test(slugPath) ? slugPath
+    : `https://www.alkahafacademy.com${slugPath.startsWith("/") ? slugPath : `/${slugPath}`}`;
   const cleanTitle = (title || "Al Kahaf Academy").slice(0, 65);
   const cleanDesc =
     (description || "Add a clear meta description to preview how your snippet appears on Google.").slice(

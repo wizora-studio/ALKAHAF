@@ -1,3 +1,4 @@
+import { countOccurrences, pageWords } from "@/lib/keyword-metrics";
 import type { SeoAnalysisResult, SeoCheckItem } from "@/lib/cms-types";
 import { extractMarkdownFeatures, slugify } from "@/lib/rich-text";
 
@@ -38,6 +39,7 @@ export interface SeoEvaluationInput {
   secondaryKeywords?: string[];
   contentMarkdown?: string;
   plainContentOverride?: string;
+  headingLevels?: number[];
   subheadingsOverride?: string[];
   internalLinksCountOverride?: number;
   externalLinksCountOverride?: number;
@@ -45,29 +47,12 @@ export interface SeoEvaluationInput {
   featuredImageUrl?: string;
   featuredImageAlt?: string;
   brokenLinksCount?: number;
+  publishedRoutes?: string[];
+  internalPaths?: string[];
+  missingAnchors?: string[];
   duplicateTitleCount?: number;
   duplicateDescriptionCount?: number;
   renderedH1CountOverride?: number;
-}
-
-function escapeRegex(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function countOccurrences(haystack: string, needle: string): number {
-  const n = needle.trim().toLowerCase();
-  if (!n || !haystack) return 0;
-  const re = new RegExp(`\\b${escapeRegex(n)}\\b`, "gi");
-  const matches = haystack.toLowerCase().match(re);
-  if (matches && matches.length > 0) return matches.length;
-  // Fallback substring check for multi-word phrases with punctuation
-  let count = 0;
-  let idx = haystack.toLowerCase().indexOf(n);
-  while (idx !== -1) {
-    count += 1;
-    idx = haystack.toLowerCase().indexOf(n, idx + n.length);
-  }
-  return count;
 }
 
 function isMeaningfulAlt(alt: string | undefined): boolean {
@@ -83,7 +68,7 @@ export function evaluateSeoScore(input: SeoEvaluationInput): SeoAnalysisResult {
   const isBlog = input.entityType === "blog";
   const features = extractMarkdownFeatures(input.contentMarkdown || "");
   const plainText = (input.plainContentOverride || features.plainText || "").trim();
-  const wordCount = plainText ? plainText.split(/\s+/).filter(Boolean).length : 0;
+  const wordCount = input.headingLevels ? pageWords(plainText).length : plainText ? plainText.split(/\s+/).filter(Boolean).length : 0;
 
   const focus = String(input.focusKeyword || "").trim();
   const focusLower = focus.toLowerCase();
@@ -91,7 +76,7 @@ export function evaluateSeoScore(input: SeoEvaluationInput): SeoAnalysisResult {
     .split(/[\s-]+/)
     .map((t) => t.trim())
     .filter((t) => t.length >= 2);
-  const seoTitle = String(input.seoTitle || input.h1 || "").trim();
+  const seoTitle = String(input.seoTitle || (isBlog ? input.h1 : "") || "").trim();
   const metaDesc = String(input.metaDescription || "").trim();
   const h1 = String(input.h1 || "").trim();
   const slug = String(input.slug || "").trim();
@@ -341,10 +326,22 @@ export function evaluateSeoScore(input: SeoEvaluationInput): SeoAnalysisResult {
   const partialInSub =
     Boolean(focusTokens.length > 0) &&
     subheadings.some((sh) =>
-      focusTokens.filter((t) => sh.toLowerCase().includes(t)).length >=
+      focusTokens.filter((t) => countOccurrences(sh, t) > 0).length >=
       Math.max(1, Math.ceil(focusTokens.length * 0.6)),
     );
-  checks.push({
+  // A page may use short navigational headings and include pricing, FAQs and
+  // footer text. Repetition is optional when the main topic is already clear.
+  const pageTopicClear = !isBlog && !!focus && h1Count === 1 && inIntro &&
+    countOccurrences(seoTitle, focus) > 0 && countOccurrences(h1, focus) > 0;
+  checks.push(pageTopicClear && subheadings.length && !exactInSub ? {
+    id: "focus_in_subheadings",
+    label: "Focus keyword in subheadings (H2–H3)",
+    category: "Structure",
+    status: "advisory",
+    weight: 0,
+    earned: 0,
+    message: "The exact phrase is absent from H2/H3 headings. The title and H1 already identify the topic. Keep section labels descriptive.",
+  } : {
     id: "focus_in_subheadings",
     label: "Focus keyword in subheadings (H2–H3)",
     category: "Structure",
@@ -369,7 +366,17 @@ export function evaluateSeoScore(input: SeoEvaluationInput): SeoAnalysisResult {
     ((focusKeywordDensity > 0 && focusKeywordDensity < 0.4) ||
       (focusKeywordDensity > 2.5 && focusKeywordDensity <= 3.2)) &&
     !hasDuplicateKeywordsInInput;
-  checks.push({
+  const lowPageDensity = pageTopicClear && focusCountInContent > 0 &&
+    focusKeywordDensity < 0.4 && !hasDuplicateKeywordsInInput;
+  checks.push(lowPageDensity ? {
+    id: "keyword_density",
+    label: "Keyword frequency",
+    category: "Keywords",
+    status: "advisory",
+    weight: 0,
+    earned: 0,
+    message: `${focusKeywordDensity}% across the full page (${focusCountInContent} uses in ${wordCount} words). No minimum repetition target for an established page topic.`,
+  } : {
     id: "keyword_density",
     label: "Keyword frequency & no keyword repetition",
     category: "Keywords",
@@ -386,7 +393,7 @@ export function evaluateSeoScore(input: SeoEvaluationInput): SeoAnalysisResult {
       ? "Duplicate keywords found across focus/secondary keywords."
       : !focus
         ? "No focus keyword set."
-        : `Focus keyword density is ${focusKeywordDensity}% (${focusCountInContent} uses in ${wordCount} words). Target 0.5%–2.5%.`,
+        : `Focus keyword density is ${focusKeywordDensity}% (${focusCountInContent} uses × ${focusWordSpan} keyword words ÷ ${wordCount} words × 100). Target 0.4%–2.5%.`,
     fix:
       goodDensity && !hasDuplicateKeywordsInInput
         ? undefined
@@ -420,14 +427,15 @@ export function evaluateSeoScore(input: SeoEvaluationInput): SeoAnalysisResult {
 
   // 12. Heading hierarchy / order
   let headingOrderOk = true;
-  if (features.headings.length > 0) {
+  const levels = input.headingLevels ?? features.headings.map(h => h.level);
+  if (levels.length > 0) {
     let prevLevel = 1;
-    for (const h of features.headings) {
-      if (h.level - prevLevel > 1) {
+    for (const level of levels) {
+      if (level - prevLevel > 1) {
         headingOrderOk = false;
         break;
       }
-      prevLevel = h.level;
+      prevLevel = level;
     }
   }
   const enoughSubheadings = isBlog ? subheadings.length >= 2 || wordCount < 250 : true;
@@ -532,15 +540,15 @@ export function evaluateSeoScore(input: SeoEvaluationInput): SeoAnalysisResult {
   // 16. External links
   checks.push({
     id: "external_links",
-    label: "Authoritative external references",
+    label: "External links",
     category: "Links",
     status: externalLinkCount >= 1 ? "pass" : "warn",
     weight: SEO_SCORE_WEIGHTS.external_links,
     earned: externalLinkCount >= 1 ? SEO_SCORE_WEIGHTS.external_links : 0,
     message:
       externalLinkCount >= 1
-        ? `Found ${externalLinkCount} external citation link(s).`
-        : "No external authoritative citation links found yet.",
+        ? `Found ${externalLinkCount} external link(s). Destination quality is not assessed.`
+        : "No external links found.",
     fix:
       externalLinkCount >= 1
         ? undefined
@@ -549,22 +557,43 @@ export function evaluateSeoScore(input: SeoEvaluationInput): SeoAnalysisResult {
 
   // 17. Link health
   const brokenLinksCount = input.brokenLinksCount ?? 0;
-  checks.push({
-    id: "link_health",
-    label: "No broken links detected",
-    category: "Links",
-    status: brokenLinksCount === 0 ? "pass" : "fail",
-    weight: SEO_SCORE_WEIGHTS.link_health,
-    earned: brokenLinksCount === 0 ? SEO_SCORE_WEIGHTS.link_health : 0,
-    message:
-      brokenLinksCount === 0
-        ? "Zero broken links flagged in this content."
-        : `${brokenLinksCount} broken or unreachable link(s) detected.`,
-    fix:
-      brokenLinksCount === 0
-        ? undefined
-        : "Fix or remove broken internal or external URLs highlighted in the audit.",
-  });
+  if (!isBlog && input.internalPaths && input.publishedRoutes) {
+    const known = new Set(input.publishedRoutes);
+    const unknown = input.internalPaths.filter(path => !known.has(path === "/enroll" ? "/admissions" : path));
+    const missing = input.missingAnchors ?? [];
+    const broken = missing.length > 0 || brokenLinksCount > 0;
+    const message = [
+      `${input.internalPaths.length - unknown.length} of ${input.internalPaths.length} distinct internal paths match published CMS routes.`,
+      missing.length ? "Missing on-page targets: " + missing.join(", ") : "",
+      unknown.length ? "Unconfirmed routes (check redirects or posts): " + unknown.join(", ") : "",
+      brokenLinksCount ? `${brokenLinksCount} reported broken links.` : "",
+      "External destinations and anchors on other pages require a separate check.",
+    ].filter(Boolean).join(" ");
+    checks.push({
+      id: "link_health",
+      label: "Internal routes and on-page anchors",
+      category: "Links",
+      status: broken ? "fail" : unknown.length ? "warn" : "pass",
+      weight: SEO_SCORE_WEIGHTS.link_health,
+      earned: broken || unknown.length ? 0 : SEO_SCORE_WEIGHTS.link_health,
+      message,
+    });
+  } else {
+    const unverified = !!input.headingLevels && input.brokenLinksCount === undefined;
+    checks.push({
+      id: "link_health",
+      label: "Link health",
+      category: "Links",
+      status: unverified ? "warn" : brokenLinksCount === 0 ? "pass" : "fail",
+      weight: SEO_SCORE_WEIGHTS.link_health,
+      earned: !unverified && brokenLinksCount === 0 ? SEO_SCORE_WEIGHTS.link_health : 0,
+      message: unverified ? "Link destinations have not been checked." :
+        brokenLinksCount === 0
+          ? "Zero broken links flagged in this content."
+          : `${brokenLinksCount} broken or unreachable link(s) detected.`,
+      fix: brokenLinksCount ? "Fix or remove broken URLs highlighted in the audit." : undefined,
+    });
+  }
 
   // 18. Duplicate metadata
   const dupTitles = input.duplicateTitleCount ?? 0;
@@ -578,20 +607,16 @@ export function evaluateSeoScore(input: SeoEvaluationInput): SeoAnalysisResult {
     weight: SEO_SCORE_WEIGHTS.duplicate_metadata,
     earned: dupOk ? SEO_SCORE_WEIGHTS.duplicate_metadata : 0,
     message: dupOk
-      ? "SEO title and meta description are unique across the site."
+      ? "No duplicates found in the records compared."
       : `Duplicate metadata detected (${dupTitles} matching titles, ${dupDesc} matching descriptions).`,
     fix: dupOk
       ? undefined
       : "Rewrite the SEO title or meta description so it is unique across all pages and posts.",
   });
 
-  const score = Math.max(
-    0,
-    Math.min(
-      100,
-      checks.reduce((acc, item) => acc + item.earned, 0),
-    ),
-  );
+  const available = checks.reduce((sum, item) => sum + item.weight, 0);
+  const earned = checks.reduce((sum, item) => sum + item.earned, 0);
+  const score = available ? Math.round(100 * earned / available) : 0;
   const canPublish = !isBlog || score >= BLOG_PUBLISH_MIN_SEO_SCORE;
   const statusLabel: SeoAnalysisResult["statusLabel"] =
     isBlog && score <= BLOG_BLOCK_MAX_SEO_SCORE
@@ -601,7 +626,9 @@ export function evaluateSeoScore(input: SeoEvaluationInput): SeoAnalysisResult {
         : "Needs Improvement";
 
   const summary =
-    isBlog && !canPublish
+    !isBlog
+      ? `Page SEO score: ${score}%. This editorial score does not determine indexing or publishing.`
+      : !canPublish
       ? `SEO score is ${score}%. Publishing and scheduling are blocked until the score reaches at least ${BLOG_PUBLISH_MIN_SEO_SCORE}% (${BLOG_PUBLISH_MIN_SEO_SCORE - score} points needed). Draft saves remain enabled.`
       : score >= 80
         ? `Strong SEO score (${score}%). Ready for search engines and readers.`

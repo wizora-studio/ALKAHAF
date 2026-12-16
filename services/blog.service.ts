@@ -657,6 +657,7 @@ export async function saveBlogPost(
   });
 
   const readabilityAnalysis = evaluateReadability({
+    entityType: "blog",
     contentMarkdown,
     focusKeyword,
   });

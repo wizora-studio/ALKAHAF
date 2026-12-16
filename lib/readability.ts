@@ -1,3 +1,4 @@
+import { countOccurrences, pageWords } from "@/lib/keyword-metrics";
 import type { ReadabilityAnalysisResult, SeoCheckItem } from "@/lib/cms-types";
 import { extractMarkdownFeatures } from "@/lib/rich-text";
 
@@ -33,6 +34,11 @@ const ENGLISH_TRANSITION_WORDS = [
   "importantly",
 ];
 
+const transitionPattern = new RegExp(
+  "\\b(?:" + ENGLISH_TRANSITION_WORDS.join("|").replaceAll(" ", "[ \\t]+") + ")\\b", "i",
+);
+const allTransitions = new RegExp(transitionPattern.source, "gi");
+
 const ENGLISH_STOPWORDS = new Set([
   "the", "and", "for", "that", "with", "this", "you", "your", "from", "are",
   "have", "has", "was", "were", "will", "can", "all", "not", "but", "they",
@@ -62,12 +68,17 @@ function detectLanguage(text: string): "en" | "other" {
 }
 
 export function evaluateReadability(input: {
+  entityType?: "page" | "blog";
   contentMarkdown: string;
+  renderedText?: string;
+  renderedSubheadings?: number;
   focusKeyword?: string;
 }): ReadabilityAnalysisResult {
+  const isBlog = input.entityType === "blog";
   const features = extractMarkdownFeatures(input.contentMarkdown || "");
-  const plainText = features.plainText;
-  const words = plainText ? plainText.split(/\s+/).filter(Boolean) : [];
+  const plainText = input.renderedText ?? features.plainText;
+  const paragraphs = input.renderedText?.split(/\n+/).filter(Boolean) ?? features.paragraphs;
+  const words = input.renderedText !== undefined ? pageWords(plainText) : plainText ? plainText.split(/\s+/).filter(Boolean) : [];
   const wordCount = words.length;
   const language = detectLanguage(plainText);
 
@@ -76,7 +87,7 @@ export function evaluateReadability(input: {
     .map((s) => s.trim())
     .filter((s) => s.split(/\s+/).filter(Boolean).length >= 2);
   const sentenceCount = Math.max(sentences.length, wordCount > 0 ? 1 : 0);
-  const paragraphCount = features.paragraphs.length;
+  const paragraphCount = paragraphs.length;
 
   const sentenceLengths = sentences.map((s) => s.split(/\s+/).filter(Boolean).length);
   const avgSentenceLength =
@@ -89,12 +100,12 @@ export function evaluateReadability(input: {
   const longSentencePct =
     sentenceCount > 0 ? Number(((longSentences / sentenceCount) * 100).toFixed(1)) : 0;
 
-  const longParagraphCount = features.paragraphs.filter(
+  const longParagraphCount = paragraphs.filter(
     (p) => p.split(/\s+/).filter(Boolean).length > 140,
   ).length;
 
   // Subheading distribution: average words between headings
-  const subheadingsCount = features.headings.length;
+  const subheadingsCount = input.renderedSubheadings ?? features.headings.length;
   const avgWordsPerSection =
     subheadingsCount > 0 ? Math.round(wordCount / (subheadingsCount + 1)) : wordCount;
 
@@ -115,9 +126,7 @@ export function evaluateReadability(input: {
     .slice(0, 5);
 
   const focusClean = String(input.focusKeyword || "").trim().toLowerCase();
-  const focusMatches = focusClean
-    ? plainText.toLowerCase().split(focusClean).length - 1
-    : 0;
+  const focusMatches = countOccurrences(plainText, focusClean);
   const focusWords = Math.max(1, focusClean.split(/\s+/).filter(Boolean).length);
   const focusDensity = wordCount > 0 ? ((focusMatches * focusWords) / wordCount) * 100 : 0;
   const maxRepeatedPct = topRepeatedWords[0]?.pct || 0;
@@ -135,21 +144,6 @@ export function evaluateReadability(input: {
       /\b(am|is|are|was|were|be|been|being)\s+(?:[a-z]+ly\s+)?([a-z]+ed|written|spoken|known|taught|chosen|taken|given|shown|built|made|read|learned)\b/i;
     const passiveCount = sentences.filter((s) => passiveRegex.test(s)).length;
     passiveVoicePct = Number(((passiveCount / Math.max(1, sentenceCount)) * 100).toFixed(1));
-
-    const transitionCount = sentences.filter((s) => {
-      const low = s.toLowerCase();
-      return ENGLISH_TRANSITION_WORDS.some((tw) => {
-        const idx = low.indexOf(tw);
-        if (idx === -1) return false;
-        const before = idx === 0 || /\W/.test(low[idx - 1] || "");
-        const after =
-          idx + tw.length === low.length || /\W/.test(low[idx + tw.length] || "");
-        return before && after;
-      });
-    }).length;
-    transitionWordPct = Number(
-      ((transitionCount / Math.max(1, sentenceCount)) * 100).toFixed(1),
-    );
 
     const totalSyllables = words.reduce((acc, w) => acc + countSyllables(w), 0);
     const wordsPerSentence = wordCount / Math.max(1, sentenceCount);
@@ -288,8 +282,25 @@ export function evaluateReadability(input: {
     });
   }
 
-  // 7. Transition words (10 pts)
-  if (!supportsEnglishLinguistics) {
+  // Pages mix prose, navigation, pricing and headings. Only articles have a sentence target.
+  if (!isBlog) {
+    const measured = input.renderedText !== undefined && language === "en" && wordCount > 0;
+    const matches = measured ? (plainText.match(allTransitions) ?? []).reduce(
+      (sum, term) => sum + term.split(/\s+/).length, 0,
+    ) : 0;
+    transitionWordPct = measured ? Number((100 * matches / wordCount).toFixed(2)) : null;
+    checks.push({
+      id: "transition_words",
+      label: "Transition words usage",
+      category: "Flow",
+      status: "advisory",
+      weight: 0,
+      earned: 0,
+      message: measured
+        ? `${transitionWordPct}% of page words match the transition list (${matches} of ${wordCount}). No target or score impact.`
+        : "Requires the full English page preview. No target or score impact.",
+    });
+  } else if (!supportsEnglishLinguistics) {
     checks.push({
       id: "transition_words",
       label: "Transition words usage",
@@ -303,7 +314,9 @@ export function evaluateReadability(input: {
           : "Unavailable until the draft reaches 30+ words.",
     });
   } else {
-    const tw = transitionWordPct ?? 0;
+    const transitionCount = sentences.filter(sentence => transitionPattern.test(sentence)).length;
+    const tw = Number((100 * transitionCount / sentenceCount).toFixed(1));
+    transitionWordPct = tw;
     const twOk = tw >= 20;
     const twWarn = tw >= 10;
     checks.push({

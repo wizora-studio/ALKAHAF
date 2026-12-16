@@ -61,7 +61,7 @@ export async function buildCmsMergedMetadata(
     languages: fallback.languages,
   });
 
-  if (fallback.absoluteTitle) {
+  if (fallback.absoluteTitle || cms?.seo?.seoTitle?.trim().endsWith(" | Al Kahaf Academy")) {
     return {
       ...meta,
       title: { absolute: title },

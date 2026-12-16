@@ -163,7 +163,7 @@ export interface SeoCheckItem {
   id: string;
   label: string;
   category: string;
-  status: "pass" | "warn" | "fail" | "unavailable";
+  status: "pass" | "warn" | "fail" | "unavailable" | "advisory";
   weight: number;
   earned: number;
   message: string;

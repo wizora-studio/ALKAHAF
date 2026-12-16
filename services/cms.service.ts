@@ -8,6 +8,7 @@ import { getSqliteDb } from "@/lib/db/local-sqlite";
 import { evaluateReadability } from "@/lib/readability";
 import { normalizeRoutePath, sanitizeHref, sanitizeImageUrl, slugify } from "@/lib/rich-text";
 import { evaluateSeoScore } from "@/lib/seo-scoring";
+import type { PreviewAnalysis } from "@/lib/builder-analysis";
 
 export class CmsServiceError extends Error {
   status: number;
@@ -282,6 +283,7 @@ export async function getCmsPageByRoute(routePath: string): Promise<CmsPageRecor
 }
 
 export interface UpdateCmsPageInput {
+  analysis?: PreviewAnalysis;
   slug: string;
   expectedRevision?: number;
   h1?: string;
@@ -406,7 +408,7 @@ export async function updateCmsPage(
         : current.seo.secondaryKeywords,
     canonicalUrl:
       input.seo?.canonicalUrl !== undefined
-        ? sanitizeHref(input.seo.canonicalUrl, current.seo.canonicalUrl)
+        ? sanitizeHref(input.seo.canonicalUrl, current.seo.canonicalUrl).replace(/^(https?:\/\/[^/]+)\/$/, "$1")
         : current.seo.canonicalUrl,
     ogImage:
       input.seo?.ogImage !== undefined
@@ -449,20 +451,20 @@ export async function updateCmsPage(
     metaDescription: nextSeo.metaDescription,
     focusKeyword: nextSeo.focusKeyword,
     secondaryKeywords: nextSeo.secondaryKeywords,
-    plainContentOverride: plainCorpus,
-    subheadingsOverride: Object.entries(mergedSections)
-      .filter(([k]) => k.toLowerCase().includes("title"))
-      .map(([, v]) => v),
-    internalLinksCountOverride: nextPrimaryHref.startsWith("/") ? 2 : 1,
-    externalLinksCountOverride: 1,
-    images: nextHeroImage ? [{ src: nextHeroImage, alt: nextHeroAlt }] : [],
+    ...(input.analysis ?? {
+      plainContentOverride: plainCorpus,
+      images: nextHeroImage ? [{ src: nextHeroImage, alt: nextHeroAlt }] : [],
+    }),
     duplicateTitleCount: siblingTitleDup,
+    publishedRoutes: allPages.filter(p => p.is_published).map(p => p.route_path),
     duplicateDescriptionCount: siblingDescDup,
-    renderedH1CountOverride: 1,
   });
 
   const readabilityRes = evaluateReadability({
-    contentMarkdown: plainCorpus,
+    entityType: "page",
+    contentMarkdown: input.analysis ? "" : plainCorpus,
+    renderedText: input.analysis?.plainContentOverride,
+    renderedSubheadings: input.analysis?.subheadingsOverride.length,
     focusKeyword: nextSeo.focusKeyword,
   });
 

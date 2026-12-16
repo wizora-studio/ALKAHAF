@@ -34,6 +34,15 @@ import { evaluateReadability } from "@/lib/readability";
 import { sanitizeHref } from "@/lib/rich-text";
 import { evaluateSeoScore } from "@/lib/seo-scoring";
 
+import { measurePreview } from "@/lib/builder-analysis";
+
+interface LiveCheck {
+  page: CmsPageRecord;
+  live: CmsPageRecord;
+  version: string;
+  stale: boolean;
+}
+
 type ViewportMode = "desktop" | "tablet" | "mobile";
 
 interface LinkEditState {
@@ -111,26 +120,6 @@ function getFieldAcrossScopes(
   return getCmsFieldValue(page, key);
 }
 
-function setFieldAcrossScopes(
-  snap: BuilderSnapshot,
-  key: string,
-  value: string,
-): BuilderSnapshot {
-  if (key.startsWith("global.")) {
-    const subKey = key.slice("global.".length);
-    const baseGlobal = snap.global ? clonePage(snap.global) : clonePage(DEFAULT_GLOBAL_PAGE);
-    baseGlobal.sections[subKey] = value;
-    return {
-      page: snap.page,
-      global: baseGlobal,
-    };
-  }
-  return {
-    page: setCmsFieldValue(snap.page, key, value),
-    global: snap.global,
-  };
-}
-
 function getCmsFieldValue(page: CmsPageRecord, key: string): string {
   if (key === "h1") return page.h1;
   if (key === "subtitle") return page.subtitle;
@@ -180,7 +169,7 @@ export default function VisualBuilderClient({
     () => clonePage(initialGlobalPage || DEFAULT_GLOBAL_PAGE),
   );
   const [selectedSlug, setSelectedSlug] = useState<string>(() => {
-    const found = initialPages.find((p) => p.slug === initialSlug);
+    const found = initialPages.find((p) => p.slug === (initialSlug === "enroll" ? "admissions" : initialSlug));
     return found ? found.slug : initialPages[0]?.slug || "home";
   });
 
@@ -197,6 +186,16 @@ export default function VisualBuilderClient({
   const [saving, setSaving] = useState(false);
   const [iframeKey, setIframeKey] = useState(0);
   const [iframeLoaded, setIframeLoaded] = useState(false);
+
+  const [check, setCheck] = useState<LiveCheck | null>(null);
+  const [checking, setChecking] = useState(true);
+  const [checkError, setCheckError] = useState("");
+  const [synced, setSynced] = useState(false);
+  const [analysis, setAnalysis] = useState<ReturnType<typeof measurePreview> | null>(null);
+  const [requestId, setRequestId] = useState(0);
+  const liveBase = check?.live ?? savedPage;
+  const needsSync = check?.stale && !synced;
+  const longer = check && draft.seo.metaDescription.trim().length > check.live.seo.metaDescription.length;
 
   // Active sub-editors
   const [mediaTarget, setMediaTarget] = useState<{
@@ -217,6 +216,8 @@ export default function VisualBuilderClient({
   savedGlobalRef.current = savedGlobal;
 
   const isPageDirty = useMemo(() => {
+    const savedPage = liveBase;
+    if (synced && check?.stale) return true;
     if (!savedPage || !draft) return false;
     return (
       savedPage.h1 !== draft.h1 ||
@@ -232,13 +233,61 @@ export default function VisualBuilderClient({
       JSON.stringify(savedPage.sections) !== JSON.stringify(draft.sections) ||
       JSON.stringify(savedPage.seo) !== JSON.stringify(draft.seo)
     );
-  }, [savedPage, draft]);
+  }, [liveBase, draft, synced, check]);
 
   const isGlobalDirty = useMemo(() => {
     return JSON.stringify(savedGlobal.sections) !== JSON.stringify(globalDraft.sections);
   }, [savedGlobal, globalDraft]);
 
   const isDirty = isPageDirty || isGlobalDirty;
+
+  const selectRef = useRef(handleSelectPage);
+  selectRef.current = handleSelectPage;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    async function load() {
+      try {
+        const response = await fetch("/api/admin/pages?live=1&slug=" + encodeURIComponent(selectedSlug),
+          { cache: "no-store", signal });
+        const result = await response.json();
+        if (!response.ok || !result.live) throw new Error(result.error || "Cannot verify live site.");
+        if (signal.aborted) return;
+        const snapshot: LiveCheck = result;
+        setPages(prev => prev.map(p => p.slug === selectedSlug ? snapshot.page : p));
+        setCheck(snapshot);
+        setDraft(clonePage(snapshot.live));
+        setSynced(false);
+        setPast([]);
+        setFuture([]);
+      } catch (error) {
+        if (!signal.aborted) setCheckError(error instanceof Error ? error.message : "Live check failed.");
+      } finally {
+        if (!signal.aborted) setChecking(false);
+      }
+    }
+    void load();
+    return () => controller.abort();
+  }, [selectedSlug, requestId]);
+
+  function resetCheck() {
+    setChecking(true);
+    setCheck(null);
+    setCheckError("");
+    setAnalysis(null);
+    setSynced(false);
+  }
+
+  function recheck() {
+    if (isDirty && !window.confirm("Discard unsaved edits and reload from the live site?")) return;
+    resetCheck();
+    setGlobalDraft(clonePage(savedGlobal));
+    setLinkTarget(null);
+    setIframeLoaded(false);
+    setIframeKey(k => k + 1);
+    setRequestId(id => id + 1);
+  }
 
   // Warn user before leaving tab with unsaved changes
   useEffect(() => {
@@ -293,6 +342,11 @@ export default function VisualBuilderClient({
       if (!doc) return;
       const baseline = savedPageRef.current;
       const baselineGlobal = savedGlobalRef.current;
+      doc.title = current.seo.seoTitle;
+      doc.querySelector('meta[name="description"]')?.setAttribute("content", current.seo.metaDescription);
+      doc.querySelector('link[rel="canonical"]')?.setAttribute("href", current.seo.canonicalUrl);
+      doc.querySelector('meta[name="robots"]')?.setAttribute("content",
+        current.seo.noindex ? "noindex, nofollow" : "index, follow");
 
       const nodes = doc.querySelectorAll<HTMLElement>("[data-cms]");
       nodes.forEach((el) => {
@@ -304,7 +358,8 @@ export default function VisualBuilderClient({
           const url = getFieldAcrossScopes(current, currentGlobal, key);
           const altKey = el.getAttribute("data-cms-alt") || `${key}_alt`;
           const alt = getFieldAcrossScopes(current, currentGlobal, altKey);
-          if (url && el instanceof HTMLImageElement) {
+          if (url && el.tagName === "IMG") {
+            const img = el as HTMLImageElement;
             const currentAttrSrc = el.getAttribute("src") || "";
             const matchesSaved =
               url === savedVal &&
@@ -314,12 +369,20 @@ export default function VisualBuilderClient({
               el.dataset.cmsTouched = "1";
               el.removeAttribute("srcset");
               if (currentAttrSrc !== url) {
-                el.src = url;
+                img.src = url;
               }
             }
-            if (alt && el.alt !== alt) el.alt = alt;
+            if (img.alt !== alt && (alt || getFieldAcrossScopes(baseline, baselineGlobal, altKey))) img.alt = alt;
           }
           return;
+        }
+        const hrefKey = el.dataset.cmsHref;
+        const anchor = el.closest("a");
+        if (hrefKey && anchor) {
+          const href = getFieldAcrossScopes(current, currentGlobal, hrefKey);
+          if ((href || hrefKey === "primary_cta_href") && anchor.getAttribute("href") !== href) {
+            anchor.setAttribute("href", sanitizeHref(href));
+          }
         }
         // Do not clobber focused active element while user is actively typing
         if (doc.activeElement === el) return;
@@ -331,7 +394,6 @@ export default function VisualBuilderClient({
           .trim();
 
         if (
-          nextVal &&
           (el.dataset.cmsTouched === "1" || nextNormalized !== savedNormalized) &&
           currentNormalized !== nextNormalized
         ) {
@@ -344,10 +406,30 @@ export default function VisualBuilderClient({
   );
 
   useEffect(() => {
-    if (iframeLoaded) {
-      syncDraftIntoIframe(draft, globalDraft);
-    }
-  }, [draft, globalDraft, iframeLoaded, syncDraftIntoIframe]);
+    const doc = iframeRef.current?.contentDocument;
+    if (!iframeLoaded || !check || !doc) return;
+    syncDraftIntoIframe(draft, globalDraft);
+    let timer: number | undefined;
+    const schedule = () => {
+      if (timer !== undefined) return;
+      timer = window.setTimeout(() => {
+        timer = undefined;
+        if (doc.body && doc === iframeRef.current?.contentDocument) {
+          const result = measurePreview(doc);
+          setAnalysis(prev => JSON.stringify(prev) === JSON.stringify(result) ? prev : result);
+        }
+      }, 120);
+    };
+    schedule();
+    const observer = new MutationObserver(schedule);
+    observer.observe(doc.body, { childList: true, characterData: true, subtree: true });
+    doc.defaultView?.addEventListener("resize", schedule);
+    return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
+      doc.defaultView?.removeEventListener("resize", schedule);
+    };
+  }, [draft, globalDraft, iframeLoaded, syncDraftIntoIframe, check]);
 
   const handleUndo = useCallback(() => {
     setPast((prevPast) => {
@@ -396,7 +478,7 @@ export default function VisualBuilderClient({
   }, [handleUndo, handleRedo]);
 
   function handleSelectPage(slug: string) {
-    if (slug === selectedSlug) return;
+    if (saving || slug === selectedSlug) return;
     if (isDirty) {
       const ok = window.confirm(
         "You have unsaved changes on this page. Discard unsaved changes and switch page?",
@@ -405,6 +487,7 @@ export default function VisualBuilderClient({
     }
     const target = pages.find((p) => p.slug === slug);
     if (!target) return;
+    resetCheck();
     setSelectedSlug(slug);
     setDraft(clonePage(target));
     setGlobalDraft(clonePage(savedGlobal));
@@ -418,7 +501,8 @@ export default function VisualBuilderClient({
   function handleDiscard() {
     if (!isDirty) return;
     if (!window.confirm("Discard all unsaved visual and SEO edits on this page?")) return;
-    setDraft(clonePage(savedPage));
+    setSynced(false);
+    setDraft(clonePage(liveBase));
     setGlobalDraft(clonePage(savedGlobal));
     setPast([]);
     setFuture([]);
@@ -429,18 +513,28 @@ export default function VisualBuilderClient({
   }
 
   async function handleSaveLive() {
+    if (!check || checking || needsSync || longer || !analysis) return;
     setSaving(true);
     try {
+      let savedVersion = check.version;
       let savedPageResp: CmsPageRecord | null = null;
       let savedGlobalResp: CmsPageRecord | null = null;
 
       if (isPageDirty) {
+        const doc = iframeRef.current?.contentDocument;
+        if (!doc?.body) {
+          toast.error("Preview unavailable. Recheck before saving.");
+          return;
+        }
         const res = await fetch("/api/admin/pages", {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             slug: draft.slug,
             expectedRevision: savedPage.revision,
+            liveVersion: check.version,
+            synced,
+            analysis: measurePreview(doc),
             h1: draft.h1,
             subtitle: draft.subtitle,
             hero_badge: draft.hero_badge,
@@ -451,7 +545,8 @@ export default function VisualBuilderClient({
             hero_image_url: draft.hero_image_url,
             hero_image_alt: draft.hero_image_alt,
             is_published: draft.is_published,
-            sections: draft.sections,
+            sections: Object.fromEntries(Object.entries(draft.sections)
+              .filter(([key, value]) => value !== savedPage.sections[key])),
             seo: draft.seo,
           }),
         });
@@ -461,6 +556,7 @@ export default function VisualBuilderClient({
           return;
         }
         savedPageResp = data.page as CmsPageRecord;
+        savedVersion = data.version;
       }
 
       if (isGlobalDirty) {
@@ -471,7 +567,8 @@ export default function VisualBuilderClient({
             slug: "__global__",
             expectedRevision: savedGlobal.revision,
             h1: savedGlobal.h1 || "Al Kahaf Global Chrome",
-            sections: globalDraft.sections,
+            sections: Object.fromEntries(Object.entries(globalDraft.sections)
+              .filter(([key, value]) => value !== savedGlobal.sections[key])),
           }),
         });
         const dataG = await resG.json();
@@ -487,6 +584,8 @@ export default function VisualBuilderClient({
           prev.map((p) => (p.slug === savedPageResp!.slug ? clonePage(savedPageResp!) : p)),
         );
         setDraft(clonePage(savedPageResp));
+        setCheck({ page: savedPageResp, live: savedPageResp, stale: false, version: savedVersion });
+        setSynced(false);
       }
       if (savedGlobalResp) {
         setSavedGlobal(clonePage(savedGlobalResp));
@@ -513,7 +612,7 @@ export default function VisualBuilderClient({
   const attachIframeBridge = useCallback(() => {
     const iframe = iframeRef.current;
     const doc = iframe?.contentDocument;
-    if (!iframe || !doc) return;
+    if (!iframe || !doc?.documentElement?.dataset.builderReady) return;
 
     setIframeLoaded(true);
 
@@ -587,6 +686,17 @@ export default function VisualBuilderClient({
 
           if (anchor) {
             e.preventDefault();
+          }
+
+          if (anchor && (!cmsEl || anchor.closest("footer"))) {
+            e.stopPropagation();
+            const url = new URL(anchor.href, window.location.href);
+            if (url.origin === window.location.origin || url.origin === "https://www.alkahafacademy.com") {
+              const path = url.pathname === "/enroll" ? "/admissions" : url.pathname.replace(/\/$/, "") || "/";
+              const target = pages.find(page => page.route_path === path);
+              if (target) selectRef.current(target.slug);
+            }
+            return;
           }
 
           // Allow interactive non-CMS UI toggles (FAQ expand +, Pricing Quran/Languages tab) to function inside preview
@@ -670,20 +780,22 @@ export default function VisualBuilderClient({
       );
     }
 
-    syncDraftIntoIframe(draftRef.current, globalDraftRef.current);
-  }, [commitScopedFieldChange, syncDraftIntoIframe]);
+  }, [commitScopedFieldChange, pages]);
+
+  // React must hydrate before editing. Do not wait for every image to finish loading.
+  useEffect(() => {
+    if (iframeLoaded) return;
+    const ready = (event: MessageEvent) => {
+      if (event.origin === location.origin && event.source === iframeRef.current?.contentWindow &&
+          event.data === "alkahaf:preview-ready") attachIframeBridge();
+    };
+    window.addEventListener("message", ready);
+    if (iframeRef.current?.contentDocument?.documentElement?.dataset.builderReady) attachIframeBridge();
+    return () => window.removeEventListener("message", ready);
+  }, [iframeKey, iframeLoaded, attachIframeBridge]);
 
   // Live SEO & Readability calculation from current builder draft
   const liveSeo = useMemo(() => {
-    const plainCorpus = [
-      draft.h1,
-      draft.subtitle,
-      draft.hero_badge,
-      ...Object.values(draft.sections),
-    ]
-      .filter(Boolean)
-      .join("\n\n");
-
     const siblingTitles = pages.filter(
       (p) =>
         p.slug !== draft.slug &&
@@ -705,35 +817,22 @@ export default function VisualBuilderClient({
       metaDescription: draft.seo.metaDescription,
       focusKeyword: draft.seo.focusKeyword,
       secondaryKeywords: draft.seo.secondaryKeywords,
-      plainContentOverride: plainCorpus,
-      subheadingsOverride: Object.entries(draft.sections)
-        .filter(([k]) => k.toLowerCase().includes("title"))
-        .map(([, v]) => v),
-      internalLinksCountOverride: draft.primary_cta_href.startsWith("/") ? 2 : 1,
-      externalLinksCountOverride: 1,
-      images: draft.hero_image_url
-        ? [{ src: draft.hero_image_url, alt: draft.hero_image_alt }]
-        : [],
+      ...analysis,
+      publishedRoutes: pages.filter(p => p.is_published).map(p => p.route_path),
       duplicateTitleCount: siblingTitles,
       duplicateDescriptionCount: siblingDescs,
-      renderedH1CountOverride: draft.h1.trim() ? 1 : 0,
     });
-  }, [draft, pages]);
+  }, [draft, pages, analysis]);
 
   const liveReadability = useMemo(() => {
-    const plainCorpus = [
-      draft.h1,
-      draft.subtitle,
-      draft.hero_badge,
-      ...Object.values(draft.sections),
-    ]
-      .filter(Boolean)
-      .join("\n\n");
     return evaluateReadability({
-      contentMarkdown: plainCorpus,
+      entityType: "page",
+      contentMarkdown: "",
+      renderedText: analysis?.plainContentOverride,
+      renderedSubheadings: analysis?.subheadingsOverride.length,
       focusKeyword: draft.seo.focusKeyword,
     });
-  }, [draft]);
+  }, [draft.seo.focusKeyword, analysis]);
 
   const previewUrl = `${draft.route_path}?cms_preview=1`;
 
@@ -763,7 +862,7 @@ export default function VisualBuilderClient({
             onChange={(e) => handleSelectPage(e.target.value)}
             className="px-3 py-1.5 rounded-xl bg-[#2D1C13] border border-[#C5A059]/45 text-xs font-semibold text-white max-w-[230px]"
           >
-            {pages.map((p) => (
+            {pages.filter(p => p.route_path !== "/enroll").map((p) => (
               <option key={p.slug} value={p.slug}>
                 {p.title} ({p.route_path})
               </option>
@@ -849,11 +948,11 @@ export default function VisualBuilderClient({
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold"
           >
             {drawerOpen ? <PanelRightClose className="w-3.5 h-3.5" /> : <PanelRightOpen className="w-3.5 h-3.5" />}
-            <span>Page &amp; SEO ({liveSeo.score}%)</span>
+            <span>Page &amp; SEO {analysis && check ? "(" + liveSeo.score + "%)" : ""}</span>
           </button>
 
           <a
-            href={draft.route_path}
+            href={"https://www.alkahafacademy.com" + draft.route_path}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-white/20 text-xs font-semibold hover:bg-white/10"
@@ -864,7 +963,7 @@ export default function VisualBuilderClient({
 
           <button
             type="button"
-            disabled={saving || !isDirty}
+            disabled={saving || !isDirty || !check || checking || needsSync || !!longer || !analysis}
             onClick={handleSaveLive}
             className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#E7C675] to-[#C5A059] text-[#1a0a05] text-xs font-bold shadow hover:brightness-105 disabled:opacity-45"
           >
@@ -933,6 +1032,7 @@ export default function VisualBuilderClient({
               src={previewUrl}
               title={`Visual Page Builder — ${draft.title}`}
               onLoad={attachIframeBridge}
+              inert={checking || saving || !iframeLoaded || !check}
               className="w-full h-full min-h-[680px] border-0 bg-white"
             />
           </div>
@@ -958,15 +1058,43 @@ export default function VisualBuilderClient({
               </button>
             </div>
 
-            {/* Live Page SEO & Readability */}
+            <div className="space-y-2 text-xs" role="status">
+              <button type="button" onClick={recheck} disabled={checking || saving}
+                className="rounded-lg px-3 py-2 bg-[#0B362A] text-white font-semibold disabled:opacity-60">
+                {checking ? "Checking live site…" : "Recheck"}
+              </button>
+              {checkError && <p className="text-red-800">{checkError} Saving is blocked.</p>}
+              {needsSync && <div className="rounded-xl bg-amber-50 border border-amber-300 p-3 text-amber-950">
+                <strong>Builder data is older than the live site</strong>
+                <p className="my-2">Showing live values. Sync to accept them in this draft before saving.</p>
+                <button type="button" onClick={() => {
+                  if (isPageDirty && !window.confirm("Replace your page edits with the checked live values?")) return;
+                  setDraft(clonePage(liveBase));
+                  setPast([]);
+                  setFuture([]);
+                  setLinkTarget(null);
+                  setSynced(true);
+                }} className="font-bold underline">Sync from live</button>
+              </div>}
+              {synced && <p>Live values synced to draft. Nothing published yet.</p>}
+              {longer && <p className="text-red-800">Save blocked. Description exceeds the live length of {check?.live.seo.metaDescription.length} characters.</p>}
+              {check && !analysis && <p>Reading full page…</p>}
+            </div>
+            {check && <>
+            {analysis && <>
+            <p className="text-xs font-semibold text-[#0B362A]">
+              {liveSeo.metrics.wordCount} words · {liveSeo.metrics.subheadingsCount} H2/H3 · Density {liveSeo.metrics.focusKeywordDensity}%
+              <br />{liveSeo.metrics.focusKeywordCount} uses × {draft.seo.focusKeyword.trim().split(/\s+/).filter(Boolean).length} keyword words ÷ {liveSeo.metrics.wordCount} × 100
+            </p>
             <ExpandableChecksPanel
               title="Page SEO Score"
               score={liveSeo.score}
               disclaimer={liveSeo.editorialDisclaimer}
-              summary={liveSeo.summary}
+              summary={draft.seo.noindex ? "Noindex is enabled. This page is excluded from the sitemap and requests no indexing." : liveSeo.summary}
               checks={liveSeo.checks}
             />
 
+            </>}
             {/* Hero & Core Fields */}
             <div className="rounded-2xl border border-[#EAE3D6] bg-white p-4 space-y-3">
               <p className="text-xs font-bold uppercase tracking-wider text-[#6B5E55]">
@@ -987,7 +1115,7 @@ export default function VisualBuilderClient({
                 />
               </div>
 
-              <div>
+              {analysis?.hasSubtitle && <div>
                 <label className="block text-xs font-bold text-[#2D1C13] mb-1">
                   Hero Subtitle / Description
                 </label>
@@ -999,9 +1127,9 @@ export default function VisualBuilderClient({
                   }
                   className="w-full px-3 py-2 rounded-xl border border-[#EAE3D6] bg-[#FCFBF8] text-xs"
                 />
-              </div>
+              </div>}
 
-              <div className="grid grid-cols-2 gap-2">
+              {analysis?.hasPrimaryCta && <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-[11px] font-bold text-[#2D1C13] mb-1">
                     Primary CTA Label
@@ -1028,15 +1156,15 @@ export default function VisualBuilderClient({
                     onChange={(e) =>
                       commitDraftChange((prev) => ({
                         ...prev,
-                        primary_cta_href: sanitizeHref(e.target.value, "/free-trial"),
+                        primary_cta_href: e.target.value,
                       }))
                     }
                     className="w-full px-2.5 py-1.5 rounded-xl border border-[#EAE3D6] bg-[#FCFBF8] text-xs font-mono"
                   />
                 </div>
-              </div>
+              </div>}
 
-              <div className="pt-1 space-y-2">
+              {analysis?.hasHeroImage && <div className="pt-1 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-[#2D1C13]">Hero Image</span>
                   <button
@@ -1053,6 +1181,8 @@ export default function VisualBuilderClient({
                     <ImageIcon className="w-3.5 h-3.5 text-[#9F7A38]" /> Change / Upload
                   </button>
                 </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {draft.hero_image_url && <img className="w-full h-24 rounded-xl object-contain" src={draft.hero_image_url} alt={draft.hero_image_alt} />}
                 <input
                   type="text"
                   value={draft.hero_image_alt}
@@ -1065,7 +1195,7 @@ export default function VisualBuilderClient({
                   placeholder="Hero image alt text..."
                   className="w-full px-2.5 py-1.5 rounded-xl border border-[#EAE3D6] bg-[#FCFBF8] text-xs"
                 />
-              </div>
+              </div>}
             </div>
 
             {/* SEO Metadata Editor */}
@@ -1176,19 +1306,20 @@ export default function VisualBuilderClient({
             </div>
 
             <SerpAndSocialPreview
-              title={draft.seo.seoTitle || draft.h1}
-              description={draft.seo.metaDescription || draft.subtitle}
-              slugPath={draft.route_path}
+              title={draft.seo.seoTitle.trim()}
+              description={draft.seo.metaDescription.trim()}
+              slugPath={draft.seo.canonicalUrl || draft.route_path}
               ogImage={draft.seo.ogImage || draft.hero_image_url}
             />
 
-            <ExpandableChecksPanel
+            {analysis && <ExpandableChecksPanel
               title="Readability"
               score={liveReadability.score}
               disclaimer={liveReadability.editorialDisclaimer}
               summary={liveReadability.summary}
               checks={liveReadability.checks}
-            />
+            />}
+            </>}
           </aside>
         )}
       </div>
@@ -1218,7 +1349,9 @@ export default function VisualBuilderClient({
           } else {
             commitDraftChange((prev) => {
               const withSrc = setCmsFieldValue(prev, srcKey, url);
-              return setCmsFieldValue(withSrc, altKey, alt);
+              const next = setCmsFieldValue(withSrc, altKey, alt);
+              if (srcKey === "hero_image_url") next.seo.ogImage = url;
+              return next;
             });
           }
           toast.success("Preview image updated! Click 'Save live' to publish.");

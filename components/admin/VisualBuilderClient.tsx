@@ -196,7 +196,8 @@ export default function VisualBuilderClient({
   const [requestId, setRequestId] = useState(0);
   const liveBase = check?.live ?? savedPage;
   const needsSync = check?.stale && !synced;
-  const longer = check && draft.seo.metaDescription.trim().length > check.live.seo.metaDescription.length;
+  const maxAllowedDescLen = check ? Math.max(160, check.live.seo.metaDescription.length) : 160;
+  const longer = check && draft.seo.metaDescription.trim().length > maxAllowedDescLen;
 
   // Active sub-editors
   const [mediaTarget, setMediaTarget] = useState<{
@@ -241,6 +242,8 @@ export default function VisualBuilderClient({
   }, [savedGlobal, globalDraft]);
 
   const isDirty = isPageDirty || isGlobalDirty;
+  const pageSaveBlocked =
+    isPageDirty && (!check || checking || needsSync || !!longer || !analysis);
 
   const selectRef = useRef(handleSelectPage);
   selectRef.current = handleSelectPage;
@@ -514,14 +517,15 @@ export default function VisualBuilderClient({
   }
 
   async function handleSaveLive() {
-    if (!check || checking || needsSync || longer || !analysis) return;
+    if (!isDirty || pageSaveBlocked) return;
     setSaving(true);
     try {
-      let savedVersion = check.version;
+      let savedVersion = check?.version || "";
       let savedPageResp: CmsPageRecord | null = null;
       let savedGlobalResp: CmsPageRecord | null = null;
 
       if (isPageDirty) {
+        if (!check) return;
         const doc = iframeRef.current?.contentDocument;
         if (!doc?.body) {
           toast.error("Preview unavailable. Recheck before saving.");
@@ -647,6 +651,15 @@ export default function VisualBuilderClient({
           background-color: rgba(197, 160, 89, 0.12) !important;
           border-radius: 6px;
         }
+        [data-cms][contenteditable] {
+          display: inline-block;
+          min-width: 1ch;
+          cursor: text !important;
+        }
+        a[href]:has([data-cms]) {
+          -webkit-user-drag: none;
+          user-select: text;
+        }
         form input, form select, form textarea {
           pointer-events: none !important;
           opacity: 0.9;
@@ -689,7 +702,7 @@ export default function VisualBuilderClient({
             e.preventDefault();
           }
 
-          if (anchor && (!cmsEl || anchor.closest("footer"))) {
+          if (anchor && !cmsEl) {
             e.stopPropagation();
             const url = new URL(anchor.href, window.location.href);
             if (url.origin === window.location.origin || url.origin === "https://www.alkahafacademy.com") {
@@ -751,6 +764,9 @@ export default function VisualBuilderClient({
           }
 
           // Inline editable text
+          if (anchor) {
+            anchor.setAttribute("draggable", "false");
+          }
           if (cmsEl.getAttribute("contenteditable") !== "plaintext-only") {
             try {
               cmsEl.setAttribute("contenteditable", "plaintext-only");
@@ -776,6 +792,9 @@ export default function VisualBuilderClient({
             .replace(/\s+/g, " ")
             .trim();
           commitScopedFieldChange(key, nextText);
+          setLinkTarget((prev) =>
+            prev && prev.labelKey === key ? { ...prev, label: nextText } : prev,
+          );
         },
         true,
       );
@@ -958,7 +977,7 @@ export default function VisualBuilderClient({
 
           <button
             type="button"
-            disabled={saving || !isDirty || !check || checking || needsSync || !!longer || !analysis}
+            disabled={saving || !isDirty || pageSaveBlocked}
             onClick={handleSaveLive}
             className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#E7C675] to-[#C5A059] text-[#1a0a05] text-xs font-bold shadow hover:brightness-105 disabled:opacity-45"
           >
@@ -1072,7 +1091,7 @@ export default function VisualBuilderClient({
                 }} className="font-bold underline">Sync from live</button>
               </div>}
               {synced && <p>Live values synced to draft. Nothing published yet.</p>}
-              {longer && <p className="text-red-800">Save blocked. Description exceeds the live length of {check?.live.seo.metaDescription.length} characters.</p>}
+              {longer && <p className="text-red-800">Save blocked. Description exceeds the maximum length of {maxAllowedDescLen} characters.</p>}
               {check && !analysis && <p>Reading full page…</p>}
             </div>
             {check && <>

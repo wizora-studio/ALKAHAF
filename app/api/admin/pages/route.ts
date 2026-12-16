@@ -10,6 +10,18 @@ import {
   updateCmsPage,
 } from "@/services/cms.service";
 
+function resolveCheckOrigin(request: Request): string {
+  try {
+    const parsed = new URL(request.url);
+    if (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1") {
+      return parsed.origin;
+    }
+  } catch {
+    // Fallback to production origin
+  }
+  return "https://www.alkahafacademy.com";
+}
+
 export async function GET(request: Request) {
   const auth = await requireAdminApi();
   if (auth.errorResponse) return auth.errorResponse;
@@ -24,7 +36,7 @@ export async function GET(request: Request) {
         return NextResponse.json({ error: "Page not found." }, { status: 404 });
       }
       if (searchParams.get("live") === "1") {
-        return NextResponse.json({ page, ...await checkLivePage(page) }, {
+        return NextResponse.json({ page, ...await checkLivePage(page, resolveCheckOrigin(request)) }, {
           headers: { "Cache-Control": "private, no-store" },
         });
       }
@@ -59,7 +71,7 @@ export async function PUT(request: Request) {
       if (!current || current.revision !== body.expectedRevision) {
         return NextResponse.json({ error: "Page revision changed. Recheck before saving." }, { status: 409 });
       }
-      const check = await checkLivePage(current);
+      const check = await checkLivePage(current, resolveCheckOrigin(request));
       if (check.version !== body.liveVersion || (check.stale && body.synced !== true)) {
         return NextResponse.json({ error: "Live content differs. Recheck and sync from live before saving." }, { status: 409 });
       }
@@ -73,7 +85,8 @@ export async function PUT(request: Request) {
         return NextResponse.json({ error: "Enter a valid primary CTA link." }, { status: 400 });
       }
       const description = typeof seo?.metaDescription === "string" ? seo.metaDescription.trim() : "";
-      if (!description || description.length > check.live.seo.metaDescription.length ||
+      const maxAllowedDescLen = Math.max(160, check.live.seo.metaDescription.length);
+      if (!description || description.length > maxAllowedDescLen ||
           (description === current.seo.metaDescription && description !== check.live.seo.metaDescription)) {
         return NextResponse.json({ error: "Older or longer meta description blocked. Sync from live." }, { status: 409 });
       }

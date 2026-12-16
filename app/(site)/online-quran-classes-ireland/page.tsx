@@ -3,24 +3,28 @@ import type { Metadata } from "next";
 import CountryLandingPage from "@/components/sections/country-landing-page";
 import { getDictionary } from "@/lib/dictionary";
 import { getCourseBySlug } from "@/lib/courses-data";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata } from "@/lib/cms-public";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes Ireland",
-  description:
-    "Live 1-on-1 online Quran classes for families in Ireland, Tajweed, Hifz & Noorani Qaida with certified male & female teachers, after-school timings on Irish time (GMT/IST). Start a free 3-day trial.",
-  path: "/online-quran-classes-ireland",
-  keywords: [
-    "online Quran classes Ireland",
-    "Quran teacher Ireland",
-    "online Quran classes for kids Ireland",
-    "female Quran teacher Ireland",
-    "online Hifz classes Ireland",
-    "Quran classes Dublin",
-    "Quran classes Cork",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("online-quran-classes-ireland", {
+    title: "Online Quran Classes Ireland",
+    description:
+      "Live 1-on-1 online Quran classes for families in Ireland, Tajweed, Hifz & Noorani Qaida with certified male & female teachers, after-school timings on Irish time (GMT/IST). Start a free 3-day trial.",
+    path: "/online-quran-classes-ireland",
+    keywords: [
+      "online Quran classes Ireland",
+      "Quran teacher Ireland",
+      "online Quran classes for kids Ireland",
+      "female Quran teacher Ireland",
+      "online Hifz classes Ireland",
+      "Quran classes Dublin",
+      "Quran classes Cork",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const IE_FAQS = [
   {

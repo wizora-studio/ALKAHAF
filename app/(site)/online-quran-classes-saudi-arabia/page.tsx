@@ -5,27 +5,31 @@ import CountryLandingPage from "@/components/sections/country-landing-page";
 import PricingPlans from "@/components/sections/PricingPlans";
 import { getDictionary } from "@/lib/dictionary";
 import { getCourseBySlug } from "@/lib/courses-data";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata } from "@/lib/cms-public";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes in Saudi Arabia",
-  description:
-    "Online Quran classes in Saudi Arabia for kids and adults. Live 1-on-1 Tajweed and Hifz with certified teachers, from 100 SAR/month. Free 3-day trial today.",
-  path: "/online-quran-classes-saudi-arabia",
-  languages: {
-    "en-SA": "https://www.alkahafacademy.com/online-quran-classes-saudi-arabia",
-  },
-  keywords: [
-    "online Quran classes Saudi Arabia",
-    "online Quran teacher Riyadh",
-    "online Quran teacher Jeddah",
-    "Quran classes Dammam Khobar",
-    "female Quran teacher Saudi Arabia",
-    "online Hifz classes Saudi Arabia",
-    "Quran tuition Saudi Riyal SAR",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("online-quran-classes-saudi-arabia", {
+    title: "Online Quran Classes in Saudi Arabia",
+    description:
+      "Online Quran classes in Saudi Arabia for kids and adults. Live 1-on-1 Tajweed and Hifz with certified teachers, from 100 SAR/month. Free 3-day trial today.",
+    path: "/online-quran-classes-saudi-arabia",
+    languages: {
+      "en-SA": "https://www.alkahafacademy.com/online-quran-classes-saudi-arabia",
+    },
+    keywords: [
+      "online Quran classes Saudi Arabia",
+      "online Quran teacher Riyadh",
+      "online Quran teacher Jeddah",
+      "Quran classes Dammam Khobar",
+      "female Quran teacher Saudi Arabia",
+      "online Hifz classes Saudi Arabia",
+      "Quran tuition Saudi Riyal SAR",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const SAUDI_FAQS = [
   {

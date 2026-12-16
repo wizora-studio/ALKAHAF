@@ -10,15 +10,19 @@ const dbPath =
   process.env.SQLITE_DB_PATH?.trim() ||
   path.join(process.cwd(), "data", "alkahaf-crm.db");
 
-const sqlPath = path.join(
-  process.cwd(),
-  "db",
-  "migrations",
-  "001_crm_and_whatsapp.sql",
-);
+const migrationsDir = path.join(process.cwd(), "db", "migrations");
+if (!fs.existsSync(migrationsDir)) {
+  console.error(`Migrations directory not found: ${migrationsDir}`);
+  process.exit(1);
+}
 
-if (!fs.existsSync(sqlPath)) {
-  console.error(`Migration file not found: ${sqlPath}`);
+const sqlFiles = fs
+  .readdirSync(migrationsDir)
+  .filter((name) => name.endsWith(".sql"))
+  .sort();
+
+if (sqlFiles.length === 0) {
+  console.error(`No .sql migration files found in: ${migrationsDir}`);
   process.exit(1);
 }
 
@@ -32,7 +36,11 @@ if (dbPath !== ":memory:") {
 const db = new DatabaseSync(dbPath);
 db.exec("PRAGMA journal_mode = WAL;");
 db.exec("PRAGMA foreign_keys = ON;");
-db.exec(fs.readFileSync(sqlPath, "utf8"));
+for (const file of sqlFiles) {
+  const fullPath = path.join(migrationsDir, file);
+  db.exec(fs.readFileSync(fullPath, "utf8"));
+  console.log(`Applied SQLite migration: ${file}`);
+}
 
 const now = new Date().toISOString();
 db.prepare(

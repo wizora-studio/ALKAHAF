@@ -3,24 +3,28 @@ import type { Metadata } from "next";
 import CountryLandingPage from "@/components/sections/country-landing-page";
 import { getDictionary } from "@/lib/dictionary";
 import { getCourseBySlug } from "@/lib/courses-data";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata } from "@/lib/cms-public";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes Canada",
-  description:
-    "Live 1-on-1 online Quran classes for families in Canada, Tajweed, Hifz & Noorani Qaida with certified male & female teachers, after-school timings across PST, MST, CST, EST & Atlantic time. Start a free 3-day trial.",
-  path: "/online-quran-classes-canada",
-  keywords: [
-    "online Quran classes Canada",
-    "Quran teacher Canada",
-    "online Quran classes for kids Canada",
-    "female Quran teacher Canada",
-    "online Hifz classes Canada",
-    "Quran classes Toronto",
-    "Quran classes Vancouver",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("online-quran-classes-canada", {
+    title: "Online Quran Classes Canada",
+    description:
+      "Live 1-on-1 online Quran classes for families in Canada, Tajweed, Hifz & Noorani Qaida with certified male & female teachers, after-school timings across PST, MST, CST, EST & Atlantic time. Start a free 3-day trial.",
+    path: "/online-quran-classes-canada",
+    keywords: [
+      "online Quran classes Canada",
+      "Quran teacher Canada",
+      "online Quran classes for kids Canada",
+      "female Quran teacher Canada",
+      "online Hifz classes Canada",
+      "Quran classes Toronto",
+      "Quran classes Vancouver",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const CANADA_FAQS = [
   {

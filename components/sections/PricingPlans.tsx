@@ -16,6 +16,7 @@ import {
   PricingTabControls,
   usePricingSelection,
 } from "@/components/sections/PricingTabControls";
+import { cmsText } from "@/lib/cms-sections";
 
 const PLAN_ICONS = [
   <Laptop key="2d" className="w-6 h-6" strokeWidth={1.8} />,
@@ -28,13 +29,21 @@ function PlanCard({
   index,
   dict,
   symbol,
+  category,
+  cmsSections,
 }: {
   plan: PricingTier;
   index: number;
   dict: any;
   symbol: CurrencySymbol;
+  category: string;
+  cmsSections?: Record<string, string> | null;
 }) {
   const isPopular = Boolean(plan.popular);
+  const planName = cmsText(cmsSections, `pricing.${category}.${index}.name`, plan.name);
+  const planDesc = cmsText(cmsSections, `pricing.${category}.${index}.desc`, plan.description);
+  const popularLabel = cmsText(cmsSections, "pricing.popularBadge", dict?.popular || "Most Popular");
+  const enrollLabel = cmsText(cmsSections, "pricing.enrollNow", dict?.enrollNow || "Enroll Now");
 
   return (
     <m.div
@@ -56,7 +65,7 @@ function PlanCard({
           />
           <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 bg-gradient-to-r from-[#E7C675] to-[#C69E4B] text-[#07241B] font-bold px-4 py-1.5 rounded-full text-[11px] uppercase shadow-md tracking-wider">
             <Star className="w-3 h-3 fill-[#07241B]" />
-            <span>{dict?.popular || "Most Popular"}</span>
+            <span data-cms="pricing.popularBadge">{popularLabel}</span>
           </div>
         </>
       )}
@@ -73,18 +82,20 @@ function PlanCard({
       </div>
 
       <h3
+        data-cms={`pricing.${category}.${index}.name`}
         className={`relative z-10 text-2xl font-bold mb-2 font-serif ${
           isPopular ? "text-white" : "text-[#0B362A]"
         }`}
       >
-        {plan.name}
+        {planName}
       </h3>
       <p
+        data-cms={`pricing.${category}.${index}.desc`}
         className={`relative z-10 text-sm mb-6 min-h-[42px] leading-relaxed ${
           isPopular ? "text-[#D9E5DF]" : "text-[#4A5E57]"
         }`}
       >
-        {plan.description}
+        {planDesc}
       </p>
 
       <div className="relative z-10 flex items-baseline gap-1.5 mb-6">
@@ -127,11 +138,12 @@ function PlanCard({
               <Check className="w-3 h-3 stroke-[2.75]" />
             </div>
             <span
+              data-cms={`pricing.${category}.${index}.f${i}`}
               className={`text-sm leading-snug font-medium ${
                 isPopular ? "text-[#F2F7F4]" : "text-[#2A3F38]"
               }`}
             >
-              {feature}
+              {cmsText(cmsSections, `pricing.${category}.${index}.f${i}`, feature)}
             </span>
           </li>
         ))}
@@ -145,9 +157,9 @@ function PlanCard({
             ? "bg-gradient-to-r from-[#E7C675] to-[#C69E4B] hover:from-[#F2D388] hover:to-[#D4AD58] text-[#07241B] shadow-[0_10px_24px_rgba(198,158,75,0.3)]"
             : "bg-[#F9F6EE] hover:bg-[#0B362A] text-[#0B362A] hover:text-white border border-[#E6DFCE] hover:border-[#0B362A]"
         }`}
-        aria-label={`${dict?.enrollNow || "Enroll Now"} in ${plan.name}`}
+        aria-label={`${enrollLabel} in ${planName}`}
       >
-        <span>{dict?.enrollNow || "Enroll Now"}</span>
+        <span data-cms="pricing.enrollNow">{enrollLabel}</span>
         <ArrowRight className="w-4 h-4" />
       </Link>
     </m.div>
@@ -158,10 +170,12 @@ const PricingPlans = ({
   dict,
   forcedCurrency,
   hideHeader = false,
+  cmsSections,
 }: {
   dict: any;
   forcedCurrency?: Currency;
   hideHeader?: boolean;
+  cmsSections?: Record<string, string> | null;
 }) => {
   const {
     currency,
@@ -206,16 +220,24 @@ const PricingPlans = ({
           >
             <span className="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-white text-[#0B362A] text-[11px] font-bold border border-[#C69E4B]/50 tracking-[0.16em] uppercase shadow-2xs mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C69E4B]" />
-              <span>
-                {currency === "SAR"
-                  ? "Saudi Arabia Monthly Tuition (SAR)"
-                  : "Flexible Monthly Tuition"}
+              <span data-cms="pricing.eyebrow">
+                {cmsText(
+                  cmsSections,
+                  "pricing.eyebrow",
+                  currency === "SAR"
+                    ? "Saudi Arabia Monthly Tuition (SAR)"
+                    : "Flexible Monthly Tuition",
+                )}
               </span>
             </span>
 
             <h2 className="text-3xl sm:text-4xl md:text-[44px] font-serif font-bold text-[#0B362A] tracking-tight">
-              {dict?.title}{" "}
-              <span className="text-[#C69E4B] italic">{dict?.highlight}</span>
+              <span data-cms="pricing.title">
+                {cmsText(cmsSections, "pricing.title", dict?.title)}
+              </span>{" "}
+              <span data-cms="pricing.highlight" className="text-[#C69E4B] italic">
+                {cmsText(cmsSections, "pricing.highlight", dict?.highlight)}
+              </span>
             </h2>
 
             <div className="flex items-center justify-center gap-2.5 my-4">
@@ -224,8 +246,11 @@ const PricingPlans = ({
               <span className="w-10 h-[1.5px] bg-gradient-to-l from-transparent to-[#C69E4B]/60 rounded-full" />
             </div>
 
-            <p className="text-[#354B43] max-w-xl mx-auto font-sans text-sm sm:text-base">
-              {dict?.description}
+            <p
+              data-cms="pricing.description"
+              className="text-[#354B43] max-w-xl mx-auto font-sans text-sm sm:text-base"
+            >
+              {cmsText(cmsSections, "pricing.description", dict?.description)}
             </p>
           </m.div>
         )}
@@ -249,6 +274,8 @@ const PricingPlans = ({
               index={index}
               dict={dict}
               symbol={symbol}
+              category={category}
+              cmsSections={cmsSections}
             />
           ))}
         </div>

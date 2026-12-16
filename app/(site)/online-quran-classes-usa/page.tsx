@@ -3,24 +3,28 @@ import type { Metadata } from "next";
 import CountryLandingPage from "@/components/sections/country-landing-page";
 import { getDictionary } from "@/lib/dictionary";
 import { getCourseBySlug } from "@/lib/courses-data";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata } from "@/lib/cms-public";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes USA",
-  description:
-    "Live 1-on-1 online Quran classes for families in the USA, Tajweed, Hifz & Noorani Qaida with certified male & female teachers, after-school timings across EST, CST, MST & PST. Start a free 3-day trial.",
-  path: "/online-quran-classes-usa",
-  keywords: [
-    "online Quran classes USA",
-    "Quran teacher USA",
-    "online Quran classes for kids USA",
-    "female Quran teacher USA",
-    "online Hifz classes USA",
-    "Quran classes New York",
-    "Quran classes Houston",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("online-quran-classes-usa", {
+    title: "Online Quran Classes USA",
+    description:
+      "Live 1-on-1 online Quran classes for families in the USA, Tajweed, Hifz & Noorani Qaida with certified male & female teachers, after-school timings across EST, CST, MST & PST. Start a free 3-day trial.",
+    path: "/online-quran-classes-usa",
+    keywords: [
+      "online Quran classes USA",
+      "Quran teacher USA",
+      "online Quran classes for kids USA",
+      "female Quran teacher USA",
+      "online Hifz classes USA",
+      "Quran classes New York",
+      "Quran classes Houston",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const USA_FAQS = [
   {

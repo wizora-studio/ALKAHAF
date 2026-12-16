@@ -3,25 +3,29 @@ import type { Metadata } from "next";
 import CountryLandingPage from "@/components/sections/country-landing-page";
 import { getDictionary } from "@/lib/dictionary";
 import { getCourseBySlug } from "@/lib/courses-data";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata } from "@/lib/cms-public";
 import type { CountryKey } from "@/components/ui/country-visuals";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes Europe",
-  description:
-    "Live 1-on-1 online Quran classes for families across Europe, Tajweed, Hifz & Noorani Qaida with certified male & female teachers, after-school timings in CET/CEST. Start a free 3-day trial.",
-  path: "/online-quran-classes-europe",
-  keywords: [
-    "online Quran classes Europe",
-    "Quran teacher Europe",
-    "online Quran classes for kids Europe",
-    "female Quran teacher Europe",
-    "online Hifz classes Europe",
-    "Quran classes Germany",
-    "Quran classes France",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("online-quran-classes-europe", {
+    title: "Online Quran Classes Europe",
+    description:
+      "Live 1-on-1 online Quran classes for families across Europe, Tajweed, Hifz & Noorani Qaida with certified male & female teachers, after-school timings in CET/CEST. Start a free 3-day trial.",
+    path: "/online-quran-classes-europe",
+    keywords: [
+      "online Quran classes Europe",
+      "Quran teacher Europe",
+      "online Quran classes for kids Europe",
+      "female Quran teacher Europe",
+      "online Hifz classes Europe",
+      "Quran classes Germany",
+      "Quran classes France",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const EU_FAQS = [
   {

@@ -17,20 +17,25 @@ import FAQSection from "@/components/sections/faq";
 import ContactForm from "@/components/sections/contact-form";
 import { getDictionary } from "@/lib/dictionary";
 import { Breadcrumbs } from "@/components/seo/JsonLd";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata, getPublicCmsPage } from "@/lib/cms-public";
+import { cmsHref, cmsText } from "@/lib/cms-sections";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Pricing & Plans, Affordable Online Quran Classes ($30–$55/mo)",
-  description:
-    "Transparent, affordable online Quran and Islamic studies fee plans starting from $30/month. Choose 2, 3, or 5 days/week with sibling discounts and a 3-day free trial.",
-  path: "/pricing",
-  keywords: [
-    "Online Quran classes pricing",
-    "Quran academy fee plans",
-    "Affordable online Quran tutor",
-    "Al Kahaf Academy pricing",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("pricing", {
+    title: "Pricing & Plans, Affordable Online Quran Classes ($30–$55/mo)",
+    description:
+      "Transparent, affordable online Quran and Islamic studies fee plans starting from $30/month. Choose 2, 3, or 5 days/week with sibling discounts and a 3-day free trial.",
+    path: "/pricing",
+    keywords: [
+      "Online Quran classes pricing",
+      "Quran academy fee plans",
+      "Affordable online Quran tutor",
+      "Al Kahaf Academy pricing",
+    ],
+  });
+}
 
 const PRICING_TRUST_PILLARS = [
   {
@@ -56,7 +61,13 @@ const PRICING_TRUST_PILLARS = [
 ] as const;
 
 export default async function PricingPage() {
-  const dict = await getDictionary();
+  const [dict, cmsPage] = await Promise.all([
+    getDictionary(),
+    getPublicCmsPage("pricing"),
+  ]);
+  const s = cmsPage?.sections;
+  const defaultPricingH1 = `${dict.pricing.title} ${dict.pricing.highlight}`;
+  const hasCustomH1 = Boolean(cmsPage?.h1 && cmsPage.h1.trim() !== defaultPricingH1);
 
   return (
     <main className="bg-[#FCFBF8] text-[#0B362A] overflow-x-clip min-h-screen">
@@ -85,12 +96,21 @@ export default async function PricingPage() {
         <div className="mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-10 text-center relative z-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B362A] border border-[#C69E4B]/55 text-[#E7C675] text-[11px] sm:text-xs font-bold uppercase tracking-[0.15em] shadow-[0_6px_18px_rgba(11,54,42,0.16)] mb-5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#E7C675]" />
-            <span>{dict.pricing.badge || "Affordable & Flexible"}</span>
+            <span data-cms="hero_badge">{cmsPage?.hero_badge || dict.pricing.badge || "Affordable & Flexible"}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-serif font-bold text-[#0B362A] leading-[1.14] tracking-tight mb-4">
-            {dict.pricing.title}{" "}
-            <span className="text-[#C69E4B] italic">{dict.pricing.highlight}</span>
+          <h1
+            data-cms="h1"
+            className="text-3xl sm:text-5xl lg:text-[54px] font-serif font-bold text-[#0B362A] leading-[1.14] tracking-tight mb-4"
+          >
+            {hasCustomH1 ? (
+              cmsPage?.h1
+            ) : (
+              <>
+                {dict.pricing.title}{" "}
+                <span className="text-[#C69E4B] italic">{dict.pricing.highlight}</span>
+              </>
+            )}
           </h1>
 
           <div className="flex items-center justify-center gap-2.5 my-4">
@@ -99,13 +119,16 @@ export default async function PricingPage() {
             <span className="w-10 h-[1.5px] bg-gradient-to-l from-transparent to-[#C69E4B]/65 rounded-full" />
           </div>
 
-          <p className="text-sm sm:text-lg text-[#354B43] max-w-2xl mx-auto font-sans leading-relaxed">
-            {dict.pricing.description}
+          <p
+            data-cms="subtitle"
+            className="text-sm sm:text-lg text-[#354B43] max-w-2xl mx-auto font-sans leading-relaxed"
+          >
+            {cmsPage?.subtitle || dict.pricing.description}
           </p>
 
           {/* Compact Trust Pillars — clean 2x2 grid on iOS/mobile, 4 cols on desktop */}
           <div className="mt-8 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto text-left">
-            {PRICING_TRUST_PILLARS.map((item) => {
+            {PRICING_TRUST_PILLARS.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <div
@@ -116,11 +139,17 @@ export default async function PricingPage() {
                     <Icon className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs sm:text-sm font-bold font-serif text-[#0B362A] leading-tight">
-                      {item.title}
+                    <p
+                      data-cms={`pricing.pillar${idx}.title`}
+                      className="text-xs sm:text-sm font-bold font-serif text-[#0B362A] leading-tight"
+                    >
+                      {cmsText(s, `pricing.pillar${idx}.title`, item.title)}
                     </p>
-                    <p className="text-[11px] sm:text-xs text-[#4A5E57] mt-0.5 leading-snug">
-                      {item.sub}
+                    <p
+                      data-cms={`pricing.pillar${idx}.sub`}
+                      className="text-[11px] sm:text-xs text-[#4A5E57] mt-0.5 leading-snug"
+                    >
+                      {cmsText(s, `pricing.pillar${idx}.sub`, item.sub)}
                     </p>
                   </div>
                 </div>
@@ -130,7 +159,7 @@ export default async function PricingPage() {
         </div>
       </section>
 
-      <PricingPlans dict={dict.pricing} hideHeader />
+      <PricingPlans dict={dict.pricing} hideHeader cmsSections={s} />
 
       {/* Emerald Family Savings & Free Trial Banner */}
       <section className="py-12 sm:py-16 bg-[#FCFBF8] border-b border-[#E6DFCE]">
@@ -142,23 +171,42 @@ export default async function PricingPage() {
             />
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
               <div className="space-y-2.5 max-w-2xl">
-                <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#E7C675]">
-                  Try Before Paying Anything
+                <p
+                  data-cms="pricing.bannerEyebrow"
+                  className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#E7C675]"
+                >
+                  {cmsText(s, "pricing.bannerEyebrow", "Try Before Paying Anything")}
                 </p>
-                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white leading-tight">
-                  Start Your 3-Day Free 1-on-1 Evaluation Trial
+                <h2
+                  data-cms="pricing.bannerTitle"
+                  className="text-2xl sm:text-3xl font-serif font-bold text-white leading-tight"
+                >
+                  {cmsText(
+                    s,
+                    "pricing.bannerTitle",
+                    "Start Your 3-Day Free 1-on-1 Evaluation Trial",
+                  )}
                 </h2>
-                <p className="text-sm sm:text-base text-[#D9E5DF] leading-relaxed">
-                  Meet your certified teacher live, test class timings, and ask about multi-sibling or Quran + Urdu/Arabic combo savings with zero registration fees.
+                <p
+                  data-cms="pricing.bannerDesc"
+                  className="text-sm sm:text-base text-[#D9E5DF] leading-relaxed"
+                >
+                  {cmsText(
+                    s,
+                    "pricing.bannerDesc",
+                    "Meet your certified teacher live, test class timings, and ask about multi-sibling or Quran + Urdu/Arabic combo savings with zero registration fees.",
+                  )}
                 </p>
               </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
                 <Link
-                  href="/free-trial"
+                  href={cmsHref(s, "pricing.bannerCtaHref", "/free-trial")}
                   className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#E7C675] to-[#C69E4B] hover:from-[#F2D388] hover:to-[#D4AD58] text-[#07241B] text-sm font-bold shadow-[0_10px_24px_rgba(198,158,75,0.3)] transition-all active:scale-95 touch-manipulation"
                 >
-                  <span>Book 3-Day Free Trial</span>
+                  <span data-cms="pricing.bannerCtaLabel" data-cms-href="pricing.bannerCtaHref">
+                    {cmsText(s, "pricing.bannerCtaLabel", "Book 3-Day Free Trial")}
+                  </span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
@@ -168,7 +216,9 @@ export default async function PricingPage() {
                   className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-sm font-bold shadow-[0_8px_20px_rgba(37,211,102,0.3)] transition-all active:scale-95 touch-manipulation"
                 >
                   <FaWhatsapp className="w-4 h-4 shrink-0" />
-                  <span>Ask on WhatsApp</span>
+                  <span data-cms="pricing.waLabel">
+                    {cmsText(s, "pricing.waLabel", "Ask on WhatsApp")}
+                  </span>
                 </a>
               </div>
             </div>
@@ -176,8 +226,8 @@ export default async function PricingPage() {
         </div>
       </section>
 
-      <FAQSection dict={dict.faq} />
-      <ContactForm dict={dict.contact} />
+      <FAQSection dict={dict.faq} cmsSections={s} />
+      <ContactForm dict={dict.contact} cmsSections={s} />
       <Newsletter lang="en" />
       <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>

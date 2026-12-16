@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import { Mail, Loader2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { subscribeNewsletter } from "@/app/actions/send-email";
+import { useSiteCms } from "@/components/context/site-cms-context";
+import { cmsText } from "@/lib/cms-sections";
 
 interface NewsletterProps {
   dict?: any;
@@ -12,7 +14,8 @@ interface NewsletterProps {
 
 export default function Newsletter({ dict }: NewsletterProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const newsletterDict = dict?.newsletter || {
+  const g = useSiteCms();
+  const baseDict = dict?.newsletter || {
     title: "Stay Updated",
     description:
       "Subscribe to our newsletter for the latest news, events, and educational tips.",
@@ -20,6 +23,18 @@ export default function Newsletter({ dict }: NewsletterProps) {
     button: "Subscribe",
     success: "Successfully subscribed!",
     error: "Failed to subscribe. Please try again.",
+  };
+  const newsletterDict = {
+    ...baseDict,
+    badge: cmsText(g, "newsletter.badge", "Join Our Community"),
+    title: cmsText(g, "newsletter.title", baseDict.title),
+    description: cmsText(g, "newsletter.description", baseDict.description),
+    button: cmsText(g, "newsletter.button", baseDict.button),
+    privacyNote: cmsText(
+      g,
+      "newsletter.privacyNote",
+      "* We respect your privacy. Unsubscribe at any time.",
+    ),
   };
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -66,12 +81,18 @@ export default function Newsletter({ dict }: NewsletterProps) {
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C69E4B]/16 border border-[#C69E4B]/45 text-[#E7C675] text-xs font-bold uppercase tracking-[0.14em]">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Join Our Community</span>
+                <span data-cms="global.newsletter.badge">{newsletterDict.badge}</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-[42px] font-serif font-bold text-white leading-tight">
+              <h2
+                data-cms="global.newsletter.title"
+                className="text-3xl sm:text-4xl md:text-[42px] font-serif font-bold text-white leading-tight"
+              >
                 {newsletterDict.title}
               </h2>
-              <p className="text-[#D9E5DF] text-base sm:text-lg max-w-lg leading-relaxed font-sans">
+              <p
+                data-cms="global.newsletter.description"
+                className="text-[#D9E5DF] text-base sm:text-lg max-w-lg leading-relaxed font-sans"
+              >
                 {newsletterDict.description}
               </p>
             </div>
@@ -112,12 +133,12 @@ export default function Newsletter({ dict }: NewsletterProps) {
                       <span>...</span>
                     </>
                   ) : (
-                    newsletterDict.button
+                    <span data-cms="global.newsletter.button">{newsletterDict.button}</span>
                   )}
                 </button>
               </form>
-              <p className="text-[#C4D5CD] text-xs px-2">
-                * We respect your privacy. Unsubscribe at any time.
+              <p data-cms="global.newsletter.privacyNote" className="text-[#C4D5CD] text-xs px-2">
+                {newsletterDict.privacyNote}
               </p>
             </div>
           </div>

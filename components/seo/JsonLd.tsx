@@ -283,7 +283,11 @@ export function ArticleJsonLd({ article }: { article: ArticleData }) {
         url: LOGO_URL,
       },
     },
-    image: article.image || `${SITE_URL}/images/og-preview.jpg`,
+    image: article.image
+      ? article.image.startsWith("http://") || article.image.startsWith("https://")
+        ? article.image
+        : `${SITE_URL}${article.image.startsWith("/") ? article.image : `/${article.image}`}`
+      : `${SITE_URL}/images/og-preview.jpg`,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `${SITE_URL}${article.url}`,

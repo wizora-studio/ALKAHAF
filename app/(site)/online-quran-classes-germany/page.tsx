@@ -3,24 +3,28 @@ import type { Metadata } from "next";
 import CountryLandingPage from "@/components/sections/country-landing-page";
 import { getDictionary } from "@/lib/dictionary";
 import { getCourseBySlug } from "@/lib/courses-data";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata } from "@/lib/cms-public";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes Germany",
-  description:
-    "Live 1-on-1 online Quran classes for families in Germany, Tajweed, Hifz & Noorani Qaida with certified male & female teachers, after-school timings in CET/CEST. Start a free 3-day trial.",
-  path: "/online-quran-classes-germany",
-  keywords: [
-    "online Quran classes Germany",
-    "Quran teacher Germany",
-    "online Quran classes for kids Germany",
-    "female Quran teacher Germany",
-    "online Hifz classes Germany",
-    "Quran classes Berlin",
-    "Quran classes Munich",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("online-quran-classes-germany", {
+    title: "Online Quran Classes Germany",
+    description:
+      "Live 1-on-1 online Quran classes for families in Germany, Tajweed, Hifz & Noorani Qaida with certified male & female teachers, after-school timings in CET/CEST. Start a free 3-day trial.",
+    path: "/online-quran-classes-germany",
+    keywords: [
+      "online Quran classes Germany",
+      "Quran teacher Germany",
+      "online Quran classes for kids Germany",
+      "female Quran teacher Germany",
+      "online Hifz classes Germany",
+      "Quran classes Berlin",
+      "Quran classes Munich",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const DE_FAQS = [
   {

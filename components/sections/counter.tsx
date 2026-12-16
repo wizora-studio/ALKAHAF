@@ -3,12 +3,14 @@
 import React, { useEffect } from "react";
 import { Users, BookOpen, Award, Globe } from "lucide-react";
 import { m, useInView, useSpring, useTransform } from "framer-motion";
+import { cmsText } from "@/lib/cms-sections";
 
 // --- Reusable Stat Item Component ---
 interface StatItemProps {
   icon: React.ReactNode;
   value: number;
   label: string;
+  cmsKey?: string;
   delay: number;
   suffix?: string;
 }
@@ -17,6 +19,7 @@ const StatItem: React.FC<StatItemProps> = ({
   icon,
   value,
   label,
+  cmsKey,
   delay,
   suffix = "",
 }) => {
@@ -62,7 +65,10 @@ const StatItem: React.FC<StatItemProps> = ({
 
       <span className="w-8 h-[2px] bg-gradient-to-r from-transparent via-[#C69E4B]/70 to-transparent rounded-full my-3" />
 
-      <p className="text-[#E6EFEA] font-sans text-xs sm:text-sm font-semibold tracking-wide">
+      <p
+        data-cms={cmsKey}
+        className="text-[#E6EFEA] font-sans text-xs sm:text-sm font-semibold tracking-wide"
+      >
         {label}
       </p>
     </m.div>
@@ -72,15 +78,26 @@ const StatItem: React.FC<StatItemProps> = ({
 // --- Main Section ---
 export const StatCounter: React.FC<{
   dict: any;
+  cmsSections?: Record<string, string> | null;
   counts?: {
     students: number;
     teachers?: number;
     classes?: number;
     experience?: number;
   };
-}> = ({ dict, counts }) => {
+}> = ({ dict, cmsSections, counts }) => {
   const hasStudents = Boolean(counts && counts.students > 0);
-  const rawImpact = (dict?.impact || "Our Impact").trim();
+  const impactEyebrow = cmsText(
+    cmsSections,
+    "stats.eyebrow",
+    "Al Kahaf By The Numbers",
+  );
+  const rawImpact = cmsText(
+    cmsSections,
+    "stats.impact",
+    (dict?.impact || "Our Impact").trim(),
+  );
+  const isDefaultImpact = rawImpact.trim() === (dict?.impact || "Our Impact").trim();
   const impactWords = rawImpact.split(/\s+/);
   const leadWord = impactWords.length > 1 ? impactWords[0] : "Our";
   const accentWords =
@@ -109,12 +126,21 @@ export const StatCounter: React.FC<{
         >
           <span className="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-white text-[#0B362A] text-[11px] font-bold border border-[#C69E4B]/45 tracking-[0.16em] uppercase shadow-2xs mb-3.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C69E4B]" />
-            <span>Al Kahaf By The Numbers</span>
+            <span data-cms="stats.eyebrow">{impactEyebrow}</span>
           </span>
 
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#0B362A] tracking-tight">
-            {leadWord}{" "}
-            <span className="text-[#C69E4B] italic">{accentWords}</span>
+          <h2
+            data-cms="stats.impact"
+            className="text-3xl sm:text-4xl font-serif font-bold text-[#0B362A] tracking-tight"
+          >
+            {isDefaultImpact ? (
+              <>
+                {leadWord}{" "}
+                <span className="text-[#C69E4B] italic">{accentWords}</span>
+              </>
+            ) : (
+              rawImpact
+            )}
           </h2>
 
           <div className="flex items-center justify-center gap-2.5 mt-3.5">
@@ -151,7 +177,12 @@ export const StatCounter: React.FC<{
             <StatItem
               icon={<Users className="h-6 w-6" strokeWidth={1.8} />}
               value={counts?.teachers || 15}
-              label={dict?.qualifiedTeachers || "Qualified Teachers"}
+              label={cmsText(
+                cmsSections,
+                "stats.teachersLabel",
+                dict?.qualifiedTeachers || "Qualified Teachers",
+              )}
+              cmsKey="stats.teachersLabel"
               delay={0.08}
               suffix="+"
             />
@@ -162,7 +193,12 @@ export const StatCounter: React.FC<{
               <StatItem
                 icon={<BookOpen className="h-6 w-6" strokeWidth={1.8} />}
                 value={counts!.students}
-                label={dict?.studentsEnrolled || "Students Enrolled"}
+                label={cmsText(
+                  cmsSections,
+                  "stats.studentsLabel",
+                  dict?.studentsEnrolled || "Students Enrolled",
+                )}
+                cmsKey="stats.studentsLabel"
                 delay={0.14}
                 suffix="+"
               />
@@ -170,14 +206,24 @@ export const StatCounter: React.FC<{
             <StatItem
               icon={<Award className="h-6 w-6" strokeWidth={1.8} />}
               value={counts?.experience || 10}
-              label={dict?.yearsExperience || "Years Experience"}
+              label={cmsText(
+                cmsSections,
+                "stats.experienceLabel",
+                dict?.yearsExperience || "Years Experience",
+              )}
+              cmsKey="stats.experienceLabel"
               delay={0.16}
               suffix="+"
             />
             <StatItem
               icon={<Globe className="h-6 w-6" strokeWidth={1.8} />}
               value={counts?.classes || 120}
-              label={dict?.onlineClasses || "Online Classes"}
+              label={cmsText(
+                cmsSections,
+                "stats.classesLabel",
+                dict?.onlineClasses || "Online Classes",
+              )}
+              cmsKey="stats.classesLabel"
               delay={0.24}
               suffix="/wk"
             />

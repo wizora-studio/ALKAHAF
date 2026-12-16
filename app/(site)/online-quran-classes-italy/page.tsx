@@ -3,24 +3,28 @@ import type { Metadata } from "next";
 import CountryLandingPage from "@/components/sections/country-landing-page";
 import { getDictionary } from "@/lib/dictionary";
 import { getCourseBySlug } from "@/lib/courses-data";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata } from "@/lib/cms-public";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes Italy",
-  description:
-    "Live 1-on-1 online Quran classes for families in Italy, Tajweed, Hifz & Noorani Qaida with certified male & female teachers, after-school timings in CET/CEST. Start a free 3-day trial.",
-  path: "/online-quran-classes-italy",
-  keywords: [
-    "online Quran classes Italy",
-    "Quran teacher Italy",
-    "online Quran classes for kids Italy",
-    "female Quran teacher Italy",
-    "online Hifz classes Italy",
-    "Quran classes Rome",
-    "Quran classes Milan",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("online-quran-classes-italy", {
+    title: "Online Quran Classes Italy",
+    description:
+      "Live 1-on-1 online Quran classes for families in Italy, Tajweed, Hifz & Noorani Qaida with certified male & female teachers, after-school timings in CET/CEST. Start a free 3-day trial.",
+    path: "/online-quran-classes-italy",
+    keywords: [
+      "online Quran classes Italy",
+      "Quran teacher Italy",
+      "online Quran classes for kids Italy",
+      "female Quran teacher Italy",
+      "online Hifz classes Italy",
+      "Quran classes Rome",
+      "Quran classes Milan",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const IT_FAQS = [
   {

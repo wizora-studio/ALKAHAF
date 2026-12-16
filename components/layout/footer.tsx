@@ -5,6 +5,8 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Globe, Phone, ArrowRight, Sparkles } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { useSiteCms } from "@/components/context/site-cms-context";
+import { cmsHref, cmsImage, cmsText, isDynamicImageSrc } from "@/lib/cms-sections";
 
 interface FooterProps {
   lang?: string;
@@ -30,6 +32,7 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
   const pathname = usePathname();
   const lang = propLang || pathname.split("/")[1] || "en";
   void lang;
+  const g = useSiteCms();
 
   const getLocalizedHref = (href: string) => href;
 
@@ -49,6 +52,12 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
       instagram: "https://www.instagram.com/alkahafacademyy",
     },
   };
+  const footerLogoSrc = cmsImage(g, "footer.logoUrl", "/images/alkahaf-logo.webp");
+  const footerLogoAlt = cmsText(
+    g,
+    "footer.logoAlt",
+    "Al Kahaf Academy - Nurturing Faith, Inspiring Knowledge",
+  );
 
   return (
     <footer className="relative bg-gradient-to-b from-[#0E3F31] via-[#092F24] to-[#051B14] border-t-2 border-[#C69E4B]/65 pt-16 sm:pt-20 pb-24 sm:pb-28 text-[#EAF1ED] overflow-hidden">
@@ -76,29 +85,50 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
           <div className="text-center lg:text-left space-y-1.5">
             <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#E7C675]">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>{footerDict.available || "100% Online Quran Academy Worldwide"}</span>
+              <span data-cms="global.footer.available">
+                {cmsText(
+                  g,
+                  "footer.available",
+                  footerDict.available || "100% Online Quran Academy Worldwide",
+                )}
+              </span>
             </div>
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
-              Start Learning with a Free 3-Day 1-on-1 Trial Class
+            <h3
+              data-cms="global.footer.bannerTitle"
+              className="font-serif text-xl sm:text-2xl font-bold text-white"
+            >
+              {cmsText(
+                g,
+                "footer.bannerTitle",
+                "Start Learning with a Free 3-Day 1-on-1 Trial Class",
+              )}
             </h3>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <Link
-              href={getLocalizedHref("/free-trial")}
+              href={getLocalizedHref(cmsHref(g, "footer.bookHref", "/free-trial"))}
               className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#E7C675] to-[#C69E4B] hover:from-[#F2D388] hover:to-[#D4AD58] text-[#07241B] text-xs sm:text-sm font-bold shadow-[0_8px_22px_rgba(198,158,75,0.28)] transition-all"
             >
-              <span>Book Free Trial</span>
+              <span data-cms="global.footer.bookLabel" data-cms-href="global.footer.bookHref">
+                {cmsText(g, "footer.bookLabel", "Book Free Trial")}
+              </span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <a
-              href="https://wa.me/923222597066?text=Assalamu%20Alaikum%20Al%20Kahaf%20Academy!%20I%20would%20like%20to%20inquire%20about%20online%20Quran%20classes."
+              href={cmsHref(
+                g,
+                "footer.waHref",
+                "https://wa.me/923222597066?text=Assalamu%20Alaikum%20Al%20Kahaf%20Academy!%20I%20would%20like%20to%20inquire%20about%20online%20Quran%20classes.",
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-bold shadow-md transition-all"
             >
               <FaWhatsapp className="w-4 h-4" />
-              <span>WhatsApp 24/7</span>
+              <span data-cms="global.footer.waLabel" data-cms-href="global.footer.waHref">
+                {cmsText(g, "footer.waLabel", "WhatsApp 24/7")}
+              </span>
             </a>
           </div>
         </div>
@@ -116,36 +146,48 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
                 className="absolute -inset-2 rounded-full bg-[#E7C675]/16 blur-xl pointer-events-none"
               />
               <Image
-                src="/images/alkahaf-logo.webp"
-                alt="Al Kahaf Academy - Nurturing Faith, Inspiring Knowledge"
+                src={footerLogoSrc}
+                alt={footerLogoAlt}
+                data-cms="global.footer.logoUrl"
+                data-cms-kind="image"
+                data-cms-alt="global.footer.logoAlt"
+                unoptimized={isDynamicImageSrc(footerLogoSrc)}
                 width={1280}
                 height={932}
                 className="relative h-22 sm:h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </Link>
 
-            <p className="text-[#CDE0D6] max-w-sm font-sans text-sm leading-relaxed">
-              {footerDict.mission}
+            <p
+              data-cms="global.footer.mission"
+              className="text-[#CDE0D6] max-w-sm font-sans text-sm leading-relaxed"
+            >
+              {cmsText(g, "footer.mission", footerDict.mission)}
             </p>
 
             {/* Stay Connected Details */}
             <div className="space-y-3 pt-1 text-sm text-[#D8E7DF]">
               <div className="flex items-start gap-3">
                 <Globe className="w-4 h-4 text-[#E7C675] shrink-0 mt-1" />
-                <span className="leading-snug">
-                  Worldwide Live Online Classes — 24/7 (UK, USA, Canada,
-                  Australia &amp; Europe)
+                <span data-cms="global.footer.timezoneNote" className="leading-snug">
+                  {cmsText(
+                    g,
+                    "footer.timezoneNote",
+                    "Worldwide Live Online Classes — 24/7 (UK, USA, Canada, Australia & Europe)",
+                  )}
                 </span>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-[#E7C675] shrink-0" />
                 <a
-                  href="https://wa.me/923222597066"
+                  href={cmsHref(g, "footer.phoneHref", "https://wa.me/923222597066")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#E7C675] transition-colors font-semibold text-white"
                 >
-                  +92 322 2597066 (WhatsApp 24/7)
+                  <span data-cms="global.footer.phoneDisplay" data-cms-href="global.footer.phoneHref">
+                    {cmsText(g, "footer.phoneDisplay", "+92 322 2597066 (WhatsApp 24/7)")}
+                  </span>
                 </a>
               </div>
             </div>
@@ -189,7 +231,9 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
             <div className="space-y-4">
               <h4 className="text-base font-bold text-white font-serif tracking-wide flex items-center gap-2">
                 <span className="w-5 h-[2px] bg-[#E7C675] rounded-full" />
-                <span>{footerDict.programsTitle}</span>
+                <span data-cms="global.footer.programsTitle">
+                  {cmsText(g, "footer.programsTitle", footerDict.programsTitle)}
+                </span>
               </h4>
               <ul className="space-y-2.5 text-[#C8D9D0] font-sans text-sm">
                 <li>
@@ -243,7 +287,9 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
             <div className="space-y-4">
               <h4 className="text-base font-bold text-white font-serif tracking-wide flex items-center gap-2">
                 <span className="w-5 h-[2px] bg-[#E7C675] rounded-full" />
-                <span>Who We Teach</span>
+                <span data-cms="global.footer.whoTitle">
+                  {cmsText(g, "footer.whoTitle", "Who We Teach")}
+                </span>
               </h4>
               <ul className="space-y-2.5 text-[#C8D9D0] font-sans text-sm">
                 <li>
@@ -281,7 +327,9 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
           <div className="lg:col-span-3 space-y-4">
             <h4 className="text-base font-bold text-white font-serif tracking-wide flex items-center gap-2">
               <span className="w-5 h-[2px] bg-[#E7C675] rounded-full" />
-              <span>Classes in Your Country</span>
+              <span data-cms="global.footer.countriesTitle">
+                {cmsText(g, "footer.countriesTitle", "Classes in Your Country")}
+              </span>
             </h4>
             <ul className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-[#C8D9D0] font-sans text-sm">
               {COUNTRY_LINKS.map((country) => (
@@ -302,7 +350,9 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
           <div className="lg:col-span-2 space-y-4">
             <h4 className="text-base font-bold text-white font-serif tracking-wide flex items-center gap-2">
               <span className="w-5 h-[2px] bg-[#E7C675] rounded-full" />
-              <span>{footerDict.quickLinksTitle}</span>
+              <span data-cms="global.footer.quickLinksTitle">
+                {cmsText(g, "footer.quickLinksTitle", footerDict.quickLinksTitle)}
+              </span>
             </h4>
             <ul className="space-y-2 text-[#C8D9D0] font-sans text-sm">
               <li>
@@ -407,10 +457,12 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
 
         {/* Bottom Copyright & Legal Bar */}
         <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs sm:text-sm text-[#AFC4B9]">
-          <p>
-            {footerDict.copyright
-              .replace("{year} ", "")
-              .replace("{year}", "")}
+          <p data-cms="global.footer.copyright">
+            {cmsText(
+              g,
+              "footer.copyright",
+              footerDict.copyright.replace("{year} ", "").replace("{year}", ""),
+            )}
           </p>
 
           <div className="flex items-center gap-2">
@@ -430,13 +482,17 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
               href={getLocalizedHref("/privacy-policy")}
               className="hover:text-[#E7C675] transition-colors"
             >
-              {footerDict.privacyPolicy}
+              <span data-cms="global.footer.privacyPolicy">
+                {cmsText(g, "footer.privacyPolicy", footerDict.privacyPolicy)}
+              </span>
             </Link>
             <Link
               href={getLocalizedHref("/terms-conditions")}
               className="hover:text-[#E7C675] transition-colors"
             >
-              {footerDict.termsOfService}
+              <span data-cms="global.footer.termsOfService">
+                {cmsText(g, "footer.termsOfService", footerDict.termsOfService)}
+              </span>
             </Link>
           </div>
         </div>

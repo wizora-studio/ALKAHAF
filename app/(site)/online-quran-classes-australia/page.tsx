@@ -3,24 +3,28 @@ import type { Metadata } from "next";
 import CountryLandingPage from "@/components/sections/country-landing-page";
 import { getDictionary } from "@/lib/dictionary";
 import { getCourseBySlug } from "@/lib/courses-data";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata } from "@/lib/cms-public";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes Australia",
-  description:
-    "Live 1-on-1 online Quran classes for families in Australia, Tajweed, Hifz & Noorani Qaida with certified male & female teachers, after-school timings across AEST, ACST & AWST. Start a free 3-day trial.",
-  path: "/online-quran-classes-australia",
-  keywords: [
-    "online Quran classes Australia",
-    "Quran teacher Australia",
-    "online Quran classes for kids Australia",
-    "female Quran teacher Australia",
-    "online Hifz classes Australia",
-    "Quran classes Sydney",
-    "Quran classes Melbourne",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("online-quran-classes-australia", {
+    title: "Online Quran Classes Australia",
+    description:
+      "Live 1-on-1 online Quran classes for families in Australia, Tajweed, Hifz & Noorani Qaida with certified male & female teachers, after-school timings across AEST, ACST & AWST. Start a free 3-day trial.",
+    path: "/online-quran-classes-australia",
+    keywords: [
+      "online Quran classes Australia",
+      "Quran teacher Australia",
+      "online Quran classes for kids Australia",
+      "female Quran teacher Australia",
+      "online Hifz classes Australia",
+      "Quran classes Sydney",
+      "Quran classes Melbourne",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const AU_FAQS = [
   {

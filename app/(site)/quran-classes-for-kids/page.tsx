@@ -13,7 +13,8 @@ import {
   CourseJsonLd,
   FAQPageJsonLd,
 } from "@/components/seo/JsonLd";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata, getPublicCmsPage } from "@/lib/cms-public";
+import { cmsHref, cmsText } from "@/lib/cms-sections";
 import {
   LocalizedCourseStartingPrice,
   LocalizedPriceText,
@@ -28,22 +29,26 @@ import {
   Globe,
 } from "lucide-react";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes for Kids",
-  description:
-    "Live 1-on-1 online Quran classes for kids ages 5–15, Noorani Qaida, Tajweed & Hifz with patient certified teachers, female teachers for girls, after-school timings and monthly progress reports for parents. Free 3-day trial.",
-  path: "/quran-classes-for-kids",
-  keywords: [
-    "online Quran classes for kids",
-    "Quran classes for kids",
-    "learn Quran for kids online",
-    "Quran teacher for kids",
-    "online Hifz classes for kids",
-    "female Quran teacher for kids",
-    "Noorani Qaida for kids",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("quran-classes-for-kids", {
+    title: "Online Quran Classes for Kids",
+    description:
+      "Live 1-on-1 online Quran classes for kids ages 5–15, Noorani Qaida, Tajweed & Hifz with patient certified teachers, female teachers for girls, after-school timings and monthly progress reports for parents. Free 3-day trial.",
+    path: "/quran-classes-for-kids",
+    keywords: [
+      "online Quran classes for kids",
+      "Quran classes for kids",
+      "learn Quran for kids online",
+      "Quran teacher for kids",
+      "online Hifz classes for kids",
+      "female Quran teacher for kids",
+      "Noorani Qaida for kids",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const KIDS_FAQS = [
   {
@@ -117,7 +122,15 @@ const KIDS_AGE_PATH = [
 ];
 
 export default async function QuranClassesForKidsPage() {
-  const dict = await getDictionary();
+  const [dict, cmsPage] = await Promise.all([
+    getDictionary(),
+    getPublicCmsPage("quran-classes-for-kids"),
+  ]);
+  const s = cmsPage?.sections;
+  const resolvedFaqs = KIDS_FAQS.map((f, idx) => ({
+    question: cmsText(s, `kids.faq${idx}.q`, f.question),
+    answer: cmsText(s, `kids.faq${idx}.a`, f.answer),
+  }));
   const kidsCourses = KIDS_PROGRAM_SLUGS.map((slug) =>
     getCourseBySlug(slug),
   ).filter(Boolean);
@@ -133,28 +146,31 @@ export default async function QuranClassesForKidsPage() {
           price: "25",
         }}
       />
-      <FAQPageJsonLd faqs={KIDS_FAQS} />
+      <FAQPageJsonLd faqs={resolvedFaqs} />
       <Navbar dict={{ navigation: dict.navigation }} />
       <Breadcrumbs
         items={[{ name: "Quran Classes for Kids", href: "/quran-classes-for-kids" }]}
       />
 
       <PagesHero
-        title="Online Quran Classes for Kids"
-        description="Live 1-on-1 Quran lessons for children ages 5–15, Noorani Qaida, Tajweed and Hifz with patient certified teachers, at after-school times that fit your family."
-        imageSrc="/images/online-quran-students.webp"
-        imageAlt="Online Quran Classes for Kids, Al Kahaf Academy"
+        title={cmsPage?.h1 || "Online Quran Classes for Kids"}
+        description={
+          cmsPage?.subtitle ||
+          "Live 1-on-1 Quran lessons for children ages 5–15, Noorani Qaida, Tajweed and Hifz with patient certified teachers, at after-school times that fit your family."
+        }
+        imageSrc={cmsPage?.hero_image_url || "/images/online-quran-students.webp"}
+        imageAlt={cmsPage?.hero_image_alt || "Online Quran Classes for Kids, Al Kahaf Academy"}
         badge={{
-          text: "For Children Ages 5–15",
+          text: cmsPage?.hero_badge || "For Children Ages 5–15",
           icon: Globe,
         }}
         primaryAction={{
-          text: "Book 3-Day Free Trial",
-          href: "/free-trial",
+          text: cmsPage?.primary_cta_label || "Book 3-Day Free Trial",
+          href: cmsPage?.primary_cta_href || "/free-trial",
         }}
         secondaryAction={{
-          text: "View Monthly Fee Plans",
-          href: "/pricing",
+          text: cmsPage?.secondary_cta_label || "View Monthly Fee Plans",
+          href: cmsPage?.secondary_cta_href || "/pricing",
         }}
       />
 
@@ -163,32 +179,31 @@ export default async function QuranClassesForKidsPage() {
         <div className="max-w-7xl mx-auto px-5 sm:px-10 grid lg:grid-cols-3 gap-12">
           <div className="lg:col-span-2 space-y-8">
             <div className="space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]">
-                Quran Learning, Made for Children
+              <span data-cms="kids.eyebrow" className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]">
+                {cmsText(s, "kids.eyebrow", "Quran Learning, Made for Children")}
               </span>
-              <h2 className="text-3xl font-serif font-bold text-[#2D1C13]">
-                One Teacher, One Child, Full Attention
+              <h2 data-cms="kids.heading" className="text-3xl font-serif font-bold text-[#2D1C13]">
+                {cmsText(s, "kids.heading", "One Teacher, One Child, Full Attention")}
               </h2>
-              <p className="text-base sm:text-lg text-[#5C4A3E] leading-relaxed">
-                Every child at Al Kahaf Academy learns in a live 1-on-1
-                class with one dedicated teacher, never a group where your
-                child waits for their turn. Lessons are 30 minutes, at the
-                same time every week, in clear English (and Urdu or Arabic
-                where the family prefers), so learning becomes a habit your
-                child looks forward to.
+              <p data-cms="kids.p0" className="text-base sm:text-lg text-[#5C4A3E] leading-relaxed">
+                {cmsText(
+                  s,
+                  "kids.p0",
+                  "Every child at Al Kahaf Academy learns in a live 1-on-1 class with one dedicated teacher, never a group where your child waits for their turn. Lessons are 30 minutes, at the same time every week, in clear English (and Urdu or Arabic where the family prefers), so learning becomes a habit your child looks forward to.",
+                )}
               </p>
-              <p className="text-base sm:text-lg text-[#5C4A3E] leading-relaxed">
-                Teachers are patient and experienced with children. They
-                start exactly where your child is (from the Arabic alphabet
-                for a complete beginner, or from Tajweed and memorisation for
-                a child who already reads) and they move at your child&apos;s
-                pace, never rushing and never holding back a fast learner.
+              <p data-cms="kids.p1" className="text-base sm:text-lg text-[#5C4A3E] leading-relaxed">
+                {cmsText(
+                  s,
+                  "kids.p1",
+                  "Teachers are patient and experienced with children. They start exactly where your child is (from the Arabic alphabet for a complete beginner, or from Tajweed and memorisation for a child who already reads) and they move at your child's pace, never rushing and never holding back a fast learner.",
+                )}
               </p>
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-2xl font-serif font-bold text-[#2D1C13]">
-                What Parents Get
+              <h3 data-cms="kids.getTitle" className="text-2xl font-serif font-bold text-[#2D1C13]">
+                {cmsText(s, "kids.getTitle", "What Parents Get")}
               </h3>
               <ul className="space-y-3">
                 {[
@@ -205,7 +220,7 @@ export default async function QuranClassesForKidsPage() {
                     <span className="w-5 h-5 rounded-full bg-[#FAF5EC] border border-[#C5A059]/40 flex items-center justify-center text-[#C5A059] shrink-0 mt-0.5">
                       <Check className="w-3 h-3 stroke-[3]" />
                     </span>
-                    <span>{point}</span>
+                    <span data-cms={`kids.point${idx}`}>{cmsText(s, `kids.point${idx}`, point)}</span>
                   </li>
                 ))}
               </ul>
@@ -227,24 +242,30 @@ export default async function QuranClassesForKidsPage() {
                 </p>
               </div>
               <div className="space-y-4 pt-4 border-t border-[#EAE3D6] text-sm">
-                {KIDS_TIMINGS.map((slot) => (
+                {KIDS_TIMINGS.map((slot, idx) => (
                   <div key={slot.title} className="flex items-start gap-3">
                     <Clock className="w-4 h-4 text-[#C5A059] shrink-0 mt-1" />
                     <div>
-                      <p className="font-bold text-[#2D1C13]">{slot.title}</p>
-                      <p className="text-[#9F7A38] font-semibold text-xs">
-                        {slot.timing}
+                      <p data-cms={`kids.slot${idx}.title`} className="font-bold text-[#2D1C13]">
+                        {cmsText(s, `kids.slot${idx}.title`, slot.title)}
                       </p>
-                      <p className="text-[#5C4A3E]">{slot.desc}</p>
+                      <p data-cms={`kids.slot${idx}.timing`} className="text-[#9F7A38] font-semibold text-xs">
+                        {cmsText(s, `kids.slot${idx}.timing`, slot.timing)}
+                      </p>
+                      <p data-cms={`kids.slot${idx}.desc`} className="text-[#5C4A3E]">
+                        {cmsText(s, `kids.slot${idx}.desc`, slot.desc)}
+                      </p>
                     </div>
                   </div>
                 ))}
               </div>
               <Link
-                href="/free-trial"
+                href={cmsHref(s, "kids.sidebarCtaHref", "/free-trial")}
                 className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-bold text-white bg-[#C5A059] hover:bg-[#B38F46] transition-all shadow-md"
               >
-                <span>Book 3-Day Free Trial</span>
+                <span data-cms="kids.sidebarCtaLabel" data-cms-href="kids.sidebarCtaHref">
+                  {cmsText(s, "kids.sidebarCtaLabel", "Book 3-Day Free Trial")}
+                </span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -256,32 +277,35 @@ export default async function QuranClassesForKidsPage() {
       <section className="py-16 md:py-24 bg-[#FAF7F2] border-b border-[#EAE3D6]">
         <div className="max-w-7xl mx-auto px-5 sm:px-10">
           <div className="max-w-3xl mb-12 space-y-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]">
-              A Path for Every Age
+            <span data-cms="kids.pathEyebrow" className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]">
+              {cmsText(s, "kids.pathEyebrow", "A Path for Every Age")}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1C13]">
-              The Right Starting Point for Your Child
+            <h2 data-cms="kids.pathTitle" className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1C13]">
+              {cmsText(s, "kids.pathTitle", "The Right Starting Point for Your Child")}
             </h2>
-            <p className="text-[#5C4A3E] text-base">
-              The free trial class places your child on the right step of the
-              path, and the teacher adjusts the pace as your child grows.
+            <p data-cms="kids.pathDesc" className="text-[#5C4A3E] text-base">
+              {cmsText(
+                s,
+                "kids.pathDesc",
+                "The free trial class places your child on the right step of the path, and the teacher adjusts the pace as your child grows.",
+              )}
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {KIDS_AGE_PATH.map((step) => (
+            {KIDS_AGE_PATH.map((step, idx) => (
               <div
                 key={step.age}
                 className="p-7 rounded-3xl bg-white border border-[#EAE3D6] space-y-3"
               >
-                <span className="text-xs font-bold text-[#9F7A38]">
-                  {step.age}
+                <span data-cms={`kids.age${idx}.badge`} className="text-xs font-bold text-[#9F7A38]">
+                  {cmsText(s, `kids.age${idx}.badge`, step.age)}
                 </span>
-                <h3 className="text-xl font-serif font-bold text-[#2D1C13]">
-                  {step.title}
+                <h3 data-cms={`kids.age${idx}.title`} className="text-xl font-serif font-bold text-[#2D1C13]">
+                  {cmsText(s, `kids.age${idx}.title`, step.title)}
                 </h3>
-                <p className="text-sm text-[#5C4A3E] leading-relaxed">
-                  {step.desc}
+                <p data-cms={`kids.age${idx}.desc`} className="text-sm text-[#5C4A3E] leading-relaxed">
+                  {cmsText(s, `kids.age${idx}.desc`, step.desc)}
                 </p>
               </div>
             ))}
@@ -341,27 +365,28 @@ export default async function QuranClassesForKidsPage() {
         <div className="max-w-7xl mx-auto px-5 sm:px-10 grid md:grid-cols-2 gap-8">
           <div className="p-8 rounded-3xl bg-white border border-[#EAE3D6] space-y-3">
             <ShieldCheck className="w-8 h-8 text-[#C5A059]" />
-            <h3 className="text-2xl font-serif font-bold text-[#2D1C13]">
-              Safe Learning for Your Child
+            <h3 data-cms="kids.safeTitle" className="text-2xl font-serif font-bold text-[#2D1C13]">
+              {cmsText(s, "kids.safeTitle", "Safe Learning for Your Child")}
             </h3>
-            <p className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
-              Every class is a private 1-on-1 session, no group strangers,
-              no public chat. Parents can sit in on any lesson, and monthly
-              progress updates keep you in the loop. Girls learn with
-              certified female teachers whenever the family prefers.
+            <p data-cms="kids.safeDesc" className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
+              {cmsText(
+                s,
+                "kids.safeDesc",
+                "Every class is a private 1-on-1 session, no group strangers, no public chat. Parents can sit in on any lesson, and monthly progress updates keep you in the loop. Girls learn with certified female teachers whenever the family prefers.",
+              )}
             </p>
           </div>
           <div className="p-8 rounded-3xl bg-white border border-[#EAE3D6] space-y-3">
             <GraduationCap className="w-8 h-8 text-[#C5A059]" />
-            <h3 className="text-2xl font-serif font-bold text-[#2D1C13]">
-              Patient Teachers, Real Progress
+            <h3 data-cms="kids.teacherTitle" className="text-2xl font-serif font-bold text-[#2D1C13]">
+              {cmsText(s, "kids.teacherTitle", "Patient Teachers, Real Progress")}
             </h3>
-            <p className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
-              Our male and female tutors are certified scholars (Hafiz &amp;
-              Qari) with years of teaching children. Lessons follow a
-              structured curriculum (Noorani Qaida, Tajweed, Hifz and
-              Quranic Arabic) with regular assessments so progress is
-              visible, not guessed.
+            <p data-cms="kids.teacherDesc" className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
+              {cmsText(
+                s,
+                "kids.teacherDesc",
+                "Our male and female tutors are certified scholars (Hafiz & Qari) with years of teaching children. Lessons follow a structured curriculum (Noorani Qaida, Tajweed, Hifz and Quranic Arabic) with regular assessments so progress is visible, not guessed.",
+              )}
             </p>
             <div className="pt-2">
               <Link
@@ -382,23 +407,23 @@ export default async function QuranClassesForKidsPage() {
           <div className="text-center space-y-3">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FAF5EC] border border-[#C5A059]/30 text-xs font-bold text-[#9F7A38]">
               <BookOpen className="w-3.5 h-3.5" />
-              Parents Ask
+              <span data-cms="kids.faqBadge">{cmsText(s, "kids.faqBadge", "Parents Ask")}</span>
             </span>
-            <h2 className="text-3xl font-serif font-bold text-[#2D1C13]">
-              Frequently Asked Questions, Kids Classes
+            <h2 data-cms="kids.faqTitle" className="text-3xl font-serif font-bold text-[#2D1C13]">
+              {cmsText(s, "kids.faqTitle", "Frequently Asked Questions, Kids Classes")}
             </h2>
           </div>
 
           <div className="space-y-4">
-            {KIDS_FAQS.map((faq, idx) => (
+            {resolvedFaqs.map((faq, idx) => (
               <div
                 key={idx}
                 className="bg-[#FAF7F2] rounded-2xl p-6 border border-[#EAE3D6] space-y-2"
               >
-                <h3 className="text-lg font-serif font-bold text-[#2D1C13]">
+                <h3 data-cms={`kids.faq${idx}.q`} className="text-lg font-serif font-bold text-[#2D1C13]">
                   {faq.question}
                 </h3>
-                <p className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
+                <p data-cms={`kids.faq${idx}.a`} className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
                   {faq.answer}
                 </p>
               </div>
@@ -436,7 +461,7 @@ export default async function QuranClassesForKidsPage() {
         </div>
       </section>
 
-      <ContactForm dict={dict.contact} />
+      <ContactForm dict={dict.contact} cmsSections={s} />
       <Newsletter lang="en" />
       <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>

@@ -13,7 +13,8 @@ import {
   CourseJsonLd,
   FAQPageJsonLd,
 } from "@/components/seo/JsonLd";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata, getPublicCmsPage } from "@/lib/cms-public";
+import { cmsHref, cmsText } from "@/lib/cms-sections";
 import {
   LocalizedCourseStartingPrice,
   LocalizedPriceText,
@@ -28,22 +29,26 @@ import {
   Globe,
 } from "lucide-react";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Online Quran Classes for Adults",
-  description:
-    "Live 1-on-1 online Quran classes for adults, start from the Arabic alphabet even if you never learned to read, or perfect Tajweed and memorise with Hifz. New Muslims welcome. Flexible evening & weekend timings. Free 3-day trial.",
-  path: "/quran-classes-for-adults",
-  keywords: [
-    "online Quran classes for adults",
-    "learn Quran online adults",
-    "Quran classes for adults",
-    "Quran classes for new Muslims",
-    "learn Quran as an adult",
-    "online Tajweed classes adults",
-    "Quran classes for reverts",
-    "Al Kahaf Academy",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("quran-classes-for-adults", {
+    title: "Online Quran Classes for Adults",
+    description:
+      "Live 1-on-1 online Quran classes for adults, start from the Arabic alphabet even if you never learned to read, or perfect Tajweed and memorise with Hifz. New Muslims welcome. Flexible evening & weekend timings. Free 3-day trial.",
+    path: "/quran-classes-for-adults",
+    keywords: [
+      "online Quran classes for adults",
+      "learn Quran online adults",
+      "Quran classes for adults",
+      "Quran classes for new Muslims",
+      "learn Quran as an adult",
+      "online Tajweed classes adults",
+      "Quran classes for reverts",
+      "Al Kahaf Academy",
+    ],
+  });
+}
 
 const ADULTS_FAQS = [
   {
@@ -99,7 +104,11 @@ const ADULTS_TIMINGS = [
 ];
 
 export default async function QuranClassesForAdultsPage() {
-  const dict = await getDictionary();
+  const [dict, cmsPage] = await Promise.all([
+    getDictionary(),
+    getPublicCmsPage("quran-classes-for-adults"),
+  ]);
+  const s = cmsPage?.sections;
   const adultsCourses = ADULTS_PROGRAM_SLUGS.map((slug) =>
     getCourseBySlug(slug),
   ).filter(Boolean);
@@ -122,21 +131,24 @@ export default async function QuranClassesForAdultsPage() {
       />
 
       <PagesHero
-        title="Online Quran Classes for Adults"
-        description="Live 1-on-1 Quran lessons for adults, start from the Arabic alphabet, perfect your Tajweed, or memorise the Quran, at your own pace and at times that fit your work and family life."
-        imageSrc="/images/program-hero-man.webp"
-        imageAlt="Online Quran Classes for Adults, Al Kahaf Academy"
+        title={cmsPage?.h1 || "Online Quran Classes for Adults"}
+        description={
+          cmsPage?.subtitle ||
+          "Live 1-on-1 Quran lessons for adults, start from the Arabic alphabet, perfect your Tajweed, or memorise the Quran, at your own pace and at times that fit your work and family life."
+        }
+        imageSrc={cmsPage?.hero_image_url || "/images/program-hero-man.webp"}
+        imageAlt={cmsPage?.hero_image_alt || "Online Quran Classes for Adults, Al Kahaf Academy"}
         badge={{
-          text: "For Adults of Every Level",
+          text: cmsPage?.hero_badge || "For Adults of Every Level",
           icon: Globe,
         }}
         primaryAction={{
-          text: "Book 3-Day Free Trial",
-          href: "/free-trial",
+          text: cmsPage?.primary_cta_label || "Book 3-Day Free Trial",
+          href: cmsPage?.primary_cta_href || "/free-trial",
         }}
         secondaryAction={{
-          text: "View Monthly Fee Plans",
-          href: "/pricing",
+          text: cmsPage?.secondary_cta_label || "View Monthly Fee Plans",
+          href: cmsPage?.secondary_cta_href || "/pricing",
         }}
       />
 
@@ -145,34 +157,46 @@ export default async function QuranClassesForAdultsPage() {
         <div className="max-w-7xl mx-auto px-5 sm:px-10 grid lg:grid-cols-3 gap-12">
           <div className="lg:col-span-2 space-y-8">
             <div className="space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]">
-                It Is Never Too Late to Learn the Quran
+              <span
+                data-cms="adults.eyebrow"
+                className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]"
+              >
+                {cmsText(s, "adults.eyebrow", "It Is Never Too Late to Learn the Quran")}
               </span>
-              <h2 className="text-3xl font-serif font-bold text-[#2D1C13]">
-                Your Own Teacher, Your Own Pace, Your Own Time
+              <h2
+                data-cms="adults.heading"
+                className="text-3xl font-serif font-bold text-[#2D1C13]"
+              >
+                {cmsText(s, "adults.heading", "Your Own Teacher, Your Own Pace, Your Own Time")}
               </h2>
-              <p className="text-base sm:text-lg text-[#5C4A3E] leading-relaxed">
-                Many adults never had the chance to learn the Quran as
-                children, or they learned years ago and want to return to
-                it properly. At Al Kahaf Academy you learn in a live 1-on-1
-                class with one dedicated teacher, privately, with no
-                classroom and no pressure. Your teacher starts exactly where
-                you are, whether that is the Arabic alphabet or advanced
-                Tajweed.
+              <p
+                data-cms="adults.p1"
+                className="text-base sm:text-lg text-[#5C4A3E] leading-relaxed"
+              >
+                {cmsText(
+                  s,
+                  "adults.p1",
+                  "Many adults never had the chance to learn the Quran as children, or they learned years ago and want to return to it properly. At Al Kahaf Academy you learn in a live 1-on-1 class with one dedicated teacher, privately, with no classroom and no pressure. Your teacher starts exactly where you are, whether that is the Arabic alphabet or advanced Tajweed.",
+                )}
               </p>
-              <p className="text-base sm:text-lg text-[#5C4A3E] leading-relaxed">
-                New Muslims are welcome, and so are adults returning after a
-                long gap. Lessons are 30 minutes, at the same time every
-                week, in clear English (and Urdu or Arabic where you
-                prefer), and your plan is built around your goal, reading
-                fluently, perfecting Tajweed, memorising, or understanding
-                Quranic Arabic.
+              <p
+                data-cms="adults.p2"
+                className="text-base sm:text-lg text-[#5C4A3E] leading-relaxed"
+              >
+                {cmsText(
+                  s,
+                  "adults.p2",
+                  "New Muslims are welcome, and so are adults returning after a long gap. Lessons are 30 minutes, at the same time every week, in clear English (and Urdu or Arabic where you prefer), and your plan is built around your goal, reading fluently, perfecting Tajweed, memorising, or understanding Quranic Arabic.",
+                )}
               </p>
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-2xl font-serif font-bold text-[#2D1C13]">
-                What Adult Students Get
+              <h3
+                data-cms="adults.whatGetTitle"
+                className="text-2xl font-serif font-bold text-[#2D1C13]"
+              >
+                {cmsText(s, "adults.whatGetTitle", "What Adult Students Get")}
               </h3>
               <ul className="space-y-3">
                 {[
@@ -189,7 +213,9 @@ export default async function QuranClassesForAdultsPage() {
                     <span className="w-5 h-5 rounded-full bg-[#FAF5EC] border border-[#C5A059]/40 flex items-center justify-center text-[#C5A059] shrink-0 mt-0.5">
                       <Check className="w-3 h-3 stroke-[3]" />
                     </span>
-                    <span>{point}</span>
+                    <span data-cms={`adults.point${idx}`}>
+                      {cmsText(s, `adults.point${idx}`, point)}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -200,35 +226,63 @@ export default async function QuranClassesForAdultsPage() {
           <aside className="lg:col-span-1">
             <div className="bg-[#FAF7F2] rounded-3xl p-8 border border-[#EAE3D6] shadow-sm space-y-6 sticky top-28">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#7A685B]">
-                  Class Timings, Your Local Time
+                <span
+                  data-cms="adults.timingsTitle"
+                  className="text-xs font-bold uppercase tracking-wider text-[#7A685B]"
+                >
+                  {cmsText(s, "adults.timingsTitle", "Class Timings, Your Local Time")}
                 </span>
                 <div className="text-3xl font-serif font-bold text-[#2D1C13] mt-1">
                   <LocalizedPriceText usdAmount={30} sarAmount={100} prefix="From " suffix="/month" />
                 </div>
-                <p className="text-xs text-[#7A685B] mt-1">
-                  2, 3 or 5 Days a Week • Includes 3-Day Free Trial • No long-term contract
+                <p
+                  data-cms="adults.timingsSub"
+                  className="text-xs text-[#7A685B] mt-1"
+                >
+                  {cmsText(
+                    s,
+                    "adults.timingsSub",
+                    "2, 3 or 5 Days a Week • Includes 3-Day Free Trial • No long-term contract",
+                  )}
                 </p>
               </div>
               <div className="space-y-4 pt-4 border-t border-[#EAE3D6] text-sm">
-                {ADULTS_TIMINGS.map((slot) => (
+                {ADULTS_TIMINGS.map((slot, idx) => (
                   <div key={slot.title} className="flex items-start gap-3">
                     <Clock className="w-4 h-4 text-[#C5A059] shrink-0 mt-1" />
                     <div>
-                      <p className="font-bold text-[#2D1C13]">{slot.title}</p>
-                      <p className="text-[#9F7A38] font-semibold text-xs">
-                        {slot.timing}
+                      <p
+                        data-cms={`adults.slot${idx}.title`}
+                        className="font-bold text-[#2D1C13]"
+                      >
+                        {cmsText(s, `adults.slot${idx}.title`, slot.title)}
                       </p>
-                      <p className="text-[#5C4A3E]">{slot.desc}</p>
+                      <p
+                        data-cms={`adults.slot${idx}.timing`}
+                        className="text-[#9F7A38] font-semibold text-xs"
+                      >
+                        {cmsText(s, `adults.slot${idx}.timing`, slot.timing)}
+                      </p>
+                      <p
+                        data-cms={`adults.slot${idx}.desc`}
+                        className="text-[#5C4A3E]"
+                      >
+                        {cmsText(s, `adults.slot${idx}.desc`, slot.desc)}
+                      </p>
                     </div>
                   </div>
                 ))}
               </div>
               <Link
-                href="/free-trial"
+                href={cmsHref(s, "adults.timingsCtaHref", "/free-trial")}
                 className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-bold text-white bg-[#C5A059] hover:bg-[#B38F46] transition-all shadow-md"
               >
-                <span>Book 3-Day Free Trial</span>
+                <span
+                  data-cms="adults.timingsCtaLabel"
+                  data-cms-href="adults.timingsCtaHref"
+                >
+                  {cmsText(s, "adults.timingsCtaLabel", "Book 3-Day Free Trial")}
+                </span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -240,21 +294,36 @@ export default async function QuranClassesForAdultsPage() {
       <section className="py-16 md:py-24 bg-[#FAF7F2] border-b border-[#EAE3D6]">
         <div className="max-w-7xl mx-auto px-5 sm:px-10">
           <div className="max-w-3xl mb-12 space-y-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]">
-              Programmes for Adults
+            <span
+              data-cms="adults.progEyebrow"
+              className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]"
+            >
+              {cmsText(s, "adults.progEyebrow", "Programmes for Adults")}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1C13]">
-              The Right Programme for Wherever You Are Starting
+            <h2
+              data-cms="adults.progHeading"
+              className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1C13]"
+            >
+              {cmsText(
+                s,
+                "adults.progHeading",
+                "The Right Programme for Wherever You Are Starting",
+              )}
             </h2>
-            <p className="text-[#5C4A3E] text-base">
-              Whether you are starting from the alphabet, returning to the
-              Quran after years away, or aiming to memorise. There is a
-              structured path, all taught live 1-on-1.
+            <p
+              data-cms="adults.progDesc"
+              className="text-[#5C4A3E] text-base"
+            >
+              {cmsText(
+                s,
+                "adults.progDesc",
+                "Whether you are starting from the alphabet, returning to the Quran after years away, or aiming to memorise. There is a structured path, all taught live 1-on-1.",
+              )}
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">
-            {adultsCourses.map((course: any) => (
+            {adultsCourses.map((course: any, idx: number) => (
               <Link
                 key={course.slug}
                 href={`/courses/${course.slug}`}
@@ -267,14 +336,22 @@ export default async function QuranClassesForAdultsPage() {
                   />{" "}
                   • {course.durationAndFormat.frequency}
                 </span>
-                <h3 className="text-xl font-serif font-bold text-[#2D1C13] group-hover:text-[#9F7A38] transition-colors">
-                  {course.shortTitle}
+                <h3
+                  data-cms={`adults.course${idx}.title`}
+                  className="text-xl font-serif font-bold text-[#2D1C13] group-hover:text-[#9F7A38] transition-colors"
+                >
+                  {cmsText(s, `adults.course${idx}.title`, course.shortTitle)}
                 </h3>
-                <p className="text-sm text-[#5C4A3E] leading-relaxed">
-                  {course.heroSubtitle}
+                <p
+                  data-cms={`adults.course${idx}.desc`}
+                  className="text-sm text-[#5C4A3E] leading-relaxed"
+                >
+                  {cmsText(s, `adults.course${idx}.desc`, course.heroSubtitle)}
                 </p>
                 <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#9F7A38]">
-                  Explore this course
+                  <span data-cms={`adults.course${idx}.cta`}>
+                    {cmsText(s, `adults.course${idx}.cta`, "Explore this course")}
+                  </span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
@@ -288,36 +365,56 @@ export default async function QuranClassesForAdultsPage() {
         <div className="max-w-7xl mx-auto px-5 sm:px-10 grid md:grid-cols-2 gap-8">
           <div className="p-8 rounded-3xl bg-[#FAF7F2] border border-[#EAE3D6] space-y-3">
             <ShieldCheck className="w-8 h-8 text-[#C5A059]" />
-            <h3 className="text-2xl font-serif font-bold text-[#2D1C13]">
-              Start from Zero, Without Pressure
+            <h3
+              data-cms="adults.card0.title"
+              className="text-2xl font-serif font-bold text-[#2D1C13]"
+            >
+              {cmsText(s, "adults.card0.title", "Start from Zero, Without Pressure")}
             </h3>
-            <p className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
-              There is no classroom to keep up with and nobody judging your
-              level, just you and your teacher, in a private 1-on-1 class.
-              Your teacher starts from the very basics if that is where you
-              are, and builds your reading step by step until you are reading
-              the Quran fluently, with Tajweed.
+            <p
+              data-cms="adults.card0.body"
+              className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed"
+            >
+              {cmsText(
+                s,
+                "adults.card0.body",
+                "There is no classroom to keep up with and nobody judging your level, just you and your teacher, in a private 1-on-1 class. Your teacher starts from the very basics if that is where you are, and builds your reading step by step until you are reading the Quran fluently, with Tajweed.",
+              )}
             </p>
           </div>
           <div className="p-8 rounded-3xl bg-[#FAF7F2] border border-[#EAE3D6] space-y-3">
             <GraduationCap className="w-8 h-8 text-[#C5A059]" />
-            <h3 className="text-2xl font-serif font-bold text-[#2D1C13]">
-              Qualified Teachers, Real Progress
+            <h3
+              data-cms="adults.card1.title"
+              className="text-2xl font-serif font-bold text-[#2D1C13]"
+            >
+              {cmsText(s, "adults.card1.title", "Qualified Teachers, Real Progress")}
             </h3>
-            <p className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
-              Our male and female tutors are certified scholars (Hafiz &amp;
-              Qari) with years of teaching adults. Lessons follow a
-              structured curriculum (Noorani Qaida, Tajweed, Hifz and
-              Quranic Arabic) with regular assessments so progress is
-              visible, not guessed.
+            <p
+              data-cms="adults.card1.body"
+              className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed"
+            >
+              {cmsText(
+                s,
+                "adults.card1.body",
+                "Our male and female tutors are certified scholars (Hafiz & Qari) with years of teaching adults. Lessons follow a structured curriculum (Noorani Qaida, Tajweed, Hifz and Quranic Arabic) with regular assessments so progress is visible, not guessed.",
+              )}
             </p>
             <div className="pt-2">
               <Link
-                href="/teachers"
+                href={cmsHref(s, "adults.card1.linkHref", "/teachers")}
                 className="text-sm font-bold text-[#9F7A38] hover:underline"
               >
-                Read about our Teacher Qualifications &amp; Selection Standards
-                →
+                <span
+                  data-cms="adults.card1.linkLabel"
+                  data-cms-href="adults.card1.linkHref"
+                >
+                  {cmsText(
+                    s,
+                    "adults.card1.linkLabel",
+                    "Read about our Teacher Qualifications & Selection Standards →",
+                  )}
+                </span>
               </Link>
             </div>
           </div>
@@ -330,10 +427,19 @@ export default async function QuranClassesForAdultsPage() {
           <div className="text-center space-y-3">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FAF5EC] border border-[#C5A059]/30 text-xs font-bold text-[#9F7A38]">
               <BookOpen className="w-3.5 h-3.5" />
-              Adults Ask
+              <span data-cms="adults.faqBadge">
+                {cmsText(s, "adults.faqBadge", "Adults Ask")}
+              </span>
             </span>
-            <h2 className="text-3xl font-serif font-bold text-[#2D1C13]">
-              Frequently Asked Questions, Adult Classes
+            <h2
+              data-cms="adults.faqHeading"
+              className="text-3xl font-serif font-bold text-[#2D1C13]"
+            >
+              {cmsText(
+                s,
+                "adults.faqHeading",
+                "Frequently Asked Questions, Adult Classes",
+              )}
             </h2>
           </div>
 
@@ -343,11 +449,17 @@ export default async function QuranClassesForAdultsPage() {
                 key={idx}
                 className="bg-white rounded-2xl p-6 border border-[#EAE3D6] space-y-2"
               >
-                <h3 className="text-lg font-serif font-bold text-[#2D1C13]">
-                  {faq.question}
+                <h3
+                  data-cms={`adults.faqQ${idx}`}
+                  className="text-lg font-serif font-bold text-[#2D1C13]"
+                >
+                  {cmsText(s, `adults.faqQ${idx}`, faq.question)}
                 </h3>
-                <p className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed">
-                  {faq.answer}
+                <p
+                  data-cms={`adults.faqA${idx}`}
+                  className="text-sm sm:text-base text-[#5C4A3E] leading-relaxed"
+                >
+                  {cmsText(s, `adults.faqA${idx}`, faq.answer)}
                 </p>
               </div>
             ))}
@@ -358,12 +470,20 @@ export default async function QuranClassesForAdultsPage() {
       {/* Learning in your country? */}
       <section className="py-12 bg-white border-b border-[#EAE3D6]">
         <div className="max-w-4xl mx-auto px-5 sm:px-10 text-center space-y-3">
-          <h2 className="text-2xl font-serif font-bold text-[#2D1C13]">
-            Learning in Your Country?
+          <h2
+            data-cms="adults.countryHeading"
+            className="text-2xl font-serif font-bold text-[#2D1C13]"
+          >
+            {cmsText(s, "adults.countryHeading", "Learning in Your Country?")}
           </h2>
           <p className="text-sm sm:text-base text-[#5C4A3E]">
-            Adult classes run in every time zone. See the page for your
-            country:{" "}
+            <span data-cms="adults.countryLead">
+              {cmsText(
+                s,
+                "adults.countryLead",
+                "Adult classes run in every time zone. See the page for your country:",
+              )}
+            </span>{" "}
             <Link href="/online-quran-classes-uk" className="text-[#9F7A38] font-bold hover:underline">UK</Link>
             {", "}
             <Link href="/online-quran-classes-usa" className="text-[#9F7A38] font-bold hover:underline">USA</Link>
@@ -384,7 +504,7 @@ export default async function QuranClassesForAdultsPage() {
         </div>
       </section>
 
-      <ContactForm dict={dict.contact} />
+      <ContactForm dict={dict.contact} cmsSections={s} />
       <Newsletter lang="en" />
       <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />
     </main>

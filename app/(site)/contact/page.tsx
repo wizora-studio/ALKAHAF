@@ -9,22 +9,29 @@ import ContactForm from "@/components/sections/contact-form";
 import Newsletter from "@/components/sections/newsletter";
 import { getDictionary } from "@/lib/dictionary";
 import { Breadcrumbs } from "@/components/seo/JsonLd";
-import { buildPageMetadata } from "@/lib/seo-metadata";
+import { buildCmsMergedMetadata, getPublicCmsPage } from "@/lib/cms-public";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Contact Us, Get in Touch with Al Kahaf Academy (24/7 WhatsApp)",
-  description:
-    "Contact Al Kahaf Academy for inquiries about online Quran classes, free trial scheduling, fee plans, or course selection. Available 24/7 via WhatsApp (+92 322 2597066).",
-  path: "/contact",
-  keywords: [
-    "Contact Al Kahaf Academy",
-    "Al Kahaf Academy WhatsApp",
-    "Online Quran academy contact",
-  ],
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildCmsMergedMetadata("contact", {
+    title: "Contact Us, Get in Touch with Al Kahaf Academy (24/7 WhatsApp)",
+    description:
+      "Contact Al Kahaf Academy for inquiries about online Quran classes, free trial scheduling, fee plans, or course selection. Available 24/7 via WhatsApp (+92 322 2597066).",
+    path: "/contact",
+    keywords: [
+      "Contact Al Kahaf Academy",
+      "Al Kahaf Academy WhatsApp",
+      "Online Quran academy contact",
+    ],
+  });
+}
 
 export default async function ContactPage() {
-  const dict = await getDictionary();
+  const [dict, cmsPage] = await Promise.all([
+    getDictionary(),
+    getPublicCmsPage("contact"),
+  ]);
 
   return (
     <main className="bg-[#FCFBF8] overflow-hidden min-h-screen">
@@ -32,16 +39,16 @@ export default async function ContactPage() {
       <Breadcrumbs items={[{ name: "Contact Us", href: "/contact" }]} />
 
       <PagesHero
-        title={dict.contact.hero.title}
-        description={dict.contact.hero.description}
-        imageSrc="/images/why-us-quran-emerald.webp"
-        imageAlt="Al Kahaf Academy Islamic Sanctuary - Contact Us"
-        badge={{ text: dict.contact.hero.badge, icon: Phone }}
+        title={cmsPage?.h1 || dict.contact.hero.title}
+        description={cmsPage?.subtitle || dict.contact.hero.description}
+        imageSrc={cmsPage?.hero_image_url || "/images/why-us-quran-emerald.webp"}
+        imageAlt={cmsPage?.hero_image_alt || "Al Kahaf Academy Islamic Sanctuary - Contact Us"}
+        badge={{ text: cmsPage?.hero_badge || dict.contact.hero.badge, icon: Phone }}
       />
 
-      <ContactForm dict={dict.contact} />
+      <ContactForm dict={dict.contact} cmsSections={cmsPage?.sections} />
 
-      <FAQSection dict={dict.faq} />
+      <FAQSection dict={dict.faq} cmsSections={cmsPage?.sections} />
 
       <Newsletter lang="en" />
       <Footer dict={{ footer: dict.footer, navigation: dict.navigation }} />

@@ -36,7 +36,7 @@ export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildCmsMergedMetadata("online-hifz-classes", {
-    title: "Online Hifz Classes, Memorize the Quran Online",
+    title: "Online Hifz Classes, Memorize Quran",
     description:
       "Live 1-on-1 online Hifz classes with Hafiz and Hafiza teachers using Sabaq, Sabqi and Manzil revision, from Juz Amma to the full Quran. Free 3-day trial.",
     path: "/online-hifz-classes",

@@ -45,7 +45,7 @@ export const COURSES_DATA: CourseDetail[] = [
     slug: "noorani-qaida",
     title: "Online Noorani Qaida & Beginner Nazra Quran Course",
     shortTitle: "Noorani Qaida & Nazra",
-    metaTitle: "Online Noorani Qaida Course for Kids & Beginners",
+    metaTitle: "Online Noorani Qaida for Kids & Beginners",
     metaDescription:
       "Learn Noorani Qaida online with male and female Quran teachers. Arabic letters, Makharij and first Quran reading, step by step. Start a free 3-day trial.",
     heroBadge: "Foundational Course • Kids & Beginners",

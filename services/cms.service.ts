@@ -6,6 +6,7 @@ import { clearSeoAuditCache } from "@/lib/db/audit-cache";
 import { ensureCmsSqliteSchema } from "@/lib/db/cms-schema";
 import { getSqliteDb } from "@/lib/db/local-sqlite";
 import { evaluateReadability } from "@/lib/readability";
+import { normalizeLocalImageToPng } from "@/lib/cms-sections";
 import { normalizeRoutePath, sanitizeHref, sanitizeImageUrl, slugify } from "@/lib/rich-text";
 import { evaluateSeoScore } from "@/lib/seo-scoring";
 import type { PreviewAnalysis } from "@/lib/builder-analysis";
@@ -36,6 +37,14 @@ function safeParseJson<T>(raw: unknown, fallback: T): T {
 
 function normalizePageRow(row: Record<string, unknown>): CmsPageRecord {
   const seoRaw = safeParseJson<Partial<CmsPageSeo>>(row.seo_json, {});
+  const sectionsRaw = safeParseJson<Record<string, string>>(row.sections_json, {});
+  const sections: Record<string, string> = {};
+  for (const [k, v] of Object.entries(sectionsRaw)) {
+    sections[k] =
+      typeof v === "string" && v.includes("/images/")
+        ? normalizeLocalImageToPng(v)
+        : v;
+  }
   return {
     id: String(row.id),
     slug: String(row.slug),
@@ -50,9 +59,9 @@ function normalizePageRow(row: Record<string, unknown>): CmsPageRecord {
     primary_cta_href: String(row.primary_cta_href || ""),
     secondary_cta_label: String(row.secondary_cta_label || ""),
     secondary_cta_href: String(row.secondary_cta_href || ""),
-    hero_image_url: String(row.hero_image_url || ""),
+    hero_image_url: normalizeLocalImageToPng(String(row.hero_image_url || "")),
     hero_image_alt: String(row.hero_image_alt || ""),
-    sections: safeParseJson<Record<string, string>>(row.sections_json, {}),
+    sections,
     seo: {
       seoTitle: String(seoRaw.seoTitle || ""),
       metaDescription: String(seoRaw.metaDescription || ""),
@@ -61,7 +70,7 @@ function normalizePageRow(row: Record<string, unknown>): CmsPageRecord {
         ? seoRaw.secondaryKeywords.map(String)
         : [],
       canonicalUrl: String(seoRaw.canonicalUrl || ""),
-      ogImage: String(seoRaw.ogImage || ""),
+      ogImage: normalizeLocalImageToPng(String(seoRaw.ogImage || "")),
       noindex: Boolean(seoRaw.noindex),
       schemaType: seoRaw.schemaType,
     },

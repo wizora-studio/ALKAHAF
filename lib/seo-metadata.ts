@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL, SITE_NAME } from "@/components/seo/JsonLd";
+import { normalizeLocalImageToPng } from "@/lib/cms-sections";
 
 interface PageMetadataOptions {
   title: string;
@@ -31,7 +32,7 @@ export function buildPageMetadata({
   const defaultCanonical = path === "/" || path === "" ? SITE_URL : `${SITE_URL}${path}`;
   const canonicalUrl = explicitCanonical?.trim() || defaultCanonical;
   const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
-  const rawOg = ogImage?.trim() || "/images/og-preview.png";
+  const rawOg = normalizeLocalImageToPng(ogImage?.trim() || "/images/og-preview.png");
   const resolvedOg =
     rawOg.startsWith("http://") || rawOg.startsWith("https://")
       ? rawOg

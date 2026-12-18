@@ -144,6 +144,33 @@ const nextConfig: NextConfig = {
         destination: "/courses",
         permanent: true,
       },
+      // Redirect legacy local image extensions to their genuine PNG equivalents
+      // so stale DB rows, social crawlers, and cached URLs never 404.
+      {
+        source: "/images/:path(.*)\\.webp",
+        destination: "/images/:path.png",
+        permanent: true,
+      },
+      {
+        source: "/images/:path(.*)\\.avif",
+        destination: "/images/:path.png",
+        permanent: true,
+      },
+      {
+        source: "/images/:path(.*)\\.jpg",
+        destination: "/images/:path.png",
+        permanent: true,
+      },
+      {
+        source: "/images/:path(.*)\\.jpeg",
+        destination: "/images/:path.png",
+        permanent: true,
+      },
+      {
+        source: "/og-image.jpg",
+        destination: "/og-image.png",
+        permanent: true,
+      },
     ];
   },
   async headers() {

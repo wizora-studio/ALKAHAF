@@ -15,6 +15,10 @@ import { ensureCmsSqliteSchema } from "@/lib/db/cms-schema";
 import { getSqliteDb } from "@/lib/db/local-sqlite";
 import { evaluateReadability } from "@/lib/readability";
 import {
+  normalizeLocalImageToPng,
+  normalizeLocalImagesInMarkdown,
+} from "@/lib/cms-sections";
+import {
   extractMarkdownFeatures,
   normalizeRoutePath,
   sanitizeHref,
@@ -43,8 +47,8 @@ function normalizeBlogRow(row: Record<string, unknown>): BlogPostRecord {
     slug: String(row.slug),
     title: String(row.title || ""),
     excerpt: String(row.excerpt || ""),
-    content_markdown: String(row.content_markdown || ""),
-    featured_image_url: String(row.featured_image_url || ""),
+    content_markdown: normalizeLocalImagesInMarkdown(String(row.content_markdown || "")),
+    featured_image_url: normalizeLocalImageToPng(String(row.featured_image_url || "")),
     featured_image_alt: String(row.featured_image_alt || ""),
     featured_image_caption: String(row.featured_image_caption || ""),
     author_name: String(row.author_name || "Al Kahaf Editorial Team"),
@@ -67,7 +71,7 @@ function normalizeBlogRow(row: Record<string, unknown>): BlogPostRecord {
     focus_keyword: String(row.focus_keyword || ""),
     secondary_keywords: safeParseJson<string[]>(row.secondary_keywords_json, []).map(String),
     canonical_url: String(row.canonical_url || ""),
-    og_image: String(row.og_image || ""),
+    og_image: normalizeLocalImageToPng(String(row.og_image || "")),
     noindex: Boolean(row.noindex),
     seo_score: Number(row.seo_score ?? 0),
     readability_score: Number(row.readability_score ?? 0),

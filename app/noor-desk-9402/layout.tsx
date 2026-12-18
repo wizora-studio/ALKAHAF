@@ -1,22 +1,39 @@
 import type { Metadata } from "next";
-import { Poppins, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import { Toaster } from "sonner";
 import "../globals.css";
 import AdminDashboardShell from "./components/AdminDashboardShell";
 import { getAuthenticatedAdmin } from "@/lib/admin-auth";
 import { getSidebarBadges } from "@/services/leads.service";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const playfair = localFont({
+  src: "../../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2",
+  weight: "400 900",
+  variable: "--font-playfair",
+  adjustFontFallback: "Times New Roman",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const poppins = localFont({
+  src: [
+    {
+      path: "../../node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2",
+      weight: "400",
+    },
+    {
+      path: "../../node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2",
+      weight: "500",
+    },
+    {
+      path: "../../node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2",
+      weight: "600",
+    },
+    {
+      path: "../../node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2",
+      weight: "700",
+    },
+  ],
+  variable: "--font-poppins",
   display: "swap",
 });
 

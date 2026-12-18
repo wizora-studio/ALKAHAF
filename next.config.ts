@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { totalmem } from "node:os";
 
 const securityHeaders = [
   {
@@ -23,11 +24,25 @@ const securityHeaders = [
   },
 ];
 
+// On low-memory Windows machines the dev cache compaction can compete
+// with the compiler for RAM and disk for tens of seconds per edit.
+const lowMemoryDev =
+  process.env.NODE_ENV === "development" &&
+  process.platform === "win32" &&
+  totalmem() <= 12 * 1024 ** 3;
+
 const nextConfig: NextConfig = {
   experimental: {
-    optimizePackageImports: ["lucide-react", "react-icons", "framer-motion"],
+    ...(lowMemoryDev && {
+      turbopackFileSystemCacheForDev: false,
+      turbopackInputSourceMaps: false,
+    }),
+    optimizePackageImports: ["lucide-react", "framer-motion"],
   },
   images: {
+    // Serve the existing assets directly on localhost. Keep AVIF/WebP
+    // resizing in production without paying for it on each new dev route.
+    unoptimized: process.env.NODE_ENV === "development",
     formats: ["image/avif", "image/webp"],
     qualities: [75, 85, 95, 100],
     // Cap delivered widths at the largest size any hero actually displays,

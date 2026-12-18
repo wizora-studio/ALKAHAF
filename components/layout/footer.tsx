@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Globe, Phone, ArrowRight, Sparkles } from "lucide-react";
-import { FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { FaInstagram, FaWhatsapp } from "@/components/ui/social-icons";
 import { useSiteCms } from "@/components/context/site-cms-context";
 import { cmsHref, cmsImage, cmsText, isDynamicImageSrc } from "@/lib/cms-sections";
 

@@ -48,13 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function Page() {
-  const [dict, cmsHome] = await Promise.all([
-    getDictionary(),
-    getPublicCmsPage("home"),
-  ]);
-
-  let totalStudents = 0;
+async function getStudentCount() {
   try {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
@@ -64,11 +58,20 @@ export default async function Page() {
         supabase.from("online_enrollments").select("*", { count: "exact", head: true }),
         supabase.from("physical_enrollments").select("*", { count: "exact", head: true }),
       ]);
-      totalStudents = (online || 0) + (physical || 0);
+      return (online || 0) + (physical || 0);
     }
   } catch {
-    totalStudents = 0;
+    return 0;
   }
+  return 0;
+}
+
+export default async function Page() {
+  const [dict, cmsHome, totalStudents] = await Promise.all([
+    getDictionary(),
+    getPublicCmsPage("home"),
+    getStudentCount(),
+  ]);
 
   const faqItems = (dict.faq?.questions || []).map((item: { q: string; a: string }) => ({
     question: item.q,

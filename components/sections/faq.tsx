@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { m } from "framer-motion";
 import { Plus, Minus, HelpCircle } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "@/components/ui/social-icons";
 import { cmsHref, cmsText } from "@/lib/cms-sections";
 
 interface FaqEntry {

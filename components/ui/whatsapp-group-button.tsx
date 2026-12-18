@@ -1,7 +1,7 @@
 "use client";
 
 import { m } from "framer-motion";
-import { FaWhatsapp, FaUsers } from "react-icons/fa";
+import { FaWhatsapp, FaUsers } from "@/components/ui/social-icons";
 
 export default function WhatsappGroupButton({ tooltip }: { tooltip?: string }) {
   return (

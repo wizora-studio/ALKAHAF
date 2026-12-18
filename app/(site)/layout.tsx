@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Playfair_Display, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import "../globals.css";
 import DeferredLiveChat from "@/components/ui/deferred-live-chat";
 import MotionProvider from "@/components/providers/motion-provider";
@@ -11,21 +11,35 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
 import { UltraModeProvider } from "@/components/context/ultra-mode-context";
 
-const playfair = Playfair_Display({
+const playfair = localFont({
+  src: "../../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2",
+  weight: "400 900",
   variable: "--font-playfair",
-  subsets: ["latin"],
+  adjustFontFallback: "Times New Roman",
   display: "swap",
 });
 
-const poppins = Poppins({
+const poppins = localFont({
+  src: [
+    {
+      path: "../../node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2",
+      weight: "400",
+    },
+    {
+      path: "../../node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2",
+      weight: "600",
+    },
+    {
+      path: "../../node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2",
+      weight: "700",
+    },
+  ],
   variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
   display: "swap",
 });
 
-import { getPublicGlobalSections, isAuthenticatedBuilderPreview } from "@/lib/cms-public";
-import { SiteCmsProvider } from "@/components/context/site-cms-context";
+import { getPublicGlobalSections } from "@/lib/cms-public";
+import { SiteCmsProvider, VisitorOnly } from "@/components/context/site-cms-context";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -111,10 +125,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [isBuilderPreview, globalSections] = await Promise.all([
-    isAuthenticatedBuilderPreview(),
-    getPublicGlobalSections(),
-  ]);
+  const globalSections = await getPublicGlobalSections();
 
   return (
     <html
@@ -140,13 +151,12 @@ export default async function RootLayout({
           <UltraModeProvider>
             <SiteCmsProvider initialGlobalSections={globalSections}>
               {children}
-              {!isBuilderPreview && <DeferredLiveChat />}
+              <VisitorOnly><DeferredLiveChat /></VisitorOnly>
             </SiteCmsProvider>
           </UltraModeProvider>
         </MotionProvider>
         <Toaster position="top-center" richColors />
-        {!isBuilderPreview && (
-          <>
+        <VisitorOnly>
             <Analytics />
             <SpeedInsights />
             <Script
@@ -163,8 +173,7 @@ export default async function RootLayout({
                 gtag('config', 'G-V6B9LM38BJ');
               `}
             </Script>
-          </>
-        )}
+        </VisitorOnly>
       </body>
     </html>
   );

@@ -15,7 +15,7 @@ import {
 } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 import { getBlogPostBySlug, listBlogPosts } from "@/services/blog.service";
-import { lookupActiveRedirect } from "@/services/seo.service";
+import { lookupActiveRedirect } from "@/services/redirect-lookup";
 import {
   BookOpen,
   Check,

@@ -1,25 +1,14 @@
 import "server-only";
 import type { Metadata } from "next";
-import { headers } from "next/headers";
-import type { CmsPageRecord } from "@/lib/cms-types";
+import { cache } from "react";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 import { getCmsPageBySlug } from "@/services/cms.service";
 
-export async function isAuthenticatedBuilderPreview(): Promise<boolean> {
-  try {
-    const h = await headers();
-    return h.get("x-alkahaf-cms-preview") === "1";
-  } catch {
-    return false;
-  }
-}
-
-export async function getPublicCmsPage(slug: string): Promise<CmsPageRecord | null> {
-  return getCmsPageBySlug(slug);
-}
+// Metadata and content share a single read within a render.
+export const getPublicCmsPage = cache(getCmsPageBySlug);
 
 export async function getPublicGlobalSections(): Promise<Record<string, string>> {
-  const globalPage = await getCmsPageBySlug("__global__");
+  const globalPage = await getPublicCmsPage("__global__");
   return globalPage?.sections || {};
 }
 

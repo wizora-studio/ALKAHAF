@@ -8,7 +8,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "@/components/ui/social-icons";
 import Navbar from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import PricingPlans from "@/components/sections/PricingPlans";

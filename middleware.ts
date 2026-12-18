@@ -2,6 +2,11 @@ import { type NextRequest, NextResponse } from "next/server";
 import { ADMIN_BASE_PATH, ADMIN_LOGIN_PATH, adminHref } from "@/lib/admin-routes";
 import { updateSessionWithUser } from "@/utils/supabase/middleware";
 
+// Avoid a second HTTP request on repeated public navigations. Always look up
+// active redirects so their destination and hit counter stay current.
+const redirectMisses = new Map<string, number>();
+const redirectMissTtl = 15_000;
+
 async function checkIsAdminRequest(request: NextRequest): Promise<{
   isAuthenticated: boolean;
   supabaseResponse: NextResponse | null;
@@ -33,9 +38,6 @@ async function checkIsAdminRequest(request: NextRequest): Promise<{
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
-  const requestHeaders = new Headers(request.headers);
-  // Prevent external visitors from spoofing authenticated preview mode
-  requestHeaders.delete("x-alkahaf-cms-preview");
 
   // ── Secret Admin Portal (/noor-desk-9402) ──────────────────────
   if (
@@ -74,11 +76,13 @@ export async function middleware(request: NextRequest) {
   }
 
   // ── Dynamic CMS 301 Redirect Check for public GET pages ────────
+  const routeKey = request.nextUrl.origin + pathname;
   if (
     request.method === "GET" &&
     !pathname.startsWith("/api/") &&
     !pathname.startsWith("/_next/") &&
-    pathname !== "/"
+    pathname !== "/" &&
+    (redirectMisses.get(routeKey) ?? 0) <= Date.now()
   ) {
     try {
       const lookupUrl = new URL(
@@ -101,23 +105,17 @@ export async function middleware(request: NextRequest) {
           const code = data.redirect.statusCode || 301;
           return NextResponse.redirect(destUrl, code);
         }
+        if (data.redirect === null && process.env.NODE_ENV === "production") {
+          if (redirectMisses.size >= 256) redirectMisses.clear();
+          redirectMisses.set(routeKey, Date.now() + redirectMissTtl);
+        }
       }
     } catch {
       // Fail open so slow startup never breaks normal public browsing
     }
   }
 
-  // ── Authenticated Visual Builder Preview Header Verification ──
-  if (request.nextUrl.searchParams.get("cms_preview") === "1") {
-    const { isAuthenticated } = await checkIsAdminRequest(request);
-    if (isAuthenticated) {
-      requestHeaders.set("x-alkahaf-cms-preview", "1");
-    }
-  }
-
-  return NextResponse.next({
-    request: { headers: requestHeaders },
-  });
+  return NextResponse.next();
 }
 
 export const config = {

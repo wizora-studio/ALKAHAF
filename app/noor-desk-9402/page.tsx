@@ -20,7 +20,7 @@ import {
   formatAdminDateTime,
 } from "@/components/admin/StatusBadge";
 import { buildCustomerWhatsAppUrl } from "@/lib/phone";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "@/components/ui/social-icons";
 
 export const dynamic = "force-dynamic";
 

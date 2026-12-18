@@ -84,7 +84,6 @@ let blogSeedPromise: Promise<void> | null = null;
 export async function ensureBlogsSeeded(): Promise<void> {
   if (blogSeedPromise) return blogSeedPromise;
   blogSeedPromise = (async () => {
-    const seeds = buildInitialBlogPostsSeed();
     if (getDbBackendMode() === "supabase") {
       const supabase = await getSupabaseAdmin();
       const { count } = await supabase
@@ -92,7 +91,7 @@ export async function ensureBlogsSeeded(): Promise<void> {
         .select("id", { count: "exact", head: true });
       if ((count ?? 0) > 0) return;
 
-      const rows = seeds.map((s) => ({
+      const rows = buildInitialBlogPostsSeed().map((s) => ({
         id: s.id,
         slug: s.slug,
         title: s.title,
@@ -156,7 +155,7 @@ export async function ensureBlogsSeeded(): Promise<void> {
       )
     `);
 
-    for (const s of seeds) {
+    for (const s of buildInitialBlogPostsSeed()) {
       stmt.run(
         s.id,
         s.slug,

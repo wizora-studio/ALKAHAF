@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { Phone, Clock, Send, Loader2, Globe } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "@/components/ui/social-icons";
 import { sendContactEmail } from "@/app/actions/send-email";
 import { toast } from "sonner";
 import PhoneInput from "@/components/ui/phone-input";

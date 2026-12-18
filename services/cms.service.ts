@@ -230,56 +230,37 @@ export async function getGlobalCmsPage(): Promise<CmsPageRecord | null> {
   return getCmsPageBySlug("__global__");
 }
 
-export async function getCmsPageBySlug(slug: string): Promise<CmsPageRecord | null> {
+async function readPage(column: "slug" | "route_path", value: string) {
+  if (getDbBackendMode() === "supabase") {
+    const supabase = await getSupabaseAdmin();
+    const { data, error } = await supabase.from("cms_pages").select("*").eq(column, value).maybeSingle();
+    if (error) throw error;
+    return data ? normalizePageRow(data) : null;
+  }
+  const db = getSqliteDb();
+  ensureCmsSqliteSchema(db);
+  const row = db.prepare(`SELECT * FROM cms_pages WHERE ${column} = ?`).get(value);
+  return row ? normalizePageRow(row) : null;
+}
+
+async function getCmsPage(column: "slug" | "route_path", value: string) {
   try {
+    const page = await readPage(column, value);
+    if (page) return page;
+    // Bootstrap missing pages without rebuilding the entire seed on every render.
     await ensureCmsPagesSeeded();
-    const clean = slug === "/" ? "home" : slug.replace(/^\/+/, "") || "home";
-
-    if (getDbBackendMode() === "supabase") {
-      const supabase = await getSupabaseAdmin();
-      const { data } = await supabase
-        .from("cms_pages")
-        .select("*")
-        .eq("slug", clean)
-        .maybeSingle();
-      return data ? normalizePageRow(data as Record<string, unknown>) : null;
-    }
-
-    const db = getSqliteDb();
-    ensureCmsSqliteSchema(db);
-    const row = db
-      .prepare("SELECT * FROM cms_pages WHERE slug = ?")
-      .get(clean) as Record<string, unknown> | undefined;
-    return row ? normalizePageRow(row) : null;
+    return await readPage(column, value);
   } catch {
     return null;
   }
 }
 
-export async function getCmsPageByRoute(routePath: string): Promise<CmsPageRecord | null> {
-  try {
-    await ensureCmsPagesSeeded();
-    const norm = normalizeRoutePath(routePath);
+export function getCmsPageBySlug(slug: string) {
+  return getCmsPage("slug", slug.replace(/^\/+/, "") || "home");
+}
 
-    if (getDbBackendMode() === "supabase") {
-      const supabase = await getSupabaseAdmin();
-      const { data } = await supabase
-        .from("cms_pages")
-        .select("*")
-        .eq("route_path", norm)
-        .maybeSingle();
-      return data ? normalizePageRow(data as Record<string, unknown>) : null;
-    }
-
-    const db = getSqliteDb();
-    ensureCmsSqliteSchema(db);
-    const row = db
-      .prepare("SELECT * FROM cms_pages WHERE route_path = ?")
-      .get(norm) as Record<string, unknown> | undefined;
-    return row ? normalizePageRow(row) : null;
-  } catch {
-    return null;
-  }
+export function getCmsPageByRoute(routePath: string) {
+  return getCmsPage("route_path", normalizeRoutePath(routePath));
 }
 
 export interface UpdateCmsPageInput {

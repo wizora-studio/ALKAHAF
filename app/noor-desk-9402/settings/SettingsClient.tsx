@@ -11,7 +11,7 @@ import {
   Terminal,
   Loader2,
 } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "@/components/ui/social-icons";
 import { toast } from "sonner";
 import type { CrmSettingsRecord, SafeAdminUser } from "@/lib/crm-types";
 import type { WhatsAppApiEnvStatus } from "@/services/settings.service";

@@ -20,7 +20,7 @@ import {
   MapPin,
   Trash2,
 } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "@/components/ui/social-icons";
 import { toast } from "sonner";
 import { adminHref } from "@/lib/admin-routes";
 import {

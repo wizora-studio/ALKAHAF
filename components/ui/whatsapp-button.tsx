@@ -1,7 +1,7 @@
 "use client";
 
 import { m } from "framer-motion";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "@/components/ui/social-icons";
 
 export default function WhatsappButton({
   message,

@@ -13,7 +13,7 @@ import {
   Clock,
   GraduationCap,
 } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "@/components/ui/social-icons";
 
 export default function LiveChatWidget({
   // Props retained for layout compatibility

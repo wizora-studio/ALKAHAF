@@ -117,6 +117,33 @@ const nextConfig: NextConfig = {
         destination: "/pricing",
         permanent: true,
       },
+      // Additional old blog/course slugs returning 404 (4 reported + 1 removed
+      // course found in git history commit e246558).
+      {
+        source: "/blog/how-long-does-it-take-to-memorize-the-quran",
+        destination: "/blog/how-long-to-memorize-quran",
+        permanent: true,
+      },
+      {
+        source: "/blog/makharij-al-huroof",
+        destination: "/blog/makharij-al-huroof-for-beginners",
+        permanent: true,
+      },
+      {
+        source: "/blog/daily-duas",
+        destination: "/blog/daily-islamic-duas-and-salah-guide-for-kids",
+        permanent: true,
+      },
+      {
+        source: "/courses/hifz-program",
+        destination: "/courses/hifz",
+        permanent: true,
+      },
+      {
+        source: "/courses/islamic-studies",
+        destination: "/courses",
+        permanent: true,
+      },
     ];
   },
   async headers() {

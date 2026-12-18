@@ -1,0 +1,295 @@
+.trigger, .panel {
+  --gap: clamp(12px, 2vw, 26px);
+  --green: #00745c;
+  position: fixed;
+  z-index: 80;
+  right: max(var(--gap), env(safe-area-inset-right));
+  bottom: max(var(--gap), env(safe-area-inset-bottom));
+  font-family: var(--font-poppins), sans-serif;
+  line-height: 1.45;
+}
+
+.trigger, .panel button, .prefix select {
+  cursor: pointer;
+}
+
+.trigger, .action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: white;
+  background: #00865f;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .18s, transform .18s, opacity .18s;
+}
+
+.trigger {
+  --gap: 24px;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 8px 25px rgb(37 211 102 / 45%);
+}
+
+.trigger::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: inherit;
+  pointer-events: none;
+  animation: pulse 2s ease-out infinite;
+}
+.trigger svg { position: relative; width: 32px; height: 32px; }
+.trigger[aria-expanded="true"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(.9);
+}
+
+.panel {
+  bottom: calc(100% - var(--visible-height, 100dvh) - var(--visible-top, 0px) + max(var(--gap), env(safe-area-inset-bottom)));
+  width: min(390px, 100% - 2 * var(--gap) - env(safe-area-inset-left) - env(safe-area-inset-right));
+  max-height: calc(var(--visible-height, 100dvh) - max(var(--gap), env(safe-area-inset-bottom)) - max(var(--gap), env(safe-area-inset-top)));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 23px;
+  background: #efeae2 url("/images/academy-chat.svg") repeat;
+  box-shadow: 0 14px 55px #092b2840, 0 2px 9px #092b2821;
+  color: #172925;
+  font-size: 14px;
+  outline: none;
+  transform-origin: bottom right;
+  animation: openChat .22s ease-out;
+}
+
+.header, .header button, .avatar span, .reply, .reply button,
+.input, .prefix, .success strong, .replies button {
+  display: flex;
+  align-items: center;
+}
+
+.header {
+  flex: none;
+  gap: 13px;
+  padding: 17px 14px 17px 19px;
+  color: white;
+  background: linear-gradient(110deg, #075e54, #007767);
+  box-shadow: 0 1px 4px #18363026;
+}
+
+.header strong, .welcome strong { font-weight: 600; font-size: 15px; }
+.subtitle { font-size: 12.5px; margin-top: 2px; color: #defaf1; }
+.avatar {
+  position: relative;
+  flex: none;
+  background: white;
+  border-radius: 50%;
+  padding: 2px;
+}
+.avatar img { width: 44px; height: 44px; border-radius: 50%; object-fit: contain; }
+.avatar span {
+  position: absolute;
+  bottom: -1px;
+  right: -2px;
+  justify-content: center;
+  background: #0bab5c;
+  border: 2px solid white;
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+  font-size: 14px;
+}
+
+.header button, .reply button {
+  flex: none;
+  justify-content: center;
+  border-radius: 50%;
+  margin-left: auto;
+  width: 36px;
+  height: 36px;
+}
+
+.body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 20px 18px 22px 21px;
+}
+
+.welcome, .reply, .replies, .form, .success {
+  position: relative;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 1px 1px #0e383522, 0 2px 5px #0e383509;
+}
+
+.welcome, .reply {
+  width: fit-content;
+  padding: 12px 15px;
+  border-top-left-radius: 3px;
+}
+
+.welcome strong { display: block; margin-bottom: 3px; }
+.welcome::before, .reply::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: calc(100% - 1px);
+  width: 10px;
+  height: 13px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 3% 15%);
+}
+
+.thread, .replies { margin-top: 12px; animation: reveal .2s ease-out; }
+.replies { margin-right: 16px; overflow: hidden; }
+.replies button {
+  position: relative;
+  gap: 13px;
+  padding: 10px 15px;
+  width: 100%;
+  min-height: 53px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--green);
+  transition: background .15s;
+}
+
+.replies svg { flex: none; }
+.replies svg:last-child { margin-left: auto; color: #63958b; }
+.replies button + button::before {
+  content: "";
+  position: absolute;
+  inset: 0 15px auto;
+  height: 1px;
+  background: #e7eeeb;
+}
+
+.reply {
+  margin: 0 2px 14px auto;
+  border-radius: 14px 3px 14px 14px;
+  background: #d9fdd3;
+  padding: 9px 14px;
+  font-size: 13.5px;
+}
+.reply::before { left: calc(100% - 1px); transform: scaleX(-1); }
+.reply button { margin: -5px -10px -5px 5px; color: #23634c; }
+
+.form, .success { padding: 16px; min-width: 0; }
+.form label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.form label span { color: #586e68; font-weight: 400; font-size: 12px; }
+.input {
+  gap: 9px;
+  border: 1px solid #cedbd6;
+  border-radius: 11px;
+  padding: 0 11px;
+  color: #618079;
+  transition: border-color .16s, box-shadow .16s;
+}
+.input:focus-within { border-color: #049771; box-shadow: 0 0 0 3px #11ac7d1a; }
+.input + label { margin-top: 13px; }
+.input > svg { flex: none; align-self: flex-start; margin-top: 12px; }
+.input input, .input textarea {
+  min-width: 0;
+  width: 100%;
+  color: #142e28;
+  outline: none;
+  padding: 10px 0;
+  font-size: 14px;
+  resize: none;
+  scroll-margin: 16px;
+}
+.input input::placeholder, .input textarea::placeholder { color: #697c77; }
+.prefix {
+  position: relative;
+  flex: none;
+  gap: 6px;
+  font-size: 13px;
+  color: #254d43;
+  padding-right: 8px;
+  border-right: 1px solid #d5e0dc;
+}
+.prefix select { position: absolute; inset: -10px 0; width: 100%; opacity: 0; font-size: 16px; }
+.prefix:focus-within { color: var(--green); text-decoration: underline; }
+.action {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 16px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px #0c875022;
+}
+.panel button:disabled { opacity: .72; cursor: wait; }
+.error { margin-top: 10px; font-size: 13px; color: #a22b25; }
+.success strong { gap: 7px; color: var(--green); }
+.success p { margin-top: 6px; font-size: 13px; }
+.success button { display: block; margin: 14px auto 0; color: var(--green); font-weight: 600; }
+.trigger:focus-visible, .panel :is(button, a):focus-visible {
+  outline: 3px solid #064c42;
+  outline-offset: -3px;
+}
+.panel :is(.header button, .action):focus-visible { outline-color: white; }
+
+@media (hover: hover) {
+  .trigger:hover { transform: scale(1.08); }
+  .action:hover { background: #007254; }
+  .header button:hover { background: #ffffff24; }
+  .reply button:hover { background: #1d69491a; }
+  .replies button:hover { background: #eefaf5; }
+}
+@media (max-width: 639px) {
+  .trigger { width: 56px; height: 56px; }
+  .input input, .input textarea { font-size: 16px; }
+  .body { padding: 16px; }
+  .replies { margin-right: 8px; }
+}
+@media (max-width: 390px), (max-height: 560px) {
+  .header { padding: 13px 8px 13px 14px; gap: 10px; }
+  .header strong { font-size: 14px; }
+  .avatar img { width: 38px; height: 38px; }
+  .replies button { padding: 10px 12px; gap: 9px; min-height: 48px; font-size: 13px; }
+  .form { padding: 13px; }
+}
+@media (max-width: 358px) {
+  .panel { --gap: 7px; }
+  .header { gap: 7px; padding: 10px 6px 10px 11px; }
+  .header strong { font-size: 13px; }
+  .body { padding: 13px; }
+  .replies { margin-right: 0; }
+  .replies button { padding: 10px; gap: 7px; }
+  .form label { font-size: 12px; }
+  .form label span { font-size: 11px; }
+  .action { font-size: 13px; }
+}
+@media (max-height: 610px) {
+  .welcome { padding: 8px 12px; }
+  .thread { margin-top: 8px; }
+  .reply { margin-bottom: 9px; }
+  .input + label { margin-top: 9px; }
+  .action { margin-top: 12px; }
+}
+@keyframes pulse {
+  from { opacity: .25; }
+  to { opacity: 0; transform: scale(1.55); }
+}
+@keyframes openChat { from { opacity: 0; transform: scale(.96); } }
+@keyframes reveal { from { opacity: 0; transform: translateY(5px); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+.spin { animation: turn .9s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .trigger::before { display: none; }
+  .panel, .thread, .replies, .spin { animation: none; }
+  .trigger, .action { transition: none; }
+}

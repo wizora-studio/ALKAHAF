@@ -389,7 +389,7 @@ export default async function OnlineQuranClassesAustraliaPage() {
         description:
           "Live 1-on-1 Quran lessons for Australian Muslim families, from Sydney and Melbourne to Brisbane, Perth and Adelaide. Tajweed, Hifz and Noorani Qaida with certified male and female teachers, at after-school times in your own time zone.",
         badgeText: "For Families Across Australia",
-        imageSrc: "/images/mosques/australia.webp",
+        imageSrc: "/images/mosques/australia.png",
         imageAlt: "Auburn Gallipoli Mosque Sydney — Online Quran Classes Australia, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Monthly Fee Plans", href: "/pricing" },

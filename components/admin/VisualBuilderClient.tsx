@@ -72,7 +72,7 @@ const DEFAULT_GLOBAL_PAGE: CmsPageRecord = {
   primary_cta_href: "/free-trial",
   secondary_cta_label: "",
   secondary_cta_href: "/courses",
-  hero_image_url: "/images/alkahaf-logo.webp",
+  hero_image_url: "/images/alkahaf-logo.png",
   hero_image_alt: "Al Kahaf Academy",
   sections: {},
   seo: {

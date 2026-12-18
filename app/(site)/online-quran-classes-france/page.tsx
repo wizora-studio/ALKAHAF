@@ -375,7 +375,7 @@ export default async function OnlineQuranClassesFrancePage() {
         description:
           "Live 1-on-1 Quran lessons for Muslim families in France, from Paris and Marseille to Lyon, Lille and Strasbourg. Tajweed, Hifz and Noorani Qaida with certified male and female teachers, at times that fit the French school week.",
         badgeText: "For Families Across France",
-        imageSrc: "/images/mosques/france.webp",
+        imageSrc: "/images/mosques/france.png",
         imageAlt: "Grand Mosque of Paris, Online Quran Classes France, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Monthly Fee Plans", href: "/pricing" },

@@ -374,7 +374,7 @@ export default async function OnlineQuranClassesItalyPage() {
         description:
           "Live 1-on-1 Quran lessons for Muslim families in Italy, from Milan and Rome to Turin, Bologna and Brescia. Tajweed, Hifz and Noorani Qaida with certified male and female teachers, at after-school times in Italian time.",
         badgeText: "For Families Across Italy",
-        imageSrc: "/images/mosques/italy.webp",
+        imageSrc: "/images/mosques/italy.png",
         imageAlt: "Grand Mosque of Rome, Online Quran Classes Italy, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Monthly Fee Plans", href: "/pricing" },

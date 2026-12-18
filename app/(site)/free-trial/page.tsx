@@ -71,8 +71,8 @@ export default async function FreeTrialPage() {
           cmsPage?.subtitle ||
           "Experience three live 1-on-1 sessions with a certified male or female Quran tutor, including a personalized Tajweed and level evaluation, before choosing any monthly plan."
         }
-        imageSrc={cmsPage?.hero_image_url || "/images/online-quran-students.webp"}
-        imageAlt={cmsPage?.hero_image_alt || "3-Day Free Online Quran Trial at Al Kahaf Academy"}
+        imageSrc={cmsPage?.hero_image_url || "/images/online-quran-students.png"}
+        imageAlt={cmsPage?.hero_image_alt || "Smiling Muslim boy in a white kufi and girl in a pink hijab with headphones learning Quran online on a laptop with a live tutor"}
         badge={{
           text: cmsPage?.hero_badge || "No Credit Card Required • 1-on-1 Live Classes",
           icon: Sparkles,

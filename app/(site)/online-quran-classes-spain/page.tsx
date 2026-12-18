@@ -372,7 +372,7 @@ export default async function OnlineQuranClassesSpainPage() {
         description:
           "Live 1-on-1 Quran lessons for Muslim families in Spain, from Madrid and Barcelona to Valencia, Seville and Malaga. Tajweed, Hifz and Noorani Qaida with certified male and female teachers, at times that fit Spanish family life.",
         badgeText: "For Families Across Spain",
-        imageSrc: "/images/mosques/spain.webp",
+        imageSrc: "/images/mosques/spain.png",
         imageAlt: "Mezquita Mayor de Granada, Online Quran Classes Spain, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Monthly Fee Plans", href: "/pricing" },

@@ -372,7 +372,7 @@ export default async function OnlineQuranClassesNetherlandsPage() {
         description:
           "Live 1-on-1 Quran lessons for Muslim families in the Netherlands, from Amsterdam and Rotterdam to The Hague, Utrecht and Eindhoven. Tajweed, Hifz and Noorani Qaida with certified male and female teachers, at after-school times in Dutch time.",
         badgeText: "For Families Across the Netherlands",
-        imageSrc: "/images/mosques/netherlands.webp",
+        imageSrc: "/images/mosques/netherlands.png",
         imageAlt: "Essalam Mosque Rotterdam, Online Quran Classes Netherlands, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Monthly Fee Plans", href: "/pricing" },

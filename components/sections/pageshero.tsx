@@ -28,8 +28,8 @@ const PagesHero = ({
   highlight,
   description,
   badge,
-  imageSrc = "/images/online-learning.webp",
-  imageAlt = "Hero Image",
+  imageSrc = "/images/online-learning.png",
+  imageAlt = "Al Kahaf Academy online Quran learning",
   primaryAction,
   secondaryAction,
   video,
@@ -116,25 +116,42 @@ const PagesHero = ({
 
         {/* Right Clean Framed Media */}
         <div className="md:col-span-6 lg:col-span-6 relative">
-          <div className="aspect-video rounded-3xl overflow-hidden shadow-[0_18px_46px_rgba(11,54,42,0.15)] border border-[#C69E4B]/35 relative group bg-[#062119]">
-            {video ? (
-              <div className="w-full h-full">{video}</div>
-            ) : (
-              <Image
-                src={imageSrc}
-                alt={imageAlt}
-                data-cms="hero_image_url"
-                data-cms-kind="image"
-                data-cms-alt="hero_image_alt"
-                unoptimized={
-                  imageSrc.startsWith("/api/") || imageSrc.startsWith("http")
-                }
-                fill
-                quality={75}
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-            )}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-3 rounded-[36px] bg-gradient-to-br from-[#C69E4B]/22 via-[#E7C675]/8 to-[#0B362A]/14 blur-2xl"
+          />
+          <div className="relative rounded-[28px] bg-white/85 p-2 border border-[#C69E4B]/45 shadow-[0_24px_60px_rgba(11,54,42,0.16)]">
+            <div className="aspect-video rounded-[20px] overflow-hidden relative group bg-[#EFE9D8]">
+              {video ? (
+                <div className="w-full h-full">{video}</div>
+              ) : (
+                <>
+                  <Image
+                    src={imageSrc}
+                    alt={imageAlt}
+                    data-cms="hero_image_url"
+                    data-cms-kind="image"
+                    data-cms-alt="hero_image_alt"
+                    unoptimized={
+                      imageSrc.startsWith("/api/") || imageSrc.startsWith("http")
+                    }
+                    fill
+                    priority
+                    quality={85}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#062119]/22 via-transparent to-transparent"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-[8px] rounded-[14px] border border-[#E7C675]/45"
+                  />
+                </>
+              )}
+            </div>
           </div>
         </div>
       </div>

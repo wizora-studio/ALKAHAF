@@ -37,7 +37,7 @@ export default function WhyUs({
   }));
 
   const eyebrow = cmsText(cmsSections, "whyUs.eyebrow", "The Al Kahaf Difference");
-  const imgUrl = cmsImage(cmsSections, "whyUs.imageUrl", "/images/why-us-quran-emerald.webp");
+  const imgUrl = cmsImage(cmsSections, "whyUs.imageUrl", "/images/why-us-quran-emerald.png");
   const imgAlt = cmsText(
     cmsSections,
     "whyUs.imageUrlAlt",

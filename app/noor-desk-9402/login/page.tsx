@@ -64,7 +64,7 @@ export default function AdminLoginPage() {
         <div className="text-center space-y-3">
           <div className="mx-auto w-32 h-24 rounded-2xl bg-[#FCFBF8] px-3 py-2 shadow-xl border border-[#C5A059]/40 flex items-center justify-center">
             <Image
-              src="/images/alkahaf-logo.webp"
+              src="/images/alkahaf-logo.png"
               alt="Al Kahaf Academy"
               width={128}
               height={93}

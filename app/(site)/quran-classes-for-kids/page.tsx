@@ -158,8 +158,8 @@ export default async function QuranClassesForKidsPage() {
           cmsPage?.subtitle ||
           "Live 1-on-1 Quran lessons for children ages 5–15, Noorani Qaida, Tajweed and Hifz with patient certified teachers, at after-school times that fit your family."
         }
-        imageSrc={cmsPage?.hero_image_url || "/images/online-quran-students.webp"}
-        imageAlt={cmsPage?.hero_image_alt || "Online Quran Classes for Kids, Al Kahaf Academy"}
+        imageSrc={cmsPage?.hero_image_url || "/images/online-quran-students.png"}
+        imageAlt={cmsPage?.hero_image_alt || "Smiling Muslim boy in a white kufi and girl in a pink hijab with headphones learning Quran online on a laptop with a live tutor"}
         badge={{
           text: cmsPage?.hero_badge || "For Children Ages 5–15",
           icon: Globe,

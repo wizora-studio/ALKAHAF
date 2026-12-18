@@ -744,7 +744,7 @@ export async function saveBlogPost(
       ? sanitizeHref(rawCanonical, `https://www.alkahafacademy.com/blog/${slug}`)
       : `https://www.alkahafacademy.com/blog/${slug}`;
   const ogImage =
-    sanitizeImageUrl(input.og_image || "") || featuredImageUrl || "/images/og-preview.jpg";
+    sanitizeImageUrl(input.og_image || "") || featuredImageUrl || "/images/og-preview.png";
 
   const id = existing?.id || `blog_${crypto.randomUUID().slice(0, 12)}`;
   const nextRevision = (existing?.revision ?? 0) + 1;
@@ -774,7 +774,7 @@ export async function saveBlogPost(
     title,
     excerpt,
     content_markdown: contentMarkdown,
-    featured_image_url: featuredImageUrl || "/images/quran-hero.webp",
+    featured_image_url: featuredImageUrl || "/images/quran-hero.png",
     featured_image_alt: featuredImageAlt,
     featured_image_caption: featuredImageCaption,
     author_name: cleanText(input.author_name, 100) || existing?.author_name || "Al Kahaf Editorial Team",

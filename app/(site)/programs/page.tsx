@@ -50,8 +50,8 @@ export default async function ProgramsPage() {
       <PagesHero
         title={cmsPage?.h1 || dict.programsPage.hero.title}
         description={cmsPage?.subtitle || dict.programsPage.hero.description}
-        imageSrc={cmsPage?.hero_image_url || "/images/islamic-academy-hall.webp"}
-        imageAlt={cmsPage?.hero_image_alt || "Al Kahaf Academy Programs"}
+        imageSrc={cmsPage?.hero_image_url || "/images/islamic-academy-hall.png"}
+        imageAlt={cmsPage?.hero_image_alt || "Grand arched Islamic academy hall lined with wooden Quran rehal stands, bookshelves, and glowing chandeliers"}
         badge={{
           text: cmsPage?.hero_badge || "100% Online Worldwide",
           icon: Globe,

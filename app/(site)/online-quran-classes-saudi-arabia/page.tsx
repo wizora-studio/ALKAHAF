@@ -395,7 +395,7 @@ export default async function OnlineQuranClassesSaudiArabiaPage() {
         description:
           "Live 1-on-1 Quran lessons for families in Riyadh, Jeddah, Dammam, Al Khobar, Makkah and Madinah. Noorani Qaida, Tajweed and Hifz with certified male and female teachers, in Saudi time, from SAR 100 a month.",
         badgeText: "For Families Across Saudi Arabia (KSA)",
-        imageSrc: "/images/mosques/saudi-arabia.webp",
+        imageSrc: "/images/mosques/saudi-arabia.png",
         imageAlt: "Grand Mosque courtyard in Saudi Arabia, Online Quran Classes Saudi Arabia, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Saudi SAR Plans", href: "#saudi-pricing" },

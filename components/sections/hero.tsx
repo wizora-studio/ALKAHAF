@@ -39,7 +39,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ cmsPage }) => {
   const secondaryLabel = cmsPage?.secondary_cta_label || "Explore Courses";
   const secondaryHref = cmsPage?.secondary_cta_href || "/courses";
   const heroImageUrl =
-    cmsPage?.hero_image_url || "/images/hero-quran-sanctuary-v2.webp";
+    cmsPage?.hero_image_url || "/images/hero-quran-sanctuary-v2.png";
   const heroImageAlt =
     cmsPage?.hero_image_alt ||
     "Open Holy Quran on wooden rehal beside a laptop displaying an Arabic Tajweed lesson under a glowing brass lantern";
@@ -125,7 +125,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ cmsPage }) => {
             <div className="inline-flex flex-col items-center max-w-full mb-4 md:mb-5 lg:mb-6">
               <div className="relative w-[175px] sm:w-[210px] md:w-[190px] lg:w-[230px] xl:w-[260px] h-9 sm:h-10 md:h-9 lg:h-11 xl:h-12 shrink-0 mb-2 sm:mb-2.5 lg:mb-3">
                 <Image
-                  src="/images/bismillah-compact.webp"
+                  src="/images/bismillah-compact.png"
                   alt="Bismillah ir-Rahman ir-Rahim"
                   fill
                   priority

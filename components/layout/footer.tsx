@@ -51,7 +51,7 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
       instagram: "https://www.instagram.com/alkahafacademyy",
     },
   };
-  const footerLogoSrc = cmsImage(g, "footer.logoUrl", "/images/alkahaf-logo.webp");
+  const footerLogoSrc = cmsImage(g, "footer.logoUrl", "/images/alkahaf-logo.png");
   const footerLogoAlt = cmsText(
     g,
     "footer.logoAlt",

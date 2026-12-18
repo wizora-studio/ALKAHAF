@@ -31,7 +31,7 @@ export function buildPageMetadata({
   const defaultCanonical = path === "/" || path === "" ? SITE_URL : `${SITE_URL}${path}`;
   const canonicalUrl = explicitCanonical?.trim() || defaultCanonical;
   const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
-  const rawOg = ogImage?.trim() || "/images/og-preview.jpg";
+  const rawOg = ogImage?.trim() || "/images/og-preview.png";
   const resolvedOg =
     rawOg.startsWith("http://") || rawOg.startsWith("https://")
       ? rawOg
@@ -59,8 +59,8 @@ export function buildPageMetadata({
         {
           url: resolvedOg,
           secureUrl: resolvedOg.replace(/^http:\/\//i, "https://"),
-          width: 1200,
-          height: 630,
+          width: 1000,
+          height: 525,
           alt: fullTitle,
         },
       ],

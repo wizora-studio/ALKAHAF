@@ -103,7 +103,7 @@ function toInitialForm(post: BlogPostRecord | null): DraftBlogForm {
       slug: "",
       excerpt: "",
       content_markdown: "## Introduction\n\nWrite your article introduction here.",
-      featured_image_url: "/images/quran-hero.webp",
+      featured_image_url: "/images/quran-hero.png",
       featured_image_alt: "",
       featured_image_caption: "",
       author_name: "Al Kahaf Editorial Team",

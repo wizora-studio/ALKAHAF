@@ -41,8 +41,8 @@ export default async function ContactPage() {
       <PagesHero
         title={cmsPage?.h1 || dict.contact.hero.title}
         description={cmsPage?.subtitle || dict.contact.hero.description}
-        imageSrc={cmsPage?.hero_image_url || "/images/why-us-quran-emerald.webp"}
-        imageAlt={cmsPage?.hero_image_alt || "Al Kahaf Academy Islamic Sanctuary - Contact Us"}
+        imageSrc={cmsPage?.hero_image_url || "/images/why-us-quran-emerald.png"}
+        imageAlt={cmsPage?.hero_image_alt || "Open Holy Quran on a carved wooden rehal stand inside an emerald and gold arched mosque hall with sunlight beams"}
         badge={{ text: cmsPage?.hero_badge || dict.contact.hero.badge, icon: Phone }}
       />
 

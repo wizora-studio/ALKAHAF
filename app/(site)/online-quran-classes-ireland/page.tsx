@@ -373,7 +373,7 @@ export default async function OnlineQuranClassesIrelandPage() {
         description:
           "Live 1-on-1 Quran lessons for Muslim families in Ireland, from Dublin and Cork to Galway, Limerick and the smaller towns. Tajweed, Hifz and Noorani Qaida with certified male and female teachers, at after-school times in Irish time.",
         badgeText: "For Families Across Ireland",
-        imageSrc: "/images/mosques/ireland.webp",
+        imageSrc: "/images/mosques/ireland.png",
         imageAlt: "Islamic Cultural Centre of Ireland in Dublin, Online Quran Classes Ireland, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Monthly Fee Plans", href: "/pricing" },

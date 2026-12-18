@@ -47,12 +47,12 @@ export default async function AboutPage() {
     getPublicCmsPage("about"),
   ]);
   const s = cmsPage?.sections;
-  const historyImg = cmsImage(s, "about.historyImageUrl", "/images/why-us-quran-emerald.webp");
-  const historyAlt = cmsText(s, "about.historyImageUrlAlt", "Holy Quran sanctuary at Al Kahaf Academy");
-  const card0Img = cmsImage(s, "about.card0.imageUrl", "/images/islamic-academy-hall.webp");
-  const card0Alt = cmsText(s, "about.card0.imageUrlAlt", "Al Kahaf Academy Hall");
-  const card1Img = cmsImage(s, "about.card1.imageUrl", "/images/why-us-quran-emerald.webp");
-  const card1Alt = cmsText(s, "about.card1.imageUrlAlt", "Holy Quran on Rehal");
+  const historyImg = cmsImage(s, "about.historyImageUrl", "/images/why-us-quran-emerald.png");
+  const historyAlt = cmsText(s, "about.historyImageUrlAlt", "Open Holy Quran on a carved wooden rehal stand inside an emerald and gold arched mosque hall with sunlight beams");
+  const card0Img = cmsImage(s, "about.card0.imageUrl", "/images/islamic-academy-hall.png");
+  const card0Alt = cmsText(s, "about.card0.imageUrlAlt", "Grand arched Islamic academy hall lined with wooden Quran rehal stands, bookshelves, and glowing chandeliers");
+  const card1Img = cmsImage(s, "about.card1.imageUrl", "/images/why-us-quran-emerald.png");
+  const card1Alt = cmsText(s, "about.card1.imageUrlAlt", "Open Holy Quran on a carved wooden rehal stand inside an emerald and gold arched mosque hall with sunlight beams");
 
   return (
     <main className="bg-[#FCFBF8] overflow-hidden min-h-screen">
@@ -67,8 +67,8 @@ export default async function AboutPage() {
           text: cmsPage?.primary_cta_label || dict.about.hero.primaryAction,
           href: cmsPage?.primary_cta_href || "/admissions",
         }}
-        imageSrc={cmsPage?.hero_image_url || "/images/islamic-academy-hall.webp"}
-        imageAlt={cmsPage?.hero_image_alt || "About Al Kahaf Academy"}
+        imageSrc={cmsPage?.hero_image_url || "/images/islamic-academy-hall.png"}
+        imageAlt={cmsPage?.hero_image_alt || "Grand arched Islamic academy hall lined with wooden Quran rehal stands, bookshelves, and glowing chandeliers"}
       />
 
       {/* History & Story */}

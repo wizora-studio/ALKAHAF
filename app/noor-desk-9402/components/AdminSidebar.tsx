@@ -156,7 +156,7 @@ export default function AdminSidebar({ admin, badges }: AdminSidebarProps) {
         <Link href={ADMIN_BASE_PATH} className="flex items-center gap-3 group">
           <div className="relative h-10 w-10 rounded-xl bg-[#FCFBF8] p-1.5 shadow-sm shrink-0 overflow-hidden">
             <Image
-              src="/images/alkahaf-emblem.webp"
+              src="/images/alkahaf-emblem.png"
               alt="Al Kahaf Academy"
               width={256}
               height={256}

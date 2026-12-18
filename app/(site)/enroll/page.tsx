@@ -41,8 +41,8 @@ export default async function EnrollPage() {
       <PagesHero
         title={cmsPage?.h1 || "Enroll in Online Quran Classes"}
         description={cmsPage?.subtitle || dict.admissions.hero.description}
-        imageSrc={cmsPage?.hero_image_url || "/images/boy-quran-admissions.webp"}
-        imageAlt={cmsPage?.hero_image_alt || "Young student holding the Holy Quran"}
+        imageSrc={cmsPage?.hero_image_url || "/images/boy-quran-admissions.png"}
+        imageAlt={cmsPage?.hero_image_alt || "Smiling young Muslim boy holding a blue and gold Holy Quran inside a library"}
         badge={{ text: cmsPage?.hero_badge || dict.admissions.hero.badge, icon: CheckCircle }}
       />
 

@@ -111,7 +111,7 @@ describe("Deterministic SEO Scoring & Exact 66% vs 67% Publish Gate", () => {
         seo_title: "Daily Practice Guide",
         meta_description: "Learn helpful daily recitation habits with certified teachers online.",
         focus_keyword: "quran recitation habit",
-        featured_image_url: "/images/quran-hero.webp",
+        featured_image_url: "/images/quran-hero.png",
         featured_image_alt: "",
         actionMode: "draft",
       },
@@ -186,7 +186,7 @@ describe("Deterministic SEO Scoring & Exact 66% vs 67% Publish Gate", () => {
         "Discover essential tajweed rules kids can learn step by step online with certified teachers at Al Kahaf Academy in live sessions.",
       focusKeyword: kw,
       contentMarkdown: strongBody,
-      featuredImageUrl: "/images/quran-hero.webp",
+      featuredImageUrl: "/images/quran-hero.png",
       featuredImageAlt: "Student learning tajweed rules kids guide online",
     });
 
@@ -203,7 +203,7 @@ describe("Deterministic SEO Scoring & Exact 66% vs 67% Publish Gate", () => {
         "Discover practical tajweed kids learning methods with live 1-on-1 tutors at Al Kahaf Academy.",
       focusKeyword: "tajweed kids",
       contentMarkdown: strongBody,
-      featuredImageUrl: "/images/quran-hero.webp",
+      featuredImageUrl: "/images/quran-hero.png",
       featuredImageAlt: "Tajweed kids online class preview",
     });
     // Construct deterministic exact-66 vs exact-67 inputs by finding exact check delta (+4 - 3 = +1)
@@ -219,7 +219,7 @@ describe("Deterministic SEO Scoring & Exact 66% vs 67% Publish Gate", () => {
         "## Overview Section\n\ntajweed rules kids helps daily practice. [Course](/courses/tajweed) [Trial](/free-trial) [Quran](https://quran.com).",
         "## Next Section\n\nMore helpful steps here for parents.",
       ].join("\n\n"),
-      featuredImageUrl: "/images/quran-hero.webp",
+      featuredImageUrl: "/images/quran-hero.png",
       featuredImageAlt: "Student reading tajweed rules kids guide",
     };
     const r66Check = evaluateSeoScore({
@@ -269,7 +269,7 @@ describe("Deterministic SEO Scoring & Exact 66% vs 67% Publish Gate", () => {
                 metaDescription: desc,
                 focusKeyword: "tajweed rules kids",
                 contentMarkdown: md,
-                featuredImageUrl: "/images/quran-hero.webp",
+                featuredImageUrl: "/images/quran-hero.png",
                 featuredImageAlt: "Student reading tajweed rules kids",
               });
               if (res.score === targetScore) {
@@ -298,7 +298,7 @@ describe("Deterministic SEO Scoring & Exact 66% vs 67% Publish Gate", () => {
             seo_title: exact66.seoTitle,
             meta_description: exact66.metaDescription,
             focus_keyword: "tajweed rules kids",
-            featured_image_url: "/images/quran-hero.webp",
+            featured_image_url: "/images/quran-hero.png",
             featured_image_alt: "Student reading tajweed rules kids",
             actionMode: "publish",
           },
@@ -315,7 +315,7 @@ describe("Deterministic SEO Scoring & Exact 66% vs 67% Publish Gate", () => {
         seo_title: exact67.seoTitle,
         meta_description: exact67.metaDescription,
         focus_keyword: "tajweed rules kids",
-        featured_image_url: "/images/quran-hero.webp",
+        featured_image_url: "/images/quran-hero.png",
         featured_image_alt: "Student reading tajweed rules kids",
         actionMode: "publish",
       },
@@ -337,7 +337,7 @@ describe("Deterministic SEO Scoring & Exact 66% vs 67% Publish Gate", () => {
         meta_description:
           "Discover essential tajweed rules kids can learn step by step online with certified teachers at Al Kahaf Academy in live sessions.",
         focus_keyword: kw,
-        featured_image_url: "/images/quran-hero.webp",
+        featured_image_url: "/images/quran-hero.png",
         featured_image_alt: "Student learning tajweed rules kids guide online",
         actionMode: "publish",
       },
@@ -418,7 +418,7 @@ describe("Scheduled Post Promotion", () => {
         meta_description:
           "Build a consistent noorani qaida schedule with live 1-on-1 tutors at Al Kahaf Academy across global timezones.",
         focus_keyword: kw,
-        featured_image_url: "/images/quran-hero.webp",
+        featured_image_url: "/images/quran-hero.png",
         featured_image_alt: "Noorani Qaida Schedule lesson online",
         scheduled_for: dueIso,
         actionMode: "schedule",
@@ -559,7 +559,7 @@ describe("CMS Page Optimistic Concurrency & Media WebP + In-Use Delete Guard", (
       {
         slug: "about",
         expectedRevision: updatedAbout.revision,
-        hero_image_url: "/images/islamic-academy-hall.webp",
+        hero_image_url: "/images/islamic-academy-hall.png",
       },
       ADMIN,
     );

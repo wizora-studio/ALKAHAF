@@ -91,8 +91,8 @@ export default async function TeachersPage() {
           cmsPage?.subtitle ||
           "Meet the academic standards, teaching methodology, and child-safeguarding commitments behind every live 1-on-1 lesson at Al Kahaf Academy."
         }
-        imageSrc={cmsPage?.hero_image_url || "/images/islamic-academy-hall.webp"}
-        imageAlt={cmsPage?.hero_image_alt || "Qualified Online Quran Teachers at Al Kahaf Academy"}
+        imageSrc={cmsPage?.hero_image_url || "/images/islamic-academy-hall.png"}
+        imageAlt={cmsPage?.hero_image_alt || "Grand arched Islamic academy hall lined with wooden Quran rehal stands, bookshelves, and glowing chandeliers"}
         badge={{
           text: cmsPage?.hero_badge || "Certified Huffaz, Qaris & Female Qariahs",
           icon: GraduationCap,

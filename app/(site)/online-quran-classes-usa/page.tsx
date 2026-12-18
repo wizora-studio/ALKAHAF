@@ -387,7 +387,7 @@ export default async function OnlineQuranClassesUsaPage() {
         description:
           "Live 1-on-1 Quran lessons for American Muslim families, from New York and Chicago to Houston, Dearborn and Los Angeles. Tajweed, Hifz and Noorani Qaida with certified male and female teachers, timed to your own time zone.",
         badgeText: "For Families Across the USA",
-        imageSrc: "/images/mosques/usa.webp",
+        imageSrc: "/images/mosques/usa.png",
         imageAlt: "Islamic Center of America — Online Quran Classes USA, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Monthly Fee Plans", href: "/pricing" },

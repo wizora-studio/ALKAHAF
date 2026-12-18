@@ -111,7 +111,7 @@ export default async function BlogDetailPage({
           datePublished: displayPublishedDate,
           dateModified: displayModifiedDate,
           authorName: post.author_name,
-          image: post.featured_image_url || "/images/og-preview.jpg",
+          image: post.featured_image_url || "/images/og-preview.png",
         }}
       />
       {post.faqs.length > 0 && <FAQPageJsonLd faqs={post.faqs} />}

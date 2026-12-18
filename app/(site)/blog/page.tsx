@@ -49,9 +49,9 @@ export default async function BlogIndexPage() {
           cmsPage?.subtitle ||
           "Practical, scholar-reviewed educational articles for parents, adult beginners, and students learning the Holy Quran online."
         }
-        imageSrc={cmsPage?.hero_image_url || "/images/online-quran-students.webp"}
+        imageSrc={cmsPage?.hero_image_url || "/images/blog-guides-hero.png"}
         imageAlt={
-          cmsPage?.hero_image_alt || "Al Kahaf Academy Educational Guides & Blog"
+          cmsPage?.hero_image_alt || "Open Holy Quran on a carved dark walnut rehal stand with wooden tasbih beads and leather notebook in a sunlit emerald and ivory Islamic study library"
         }
         badge={{
           text: cmsPage?.hero_badge || "Reviewed by Our Academic Council",

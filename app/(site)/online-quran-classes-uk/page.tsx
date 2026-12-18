@@ -363,7 +363,7 @@ export default async function OnlineQuranClassesUkPage() {
         description:
           "Live 1-on-1 Quran lessons for British Muslim families, from London and Birmingham to Manchester, Bradford and Glasgow. Tajweed, Hifz and Noorani Qaida with certified male and female teachers, at after-school times in UK time.",
         badgeText: "For Families Across the UK",
-        imageSrc: "/images/mosques/uk.webp",
+        imageSrc: "/images/mosques/uk.png",
         imageAlt: "London Central Mosque — Online Quran Classes UK, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Monthly Fee Plans", href: "/pricing" },

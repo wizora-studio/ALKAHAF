@@ -113,8 +113,8 @@ export default async function CourseDetailPage({
       <PagesHero
         title={cmsPage?.h1 || course.title}
         description={cmsPage?.subtitle || course.heroSubtitle}
-        imageSrc={cmsPage?.hero_image_url || "/images/islamic-academy-hall.webp"}
-        imageAlt={cmsPage?.hero_image_alt || course.title}
+        imageSrc={cmsPage?.hero_image_url || "/images/islamic-academy-hall.png"}
+        imageAlt={cmsPage?.hero_image_alt || "Grand arched Islamic academy hall lined with wooden Quran rehal stands, bookshelves, and glowing chandeliers"}
         badge={{
           text: cmsPage?.hero_badge || course.heroBadge,
           icon: BookOpen,

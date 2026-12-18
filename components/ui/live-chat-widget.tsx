@@ -11,6 +11,10 @@ import { useSiteCms } from "@/components/context/site-cms-context";
 import { cmsImage, isDynamicImageSrc } from "@/lib/cms-sections";
 import { COUNTRIES, findCountryByCode, type Country } from "@/lib/countries";
 import { normalizePhoneNumber } from "@/lib/phone";
+import {
+  fetchGeoVisitorCountry,
+  getInitialVisitorCountry,
+} from "@/lib/visitor-country";
 import CountryFlag from "./country-flag";
 import { FaWhatsapp } from "./social-icons";
 import styles from "./live-chat-widget.module.css";
@@ -27,9 +31,9 @@ const topics = [
 
 type Topic = (typeof topics)[number];
 type Draft = { name: string; phone: string; country: Country; message: string };
-const emptyDraft: Draft = {
-  name: "", phone: "", country: findCountryByCode("PK")!, message: "",
-};
+function createEmptyDraft(country: Country): Draft {
+  return { name: "", phone: "", country, message: "" };
+}
 
 function ChatHeader({ close }: { close: () => void }) {
   const logo = cmsImage(useSiteCms(), "logoUrl", "/images/alkahaf-emblem.png");
@@ -65,22 +69,26 @@ function QuickReplies({ choose }: { choose: (topic: Topic) => void }) {
 }
 
 // Keep the prefix separate when a visitor pastes or autofills a full number.
-function updatePhone(draft: Draft, phone: string): Draft {
+function updatePhone(draft: Draft, phone: string): { next: Draft; matchedCountry: boolean } {
   const international = phone.trim().replace(/^00/, "+").replace(/[\s().-]/g, "");
   if (/^\+[1-9]\d+$/.test(international)) {
     const match = COUNTRIES.filter((c) => international.startsWith(c.dialCode))
       .sort((a, b) => b.dialCode.length - a.dialCode.length)[0];
     if (match) {
       const country = draft.country.dialCode === match.dialCode ? draft.country : match;
-      return { ...draft, country, phone: international.slice(country.dialCode.length) };
+      return {
+        next: { ...draft, country, phone: international.slice(country.dialCode.length) },
+        matchedCountry: true,
+      };
     }
   }
-  return { ...draft, phone };
+  return { next: { ...draft, phone }, matchedCountry: false };
 }
 
-function ContactFields({ draft, update }: {
+function ContactFields({ draft, update, onCountryChosen }: {
   draft: Draft;
   update: (next: Draft) => void;
+  onCountryChosen: () => void;
 }) {
   return (
     <>
@@ -99,7 +107,10 @@ function ContactFields({ draft, update }: {
           {draft.country.dialCode}
           <ChevronDown size={14} />
           <select aria-label="Country code" value={draft.country.code}
-            onChange={(event) => update({ ...draft, country: findCountryByCode(event.target.value)! })}>
+            onChange={(event) => {
+              onCountryChosen();
+              update({ ...draft, country: findCountryByCode(event.target.value)! });
+            }}>
             {COUNTRIES.map(({ code, name, dialCode }) => (
               <option key={code} value={code}>{name} ({dialCode})</option>
             ))}
@@ -107,7 +118,11 @@ function ContactFields({ draft, update }: {
         </div>
         <input id="chat-phone" type="tel" autoComplete="tel-national" required
           placeholder={draft.country.placeholder} value={draft.phone} maxLength={32}
-          onChange={(event) => update(updatePhone(draft, event.target.value))} />
+          onChange={(event) => {
+            const { next, matchedCountry } = updatePhone(draft, event.target.value);
+            if (matchedCountry) onCountryChosen();
+            update(next);
+          }} />
       </div>
 
       <label htmlFor="chat-question">Preferred schedule or question <span>(optional)</span></label>
@@ -123,7 +138,9 @@ function ContactFields({ draft, update }: {
 export default function LiveChatWidget() {
   const [open, setOpen] = useState(false);
   const [topic, setTopic] = useState<Topic | null>(null);
-  const [draft, setDraft] = useState(emptyDraft);
+  const detectedCountry = useRef<Country>(getInitialVisitorCountry());
+  const countryTouched = useRef(false);
+  const [draft, setDraft] = useState<Draft>(() => createEmptyDraft(detectedCountry.current));
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState<{ code: string; url: string } | null>(null);
@@ -131,6 +148,22 @@ export default function LiveChatWidget() {
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchGeoVisitorCountry().then((geoCountry) => {
+      if (!active || !geoCountry) return;
+      detectedCountry.current = geoCountry;
+      if (!countryTouched.current) {
+        setDraft((prev) =>
+          prev.country.code === geoCountry.code ? prev : { ...prev, country: geoCountry },
+        );
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   function close() {
     setOpen(false);
@@ -270,14 +303,19 @@ export default function LiveChatWidget() {
                     </a>
                     <button type="button" onClick={() => {
                       setSaved(null);
-                      setDraft(emptyDraft);
+                      countryTouched.current = false;
+                      setDraft(createEmptyDraft(detectedCountry.current));
                       choose(null);
                     }}>New inquiry</button>
                   </div>
                 ) : (
                   <form onSubmit={submit} noValidate aria-busy={saving}>
                     <fieldset disabled={saving} className={styles.form}>
-                      <ContactFields draft={draft} update={(next) => { setDraft(next); setError(""); }} />
+                      <ContactFields
+                        draft={draft}
+                        update={(next) => { setDraft(next); setError(""); }}
+                        onCountryChosen={() => { countryTouched.current = true; }}
+                      />
                       {error && <p className={styles.error} role="alert">{error}</p>}
                       <button type="submit" className={styles.action}>
                         {saving ? <><LoaderCircle className={styles.spin} size={18} /> Saving…</> :

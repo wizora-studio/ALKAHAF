@@ -373,7 +373,7 @@ export default async function OnlineQuranClassesGermanyPage() {
         description:
           "Live 1-on-1 Quran lessons for Muslim families in Germany, from Berlin and Hamburg to Munich, Cologne and the Ruhr. Tajweed, Hifz and Noorani Qaida with certified male and female teachers, at after-school times in German time.",
         badgeText: "For Families Across Germany",
-        imageSrc: "/images/mosques/germany.webp",
+        imageSrc: "/images/mosques/germany.png",
         imageAlt: "Cologne Central Mosque, Online Quran Classes Germany, Al Kahaf Academy",
         primaryAction: { text: "Book 3-Day Free Trial", href: "/free-trial" },
         secondaryAction: { text: "View Monthly Fee Plans", href: "/pricing" },

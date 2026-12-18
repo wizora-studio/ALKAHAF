@@ -181,8 +181,8 @@ export default async function FaqHubPage() {
           cmsPage?.subtitle ||
           "Complete answers about our 1-on-1 online Quran courses, 3-day free trial, certified male & female teachers, flexible time zones, and affordable monthly plans."
         }
-        imageSrc={cmsPage?.hero_image_url || "/images/online-quran-students.webp"}
-        imageAlt={cmsPage?.hero_image_alt || "Frequently Asked Questions, Al Kahaf Academy"}
+        imageSrc={cmsPage?.hero_image_url || "/images/online-quran-students.png"}
+        imageAlt={cmsPage?.hero_image_alt || "Smiling Muslim boy in a white kufi and girl in a pink hijab with headphones learning Quran online on a laptop with a live tutor"}
         badge={{
           text: cmsPage?.hero_badge || "Parent & Student Help Center",
           icon: HelpCircle,

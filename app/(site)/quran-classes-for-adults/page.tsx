@@ -136,8 +136,8 @@ export default async function QuranClassesForAdultsPage() {
           cmsPage?.subtitle ||
           "Live 1-on-1 Quran lessons for adults, start from the Arabic alphabet, perfect your Tajweed, or memorise the Quran, at your own pace and at times that fit your work and family life."
         }
-        imageSrc={cmsPage?.hero_image_url || "/images/program-hero-man.webp"}
-        imageAlt={cmsPage?.hero_image_alt || "Online Quran Classes for Adults, Al Kahaf Academy"}
+        imageSrc={cmsPage?.hero_image_url || "/images/program-hero-man.png"}
+        imageAlt={cmsPage?.hero_image_alt || "Grand arched Islamic academy hall lined with wooden Quran rehal stands, bookshelves, and glowing chandeliers"}
         badge={{
           text: cmsPage?.hero_badge || "For Adults of Every Level",
           icon: Globe,

@@ -285,7 +285,7 @@ export function ArticleJsonLd({ article }: { article: ArticleData }) {
       ? article.image.startsWith("http://") || article.image.startsWith("https://")
         ? article.image
         : `${SITE_URL}${article.image.startsWith("/") ? article.image : `/${article.image}`}`
-      : `${SITE_URL}/images/og-preview.jpg`,
+      : `${SITE_URL}/images/og-preview.png`,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `${SITE_URL}${article.url}`,

@@ -72,7 +72,7 @@ export default function UltraHero({ dict, lang = "en" }: UltraHeroProps) {
                 className="relative w-[300px] h-[270px] sm:w-[360px] sm:h-[320px] lg:w-[440px] lg:h-[390px] filter drop-shadow-[0_25px_40px_rgba(0,0,0,0.85)] drop-shadow-[0_0_25px_rgba(197,160,89,0.35)]"
               >
                 <Image
-                  src="/images/quran-hero.webp"
+                  src="/images/quran-hero.png"
                   alt="Majestic Holy Quran on Rehal Stand"
                   fill
                   priority

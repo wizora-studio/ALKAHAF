@@ -40,12 +40,12 @@ export default async function OnlineClassesPage() {
   const benefitImg = cmsImage(
     s,
     "online.benefitsImageUrl",
-    "/images/online-quran-students-fair.webp",
+    "/images/online-quran-students-fair.png",
   );
   const benefitAlt = cmsText(
     s,
     "online.benefitsImageUrlAlt",
-    "Muslim students learning Quran online on laptop",
+    "Smiling Muslim boy in a white kufi and girl in a pink hijab with headphones learning Quran online on a laptop with a live tutor",
   );
 
   const howItWorksIcons = [Video, Clock, ShieldCheck];
@@ -113,8 +113,8 @@ export default async function OnlineClassesPage() {
           <div className="relative">
             <div className="aspect-video rounded-3xl overflow-hidden relative group bg-[#062119] shadow-[0_18px_46px_rgba(11,54,42,0.16)] border border-[#C69E4B]/35">
               <Image
-                src={cmsPage?.hero_image_url || "/images/online-quran-students-fair.webp"}
-                alt={cmsPage?.hero_image_alt || "Muslim boy and girl learning Quran online on laptop"}
+                src={cmsPage?.hero_image_url || "/images/online-quran-students-fair.png"}
+                alt={cmsPage?.hero_image_alt || "Smiling Muslim boy in a white kufi and girl in a pink hijab with headphones learning Quran online on a laptop with a live tutor"}
                 data-cms="hero_image_url"
                 data-cms-kind="image"
                 data-cms-alt="hero_image_alt"

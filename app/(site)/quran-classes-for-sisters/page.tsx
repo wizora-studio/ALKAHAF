@@ -136,8 +136,8 @@ export default async function QuranClassesForSistersPage() {
           cmsPage?.subtitle ||
           "Live 1-on-1 Quran lessons for sisters and girls with certified female teachers, Tajweed, Hifz and Noorani Qaida, in private classes at times that fit your day."
         }
-        imageSrc={cmsPage?.hero_image_url || "/images/online-quran-students-fair.webp"}
-        imageAlt={cmsPage?.hero_image_alt || "Quran Classes for Sisters, Al Kahaf Academy"}
+        imageSrc={cmsPage?.hero_image_url || "/images/online-quran-students-fair.png"}
+        imageAlt={cmsPage?.hero_image_alt || "Smiling Muslim boy in a white kufi and girl in a pink hijab with headphones learning Quran online on a laptop with a live tutor"}
         badge={{
           text: cmsPage?.hero_badge || "Certified Female Teachers Available",
           icon: Globe,

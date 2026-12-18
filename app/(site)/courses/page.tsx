@@ -64,8 +64,8 @@ export default async function CoursesHubPage() {
           cmsPage?.subtitle ||
           "Structured 1-on-1 online courses designed for children, teens, adults, and sisters worldwide. Every course starts with a free 3-day evaluation trial."
         }
-        imageSrc={cmsPage?.hero_image_url || "/images/islamic-academy-hall.webp"}
-        imageAlt={cmsPage?.hero_image_alt || "Online Quran and Islamic Courses at Al Kahaf Academy"}
+        imageSrc={cmsPage?.hero_image_url || "/images/islamic-academy-hall.png"}
+        imageAlt={cmsPage?.hero_image_alt || "Grand arched Islamic academy hall lined with wooden Quran rehal stands, bookshelves, and glowing chandeliers"}
         badge={{
           text: cmsPage?.hero_badge || "4 Core Learning Tracks • All Ages",
           icon: BookOpen,

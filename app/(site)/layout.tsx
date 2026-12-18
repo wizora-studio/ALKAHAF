@@ -75,12 +75,12 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "Al Kahaf Academy",
       images: [
         {
-          url: "https://www.alkahafacademy.com/images/og-preview.jpg",
-          secureUrl: "https://www.alkahafacademy.com/images/og-preview.jpg",
-          width: 1200,
-          height: 630,
-          type: "image/jpeg",
-          alt: "Al Kahaf Academy, Online Quran & Islamic Education Worldwide",
+          url: "https://www.alkahafacademy.com/images/og-preview.png",
+          secureUrl: "https://www.alkahafacademy.com/images/og-preview.png",
+          width: 1000,
+          height: 525,
+          type: "image/png",
+          alt: "Open Holy Quran on a wooden rehal stand with prayer beads beside sunlit arched windows",
         },
       ],
     },
@@ -89,7 +89,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: "Al Kahaf Academy | Online Quran & Islamic Education Worldwide",
       description:
         "Learn the Quran online with a live 1-on-1 teacher. Tajweed, Hifz and Noorani Qaida for kids and adults, with a free 3-day trial class.",
-      images: ["https://www.alkahafacademy.com/images/og-preview.jpg"],
+      images: ["https://www.alkahafacademy.com/images/og-preview.png"],
     },
     robots: {
       index: true,
@@ -134,7 +134,7 @@ export default async function RootLayout({
     >
       <head>
         <meta name="theme-color" content="#C5A059" />
-        <link rel="image_src" href="https://www.alkahafacademy.com/images/og-preview.jpg" />
+        <link rel="image_src" href="https://www.alkahafacademy.com/images/og-preview.png" />
         <OrganizationJsonLd />
       </head>
       <body

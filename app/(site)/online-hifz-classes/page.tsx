@@ -165,8 +165,8 @@ export default async function OnlineHifzClassesPage() {
           cmsPage?.subtitle ||
           "Live 1-on-1 Hifz classes with certified Hafiz & Hafiza teachers, the traditional Sabaq, Sabqi & Manzil method, from Juz Amma to the full 30 Juz, at a pace that fits your life."
         }
-        imageSrc={cmsPage?.hero_image_url || "/images/online-quran-students.webp"}
-        imageAlt={cmsPage?.hero_image_alt || "Online Hifz Classes, Memorize the Quran Online, Al Kahaf Academy"}
+        imageSrc={cmsPage?.hero_image_url || "/images/online-quran-students.png"}
+        imageAlt={cmsPage?.hero_image_alt || "Smiling Muslim boy in a white kufi and girl in a pink hijab with headphones learning Quran online on a laptop with a live tutor"}
         badge={{
           text: cmsPage?.hero_badge || "Juz Amma to Full 30 Juz",
           icon: Globe,

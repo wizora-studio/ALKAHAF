@@ -332,7 +332,7 @@ export function SerpAndSocialPreview({
             />
           ) : (
             <div className="w-full h-28 bg-[#FAF7F2] flex items-center justify-center text-xs text-[#6B5E55]">
-              Default OG Image (/images/og-preview.jpg)
+              Default OG Image (/images/og-preview.png)
             </div>
           )}
           <div className="p-3 space-y-1 border-t border-[#EAE3D6]">

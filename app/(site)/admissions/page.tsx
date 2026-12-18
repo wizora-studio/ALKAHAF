@@ -70,8 +70,8 @@ export default async function AdmissionsPage() {
       <PagesHero
         title={cmsPage?.h1 || dict.admissions.hero.title}
         description={cmsPage?.subtitle || dict.admissions.hero.description}
-        imageSrc={cmsPage?.hero_image_url || "/images/boy-quran-admissions.webp"}
-        imageAlt={cmsPage?.hero_image_alt || "Young student holding the Holy Quran"}
+        imageSrc={cmsPage?.hero_image_url || "/images/boy-quran-admissions.png"}
+        imageAlt={cmsPage?.hero_image_alt || "Smiling young Muslim boy holding a blue and gold Holy Quran inside a library"}
         badge={{ text: cmsPage?.hero_badge || dict.admissions.hero.badge, icon: CheckCircle }}
         primaryAction={{
           text: cmsPage?.primary_cta_label || dict.admissions.hero.action,

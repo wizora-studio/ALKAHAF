@@ -77,8 +77,8 @@ export async function generateMetadata(): Promise<Metadata> {
         {
           url: "https://www.alkahafacademy.com/images/og-preview.png",
           secureUrl: "https://www.alkahafacademy.com/images/og-preview.png",
-          width: 1000,
-          height: 525,
+          width: 1200,
+          height: 630,
           type: "image/png",
           alt: "Open Holy Quran on a wooden rehal stand with prayer beads beside sunlit arched windows",
         },

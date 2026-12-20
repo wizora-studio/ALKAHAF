@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound, permanentRedirect } from "next/navigation";
 import Navbar from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
@@ -14,6 +15,7 @@ import {
   FAQPageJsonLd,
 } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo-metadata";
+import { isDynamicImageSrc } from "@/lib/cms-sections";
 import { getBlogPostBySlug, listBlogPosts } from "@/services/blog.service";
 import { lookupActiveRedirect } from "@/services/redirect-lookup";
 import {
@@ -179,11 +181,16 @@ export default async function BlogDetailPage({
           <div className="bg-[#FAF7F2] border-b border-[#EAE3D6] py-8">
             <figure className="max-w-4xl mx-auto px-5 sm:px-10">
               <div className="rounded-3xl overflow-hidden border border-[#EAE3D6] bg-white shadow-sm">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={post.featured_image_url}
                   alt={post.featured_image_alt || post.title}
-                  className="w-full max-h-[460px] object-cover"
+                  width={1376}
+                  height={768}
+                  priority
+                  quality={75}
+                  sizes="(max-width: 896px) 100vw, 896px"
+                  unoptimized={isDynamicImageSrc(post.featured_image_url)}
+                  className="w-full h-auto max-h-[460px] object-cover"
                 />
                 {post.featured_image_caption && (
                   <figcaption className="px-5 py-3 text-xs text-[#6B5E55] bg-[#FAF7F2] border-t border-[#EAE3D6]">

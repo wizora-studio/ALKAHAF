@@ -1,5 +1,7 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { isDynamicImageSrc } from "@/lib/cms-sections";
 import { parseRichMarkdown, type RichInlineToken } from "@/lib/rich-text";
 
 function renderInlineTokens(tokens: RichInlineToken[]): React.ReactNode[] {
@@ -195,12 +197,16 @@ export function RichMarkdownContent({ markdown }: { markdown: string }) {
               key={idx}
               className="rounded-2xl overflow-hidden border border-[#EAE3D6] bg-white"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={block.src}
                 alt={block.alt || "Article illustration"}
+                width={1376}
+                height={768}
                 loading="lazy"
-                className="w-full max-h-[460px] object-cover"
+                quality={75}
+                sizes="(max-width: 896px) 100vw, 896px"
+                unoptimized={isDynamicImageSrc(block.src)}
+                className="w-full h-auto max-h-[460px] object-cover"
               />
               {block.caption && (
                 <figcaption className="px-4 py-2.5 text-xs text-[#6B5E55] bg-[#FAF7F2] border-t border-[#EAE3D6]">

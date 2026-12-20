@@ -60,8 +60,8 @@ export function buildPageMetadata({
         {
           url: resolvedOg,
           secureUrl: resolvedOg.replace(/^http:\/\//i, "https://"),
-          width: 1000,
-          height: 525,
+          width: 1200,
+          height: 630,
           alt: fullTitle,
         },
       ],

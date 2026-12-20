@@ -9,10 +9,10 @@ import { buildCmsMergedMetadata, getPublicCmsPage } from "@/lib/cms-public";
 import { cmsHref, cmsText } from "@/lib/cms-sections";
 import { getDictionary } from "@/lib/dictionary";
 import { Breadcrumbs, ENTITY_STATEMENT } from "@/components/seo/JsonLd";
-import { listBlogPosts } from "@/services/blog.service";
+import { listPublicBlogCards } from "@/services/blog.service";
 import { BookOpen, ArrowRight, Clock, Calendar, UserCheck } from "lucide-react";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildCmsMergedMetadata("blog", {
@@ -34,7 +34,7 @@ export default async function BlogIndexPage() {
   const [dict, cmsPage, posts] = await Promise.all([
     getDictionary(),
     getPublicCmsPage("blog"),
-    listBlogPosts({ publishedOnly: true, sort: "newest" }),
+    listPublicBlogCards(),
   ]);
   const s = cmsPage?.sections;
 

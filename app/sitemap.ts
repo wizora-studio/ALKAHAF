@@ -1,9 +1,9 @@
 import { MetadataRoute } from "next";
 import { COURSES_DATA } from "@/lib/courses-data";
-import { listBlogPosts } from "@/services/blog.service";
-import { listCmsPages } from "@/services/cms.service";
+import { listPublicBlogCards } from "@/services/blog.service";
+import { listSitemapPages } from "@/services/cms.service";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 type RouteConfig = {
   path: string;
@@ -50,8 +50,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const [cmsPages, liveBlogs] = await Promise.all([
-    listCmsPages().catch(() => []),
-    listBlogPosts({ publishedOnly: true }).catch(() => []),
+    listSitemapPages(),
+    listPublicBlogCards(),
   ]);
 
   const cmsByPath = new Map(
@@ -83,7 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const blogRoutes: RouteConfig[] = liveBlogs
-    .filter((post) => post.status === "published" && !post.noindex)
+    .filter((post) => !post.noindex)
     .map((post) => ({
       path: `/blog/${post.slug}`,
       priority: 0.75,

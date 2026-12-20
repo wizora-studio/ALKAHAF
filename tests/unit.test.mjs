@@ -135,18 +135,20 @@ describe("Sliding Window Rate Limiter", () => {
 });
 
 describe("Separate Quran & Language Pricing Plans", () => {
-  it("keeps Quran plans at 25/35/45, Saudi SAR plans at 120/170/200, and Language plans at 30/40/55", () => {
-    assert.deepEqual([...QURAN_PRICES], [25, 35, 45]);
+  it("keeps the approved USD, Saudi and Canadian plans and currency routing", () => {
+    assert.deepEqual([...QURAN_PRICES], [30, 40, 55]);
     assert.deepEqual([...LANGUAGE_PRICES], [30, 40, 55]);
-    assert.deepEqual([...SAUDI_QURAN_PRICES], [120, 170, 200]);
+    assert.deepEqual([...SAUDI_QURAN_PRICES], [100, 130, 150]);
     assert.deepEqual([...SAUDI_LANGUAGE_PRICES], [140, 185, 230]);
-    assert.deepEqual([...getQuranPrices("USD")], [25, 35, 45]);
-    assert.deepEqual([...getQuranPrices("SAR")], [120, 170, 200]);
+    assert.deepEqual([...getQuranPrices("USD")], [30, 40, 55]);
+    assert.deepEqual([...getQuranPrices("SAR")], [100, 130, 150]);
+    assert.deepEqual([...getQuranPrices("CAD")], [35, 45, 60]);
     assert.equal(getCurrencySymbol("USD"), "$");
     assert.equal(getCurrencySymbol("EUR"), "€");
     assert.equal(getCurrencySymbol("SAR"), "SAR ");
     assert.equal(getCurrencyForCountry("SA"), "SAR");
-    assert.equal(getCurrencyForCountry("FR"), "EUR");
+    assert.equal(getCurrencyForCountry("FR"), "USD");
+    assert.equal(getCurrencyForCountry("CA"), "CAD");
     assert.equal(getCurrencyForCountry("US"), "USD");
   });
 
@@ -159,7 +161,7 @@ describe("Separate Quran & Language Pricing Plans", () => {
     assert.equal(quran.length, 3);
     assert.deepEqual(
       quran.map((p) => p.price),
-      [25, 35, 45],
+      [30, 40, 55],
     );
     assert.equal(quran[1].popular, true);
     assert.equal(quran[0].enrollHref, "/admissions#admission-form");
@@ -171,7 +173,7 @@ describe("Separate Quran & Language Pricing Plans", () => {
     );
     assert.deepEqual(
       saudiQuran.map((p) => p.price),
-      [120, 170, 200],
+      [100, 130, 150],
     );
     assert.equal(saudiQuran[1].popular, true);
 
@@ -182,7 +184,7 @@ describe("Separate Quran & Language Pricing Plans", () => {
     );
     assert.deepEqual(
       urdu.map((p) => p.price),
-      [30, 40, 55],
+      [35, 45, 60],
     );
     assert.equal(urdu[1].popular, true);
     assert.equal(urdu[2].enrollHref, "/admissions?program=urdu#admission-form");

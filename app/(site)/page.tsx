@@ -54,11 +54,14 @@ async function getStudentCount() {
     const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
     if (supabaseUrl && supabaseKey) {
       const supabase = createSupabaseClient(supabaseUrl, supabaseKey);
-      const [{ count: online }, { count: physical }] = await Promise.all([
-        supabase.from("online_enrollments").select("*", { count: "exact", head: true }),
-        supabase.from("physical_enrollments").select("*", { count: "exact", head: true }),
+      // These optional stats must not hold the entire homepage up during a DB slowdown.
+      const signal = AbortSignal.timeout(1500);
+      const [online, physical] = await Promise.all([
+        supabase.from("online_enrollments").select("*", { count: "exact", head: true }).abortSignal(signal),
+        supabase.from("physical_enrollments").select("*", { count: "exact", head: true }).abortSignal(signal),
       ]);
-      return (online || 0) + (physical || 0);
+      if (online.error || physical.error) return 0;
+      return (online.count || 0) + (physical.count || 0);
     }
   } catch {
     return 0;

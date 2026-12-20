@@ -16,7 +16,7 @@ import {
 } from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 import { isDynamicImageSrc } from "@/lib/cms-sections";
-import { getBlogPostBySlug, listBlogPosts } from "@/services/blog.service";
+import { getPublicBlogPost, listPublicBlogCards } from "@/services/blog.service";
 import { lookupActiveRedirect } from "@/services/redirect-lookup";
 import {
   BookOpen,
@@ -28,7 +28,14 @@ import {
   Sparkles,
 } from "lucide-react";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  // Dev resolves each slug on demand. Only enumerate posts for a production build.
+  if (process.env.NODE_ENV === "development") return [];
+  const posts = await listPublicBlogCards();
+  return posts.map(({ slug }) => ({ slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -36,7 +43,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getBlogPostBySlug(slug);
+  const post = await getPublicBlogPost(slug);
   if (!post) {
     return {
       title: "Guide Not Found",
@@ -76,7 +83,11 @@ export default async function BlogDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = await getBlogPostBySlug(slug);
+  const [post, dict, allPublished] = await Promise.all([
+    getPublicBlogPost(slug),
+    getDictionary(),
+    listPublicBlogCards(),
+  ]);
   if (!post) {
     const redirectHit = await lookupActiveRedirect(`/blog/${slug}`);
     if (redirectHit) {
@@ -84,11 +95,6 @@ export default async function BlogDetailPage({
     }
     notFound();
   }
-
-  const [dict, allPublished] = await Promise.all([
-    getDictionary(),
-    listBlogPosts({ publishedOnly: true, sort: "newest" }),
-  ]);
 
   const relatedPosts = (() => {
     const sameCategory = allPublished.filter(

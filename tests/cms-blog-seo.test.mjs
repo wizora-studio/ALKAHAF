@@ -28,6 +28,9 @@ const { checkExternalUrlSafely, isPrivateOrReservedIp } = await import(
 const {
   ensureBlogsSeeded,
   getBlogPostBySlug,
+  getPublicBlogPost,
+  listBlogPosts,
+  listPublicBlogCards,
   listBlogRevisions,
   promoteDueScheduledPosts,
   restoreBlogRevision,
@@ -395,6 +398,31 @@ describe("Deterministic SEO Scoring & Exact 66% vs 67% Publish Gate", () => {
   });
 });
 
+describe("Public blog reads", () => {
+  it("returns only published card fields in the original order and keeps drafts private", async () => {
+    const { post } = await saveBlogPost({
+      title: "Internal preview for cache testing",
+      slug: "private-cache-test",
+      content_markdown: "Unreleased draft text",
+      actionMode: "draft",
+    }, ADMIN);
+    assert.equal((await getBlogPostBySlug(post.slug, { includeUnpublished: true }))?.id, post.id);
+    assert.equal(await getPublicBlogPost(post.slug), null);
+    const cards = await listPublicBlogCards();
+    const full = await listBlogPosts({ publishedOnly: true });
+    assert.ok(cards.length > 0);
+    assert.ok(!cards.some((card) => card.slug === post.slug));
+    const fields = [
+      "slug", "title", "excerpt", "category", "author_name", "read_time",
+      "published_at", "created_at", "updated_at", "noindex",
+    ];
+    assert.deepEqual(cards, full.map((entry) =>
+      Object.fromEntries(fields.map((field) => [field, entry[field]]))
+    ));
+    assert.equal((await getPublicBlogPost(cards[0].slug))?.content_markdown, full[0].content_markdown);
+  });
+});
+
 describe("Scheduled Post Promotion", () => {
   it("automatically publishes a due scheduled post (>= 67% SEO score) when due", async () => {
     const kw = "noorani qaida schedule";
@@ -428,12 +456,20 @@ describe("Scheduled Post Promotion", () => {
 
     assert.equal(scheduled.post.status, "scheduled");
 
-    // Fetching public post triggers due promotion and returns published article
-    const promoted = await promoteDueScheduledPosts();
-    assert.ok(promoted.includes("noorani-qaida-schedule-families"));
+    const previousPhase = process.env.NEXT_PHASE;
+    try {
+      process.env.NEXT_PHASE = "phase-production-build";
+      assert.equal(await getPublicBlogPost(scheduled.post.slug), null);
+      assert.ok(!(await listPublicBlogCards()).some((card) => card.slug === scheduled.post.slug));
+    } finally {
+      if (previousPhase === undefined) delete process.env.NEXT_PHASE;
+      else process.env.NEXT_PHASE = previousPhase;
+    }
 
-    const livePost = await getBlogPostBySlug("noorani-qaida-schedule-families");
+    const livePost = await getPublicBlogPost(scheduled.post.slug);
     assert.equal(livePost?.status, "published");
+    assert.ok((await listPublicBlogCards()).some((card) => card.slug === livePost.slug));
+    assert.deepEqual(await promoteDueScheduledPosts(), []);
   });
 });
 

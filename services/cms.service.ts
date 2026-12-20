@@ -1,5 +1,4 @@
 import { revalidatePath, revalidateTag } from "next/cache";
-import { buildInitialCmsPagesSeed } from "@/lib/cms-seed";
 import type { CmsPageRecord, CmsPageSeo, CmsTemplateType, SafeAdminUser } from "@/lib/cms-types";
 import { getDbBackendMode, getSupabaseAdmin } from "@/lib/db/backend";
 import { clearSeoAuditCache } from "@/lib/db/audit-cache";
@@ -88,6 +87,7 @@ let seedingPromise: Promise<void> | null = null;
 export async function ensureCmsPagesSeeded(): Promise<void> {
   if (seedingPromise) return seedingPromise;
   seedingPromise = (async () => {
+    const { buildInitialCmsPagesSeed } = await import("@/lib/cms-seed");
     const seeds = buildInitialCmsPagesSeed();
     if (getDbBackendMode() === "supabase") {
       const supabase = await getSupabaseAdmin();
@@ -206,6 +206,24 @@ function sortPages(pages: CmsPageRecord[]): CmsPageRecord[] {
     if (ib !== -1) return 1;
     return a.title.localeCompare(b.title);
   });
+}
+
+export async function listSitemapPages() {
+  if (getDbBackendMode() === "supabase") {
+    const supabase = await getSupabaseAdmin();
+    const { data, error } = await supabase
+      .from("cms_pages")
+      .select("route_path,is_published,seo_json,updated_at")
+      .neq("slug", "__global__");
+    if (error) throw error;
+    return data.map((row) => ({
+      route_path: String(row.route_path),
+      is_published: Boolean(row.is_published),
+      seo: { noindex: Boolean(safeParseJson<Partial<CmsPageSeo>>(row.seo_json, {}).noindex) },
+      updated_at: String(row.updated_at),
+    }));
+  }
+  return listCmsPages();
 }
 
 export async function listCmsPages(options?: {

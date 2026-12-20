@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { revalidatePath, revalidateTag } from "next/cache";
-import { buildInitialBlogPostsSeed } from "@/lib/cms-seed";
+import { cache } from "react";
 import type {
   BlogFaqItem,
   BlogPostRecord,
@@ -41,45 +41,53 @@ function safeParseJson<T>(raw: unknown, fallback: T): T {
   return fallback;
 }
 
-function normalizeBlogRow(row: Record<string, unknown>): BlogPostRecord {
+const cardColumns = "slug,title,excerpt,category,author_name,read_time,published_at,created_at,updated_at,noindex";
+
+function normalizeBlogCard(row: Record<string, unknown>) {
   return {
-    id: String(row.id),
     slug: String(row.slug),
     title: String(row.title || ""),
     excerpt: String(row.excerpt || ""),
+    category: String(row.category || "Tajweed & Recitation"),
+    author_name: String(row.author_name || "Al Kahaf Editorial Team"),
+    read_time: String(row.read_time || "1 min read"),
+    published_at: row.published_at ? String(row.published_at) : null,
+    created_at: String(row.created_at),
+    updated_at: String(row.updated_at),
+    noindex: Boolean(row.noindex),
+  };
+}
+
+function normalizeBlogRow(row: Record<string, unknown>): BlogPostRecord {
+  return {
+    ...normalizeBlogCard(row),
+    id: String(row.id),
     content_markdown: normalizeLocalImagesInMarkdown(String(row.content_markdown || "")),
     featured_image_url: normalizeLocalImageToPng(String(row.featured_image_url || "")),
     featured_image_alt: String(row.featured_image_alt || ""),
     featured_image_caption: String(row.featured_image_caption || ""),
-    author_name: String(row.author_name || "Al Kahaf Editorial Team"),
     author_role: String(row.author_role || "Senior Quran & Tajweed Curriculum Team"),
     reviewer_name: String(row.reviewer_name || "Certified Shariah & Tajweed Faculty"),
-    category: String(row.category || "Tajweed & Recitation"),
     tags: safeParseJson<string[]>(row.tags_json, []).map(String),
     faqs: safeParseJson<BlogFaqItem[]>(row.faqs_json, []),
     key_takeaways: safeParseJson<string[]>(row.key_takeaways_json, []).map(String),
     related_course_slug: String(row.related_course_slug || "tajweed"),
     related_course_title: String(row.related_course_title || "Quran with Tajweed Course"),
     status: (String(row.status || "draft") as BlogPostStatus),
-    published_at: row.published_at ? String(row.published_at) : null,
     scheduled_for: row.scheduled_for ? String(row.scheduled_for) : null,
     word_count: Number(row.word_count ?? 0),
     read_time_minutes: Number(row.read_time_minutes ?? 1),
-    read_time: String(row.read_time || "1 min read"),
     seo_title: String(row.seo_title || ""),
     meta_description: String(row.meta_description || ""),
     focus_keyword: String(row.focus_keyword || ""),
     secondary_keywords: safeParseJson<string[]>(row.secondary_keywords_json, []).map(String),
     canonical_url: String(row.canonical_url || ""),
     og_image: normalizeLocalImageToPng(String(row.og_image || "")),
-    noindex: Boolean(row.noindex),
     seo_score: Number(row.seo_score ?? 0),
     readability_score: Number(row.readability_score ?? 0),
     seo_snapshot: safeParseJson<SeoAnalysisResult | null>(row.seo_snapshot_json, null),
     revision: Number(row.revision ?? 1),
     updated_by: row.updated_by ? String(row.updated_by) : null,
-    created_at: String(row.created_at),
-    updated_at: String(row.updated_at),
   };
 }
 
@@ -90,11 +98,13 @@ export async function ensureBlogsSeeded(): Promise<void> {
   blogSeedPromise = (async () => {
     if (getDbBackendMode() === "supabase") {
       const supabase = await getSupabaseAdmin();
-      const { count } = await supabase
+      const { count, error } = await supabase
         .from("blog_posts")
         .select("id", { count: "exact", head: true });
+      if (error) throw error;
       if ((count ?? 0) > 0) return;
 
+      const { buildInitialBlogPostsSeed } = await import("@/lib/cms-seed");
       const rows = buildInitialBlogPostsSeed().map((s) => ({
         id: s.id,
         slug: s.slug,
@@ -159,6 +169,7 @@ export async function ensureBlogsSeeded(): Promise<void> {
       )
     `);
 
+    const { buildInitialBlogPostsSeed } = await import("@/lib/cms-seed");
     for (const s of buildInitialBlogPostsSeed()) {
       stmt.run(
         s.id,
@@ -208,6 +219,10 @@ export async function ensureBlogsSeeded(): Promise<void> {
 
 export async function promoteDueScheduledPosts(nowIso = new Date().toISOString()): Promise<string[]> {
   await ensureBlogsSeeded();
+  return publishDuePosts(nowIso);
+}
+
+async function publishDuePosts(nowIso: string): Promise<string[]> {
   const promotedSlugs: string[] = [];
 
   if (getDbBackendMode() === "supabase") {
@@ -291,6 +306,32 @@ export async function promoteDueScheduledPosts(nowIso = new Date().toISOString()
   }
 
   return promotedSlugs;
+}
+
+// Share the scheduling check across metadata, article and related cards for
+// this render only. A production build must never publish a scheduled post.
+const preparePublicBlog = cache(async () => {
+  if (getDbBackendMode() === "sqlite") await ensureBlogsSeeded();
+  if (process.env.NEXT_PHASE !== "phase-production-build") {
+    await publishDuePosts(new Date().toISOString());
+  }
+});
+
+export async function listPublicBlogCards() {
+  await preparePublicBlog();
+  let rows: Record<string, unknown>[];
+  if (getDbBackendMode() === "supabase") {
+    const supabase = await getSupabaseAdmin();
+    const { data, error } = await supabase.from("blog_posts").select(cardColumns).eq("status", "published");
+    // Let ISR keep the previous successful render on transient DB errors.
+    if (error) throw error;
+    rows = data;
+  } else {
+    rows = getSqliteDb().prepare(`SELECT ${cardColumns} FROM blog_posts WHERE status = 'published'`).all();
+  }
+  return rows.map(normalizeBlogCard).sort((a, b) =>
+    (b.published_at || b.updated_at).localeCompare(a.published_at || a.updated_at),
+  );
 }
 
 export async function listBlogPosts(filters?: {
@@ -382,30 +423,34 @@ export async function getBlogPostBySlug(
 ): Promise<BlogPostRecord | null> {
   try {
     await promoteDueScheduledPosts();
-    const clean = slugify(slug) || slug.trim();
-
-    if (getDbBackendMode() === "supabase") {
-      const supabase = await getSupabaseAdmin();
-      let query = supabase.from("blog_posts").select("*").eq("slug", clean);
-      if (!options?.includeUnpublished) query = query.eq("status", "published");
-      const { data } = await query.maybeSingle();
-      return data ? normalizeBlogRow(data as Record<string, unknown>) : null;
-    }
-
-    const db = getSqliteDb();
-    ensureCmsSqliteSchema(db);
-    const row = options?.includeUnpublished
-      ? (db.prepare("SELECT * FROM blog_posts WHERE slug = ?").get(clean) as
-          | Record<string, unknown>
-          | undefined)
-      : (db
-          .prepare("SELECT * FROM blog_posts WHERE slug = ? AND status = 'published'")
-          .get(clean) as Record<string, unknown> | undefined);
-    return row ? normalizeBlogRow(row) : null;
+    return await readPostBySlug(slug, options?.includeUnpublished);
   } catch {
     return null;
   }
 }
+
+async function readPostBySlug(slug: string, includeUnpublished = false) {
+  const clean = slugify(slug) || slug.trim();
+  if (getDbBackendMode() === "supabase") {
+    const supabase = await getSupabaseAdmin();
+    let query = supabase.from("blog_posts").select("*").eq("slug", clean);
+    if (!includeUnpublished) query = query.eq("status", "published");
+    const { data, error } = await query.maybeSingle();
+    if (error) throw error;
+    return data ? normalizeBlogRow(data) : null;
+  }
+  const db = getSqliteDb();
+  ensureCmsSqliteSchema(db);
+  const row = includeUnpublished
+    ? db.prepare("SELECT * FROM blog_posts WHERE slug = ?").get(clean)
+    : db.prepare("SELECT * FROM blog_posts WHERE slug = ? AND status = 'published'").get(clean);
+  return row ? normalizeBlogRow(row) : null;
+}
+
+export const getPublicBlogPost = cache(async (slug: string) => {
+  await preparePublicBlog();
+  return readPostBySlug(slug);
+});
 
 export interface UpsertBlogInput {
   id?: string;
@@ -1005,9 +1050,12 @@ export async function saveBlogPost(
     await recordBlogRevision(nextPost, admin, summary);
   }
 
-  invalidateBlogCaches(nextPost.slug);
-  if (existing && existing.slug !== nextPost.slug) {
-    invalidateBlogCaches(existing.slug);
+  // Private drafts (including their autosaves) cannot change any public page.
+  if (existing?.status === "published" || nextPost.status !== "draft") {
+    invalidateBlogCaches(nextPost.slug);
+    if (existing && existing.slug !== nextPost.slug) {
+      invalidateBlogCaches(existing.slug);
+    }
   }
   await clearSeoAuditCache();
 

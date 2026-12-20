@@ -142,6 +142,21 @@ const nextConfig: NextConfig = {
         destination: "/courses",
         permanent: true,
       },
+      {
+        source: "/blog/makharij-for-beginners",
+        destination: "/blog/makharij-al-huroof-for-beginners",
+        permanent: true,
+      },
+      {
+        source: "/blog/madd-rules-in-tajweed",
+        destination: "/blog/madd-rules-in-tajweed-for-beginners",
+        permanent: true,
+      },
+      {
+        source: "/blog/how-long-does-it-take-to-learn-quran",
+        destination: "/blog/how-long-to-learn-to-read-quran",
+        permanent: true,
+      },
       // Redirect legacy local image extensions to their genuine PNG equivalents
       // so stale DB rows, social crawlers, and cached URLs never 404.
       {

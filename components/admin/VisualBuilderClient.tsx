@@ -1030,9 +1030,15 @@ export default function VisualBuilderClient({
       )}
 
       {/* Main Split Area */}
-      <div className="flex-1 flex min-h-0 overflow-hidden">
+      <div className="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden">
         {/* Preview Stage */}
-        <div className="flex-1 bg-[#EAE3D6]/55 p-2 sm:p-4 flex flex-col items-center overflow-auto">
+        <div
+          className={`${
+            drawerOpen
+              ? "flex-none h-[24dvh] min-h-[140px] md:h-auto md:flex-1 md:min-h-0"
+              : "flex-1 min-h-0"
+          } bg-[#EAE3D6]/55 p-2 sm:p-4 flex flex-col items-center overflow-auto`}
+        >
           <div className="mb-2 flex items-center gap-3 text-[11px] font-semibold text-[#6B5E55]">
             <span>Hover elements in the page to outline &bull; Click text/headings to edit &bull; Click images or CTAs to update</span>
           </div>
@@ -1055,7 +1061,7 @@ export default function VisualBuilderClient({
 
         {/* Right Side Drawer: Fields + Page SEO + Live Checklist */}
         {drawerOpen && (
-          <aside className="w-full max-w-[400px] border-l border-[#EAE3D6] bg-[#FCFBF8] overflow-y-auto p-4 space-y-5 shrink-0">
+          <aside className="w-full flex-1 md:flex-none md:w-[340px] lg:w-[400px] md:max-w-[400px] min-w-0 min-h-0 border-t md:border-t-0 md:border-l border-[#EAE3D6] bg-[#FCFBF8] overflow-y-auto overflow-x-hidden p-3.5 sm:p-4 space-y-5 md:shrink-0">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <SearchCheck className="w-4 h-4 text-[#9F7A38]" />

@@ -139,7 +139,7 @@ export default function SeoDashboardClient({
       : report.issues.filter((i) => i.severity === severityFilter);
 
   return (
-    <div className="space-y-6 pb-12">
+    <div className="space-y-6 pb-12 min-w-0">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-[#9F7A38]">

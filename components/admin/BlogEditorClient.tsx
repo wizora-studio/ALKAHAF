@@ -629,7 +629,7 @@ export default function BlogEditorClient({
 
       {/* Main Grid: Editor (Left 7 cols) + SEO & Readability Panels (Right 5 cols) */}
       <div className="grid xl:grid-cols-12 gap-6 items-start">
-        <div className="xl:col-span-7 space-y-5">
+        <div className="xl:col-span-7 min-w-0 space-y-5">
           {/* Article Title, Slug & Excerpt */}
           <div className="rounded-3xl border border-[#EAE3D6] bg-white p-5 space-y-4 shadow-2xs">
             <div>
@@ -1029,7 +1029,7 @@ export default function BlogEditorClient({
         </div>
 
         {/* Right Sidebar: SEO Gate, Readability, SERP Previews, Scheduling, Internal Links */}
-        <div className="xl:col-span-5 space-y-5">
+        <div className="xl:col-span-5 min-w-0 space-y-5">
           {/* Publishing & Scheduling */}
           <div className="rounded-3xl border border-[#EAE3D6] bg-white p-5 space-y-3 shadow-2xs">
             <p className="text-xs font-bold uppercase tracking-wider text-[#6B5E55]">

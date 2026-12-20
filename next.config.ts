@@ -40,10 +40,8 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },
   images: {
-    // Serve the existing assets directly on localhost. Keep AVIF/WebP
-    // resizing in production without paying for it on each new dev route.
-    unoptimized: process.env.NODE_ENV === "development",
-    formats: ["image/avif", "image/webp"],
+    // Encode large source PNGs as WebP for a faster first image request.
+    formats: ["image/webp"],
     qualities: [75, 85, 95, 100],
     // Cap delivered widths at the largest size any hero actually displays,
     // so large source files are not sent to browsers at full resolution.

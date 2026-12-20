@@ -21,6 +21,7 @@ export function normalizeRedirectRow(row: Record<string, unknown>): SeoRedirectR
 
 export async function lookupActiveRedirect(
   requestPath: string,
+  signal?: AbortSignal,
 ): Promise<SeoRedirectRecord | null> {
   try {
     const norm = normalizeRoutePath(requestPath);
@@ -30,18 +31,21 @@ export async function lookupActiveRedirect(
 
     if (getDbBackendMode() === "supabase") {
       const supabase = await getSupabaseAdmin();
-      const { data } = await supabase
+      const query = supabase
         .from("seo_redirects")
         .select("*")
         .eq("source_path", norm)
-        .eq("is_active", true)
-        .maybeSingle();
+        .eq("is_active", true);
+      if (signal) query.abortSignal(signal);
+      const { data } = await query.maybeSingle();
       if (!data) return null;
       const rec = normalizeRedirectRow(data as Record<string, unknown>);
-      await supabase
+      const update = supabase
         .from("seo_redirects")
         .update({ hit_count: rec.hit_count + 1 })
         .eq("id", rec.id);
+      if (signal) update.abortSignal(signal);
+      await update;
       return rec;
     }
 

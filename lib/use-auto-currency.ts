@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
+import { fetchVisitorGeo } from "@/lib/visitor-geo";
 import {
   getAutomaticCurrency,
   storeGeoCurrency,
@@ -41,13 +42,8 @@ function ensureGeoDetected() {
   if (hasExplicitUrlOverride()) return;
   if (resolvedGeoCurrency || geoFetchPromise) return;
 
-  geoFetchPromise = fetch("/api/geo", { cache: "no-store" })
-    .then(async (res) => {
-      if (!res.ok) return;
-      const data = (await res.json()) as {
-        country?: string | null;
-        currency?: Currency | null;
-      };
+  geoFetchPromise = fetchVisitorGeo()
+    .then((data) => {
       if (
         data?.currency === "SAR" ||
         data?.currency === "EUR" ||

@@ -1,9 +1,9 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { ADMIN_BASE_PATH, ADMIN_LOGIN_PATH, adminHref } from "@/lib/admin-routes";
 import { updateSessionWithUser } from "@/utils/supabase/middleware";
+import { lookupActiveRedirect } from "@/services/redirect-lookup";
 
-// Avoid a second HTTP request on repeated public navigations. Always look up
-// active redirects so their destination and hit counter stay current.
+// Reuse only misses briefly. Active redirects still update the hit counter.
 const redirectMisses = new Map<string, number>();
 const redirectMissTtl = 15_000;
 
@@ -36,7 +36,7 @@ async function checkIsAdminRequest(request: NextRequest): Promise<{
   return { isAuthenticated: false, supabaseResponse: null };
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
   // ── Secret Admin Portal (/noor-desk-9402) ──────────────────────
@@ -85,30 +85,15 @@ export async function middleware(request: NextRequest) {
     (redirectMisses.get(routeKey) ?? 0) <= Date.now()
   ) {
     try {
-      const lookupUrl = new URL(
-        `/api/public/redirect?path=${encodeURIComponent(pathname)}`,
-        request.url,
-      );
-      const res = await fetch(lookupUrl, {
-        signal: AbortSignal.timeout(700),
-      });
-      if (res.ok) {
-        const data = (await res.json()) as {
-          redirect?: { destination: string; statusCode?: number } | null;
-        };
-        if (data?.redirect?.destination) {
-          const dest = data.redirect.destination;
-          const destUrl =
-            dest.startsWith("http://") || dest.startsWith("https://")
-              ? new URL(dest)
-              : new URL(dest, request.url);
-          const code = data.redirect.statusCode || 301;
-          return NextResponse.redirect(destUrl, code);
-        }
-        if (data.redirect === null && process.env.NODE_ENV === "production") {
-          if (redirectMisses.size >= 256) redirectMisses.clear();
-          redirectMisses.set(routeKey, Date.now() + redirectMissTtl);
-        }
+      // Node proxy can use the same lookup as the CMS without calling our own API.
+      const signal = AbortSignal.timeout(700);
+      const redirect = await lookupActiveRedirect(pathname, signal);
+      if (redirect?.destination_path) {
+        return NextResponse.redirect(new URL(redirect.destination_path, request.url), redirect.status_code);
+      }
+      if (!signal.aborted && process.env.NODE_ENV === "production") {
+        if (redirectMisses.size >= 256) redirectMisses.clear();
+        redirectMisses.set(routeKey, Date.now() + redirectMissTtl);
       }
     } catch {
       // Fail open so slow startup never breaks normal public browsing

@@ -1,4 +1,5 @@
 import { COUNTRIES, findCountryByCode, type Country } from "@/lib/countries";
+import { fetchVisitorGeo } from "@/lib/visitor-geo";
 
 const GEO_COUNTRY_SESSION_KEY = "alkahaf_geo_country";
 
@@ -253,31 +254,18 @@ export function getInitialVisitorCountry(): Country {
   });
 }
 
-let geoCountryPromise: Promise<Country | null> | null = null;
-
-export function fetchGeoVisitorCountry(): Promise<Country | null> {
-  if (typeof window === "undefined") return Promise.resolve(null);
+export async function fetchGeoVisitorCountry(): Promise<Country | null> {
+  if (typeof window === "undefined") return null;
   const urlOverride = getUrlCountryOverride();
   if (urlOverride) {
-    return Promise.resolve(findCountryByCode(urlOverride) || null);
+    return findCountryByCode(urlOverride) || null;
   }
   const cached = getStoredGeoCountry();
   if (cached) {
-    return Promise.resolve(findCountryByCode(cached) || null);
+    return findCountryByCode(cached) || null;
   }
-  if (!geoCountryPromise) {
-    geoCountryPromise = fetch("/api/geo", { cache: "no-store" })
-      .then(async (res) => {
-        if (!res.ok) return null;
-        const data = (await res.json()) as { country?: string | null };
-        const matched = resolveValidCountry(data?.country);
-        if (matched) {
-          storeGeoCountry(matched.code);
-          return matched;
-        }
-        return null;
-      })
-      .catch(() => null);
-  }
-  return geoCountryPromise;
+  const data = await fetchVisitorGeo();
+  const matched = resolveValidCountry(data?.country);
+  if (matched) storeGeoCountry(matched.code);
+  return matched ?? null;
 }

@@ -292,7 +292,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ cmsPage }) => {
                   priority
                   fetchPriority="high"
                   quality={75}
-                  sizes="(max-width: 768px) 100vw, 1200px"
+                  sizes="(min-width: 1280px) 505px, (min-width: 1024px) 460px, (min-width: 640px) 385px, 350px"
                   className="object-cover object-[center_58%]"
                 />
               </div>

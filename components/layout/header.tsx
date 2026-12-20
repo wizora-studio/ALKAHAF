@@ -134,7 +134,6 @@ function ProgramsDropdown({
                     <li key={link.key ?? link.href}>
                       <Link
                         href={link.href}
-                        prefetch={false}
                         onClick={navigate}
                         className={`flex min-h-10 items-center gap-2.5 rounded-lg px-2 py-2 text-[13px] font-medium transition-colors md:px-3 md:text-sm ${
                           isUltraMode ? "hover:bg-[#103928] focus-visible:bg-[#103928]" : "hover:bg-[#F6F1E5] focus-visible:bg-[#F6F1E5]"
@@ -152,11 +151,11 @@ function ProgramsDropdown({
             ))}
           </div>
           <div className="grid gap-1 bg-[#0B362A] px-2 py-1 text-[13px] font-semibold text-white md:grid-cols-2 md:gap-0 md:px-3">
-            <Link href={programs.href} prefetch={false} onClick={navigate} className="flex items-center justify-between rounded-lg px-3 py-2.5 hover:text-[#E7C675] md:mr-3">
+            <Link href={programs.href} onClick={navigate} className="flex items-center justify-between rounded-lg px-3 py-2.5 hover:text-[#E7C675] md:mr-3">
               <span>All <span data-cms="global.nav.programs.label" data-cms-href="global.nav.programs.href">{programs.label}</span></span>
               <ArrowRight size={16} className="text-[#E7C675]" />
             </Link>
-            <Link href="/courses" prefetch={false} onClick={navigate} className="flex items-center justify-between rounded-lg px-3 py-2.5 hover:text-[#E7C675] md:ml-3">
+            <Link href="/courses" onClick={navigate} className="flex items-center justify-between rounded-lg px-3 py-2.5 hover:text-[#E7C675] md:ml-3">
               All Courses <ArrowRight size={16} className="text-[#E7C675]" />
             </Link>
           </div>
@@ -265,6 +264,7 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
                 unoptimized={isDynamicImageSrc(logoSrc)}
                 width={256}
                 height={256}
+                sizes="(min-width: 1024px) 56px, 44px"
                 priority
                 className="relative h-11 md:h-11 lg:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />

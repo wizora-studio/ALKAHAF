@@ -222,7 +222,37 @@ export async function promoteDueScheduledPosts(nowIso = new Date().toISOString()
   return publishDuePosts(nowIso);
 }
 
-async function publishDuePosts(nowIso: string): Promise<string[]> {
+// A static render cannot call revalidatePath, even in after(). Only when a
+// post is actually due, let the existing authenticated cron handler publish
+// it and invalidate all affected routes. Never derive the host from a request.
+async function publishThroughCron(): Promise<string[] | null> {
+  const secret = process.env.CRON_SECRET?.trim();
+  if (!secret || process.env.NODE_ENV !== "production") return null;
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  let origin: string | undefined;
+  if (process.env.VERCEL_ENV === "production" && host && /^[a-z0-9.-]+$/i.test(host)) {
+    origin = "https://" + (host === "alkahafacademy.com" ? "www.alkahafacademy.com" : host);
+  } else if (!process.env.VERCEL && process.env.ALKAHAF_FORCE_SQLITE === "1" && /^\d+$/.test(process.env.PORT ?? "")) {
+    origin = `http://127.0.0.1:${process.env.PORT}`;
+  }
+  if (!origin) return null;
+  try {
+    const response = await fetch(origin + "/api/cron/publish-scheduled", {
+      method: "POST", redirect: "error", signal: AbortSignal.timeout(5000),
+      headers: { Authorization: `Bearer ${secret}` },
+    });
+    if (response.ok) {
+      const result = await response.json();
+      if (result.ok && Array.isArray(result.promotedSlugs)) return result.promotedSlugs;
+    }
+  } catch {
+    // Leave the record scheduled so the next listing refresh or daily cron
+    // can retry. Never overwrite a concurrent editor's changes from an old read.
+  }
+  throw new Error("Scheduled blog refresh failed. Retrying on the next regeneration.");
+}
+
+async function publishDuePosts(nowIso: string, duringRender = false): Promise<string[]> {
   const promotedSlugs: string[] = [];
 
   if (getDbBackendMode() === "supabase") {
@@ -233,6 +263,10 @@ async function publishDuePosts(nowIso: string): Promise<string[]> {
       .eq("status", "scheduled")
       .lte("scheduled_for", nowIso);
 
+    if (duringRender && due?.length) {
+      const result = await publishThroughCron();
+      if (result) return result;
+    }
     for (const row of due || []) {
       const seoScore = Number(row.seo_score ?? 0);
       // Enforce same >=67% publishing rule even at cron/due trigger time
@@ -271,6 +305,10 @@ async function publishDuePosts(nowIso: string): Promise<string[]> {
     )
     .all(nowIso) as Record<string, unknown>[];
 
+  if (duringRender && dueRows.length) {
+    const result = await publishThroughCron();
+    if (result) return result;
+  }
   for (const row of dueRows) {
     const post = normalizeBlogRow(row);
     // Double-check live score against the 67% server threshold before transitioning
@@ -313,7 +351,7 @@ async function publishDuePosts(nowIso: string): Promise<string[]> {
 const preparePublicBlog = cache(async () => {
   if (getDbBackendMode() === "sqlite") await ensureBlogsSeeded();
   if (process.env.NEXT_PHASE !== "phase-production-build") {
-    await publishDuePosts(new Date().toISOString());
+    await publishDuePosts(new Date().toISOString(), true);
   }
 });
 
@@ -1052,9 +1090,14 @@ export async function saveBlogPost(
 
   // Private drafts (including their autosaves) cannot change any public page.
   if (existing?.status === "published" || nextPost.status !== "draft") {
-    invalidateBlogCaches(nextPost.slug);
+    const relatedChanged = (existing?.status === "published" || nextPost.status === "published") &&
+      (!existing || existing.status !== nextPost.status ||
+      existing.slug !== nextPost.slug || existing.title !== nextPost.title ||
+      existing.category !== nextPost.category || existing.excerpt !== nextPost.excerpt ||
+      existing.published_at !== nextPost.published_at);
+    invalidateBlogCaches(nextPost.slug, relatedChanged);
     if (existing && existing.slug !== nextPost.slug) {
-      invalidateBlogCaches(existing.slug);
+      invalidateBlogCaches(existing.slug, false);
     }
   }
   await clearSeoAuditCache();
@@ -1179,10 +1222,12 @@ export async function deleteBlogPost(postId: string): Promise<void> {
   await clearSeoAuditCache();
 }
 
-function invalidateBlogCaches(slug: string) {
+function invalidateBlogCaches(slug: string, relatedChanged = true) {
   try {
     revalidatePath("/blog");
     revalidatePath(`/blog/${slug}`);
+    // Other articles embed Related Guides, including the old title and URL.
+    if (relatedChanged) revalidatePath("/blog/[slug]", "page");
     revalidatePath("/sitemap.xml");
     revalidateTag("blog-posts", "max");
   } catch {

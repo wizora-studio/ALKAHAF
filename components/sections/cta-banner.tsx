@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import { m } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { cmsHref, cmsText } from "@/lib/cms-sections";

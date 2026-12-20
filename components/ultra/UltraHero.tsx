@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import { m } from "framer-motion";
 import { Sparkles, ShieldCheck, Award, ArrowRight } from "lucide-react";
 import UltraParticles from "./UltraParticles";

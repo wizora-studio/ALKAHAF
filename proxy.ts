@@ -1,11 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { ADMIN_BASE_PATH, ADMIN_LOGIN_PATH, adminHref } from "@/lib/admin-routes";
-import { updateSessionWithUser } from "@/utils/supabase/middleware";
-import { lookupActiveRedirect } from "@/services/redirect-lookup";
-
-// Reuse only misses briefly. Active redirects still update the hit counter.
-const redirectMisses = new Map<string, number>();
-const redirectMissTtl = 15_000;
+import { mayHaveRedirect } from "@/services/redirect-index";
 
 async function checkIsAdminRequest(request: NextRequest): Promise<{
   isAuthenticated: boolean;
@@ -26,6 +21,7 @@ async function checkIsAdminRequest(request: NextRequest): Promise<{
     .some((c) => c.name.startsWith("sb-"));
 
   if (hasSupabaseCookie) {
+    const { updateSessionWithUser } = await import("@/utils/supabase/middleware");
     const result = await updateSessionWithUser(request);
     return {
       isAuthenticated: Boolean(result.user),
@@ -76,24 +72,19 @@ export async function proxy(request: NextRequest) {
   }
 
   // ── Dynamic CMS 301 Redirect Check for public GET pages ────────
-  const routeKey = request.nextUrl.origin + pathname;
   if (
     request.method === "GET" &&
     !pathname.startsWith("/api/") &&
     !pathname.startsWith("/_next/") &&
-    pathname !== "/" &&
-    (redirectMisses.get(routeKey) ?? 0) <= Date.now()
+    pathname !== "/"
   ) {
     try {
-      // Node proxy can use the same lookup as the CMS without calling our own API.
       const signal = AbortSignal.timeout(700);
+      if (!(await mayHaveRedirect(pathname, signal))) return NextResponse.next();
+      const { lookupActiveRedirect } = await import("@/services/redirect-lookup");
       const redirect = await lookupActiveRedirect(pathname, signal);
       if (redirect?.destination_path) {
         return NextResponse.redirect(new URL(redirect.destination_path, request.url), redirect.status_code);
-      }
-      if (!signal.aborted && process.env.NODE_ENV === "production") {
-        if (redirectMisses.size >= 256) redirectMisses.clear();
-        redirectMisses.set(routeKey, Date.now() + redirectMissTtl);
       }
     } catch {
       // Fail open so slow startup never breaks normal public browsing
@@ -106,6 +97,6 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     // The home page and API routes never run CMS redirects or admin-page auth.
-    "/((?!$|api/|_next/static|_next/image|favicon.ico|site\\.webmanifest|robots\\.txt|sitemap\\.xml|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|webmanifest)$).*)",
+    "/((?!$|api/|_next/|favicon.ico|site\\.webmanifest|robots\\.txt|sitemap\\.xml|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|webmanifest|woff2?|ttf|otf|mp4|webm)$).*)",
   ],
 };

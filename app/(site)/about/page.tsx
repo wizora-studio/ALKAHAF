@@ -11,7 +11,7 @@ import {
   Monitor,
   ArrowRight,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import Image from "@/components/ui/server-image";
 import FAQSection from "@/components/sections/faq";
 import PagesHero from "@/components/sections/pageshero";
@@ -23,7 +23,7 @@ import { Breadcrumbs, ENTITY_STATEMENT } from "@/components/seo/JsonLd";
 import { buildCmsMergedMetadata, getPublicCmsPage } from "@/lib/cms-public";
 import { cmsHref, cmsImage, cmsText, isDynamicImageSrc } from "@/lib/cms-sections";
 
-export const revalidate = 60;
+export const revalidate = 86400;
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildCmsMergedMetadata("about", {

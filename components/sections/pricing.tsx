@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import { Check, Globe2 } from "lucide-react";
 import {
   buildLanguagePlans,

@@ -1,12 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import CountryLandingPage from "@/components/sections/country-landing-page";
 import { getDictionary } from "@/lib/dictionary";
 import { getCourseBySlug } from "@/lib/courses-data";
 import { buildCmsMergedMetadata } from "@/lib/cms-public";
 
-export const revalidate = 60;
+export const revalidate = 86400;
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildCmsMergedMetadata("online-quran-classes-uk", {

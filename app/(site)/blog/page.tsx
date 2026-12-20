@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import Navbar from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import PagesHero from "@/components/sections/pageshero";
@@ -12,6 +12,7 @@ import { Breadcrumbs, ENTITY_STATEMENT } from "@/components/seo/JsonLd";
 import { listPublicBlogCards } from "@/services/blog.service";
 import { BookOpen, ArrowRight, Clock, Calendar, UserCheck } from "lucide-react";
 
+// Keep a short scheduled-post check on the listing. Articles cache for a day.
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {

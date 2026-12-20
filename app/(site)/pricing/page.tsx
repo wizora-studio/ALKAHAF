@@ -1,6 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import {
   ArrowRight,
   Clock,
@@ -20,7 +20,7 @@ import { Breadcrumbs } from "@/components/seo/JsonLd";
 import { buildCmsMergedMetadata, getPublicCmsPage } from "@/lib/cms-public";
 import { cmsHref, cmsText } from "@/lib/cms-sections";
 
-export const revalidate = 60;
+export const revalidate = 21600;
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildCmsMergedMetadata("pricing", {

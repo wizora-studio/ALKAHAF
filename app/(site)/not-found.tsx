@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import Navbar from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import { getDictionary } from "@/lib/dictionary";

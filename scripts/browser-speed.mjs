@@ -10,7 +10,7 @@ const previous = live && existsSync("previous-speed.json")
   ? JSON.parse(readFileSync("previous-speed.json", "utf8")).metrics : {};
 const metrics = {};
 const median = values => [...values].sort((a,b) => a-b)[Math.floor(values.length / 2)];
-const rows = ["| Device and route | TTFB ms | LCP ms | CLS | Previous LCP ms |", "|---|---:|---:|---:|---:|"];
+const rows = ["| Device and route | TTFB ms | LCP ms | CLS | Previous LCP ms | Idle prefetch requests (max) |", "|---|---:|---:|---:|---:|---:|"];
 let server, browser;
 
 async function waitForSite() {
@@ -32,6 +32,11 @@ async function sample(route, mobile) {
     ? { viewport: {width:390,height:844}, isMobile:true, hasTouch:true, deviceScaleFactor:2 }
     : { viewport: {width:1360,height:900} });
   try {
+    let prefetches = 0;
+    page.on("request", request => {
+      const headers = request.headers();
+      if (headers.rsc === "1" || headers["next-router-prefetch"] || headers["next-router-segment-prefetch"]) prefetches++;
+    });
     await page.addInitScript(() => {
       window.vitals = {lcp:0,cls:0};
       new PerformanceObserver(list => {
@@ -60,7 +65,36 @@ async function sample(route, mobile) {
       broken:[...document.images].some(img=>img.loading!=="lazy" && !img.naturalWidth)
     }));
     if(!result.lcp || result.broken) throw new Error("Missing LCP or broken priority image at " + route);
-    return result;
+    return { ...result, prefetches };
+  } finally { await page.close(); }
+}
+
+// Check the high fan-out surfaces once per local CI build. Do not generate
+// artificial menu traffic on the production deployment.
+async function checkNavigation() {
+  const page = await browser.newPage({ viewport: { width: 1360, height: 900 } });
+  const targets = new Set();
+  page.on("request", request => {
+    if (request.headers().rsc === "1") targets.add(new URL(request.url()).pathname);
+  });
+  try {
+    await page.goto(origin + "/blog", {waitUntil:"load"});
+    await page.locator("footer").last().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+    await page.getByRole("button", {name:"Programs", exact:true}).hover();
+    const course = page.locator('nav a[href="/courses/tajweed"]:visible');
+    await course.waitFor({timeout:5000});
+    await page.waitForTimeout(400);
+    if (targets.size) throw new Error("Unexpected idle navigation: " + [...targets].join(", "));
+    await course.hover();
+    await page.waitForTimeout(650);
+    if (targets.size !== 1 || !targets.has("/courses/tajweed")) {
+      throw new Error("Hover should prefetch only the selected course: " + [...targets].join(", "));
+    }
+    await course.click();
+    await page.waitForURL(origin + "/courses/tajweed", {timeout:10000});
+    await page.locator("h1").first().waitFor({timeout:5000});
+    console.log("Navigation check passed: no idle routes, only the hovered course prefetched.");
   } finally { await page.close(); }
 }
 
@@ -78,6 +112,7 @@ try {
   if(!blogs.length) throw new Error("No articles in sitemap");
   const article=blogs.find(p=>p.includes("madd-rules-in-tajweed")) ?? blogs[0];
   browser=await chromium.launch({channel:"chrome",args:["--disable-background-networking"]});
+  if (!live) await checkNavigation();
   for(const mobile of [true,false]) {
     for(const route of ["/","/programs","/blog",article]){
       const key=(mobile?"Mobile ":"Desktop ")+route;
@@ -92,14 +127,19 @@ try {
       }
       const ttfb=median(results.map(r=>r.ttfb)), lcp=median(results.map(r=>r.lcp));
       const cls=Number(median(results.map(r=>r.cls)).toFixed(3));
-      metrics[key]={ttfb,lcp,cls};
+      const prefetches=Math.max(...results.map(r=>r.prefetches));
+      metrics[key]={ttfb,lcp,cls,prefetches};
       const old=previous[key];
       const slower=old && (lcp>old.lcp*1.3+300 || ttfb>old.ttfb*1.4+200 || cls>old.cls+0.1);
-      const line="| "+[key,ttfb,lcp,cls,old?.lcp??"—"].join(" | ")+" |";
+      const line="| "+[key,ttfb,lcp,cls,old?.lcp??"—",prefetches].join(" | ")+" |";
       rows.push(line);
       console.log(line);
       if(slower || ttfb>1000 || lcp>2500 || cls>0.1) console.warn("::warning::Slow page or regression "+line);
       if(ttfb>2000 || lcp>4000 || cls>0.25) process.exitCode=1;
+      if(prefetches>0) {
+        console.error("::error::Unexpected automatic route prefetch on "+key);
+        process.exitCode=1;
+      }
     }
   }
   if(live) writeFileSync("live-speed.json",JSON.stringify({

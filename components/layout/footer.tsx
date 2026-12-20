@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import Image from "@/components/ui/cms-image";
 import { usePathname } from "next/navigation";
 import { Globe, Phone, ArrowRight, Sparkles } from "lucide-react";

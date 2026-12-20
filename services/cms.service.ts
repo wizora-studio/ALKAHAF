@@ -271,15 +271,12 @@ async function readPage(column: "slug" | "route_path", value: string) {
 }
 
 async function getCmsPage(column: "slug" | "route_path", value: string) {
-  try {
-    const page = await readPage(column, value);
-    if (page) return page;
-    // Bootstrap missing pages without rebuilding the entire seed on every render.
-    await ensureCmsPagesSeeded();
-    return await readPage(column, value);
-  } catch {
-    return null;
-  }
+  // Propagate DB failures so ISR retains the last good HTML instead of
+  // caching fallback titles and builder content for hours.
+  const page = await readPage(column, value);
+  if (page) return page;
+  await ensureCmsPagesSeeded();
+  return readPage(column, value);
 }
 
 export function getCmsPageBySlug(slug: string) {

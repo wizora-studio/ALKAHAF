@@ -2,7 +2,7 @@ import React from "react";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import FAQSection from "@/components/sections/faq";
 import { Check, Clock, Calendar, Users, Monitor, ArrowRight, Globe } from "lucide-react";
 import PagesHero from "@/components/sections/pageshero";
@@ -17,7 +17,7 @@ import {
   LocalizedPriceText,
 } from "@/components/ui/LocalizedPriceText";
 
-export const revalidate = 60;
+export const revalidate = 86400;
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildCmsMergedMetadata("programs", {

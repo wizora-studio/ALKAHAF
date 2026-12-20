@@ -7,6 +7,15 @@ import sharp from "sharp";
 
 export const budgets = { scriptsAndStyles: 350 * 1024, html: 90 * 1024, rawImage: 550 * 1024, eagerImages: 5 };
 
+export function checkRenderBudget(path, route) {
+  const seconds = route?.initialRevalidateSeconds;
+  if (seconds === false) return [];
+  // Scheduling is also checked on the blog listing and sitemap between cron runs.
+  const minimum = path === "/blog" || path === "/sitemap.xml" ? 60 : 3600;
+  if (typeof seconds !== "number" || seconds <= 0) return [path + " lost prerendering"];
+  return seconds < minimum ? [path + " regenerates too often: " + seconds + "s"] : [];
+}
+
 export function evaluatePage(route, metrics) {
   const problems = [];
   for (const [metric, limit] of Object.entries(budgets)) {
@@ -28,12 +37,10 @@ export async function checkBuild(root = process.cwd()) {
   const files = new Map();
   const optimized = new Map();
   const maxima = { html: 0, scriptsAndStyles: 0, rawImage: 0, eagerImages: 0 };
-  if (!routes["/sitemap.xml"]) problems.push("Sitemap is no longer prerendered");
+  problems.push(...checkRenderBudget("/sitemap.xml", routes["/sitemap.xml"]));
   for (const path of paths) {
-    if (!routes[path] || routes[path].initialRevalidateSeconds === 0) {
-      problems.push(path + " lost prerendering");
-      continue;
-    }
+    problems.push(...checkRenderBudget(path, routes[path]));
+    if (!routes[path] || routes[path].initialRevalidateSeconds === 0) continue;
     const html = read(".next/server/app" + (path === "/" ? "/index" : path) + ".html");
     const doc = parse(html);
     const chunks = new Set();

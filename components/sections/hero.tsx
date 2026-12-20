@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import Image from "@/components/ui/cms-image";
 import { Users, Clock, Star } from "lucide-react";
 import { cmsText } from "@/lib/cms-sections";

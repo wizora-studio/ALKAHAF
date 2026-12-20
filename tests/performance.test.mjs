@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import sharp from "sharp";
-import { evaluatePage, budgets } from "../scripts/check-build-speed.mjs";
+import { evaluatePage, budgets, checkRenderBudget } from "../scripts/check-build-speed.mjs";
 
 register(new URL("./ts-alias-loader.mjs", import.meta.url));
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "alka-speed-"));
@@ -16,6 +16,7 @@ const { closeSqliteDb } = await import("@/lib/db/local-sqlite");
 const { uploadMediaAsset, replaceMediaAssetFile } = await import("@/services/media.service");
 const { getImageProfiles } = await import("@/services/media-profiles");
 const { imageWarning, mobileBudget } = await import("@/lib/media-performance");
+const { createRedirectIndex } = await import("@/services/redirect-index");
 const admin = {email: "editor@example.test"};
 
 after(() => {
@@ -28,6 +29,50 @@ test("each over-budget metric fails the build check, including uncached image pa
   for (const [key,value] of Object.entries(budgets)) {
     assert.equal(evaluatePage("/blog", {...budgets,[key]:value+1}).length, 1);
   }
+});
+
+test("public routes retain ISR budgets, including articles and scheduling exceptions", () => {
+  const route = seconds => ({ initialRevalidateSeconds: seconds });
+  for (const path of ["/", "/blog/guide", "/pricing", "/courses/tajweed"]) {
+    assert.equal(checkRenderBudget(path, route(60)).length, 1);
+    assert.deepEqual(checkRenderBudget(path, route(21600)), []);
+    assert.deepEqual(checkRenderBudget(path, route(false)), []);
+  }
+  for (const path of ["/blog", "/sitemap.xml"]) {
+    assert.deepEqual(checkRenderBudget(path, route(60)), []);
+    assert.equal(checkRenderBudget(path, undefined).length, 1);
+    assert.equal(checkRenderBudget(path, route(0)).length, 1);
+  }
+});
+
+test("a burst across different routes shares a bounded redirect index and refreshes after expiry", async () => {
+  let calls = 0, now = 0;
+  const signal = new AbortController().signal;
+  const check = createRedirectIndex(async () => {
+    calls++;
+    return new Set([now ? "/new" : "/old"]);
+  }, () => now);
+  const paths = ["/old", "/courses", "/blog", "/pricing", "/new"];
+  assert.deepEqual(await Promise.all(paths.map(p => check(p, signal))), [true,false,false,false,false]);
+  assert.equal(await check("/about", signal), false);
+  assert.equal(calls, 1);
+  now = 15001;
+  assert.equal(await check("/new", signal), true);
+  assert.equal(await check("/old", signal), false);
+  assert.equal(calls, 2);
+});
+
+test("a failed or truncated index never suppresses active redirect lookups", async () => {
+  let calls = 0;
+  const signal = new AbortController().signal;
+  const check = createRedirectIndex(async () => {
+    if (++calls === 1) throw new Error("timeout");
+    return null;
+  });
+  await assert.rejects(check("/old", signal), /timeout/);
+  assert.equal(await check("/old", signal), true);
+  assert.equal(await check("/other", signal), true);
+  assert.equal(calls, 2);
 });
 
 test("CMS uses actual WebP variants and refreshes image URLs after replacement", async () => {

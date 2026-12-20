@@ -3,7 +3,7 @@
 import React from "react";
 import { m } from "framer-motion";
 import { Check, Calendar, Laptop, Users, Globe2, Star, ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import type { Currency } from "@/lib/currency";
 import {
   buildLanguagePlans,

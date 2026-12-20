@@ -25,7 +25,7 @@ const FAQSection = dynamic(() => import("@/components/sections/faq"));
 const ContactForm = dynamic(() => import("@/components/sections/contact-form"));
 const Newsletter = dynamic(() => import("@/components/sections/newsletter"));
 
-export const revalidate = 60;
+export const revalidate = 21600;
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildCmsMergedMetadata("home", {

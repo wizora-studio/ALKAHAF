@@ -3,6 +3,7 @@ import { COURSES_DATA } from "@/lib/courses-data";
 import { listPublicBlogCards } from "@/services/blog.service";
 import { listSitemapPages } from "@/services/cms.service";
 
+// A crawler can also trigger due scheduled posts between daily cron runs.
 export const revalidate = 60;
 
 type RouteConfig = {

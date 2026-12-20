@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import React, { useEffect, useId, useRef, useState } from "react";
 import Image from "@/components/ui/cms-image";
 import {

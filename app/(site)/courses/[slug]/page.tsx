@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import Navbar from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import PagesHero from "@/components/sections/pageshero";
@@ -36,7 +36,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export const revalidate = 60;
+export const revalidate = 86400;
 
 export async function generateMetadata({
   params,

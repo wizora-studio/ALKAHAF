@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import Image from "@/components/ui/server-image";
 import { ArrowRight, LucideIcon } from "lucide-react";
 

@@ -36,6 +36,7 @@ import {
   SerpAndSocialPreview,
 } from "@/components/admin/AdminSharedWidgets";
 import { MediaPickerModal } from "@/components/admin/MediaPickerModal";
+import { PageSpeedPanel } from "./PageSpeedPanel";
 import { RichMarkdownContent } from "@/components/blog/RichMarkdownContent";
 import { adminHref } from "@/lib/admin-routes";
 import type {
@@ -1058,6 +1059,12 @@ export default function BlogEditorClient({
               Scheduled posts automatically go live at `/blog/[slug]` and `/sitemap.xml` when the scheduled timestamp is reached (requires {BLOG_PUBLISH_MIN_SEO_SCORE}%+ SEO score).
             </p>
           </div>
+
+          <PageSpeedPanel
+            path={savedPost?.status === "published" ? `/blog/${savedPost.slug}` : undefined}
+            revision={savedPost?.status === "published" ? savedPost.revision : undefined}
+            sources={[form.featured_image_url, ...features.images.map(img => img.src)]}
+          />
 
           {/* SEO Score Ring + Expandable Checklist */}
           <ExpandableChecksPanel

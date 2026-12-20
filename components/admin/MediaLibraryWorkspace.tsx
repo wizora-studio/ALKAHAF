@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import type { MediaAssetRecord } from "@/lib/cms-types";
+import { imageProfile, imageWarning } from "@/lib/media-performance";
 
 export default function MediaLibraryWorkspace() {
   const [assets, setAssets] = useState<MediaAssetRecord[]>([]);
@@ -294,7 +295,8 @@ export default function MediaLibraryWorkspace() {
                 <div className="aspect-[16/10] bg-[#FAF7F2] relative overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={asset.public_url}
+                    src={imageProfile(asset).thumbnail}
+                    loading="lazy"
                     alt={asset.alt_text || asset.filename}
                     className="w-full h-full object-cover"
                   />
@@ -323,6 +325,7 @@ export default function MediaLibraryWorkspace() {
                         Responsive variants: {variantKeys.join(", ")}
                       </p>
                     )}
+                    <span className="block text-xs font-semibold text-amber-900">{imageWarning(imageProfile(asset))}</span>
                   </div>
 
                   <div className="space-y-2">

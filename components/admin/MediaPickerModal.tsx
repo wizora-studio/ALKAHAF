@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Upload, X, Search, Loader2, Check, Image as ImageIcon } from "lucide-react";
 import { toast } from "sonner";
 import type { MediaAssetRecord } from "@/lib/cms-types";
+import { imageProfile, imageWarning } from "@/lib/media-performance";
 
 export function MediaPickerModal({
   open,
@@ -26,6 +27,7 @@ export function MediaPickerModal({
 
   useEffect(() => {
     setAltText(initialAlt);
+    if (!open) setSelectedAsset(null);
   }, [initialAlt, open]);
 
   const loadAssets = useCallback(async (q = "") => {
@@ -226,7 +228,8 @@ export function MediaPickerModal({
                     <div className="aspect-[4/3] bg-[#FAF7F2] relative overflow-hidden">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={asset.public_url}
+                        src={imageProfile(asset).thumbnail}
+                        loading="lazy"
                         alt={asset.alt_text || asset.filename}
                         className="w-full h-full object-cover"
                       />
@@ -251,6 +254,10 @@ export function MediaPickerModal({
           )}
         </div>
 
+        {selectedAsset && <div role="status" className="px-6 py-2 text-xs text-[#0B362A]">
+          Mobile estimate at up to 800px · {Math.ceil(imageProfile(selectedAsset).mobileBytes / 1024)} KB
+          <span className="ml-2 font-semibold text-amber-900">{imageWarning(imageProfile(selectedAsset))}</span>
+        </div>}
         <div className="px-6 py-3.5 bg-white border-t border-[#EAE3D6] flex items-center justify-between gap-3">
           <p className="text-xs text-[#6B5E55] truncate">
             {selectedAsset
@@ -267,7 +274,7 @@ export function MediaPickerModal({
             </button>
             <button
               type="button"
-              disabled={!selectedAsset}
+              disabled={!selectedAsset || uploading}
               onClick={confirmSelection}
               className="px-5 py-2 rounded-xl bg-[#2D1C13] text-white text-xs font-bold hover:bg-[#1a0a05] disabled:opacity-45"
             >

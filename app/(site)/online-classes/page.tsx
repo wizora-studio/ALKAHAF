@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import Navbar from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/server-image";
 import FAQSection from "@/components/sections/faq";
 import ContactForm from "@/components/sections/contact-form";
 import Newsletter from "@/components/sections/newsletter";

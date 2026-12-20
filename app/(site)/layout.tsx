@@ -39,6 +39,7 @@ const poppins = localFont({
 });
 
 import { getPublicGlobalSections } from "@/lib/cms-public";
+import { MediaScope } from "@/components/ui/server-image";
 import { SiteCmsProvider, VisitorOnly } from "@/components/context/site-cms-context";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -130,6 +131,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
+      data-release={process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12)}
       suppressHydrationWarning
     >
       <head>
@@ -150,8 +152,10 @@ export default async function RootLayout({
         <MotionProvider>
           <UltraModeProvider>
             <SiteCmsProvider initialGlobalSections={globalSections}>
-              {children}
-              <VisitorOnly><DeferredLiveChat /></VisitorOnly>
+              <MediaScope sources={[globalSections.logoUrl, globalSections["footer.logoUrl"]]}>
+                {children}
+                <VisitorOnly><DeferredLiveChat /></VisitorOnly>
+              </MediaScope>
             </SiteCmsProvider>
           </UltraModeProvider>
         </MotionProvider>

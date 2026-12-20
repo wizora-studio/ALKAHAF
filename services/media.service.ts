@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
-import { createRequire } from "node:module";
+import sharp from "sharp";
+import { revalidatePath } from "next/cache";
 import path from "node:path";
 import type {
   MediaAssetRecord,
@@ -22,24 +23,6 @@ const RESPONSIVE_WIDTHS = [
   { key: "md", width: 800 },
   { key: "lg", width: 1200 },
 ] as const;
-
-type SharpInstance = {
-  metadata: () => Promise<{ width?: number; height?: number; format?: string }>;
-  rotate: () => SharpInstance;
-  resize: (opts: { width: number; withoutEnlargement: boolean }) => SharpInstance;
-  webp: (opts: { quality: number; effort: number }) => SharpInstance;
-  toBuffer: () => Promise<Buffer>;
-};
-type SharpFn = (input: Buffer) => SharpInstance;
-
-function loadSharpSafely(): SharpFn | null {
-  try {
-    const req = createRequire(import.meta.url);
-    return req("sharp") as SharpFn;
-  } catch {
-    return null;
-  }
-}
 
 export function getLocalMediaRootDir(): string {
   return (
@@ -199,54 +182,50 @@ async function buildOptimizedAssetPayload(
     );
   }
 
-  const sharpFn = loadSharpSafely();
-  let primaryBuffer = rawBuffer;
-  let primaryMime = detectedMime;
-  let primaryExt = detectedMime === "image/png" ? "png" : detectedMime === "image/webp" ? "webp" : "jpg";
-  let width = 0;
-  let height = 0;
-  const variants: Record<string, MediaVariant> = {};
+  const decode = () => sharp(rawBuffer, { limitInputPixels: 32_000_000, animated: true });
+  const meta = await decode().metadata().catch(() => null);
+  if (!meta?.width || !meta.height || (meta.pages || 1) > 100) {
+    throw new CmsServiceError("Cannot read this image. Use a valid image up to 32 megapixels.", 422, "INVALID_IMAGE");
+  }
 
-  if (sharpFn) {
-    try {
-      const meta = await sharpFn(rawBuffer).metadata();
-      width = meta.width || 0;
-      height = meta.height || 0;
-
-      // Primary optimized WebP (capped at 1600w for fast delivery while preserving sharpness)
-      const primaryInst = sharpFn(rawBuffer).rotate();
-      if (width > 1600) {
-        primaryInst.resize({ width: 1600, withoutEnlargement: true });
-      }
-      primaryBuffer = await primaryInst.webp({ quality: 84, effort: 4 }).toBuffer();
-      const primMeta = await sharpFn(primaryBuffer).metadata();
-      width = primMeta.width || width;
-      height = primMeta.height || height;
-      primaryMime = "image/webp";
-      primaryExt = "webp";
-
-      for (const preset of RESPONSIVE_WIDTHS) {
-        if (width > 0 && preset.width >= width) continue;
-        const vBuf = await sharpFn(rawBuffer)
-          .rotate()
-          .resize({ width: preset.width, withoutEnlargement: true })
-          .webp({ quality: 82, effort: 4 })
-          .toBuffer();
-        const vMeta = await sharpFn(vBuf).metadata();
-        const vPath = `${baseKey}-${preset.width}w.webp`;
-        const vUrl = await storeFileBytes(vPath, vBuf, "image/webp");
-        variants[preset.key] = {
-          url: vUrl,
-          storage_path: vPath,
-          width: vMeta.width || preset.width,
-          height: vMeta.height || Math.round((height / Math.max(1, width)) * preset.width),
-          size_bytes: vBuf.length,
-        };
-      }
-    } catch {
-      // Fall back to validated original buffer if sharp fails on edge input
-      primaryBuffer = rawBuffer;
+  // Encode each size from the upload, never from another WebP. Preserve
+  // transparency and use lossless encoding for small graphics and logos.
+  const encode = async (maxWidth: number) => {
+    const pipeline = decode().rotate().resize({
+      width: maxWidth, withoutEnlargement: true, kernel: "lanczos3",
+    });
+    const graphic = !!meta.isPalette || Math.max(meta.width, meta.height) <= 512;
+    const result = await pipeline.webp({
+      lossless: graphic, quality: 90, alphaQuality: 100, smartSubsample: true, effort: 4,
+      loop: meta.loop, delay: meta.delay,
+    }).toBuffer({ resolveWithObject: true }).catch(() => null);
+    if (!result) throw new CmsServiceError(
+      "Image processing failed. Try exporting a fresh PNG, JPEG or WebP.", 422, "IMAGE_PROCESSING_FAILED",
+    );
+    const { width, height, pageHeight } = result.info;
+    if (result.data.length > (width <= 800 ? 600 : 1600) * 1024) {
+      throw new CmsServiceError(
+        "This image is still too large at high quality. Crop unused space or upload a simpler version.", 422, "HEAVY_IMAGE",
+      );
     }
+    return { data: result.data, width, height: pageHeight || height };
+  };
+
+  const { data: primaryBuffer, width, height } = await encode(1600);
+  const primaryExt = "webp";
+  const primaryMime = "image/webp";
+  const variants: Record<string, MediaVariant> = {};
+  const smaller = [];
+  for (const preset of RESPONSIVE_WIDTHS) {
+    if (preset.width < width) smaller.push({ key: preset.key, ...await encode(preset.width) });
+  }
+  // Never publish an original or partially encoded file on conversion failure.
+  for (const image of smaller) {
+    const storage_path = `${baseKey}-${image.width}w.webp`;
+    const url = await storeFileBytes(storage_path, image.data, primaryMime);
+    variants[image.key] = {
+      url, storage_path, width: image.width, height: image.height, size_bytes: image.data.length,
+    };
   }
 
   const primaryStoragePath = `${baseKey}.${primaryExt}`;
@@ -266,7 +245,7 @@ async function buildOptimizedAssetPayload(
 }
 
 export async function getMediaUsageReferences(): Promise<Map<string, MediaUsageRef[]>> {
-  const [pages, posts] = await Promise.all([listCmsPages(), listBlogPosts()]);
+  const [pages, posts] = await Promise.all([listCmsPages({ includeGlobal: true }), listBlogPosts()]);
   const usages = new Map<string, MediaUsageRef[]>();
 
   const addRef = (rawUrl: string | undefined, ref: MediaUsageRef) => {
@@ -278,6 +257,11 @@ export async function getMediaUsageReferences(): Promise<Map<string, MediaUsageR
   };
 
   for (const page of pages) {
+    for (const [field, value] of Object.entries(page.sections)) {
+      if (typeof value === "string" && (value.startsWith("/") || value.startsWith("https://"))) {
+        addRef(value, { type: "page", id: page.id, title: page.title, path: page.route_path, field });
+      }
+    }
     addRef(page.hero_image_url, {
       type: "page",
       id: page.id,
@@ -414,7 +398,7 @@ export async function uploadMediaAsset(params: {
   const now = new Date().toISOString();
   const datePrefix = now.slice(0, 7);
   const slugBase = slugify(path.parse(params.originalFilename).name) || "upload";
-  const baseKey = `${datePrefix}/${slugBase}-${id.slice(-6)}`;
+  const baseKey = `${datePrefix}/${slugBase.slice(0, 90)}-${id.slice(6)}`;
 
   const built = await buildOptimizedAssetPayload(
     params.buffer,
@@ -556,7 +540,7 @@ export async function replaceMediaAssetFile(params: {
 
   if (getDbBackendMode() === "supabase") {
     const supabase = await getSupabaseAdmin();
-    await supabase
+    const { error } = await supabase
       .from("media_assets")
       .update({
         filename: built.filename,
@@ -572,6 +556,7 @@ export async function replaceMediaAssetFile(params: {
         updated_at: now,
       })
       .eq("id", current.id);
+    if (error) throw new CmsServiceError(error.message, 500, "DB_ERROR");
   } else {
     const db = getSqliteDb();
     ensureCmsSqliteSchema(db);
@@ -597,6 +582,12 @@ export async function replaceMediaAssetFile(params: {
     );
   }
 
+  for (const route of new Set(current.used_in?.map(ref => ref.path))) {
+    try {
+      if (route === "/__global__") revalidatePath("/", "layout");
+      else revalidatePath(route);
+    } catch { /* Outside the Next request lifecycle, e.g. SQLite integration tests. */ }
+  }
   const updated = await getMediaAssetById(current.id);
   if (!updated) throw new CmsServiceError("Failed reloading replaced asset", 500, "DB_ERROR");
   return updated;

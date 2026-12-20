@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { ScoreRing } from "@/components/admin/AdminSharedWidgets";
+import { PageSpeedPanel } from "./PageSpeedPanel";
 import type {
   SeoRedirectRecord,
   TechnicalSeoAuditReport,
@@ -239,6 +240,8 @@ export default function SeoDashboardClient({
           </p>
         </div>
       </div>
+
+      <PageSpeedPanel dashboard revision={report.checkedAt} />
 
       {/* Section Tabs */}
       <div className="flex flex-wrap items-center gap-2 border-b border-[#EAE3D6] pb-2">

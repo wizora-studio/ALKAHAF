@@ -1,0 +1,74 @@
+name: Website speed
+on:
+  push:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  push-check:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ALKAHAF_FORCE_SQLITE: '1'
+      SQLITE_DB_PATH: ${{ github.workspace }}/tmp/ci-speed.db
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/*.test.mjs
+      - run: npm run build
+      - run: npm run speed:browser
+
+  production:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'deployment_status' &&
+       github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: production-speed
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Read the previous production sample
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=live-speed&per_page=20" --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | last | .id // empty')
+          if [ -n "$id" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/previous.zip"
+            unzip -p "$RUNNER_TEMP/previous.zip" live-speed.json > previous-speed.json
+          fi
+      - name: Measure desktop and mobile after deployment
+        env:
+          EXPECT_RELEASE: ${{ github.event.deployment.sha }}
+        run: npm run speed:browser -- --live
+      - name: Check repeated live requests
+        if: always()
+        run: npm run speed:live
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: live-speed
+          path: live-speed.json
+          retention-days: 90

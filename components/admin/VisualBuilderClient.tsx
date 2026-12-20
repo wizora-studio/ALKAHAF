@@ -29,6 +29,7 @@ import {
 } from "@/components/admin/AdminSharedWidgets";
 import { MediaPickerModal } from "@/components/admin/MediaPickerModal";
 import { BuilderPageSwitcher } from "@/components/admin/BuilderPageSwitcher";
+import { PageSpeedPanel } from "./PageSpeedPanel";
 import { adminHref } from "@/lib/admin-routes";
 import type { CmsPageRecord } from "@/lib/cms-types";
 import { evaluateReadability } from "@/lib/readability";
@@ -1095,6 +1096,8 @@ export default function VisualBuilderClient({
               {check && !analysis && <p>Reading full page…</p>}
             </div>
             {check && <>
+            <PageSpeedPanel path={draft.route_path} revision={savedPage.revision}
+              sources={[draft.hero_image_url, ...(analysis?.images.map(img => img.src) ?? [])]} />
             {analysis && <>
             <p className="text-xs font-semibold text-[#0B362A]">
               {liveSeo.metrics.wordCount} words · {liveSeo.metrics.subheadingsCount} H2/H3 · Density {liveSeo.metrics.focusKeywordDensity}%

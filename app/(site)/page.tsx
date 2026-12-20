@@ -5,6 +5,7 @@ import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import Navbar from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import HomeContent from "@/components/sections/HomeContent";
+import { MediaScope } from "@/components/ui/server-image";
 import { buildCmsMergedMetadata, getPublicCmsPage } from "@/lib/cms-public";
 import { getDictionary } from "@/lib/dictionary";
 import { FAQPageJsonLd } from "@/components/seo/JsonLd";
@@ -119,14 +120,16 @@ export default async function Page() {
     >
       {faqItems.length > 0 && <FAQPageJsonLd faqs={faqItems} />}
       <Navbar dict={{ navigation: dict.navigation }} />
-      <HomeContent
-        dict={heroDict}
-        lang="en"
-        totalStudents={totalStudents}
-        cmsPage={cmsHome}
-      />
-      <ProgramsOverview dict={programsDict} lang="en" cmsSections={s} />
-      <WhyUs dict={whyUsDict} cmsSections={s} />
+      <MediaScope sources={[cmsHome?.hero_image_url, s["whyUs.imageUrl"]]}>
+        <HomeContent
+          dict={heroDict}
+          lang="en"
+          totalStudents={totalStudents}
+          cmsPage={cmsHome}
+        />
+        <ProgramsOverview dict={programsDict} lang="en" cmsSections={s} />
+        <WhyUs dict={whyUsDict} cmsSections={s} />
+      </MediaScope>
       <ThreeStepsAway lang="en" dict={{ threeSteps: threeStepsDict }} cmsSections={s} />
       <PricingPlans dict={dict.pricing} cmsSections={s} />
       <CtaBanner dict={ctaDict} cmsSections={s} />

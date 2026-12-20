@@ -1,12 +1,13 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/cms-image";
 import { notFound, permanentRedirect } from "next/navigation";
 import Navbar from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import Newsletter from "@/components/sections/newsletter";
 import { RichMarkdownContent } from "@/components/blog/RichMarkdownContent";
+import { MediaScope } from "@/components/ui/server-image";
 import { getDictionary } from "@/lib/dictionary";
 import {
   ArticleJsonLd,
@@ -179,6 +180,10 @@ export default async function BlogDetailPage({
         </div>
       </header>
 
+      <MediaScope sources={[
+        post.featured_image_url,
+        ...Array.from(post.content_markdown.matchAll(/!\[[^\]]*\]\(([^)\s"]+)/g), m => m[1]),
+      ]}>
       {/* Featured Image with Caption if custom or captioned */}
       {post.featured_image_url &&
         (post.featured_image_caption ||
@@ -306,6 +311,7 @@ export default async function BlogDetailPage({
           )}
         </div>
       </article>
+      </MediaScope>
 
       {/* Related Guides */}
       <section className="py-16 bg-white border-t border-[#EAE3D6]">

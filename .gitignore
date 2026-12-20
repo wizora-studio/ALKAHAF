@@ -49,3 +49,5 @@ next-env.d.ts
 *.db
 *.db-wal
 *.db-shm
+/live-speed.json
+/previous-speed.json

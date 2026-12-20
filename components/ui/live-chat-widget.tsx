@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/cms-image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   BookOpen, CalendarDays, CheckCircle2, ChevronDown, ChevronRight, Clock3,

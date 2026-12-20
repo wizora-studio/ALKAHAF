@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/server-image";
 import { ArrowRight, LucideIcon } from "lucide-react";
 
 interface PagesHeroProps {
@@ -138,7 +138,7 @@ const PagesHero = ({
                     fill
                     priority
                     quality={85}
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    sizes="(max-width: 767px) calc(100vw - 58px), (max-width: 1359px) calc(50vw - 68px), 598px"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div

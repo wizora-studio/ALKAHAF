@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/cms-image";
 import { isDynamicImageSrc } from "@/lib/cms-sections";
 import { parseRichMarkdown, type RichInlineToken } from "@/lib/rich-text";
 

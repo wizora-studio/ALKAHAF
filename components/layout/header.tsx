@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import React, { useEffect, useId, useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/cms-image";
 import {
   ArrowRight, BookMarked, BookOpen, ChevronDown, Headphones,
   Languages, Laptop, Menu, MessageCircle, Mic, Smile, UserRound, Users, X, type LucideIcon,

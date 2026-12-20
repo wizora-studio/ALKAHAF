@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/server-image";
 import Navbar from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import ContactForm from "@/components/sections/contact-form";

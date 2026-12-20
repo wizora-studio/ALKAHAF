@@ -12,7 +12,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/server-image";
 import FAQSection from "@/components/sections/faq";
 import PagesHero from "@/components/sections/pageshero";
 import ContactForm from "@/components/sections/contact-form";

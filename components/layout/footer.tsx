@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/cms-image";
 import { usePathname } from "next/navigation";
 import { Globe, Phone, ArrowRight, Sparkles } from "lucide-react";
 import { FaInstagram, FaWhatsapp } from "@/components/ui/social-icons";
@@ -153,6 +153,7 @@ const Footer: React.FC<FooterProps> = ({ lang: propLang, dict }) => {
                 unoptimized={isDynamicImageSrc(footerLogoSrc)}
                 width={1280}
                 height={932}
+                sizes="(min-width: 640px) 132px, 122px"
                 className="relative h-22 sm:h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </Link>

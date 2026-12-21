@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "../globals.css";
 import DeferredLiveChat from "@/components/ui/deferred-live-chat";
+import SmartRouteLoader from "@/components/ui/smart-route-loader";
 import MotionProvider from "@/components/providers/motion-provider";
 import Script from "next/script";
 import { Toaster } from "sonner";
@@ -153,7 +154,10 @@ export default async function RootLayout({
             <SiteCmsProvider initialGlobalSections={globalSections}>
               <MediaScope sources={[globalSections.logoUrl, globalSections["footer.logoUrl"]]}>
                 {children}
-                <VisitorOnly><DeferredLiveChat /></VisitorOnly>
+                <VisitorOnly>
+                  <SmartRouteLoader />
+                  <DeferredLiveChat />
+                </VisitorOnly>
               </MediaScope>
             </SiteCmsProvider>
           </UltraModeProvider>

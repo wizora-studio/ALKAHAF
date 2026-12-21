@@ -1,0 +1,387 @@
+.barTrack {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  z-index: 130;
+  pointer-events: none;
+  background: rgb(11 54 42 / 0.14);
+  overflow: hidden;
+  transition: opacity 220ms ease;
+}
+
+.barFill {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #0b362a 0%, #155945 40%, #c69e4b 76%, #f0d386 100%);
+  box-shadow: 0 0 12px rgb(231 198 117 / 0.65);
+  animation: progressGlide 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  overflow: hidden;
+}
+
+.barFill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.55) 50%, transparent 100%);
+  animation: shimmerSweep 1.35s ease-in-out infinite;
+}
+
+.barComplete {
+  transform: scaleX(1);
+  animation: none;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.barComplete::after {
+  animation: none;
+  opacity: 0;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 50% 46%, rgb(198 158 75 / 0.16) 0%, rgb(7 36 27 / 0.44) 56%, rgb(4 22 16 / 0.58) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 1;
+  transition: opacity 220ms ease;
+  animation: backdropIn 240ms ease-out;
+}
+
+.leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card {
+  position: relative;
+  width: min(352px, 100%);
+  padding: 34px 30px 28px;
+  border-radius: 30px;
+  overflow: hidden;
+  background-color: #fffefa;
+  background-image:
+    radial-gradient(circle at 50% 20%, rgb(231 198 117 / 0.16) 0%, transparent 56%),
+    linear-gradient(165deg, #fffefa 0%, #faf5e8 58%, #f3ebd6 100%);
+  border: 1px solid rgb(198 158 75 / 0.58);
+  box-shadow:
+    0 30px 80px rgb(5 27 20 / 0.34),
+    0 8px 24px rgb(11 54 42 / 0.14),
+    inset 0 1px 0 rgb(255 255 255 / 0.92);
+  text-align: center;
+  animation: cardEnter 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.leaving .card {
+  transform: translateY(4px) scale(0.985);
+}
+
+.patternOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.065;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%230B362A' stroke-width='0.8'%3E%3Cpath d='M32 4 L39 25 L60 32 L39 39 L32 60 L25 39 L4 32 L25 25 Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at 50% 24%, black 0%, rgb(0 0 0 / 0.35) 55%, transparent 88%);
+  -webkit-mask-image: radial-gradient(circle at 50% 24%, black 0%, rgb(0 0 0 / 0.35) 55%, transparent 88%);
+}
+
+.topAccent {
+  position: absolute;
+  top: 0;
+  left: 18%;
+  right: 18%;
+  height: 2.5px;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(90deg, transparent, #c69e4b 30%, #f0d386 50%, #c69e4b 70%, transparent);
+  pointer-events: none;
+}
+
+.innerFrame {
+  position: absolute;
+  inset: 7px;
+  border-radius: 23px;
+  border: 1px solid rgb(198 158 75 / 0.28);
+  pointer-events: none;
+}
+
+.emblemWrap {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ambientGlow {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(198 158 75 / 0.3) 0%, transparent 70%);
+  animation: glowPulse 2.4s ease-in-out infinite;
+}
+
+.ringHalo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed rgb(198 158 75 / 0.55);
+  animation: spinSlow 9s linear infinite;
+}
+
+.ringOuter {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 2.5px solid rgb(11 54 42 / 0.1);
+  border-top-color: #0b362a;
+  border-right-color: #c69e4b;
+  animation: spinSlow 1.3s cubic-bezier(0.5, 0.15, 0.5, 0.85) infinite;
+}
+
+.ringInner {
+  position: absolute;
+  inset: 15px;
+  border-radius: 50%;
+  border: 1.5px solid rgb(198 158 75 / 0.16);
+  border-bottom-color: #c69e4b;
+  border-left-color: rgb(11 54 42 / 0.45);
+  animation: spinReverse 2.1s linear infinite;
+}
+
+.core {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #135442 0%, #0b362a 60%, #062119 100%);
+  color: #f0d386;
+  border: 1px solid rgb(231 198 117 / 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 8px 22px rgb(11 54 42 / 0.32),
+    inset 0 1px 0 rgb(255 255 255 / 0.16);
+  animation: gentleFloat 2.4s ease-in-out infinite;
+}
+
+.eyebrow {
+  position: relative;
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9f7a38;
+  margin-bottom: 4px;
+}
+
+.brand {
+  position: relative;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 23px;
+  font-weight: 700;
+  color: #0b362a;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+}
+
+.divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px auto 11px;
+}
+
+.dividerLineLeft,
+.dividerLineRight {
+  width: 34px;
+  height: 1px;
+  border-radius: 999px;
+}
+
+.dividerLineLeft {
+  background: linear-gradient(90deg, transparent, rgb(198 158 75 / 0.7));
+}
+
+.dividerLineRight {
+  background: linear-gradient(90deg, rgb(198 158 75 / 0.7), transparent);
+}
+
+.dividerDiamond {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border: 1px solid #c69e4b;
+  background: #fffefa;
+}
+
+.message {
+  position: relative;
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #354b43;
+  line-height: 1.45;
+  min-height: 20px;
+  animation: messageFade 280ms ease-out;
+}
+
+.meterTrack {
+  position: relative;
+  width: 148px;
+  height: 4px;
+  margin: 16px auto 0;
+  border-radius: 999px;
+  background: rgb(11 54 42 / 0.1);
+  overflow: hidden;
+  border: 1px solid rgb(198 158 75 / 0.22);
+}
+
+.meterBeam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 48%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0b362a 0%, #c69e4b 58%, #f0d386 100%);
+  animation: meterSlide 1.15s ease-in-out infinite alternate;
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes progressGlide {
+  0% {
+    transform: scaleX(0.08);
+  }
+  32% {
+    transform: scaleX(0.48);
+  }
+  68% {
+    transform: scaleX(0.76);
+  }
+  100% {
+    transform: scaleX(0.9);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.035);
+  }
+}
+
+@keyframes messageFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes meterSlide {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(108%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .card,
+  .ambientGlow,
+  .ringHalo,
+  .ringOuter,
+  .ringInner,
+  .core,
+  .message,
+  .meterBeam,
+  .barFill,
+  .barFill::after {
+    animation: none;
+  }
+
+  .barFill {
+    transform: scaleX(0.72);
+  }
+
+  .meterBeam {
+    left: 28%;
+  }
+}

@@ -38,6 +38,15 @@ export default async function BlogIndexPage() {
     listPublicBlogCards(),
   ]);
   const s = cmsPage?.sections;
+  const usesLegacyCutout =
+    !cmsPage?.hero_image_url || cmsPage.hero_image_url === "/images/quran-hero.png";
+  const heroImageSrc = usesLegacyCutout
+    ? "/images/blog-guides-hero.png"
+    : cmsPage.hero_image_url;
+  const heroImageAlt = usesLegacyCutout
+    ? "Open Holy Quran on a carved dark walnut rehal stand with wooden tasbih beads and leather notebook in a sunlit emerald and ivory Islamic study library"
+    : cmsPage?.hero_image_alt ||
+      "Open Holy Quran on a carved dark walnut rehal stand with wooden tasbih beads and leather notebook in a sunlit emerald and ivory Islamic study library";
 
   return (
     <main className="bg-[#FCFBF8] text-[#2D1C13] overflow-hidden min-h-screen">
@@ -50,10 +59,8 @@ export default async function BlogIndexPage() {
           cmsPage?.subtitle ||
           "Practical, scholar-reviewed educational articles for parents, adult beginners, and students learning the Holy Quran online."
         }
-        imageSrc={cmsPage?.hero_image_url || "/images/blog-guides-hero.png"}
-        imageAlt={
-          cmsPage?.hero_image_alt || "Open Holy Quran on a carved dark walnut rehal stand with wooden tasbih beads and leather notebook in a sunlit emerald and ivory Islamic study library"
-        }
+        imageSrc={heroImageSrc}
+        imageAlt={heroImageAlt}
         badge={{
           text: cmsPage?.hero_badge || "Reviewed by Our Academic Council",
           icon: BookOpen,

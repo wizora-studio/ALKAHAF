@@ -265,7 +265,7 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
                 width={256}
                 height={256}
                 sizes="(min-width: 1024px) 56px, 44px"
-                priority
+                loading="eager"
                 className="relative h-11 md:h-11 lg:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </span>

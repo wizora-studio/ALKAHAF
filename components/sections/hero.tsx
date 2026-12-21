@@ -128,7 +128,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ cmsPage }) => {
                   src="/images/bismillah-compact.png"
                   alt="Bismillah ir-Rahman ir-Rahim"
                   fill
-                  priority
+                  loading="eager"
                   quality={85}
                   sizes="(max-width: 640px) 175px, (max-width: 1024px) 210px, 260px"
                   className="object-contain object-center"

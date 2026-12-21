@@ -40,8 +40,9 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },
   images: {
-    // Encode large source PNGs as WebP for a faster first image request.
-    formats: ["image/webp"],
+    // Serve AVIF first (smaller at equal visual quality), with WebP fallback.
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400,
     qualities: [75, 85, 95, 100],
     // Cap delivered widths at the largest size any hero actually displays,
     // so large source files are not sent to browsers at full resolution.
@@ -191,6 +192,15 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
       },
     ];
   },

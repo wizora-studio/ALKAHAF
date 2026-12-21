@@ -135,8 +135,12 @@ function ContactFields({ draft, update, onCountryChosen }: {
   );
 }
 
-export default function LiveChatWidget() {
-  const [open, setOpen] = useState(false);
+export default function LiveChatWidget({
+  initialOpen = false,
+}: {
+  initialOpen?: boolean;
+}) {
+  const [open, setOpen] = useState(initialOpen);
   const [topic, setTopic] = useState<Topic | null>(null);
   const detectedCountry = useRef<Country>(getInitialVisitorCountry());
   const countryTouched = useRef(false);
@@ -150,6 +154,7 @@ export default function LiveChatWidget() {
   const body = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!open) return;
     let active = true;
     fetchGeoVisitorCountry().then((geoCountry) => {
       if (!active || !geoCountry) return;
@@ -163,7 +168,7 @@ export default function LiveChatWidget() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [open]);
 
   function close() {
     setOpen(false);

@@ -6,7 +6,6 @@ import DeferredLiveChat from "@/components/ui/deferred-live-chat";
 import SmartRouteLoader from "@/components/ui/smart-route-loader";
 import MotionProvider from "@/components/providers/motion-provider";
 import Script from "next/script";
-import { Toaster } from "sonner";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
@@ -162,7 +161,6 @@ export default async function RootLayout({
             </SiteCmsProvider>
           </UltraModeProvider>
         </MotionProvider>
-        <Toaster position="top-center" richColors />
         <VisitorOnly>
             <Analytics />
             <SpeedInsights />
@@ -177,7 +175,6 @@ export default async function RootLayout({
                 gtag('js', new Date());
 
                 gtag('config', 'G-9283Z62J9W');
-                gtag('config', 'G-V6B9LM38BJ');
               `}
             </Script>
         </VisitorOnly>

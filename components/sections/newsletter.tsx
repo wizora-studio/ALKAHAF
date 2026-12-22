@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Mail, Loader2, Sparkles } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/lazy-toast";
 import { subscribeNewsletter } from "@/app/actions/send-email";
 import { useSiteCms } from "@/components/context/site-cms-context";
 import { cmsText } from "@/lib/cms-sections";

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Check, ChevronDown, Monitor, Loader2, Sparkles } from "lucide-react";
 import { FaWhatsapp } from "@/components/ui/social-icons";
 import { sendEnrollmentEmail } from "@/app/actions/send-email";
-import { toast } from "sonner";
+import { toast } from "@/lib/lazy-toast";
 import PhoneInput from "@/components/ui/phone-input";
 import CountrySelect from "@/components/ui/country-select";
 import { cmsText } from "@/lib/cms-sections";

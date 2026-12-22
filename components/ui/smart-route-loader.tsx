@@ -7,6 +7,7 @@ import styles from "./smart-route-loader.module.css";
 // Only reveal the loader when navigation genuinely stalls (>= 300ms).
 // Normal fast navigations complete before the timer fires, so nothing flashes.
 const SHOW_DELAY_MS = 300;
+const CARD_DELAY_MS = 1500;
 const FADE_OUT_MS = 220;
 const MAX_WAIT_MS = 10_000;
 
@@ -23,16 +24,19 @@ function SmartRouteLoaderInner() {
 
   const [phase, setPhase] = useState<"idle" | "visible" | "leaving">("idle");
   const [messageIndex, setMessageIndex] = useState(0);
+  const [showCard, setShowCard] = useState(false);
 
   const navigatingRef = useRef(false);
   const lastRouteRef = useRef(routeKey);
   const showTimerRef = useRef<number | undefined>(undefined);
+  const cardTimerRef = useRef<number | undefined>(undefined);
   const fadeTimerRef = useRef<number | undefined>(undefined);
   const maxTimerRef = useRef<number | undefined>(undefined);
   const msgTimer1Ref = useRef<number | undefined>(undefined);
   const msgTimer2Ref = useRef<number | undefined>(undefined);
 
   const clearAllTimers = useCallback(() => {
+    window.clearTimeout(cardTimerRef.current);
     window.clearTimeout(showTimerRef.current);
     window.clearTimeout(fadeTimerRef.current);
     window.clearTimeout(maxTimerRef.current);
@@ -42,32 +46,30 @@ function SmartRouteLoaderInner() {
 
   const finishNavigation = useCallback(() => {
     navigatingRef.current = false;
-    window.clearTimeout(showTimerRef.current);
-    window.clearTimeout(maxTimerRef.current);
-    window.clearTimeout(msgTimer1Ref.current);
-    window.clearTimeout(msgTimer2Ref.current);
-    setPhase((prev) => {
-      if (prev === "idle") return "idle";
-      window.clearTimeout(fadeTimerRef.current);
-      fadeTimerRef.current = window.setTimeout(() => {
-        setPhase("idle");
-        setMessageIndex(0);
-      }, FADE_OUT_MS);
-      return "leaving";
-    });
-  }, []);
+    clearAllTimers();
+    setPhase((prev) => prev === "idle" ? "idle" : "leaving");
+    fadeTimerRef.current = window.setTimeout(() => setPhase("idle"), FADE_OUT_MS);
+  }, [clearAllTimers]);
 
   const startNavigation = useCallback(() => {
     clearAllTimers();
     navigatingRef.current = true;
+    setPhase("idle");
+    setShowCard(false);
     setMessageIndex(0);
 
     showTimerRef.current = window.setTimeout(() => {
       if (!navigatingRef.current) return;
       setPhase("visible");
+    }, SHOW_DELAY_MS);
+
+    // Ordinary network latency only needs a thin progress bar.
+    cardTimerRef.current = window.setTimeout(() => {
+      if (!navigatingRef.current) return;
+      setShowCard(true);
       msgTimer1Ref.current = window.setTimeout(() => setMessageIndex(1), 2200);
       msgTimer2Ref.current = window.setTimeout(() => setMessageIndex(2), 4800);
-    }, SHOW_DELAY_MS);
+    }, CARD_DELAY_MS);
 
     maxTimerRef.current = window.setTimeout(() => {
       finishNavigation();
@@ -158,6 +160,7 @@ function SmartRouteLoaderInner() {
         <div className={`${styles.barFill} ${isLeaving ? styles.barComplete : ""}`} />
       </div>
 
+      {!showCard ? <span className="sr-only">{MESSAGES[0]}</span> :
       <div className={`${styles.backdrop} ${isLeaving ? styles.leaving : ""}`}>
         <div className={styles.card}>
           <span aria-hidden="true" className={styles.patternOverlay} />
@@ -208,7 +211,7 @@ function SmartRouteLoaderInner() {
             <span className={styles.meterBeam} />
           </div>
         </div>
-      </div>
+      </div>}
     </div>
   );
 }

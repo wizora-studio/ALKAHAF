@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type ComponentProps } from "react";
 // A visible menu or article grid should not fetch every destination. Let
 // Next handle deduplication, routing and cache expiry for the chosen link.
 export default function IntentLink({
-  onPointerEnter, onPointerLeave, onFocus, onBlur, ...props
+  onPointerEnter, onPointerLeave, onFocus, onBlur, onClick, ...props
 }: Omit<ComponentProps<typeof NextLink>, "prefetch">) {
   const [intent, setIntent] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -16,11 +16,19 @@ export default function IntentLink({
     <NextLink
       {...props}
       prefetch={intent}
+      onClick={(event) => {
+        // Don't start a speculative route fetch during the actual navigation.
+        window.clearTimeout(timer.current);
+        setIntent(false);
+        onClick?.(event);
+      }}
       onPointerEnter={(event) => {
         onPointerEnter?.(event);
         if (event.pointerType !== "mouse" || event.defaultPrevented) return;
         window.clearTimeout(timer.current);
-        timer.current = window.setTimeout(() => setIntent(true), 100);
+        // Short hovers often turn into a click before Next can fetch even
+        // the route tree. Reserve prefetch for a deliberate pause.
+        timer.current = window.setTimeout(() => setIntent(true), 450);
       }}
       onPointerLeave={(event) => {
         onPointerLeave?.(event);

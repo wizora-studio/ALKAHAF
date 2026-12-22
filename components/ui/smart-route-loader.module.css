@@ -51,8 +51,6 @@
   padding: 20px;
   background:
     radial-gradient(circle at 50% 46%, rgb(198 158 75 / 0.16) 0%, rgb(7 36 27 / 0.44) 56%, rgb(4 22 16 / 0.58) 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   opacity: 1;
   transition: opacity 220ms ease;
   animation: backdropIn 240ms ease-out;

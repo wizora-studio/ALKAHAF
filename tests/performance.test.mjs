@@ -62,6 +62,35 @@ test("a burst across different routes shares a bounded redirect index and refres
   assert.equal(calls, 2);
 });
 
+test("repeat pages don't wait for the shared refresh, but new paths and hard expiry do", async () => {
+  let now = 0, calls = 0;
+  const signal = new AbortController().signal;
+  const jobs = [];
+  const defer = work => jobs.push(work);
+  const refresh = Promise.withResolvers();
+  const check = createRedirectIndex(async () => {
+    calls++;
+    if (calls === 1) return new Set(["/old"]);
+    if (calls === 2) return refresh.promise;
+    return new Set(["/changed"]);
+  }, () => now);
+  assert.equal(await check("/about", signal, defer), false);
+  assert.equal(await check("/old", signal, defer), true);
+  now = 16000;
+  assert.equal(await check("/about", signal, defer), false);
+  assert.equal(await check("/old", signal, defer), true);
+  const unfamiliar = check("/new", signal, defer);
+  assert.equal(calls, 2);
+  assert.equal(jobs.length, 2);
+  refresh.resolve(new Set(["/about", "/new"]));
+  await Promise.all(jobs);
+  assert.equal(await unfamiliar, true);
+  assert.equal(await check("/about", signal, defer), true);
+  now += 60000;
+  assert.equal(await check("/about", signal, defer), false);
+  assert.equal(calls, 3);
+});
+
 test("a failed or truncated index never suppresses active redirect lookups", async () => {
   let calls = 0;
   const signal = new AbortController().signal;

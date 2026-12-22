@@ -1,4 +1,4 @@
-import { type NextRequest, NextResponse } from "next/server";
+import { type NextFetchEvent, type NextRequest, NextResponse } from "next/server";
 import { ADMIN_BASE_PATH, ADMIN_LOGIN_PATH, adminHref } from "@/lib/admin-routes";
 import { mayHaveRedirect } from "@/services/redirect-index";
 
@@ -32,7 +32,7 @@ async function checkIsAdminRequest(request: NextRequest): Promise<{
   return { isAuthenticated: false, supabaseResponse: null };
 }
 
-export async function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const pathname = request.nextUrl.pathname;
 
   // ── Secret Admin Portal (/noor-desk-9402) ──────────────────────
@@ -80,7 +80,8 @@ export async function proxy(request: NextRequest) {
   ) {
     try {
       const signal = AbortSignal.timeout(700);
-      if (!(await mayHaveRedirect(pathname, signal))) return NextResponse.next();
+      const possible = await mayHaveRedirect(pathname, signal, work => event.waitUntil(work));
+      if (!possible) return NextResponse.next();
       const { lookupActiveRedirect } = await import("@/services/redirect-lookup");
       const redirect = await lookupActiveRedirect(pathname, signal);
       if (redirect?.destination_path) {

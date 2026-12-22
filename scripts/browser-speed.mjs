@@ -95,6 +95,28 @@ async function checkNavigation() {
     await page.waitForURL(origin + "/courses/tajweed", {timeout:10000});
     await page.locator("h1").first().waitFor({timeout:5000});
     console.log("Navigation check passed: no idle routes, only the hovered course prefetched.");
+
+    // Hold a real navigation open to expose late hover timers and loader flashes.
+    let requests = 0;
+    await page.route("**/about?*", async route => {
+      if (route.request().headers().rsc === "1") {
+        requests++;
+        await wait(900);
+      }
+      await route.continue();
+    });
+    const about = page.locator('nav a[href="/about"]:visible').first();
+    await about.hover();
+    await page.waitForTimeout(180);
+    await about.click();
+    const progress = page.locator('[data-smart-loader="true"]');
+    await progress.locator(":scope > div").first().waitFor({timeout:3000});
+    await page.waitForTimeout(200);
+    if (await progress.locator("svg").count()) throw new Error("Full card appeared on a short wait");
+    await page.waitForURL(origin + "/about", {timeout:10000});
+    await progress.waitFor({state:"detached",timeout:3000});
+    if (requests !== 1) throw new Error("Expected one About route request on quick click, saw " + requests);
+    console.log("Quick click passed: one route request and no full-screen card.");
   } finally { await page.close(); }
 }
 

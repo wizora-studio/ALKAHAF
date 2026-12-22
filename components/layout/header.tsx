@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "@/components/ui/intent-link";
+import { usePathname } from "next/navigation";
 import React, { useEffect, useId, useRef, useState } from "react";
 import Image from "@/components/ui/cms-image";
 import {
@@ -18,6 +19,18 @@ interface NavbarProps {
 
 type NavLink = { key: string; label: string; href: string };
 type ProgramLink = { label: string; href: string; icon: LucideIcon; key?: string };
+
+// Keep this list small and public. A CMS link can point anywhere, including
+// outside the site. Let Next manage the lifetime of the actual route data.
+const mainRoutes = ["/", "/about", "/admissions", "/contact", "/blog", "/free-trial"];
+const courseRoutes = ["/courses/tajweed", "/courses/noorani-qaida", "/courses/hifz", "/courses/arabic"];
+function canWarmMenu() {
+  if (process.env.NODE_ENV !== "production" || window.self !== window.top) return false;
+  const connection = (navigator as Navigator & {
+    connection?: { saveData?: boolean; effectiveType?: string };
+  }).connection;
+  return !connection?.saveData && !connection?.effectiveType?.includes("2g");
+}
 
 const courses = [
   { label: "Noorani Qaida & Nazra", href: "/courses/noorani-qaida", icon: BookOpen },
@@ -49,6 +62,8 @@ function ProgramsDropdown({
 }) {
   const [mode, setMode] = useState<"closed" | "hover" | "expanded">("closed");
   const open = mode !== "closed";
+  const pathname = usePathname();
+  const [warmCourses, setWarmCourses] = useState(false);
   const listId = useId();
   const item = useRef<HTMLLIElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -61,6 +76,13 @@ function ProgramsDropdown({
     setMode("closed");
     onNavigate?.();
   }
+
+  useEffect(() => {
+    if (!open || warmCourses || !canWarmMenu()) return;
+    // Skip incidental passes across the dropdown.
+    const timer = window.setTimeout(() => setWarmCourses(true), 120);
+    return () => window.clearTimeout(timer);
+  }, [open, warmCourses]);
 
   useEffect(() => {
     if (!open) return;
@@ -134,6 +156,7 @@ function ProgramsDropdown({
                     <li key={link.key ?? link.href}>
                       <Link
                         href={link.href}
+                        warm={open && warmCourses && link.href !== pathname && courseRoutes.includes(link.href)}
                         onClick={navigate}
                         className={`flex min-h-10 items-center gap-2.5 rounded-lg px-2 py-2 text-[13px] font-medium transition-colors md:px-3 md:text-sm ${
                           isUltraMode ? "hover:bg-[#103928] focus-visible:bg-[#103928]" : "hover:bg-[#F6F1E5] focus-visible:bg-[#F6F1E5]"
@@ -151,7 +174,7 @@ function ProgramsDropdown({
             ))}
           </div>
           <div className="grid gap-1 bg-[#0B362A] px-2 py-1 text-[13px] font-semibold text-white md:grid-cols-2 md:gap-0 md:px-3">
-            <Link href={programs.href} onClick={navigate} className="flex items-center justify-between rounded-lg px-3 py-2.5 hover:text-[#E7C675] md:mr-3">
+            <Link href={programs.href} warm={open && warmCourses && programs.href === "/programs" && pathname !== "/programs"} onClick={navigate} className="flex items-center justify-between rounded-lg px-3 py-2.5 hover:text-[#E7C675] md:mr-3">
               <span>All <span data-cms="global.nav.programs.label" data-cms-href="global.nav.programs.href">{programs.label}</span></span>
               <ArrowRight size={16} className="text-[#E7C675]" />
             </Link>
@@ -166,6 +189,8 @@ function ProgramsDropdown({
 }
 
 const Navbar: React.FC<NavbarProps> = ({ dict }) => {
+  const pathname = usePathname();
+  const [warmNav, setWarmNav] = useState(false);
   const [openNavbar, setOpenNavbar] = useState(false);
   const { isUltraMode } = useUltraMode();
   const g = useSiteCms();
@@ -220,12 +245,26 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
   const brandName = cmsText(g, "brandName", "Al Kahaf Academy");
   const desktopCtaLabel = cmsText(g, "nav.ctaLabel", "Free 3-Day Trial");
   const desktopCtaHref = cmsHref(g, "nav.ctaHref", "/free-trial");
+  function warmLink(href: string) {
+    return warmNav && href !== pathname && mainRoutes.includes(href);
+  }
   const mobileCtaLabel = cmsText(g, "nav.mobileCtaLabel", "Free Trial");
   const mobileDrawerCtaLabel = cmsText(
     g,
     "nav.drawerCtaLabel",
     "Start Free 3-Day Trial →",
   );
+
+  useEffect(() => {
+    if (warmNav || !canWarmMenu()) return;
+    // Start before the pointer reaches a specific link, but never for an
+    // idle page, a touch scroll, or a visitor reading lower on the page.
+    function approach(event: PointerEvent) {
+      if (event.pointerType === "mouse" && event.clientY <= 200) setWarmNav(true);
+    }
+    window.addEventListener("pointermove", approach, { passive: true });
+    return () => window.removeEventListener("pointermove", approach);
+  }, [warmNav]);
 
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
@@ -247,7 +286,12 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
           : "bg-[#F9F6EE]/95 border-b-0 backdrop-blur-md text-[#0B362A]"
       }`}
     >
-      <nav className="mx-auto max-w-[1360px] w-full px-2 min-[360px]:px-4 py-3 md:py-0 lg:px-10">
+      <nav
+        className="mx-auto max-w-[1360px] w-full px-2 min-[360px]:px-4 py-3 md:py-0 lg:px-10"
+        onFocusCapture={event => {
+          if (event.target.matches(":focus-visible") && canWarmMenu()) setWarmNav(true);
+        }}
+      >
         <div className="flex md:h-20 items-center justify-between gap-2 md:gap-3 lg:gap-4">
           {/* LOGO */}
           <Link
@@ -297,6 +341,7 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
               <li key={item.key}>
                 <Link
                   href={item.href}
+                  warm={warmLink(item.href)}
                   className={desktopLinkClass}
                 >
                   <span
@@ -314,6 +359,7 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
           <div className="hidden md:flex items-center shrink-0">
             <Link
               href={desktopCtaHref}
+              warm={warmLink(desktopCtaHref)}
               className="inline-flex items-center justify-center h-9 lg:h-11 px-3.5 lg:px-6 rounded-full bg-[#0B362A] hover:bg-[#08291F] text-white font-semibold text-[11.5px] lg:text-sm whitespace-nowrap shadow-[0_4px_14px_rgba(11,54,42,0.2)] hover:-translate-y-0.5 active:scale-[0.98] transition-all"
             >
               <span data-cms="global.nav.ctaLabel" data-cms-href="global.nav.ctaHref">
@@ -326,6 +372,7 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
           <div className="flex items-center gap-1.5 min-[390px]:gap-2.5 md:hidden shrink-0">
             <Link
               href={desktopCtaHref}
+              warm={warmLink(desktopCtaHref)}
               className="inline-flex items-center justify-center h-9 px-2.5 min-[360px]:px-3.5 min-[390px]:px-4 rounded-full bg-[#0B362A] hover:bg-[#08291F] text-white font-semibold text-xs whitespace-nowrap shadow-xs active:scale-[0.98] transition-all"
             >
               <span data-cms="global.nav.mobileCtaLabel" data-cms-href="global.nav.ctaHref">
@@ -334,7 +381,10 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
             </Link>
 
             <button
-              onClick={() => setOpenNavbar((prev) => !prev)}
+              onClick={() => {
+                if (!openNavbar && canWarmMenu()) setWarmNav(true);
+                setOpenNavbar((prev) => !prev);
+              }}
               type="button"
               className={`p-1.5 transition-colors active:scale-95 ${
                 isUltraMode
@@ -376,6 +426,7 @@ const Navbar: React.FC<NavbarProps> = ({ dict }) => {
                 <li key={item.key}>
                   <Link
                     href={item.href}
+                    warm={warmLink(item.href)}
                     onClick={() => setOpenNavbar(false)}
                     className={mobileLinkClass}
                   >

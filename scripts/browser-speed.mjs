@@ -73,49 +73,59 @@ async function sample(route, mobile) {
 // artificial menu traffic on the production deployment.
 async function checkNavigation() {
   const page = await browser.newPage({ viewport: { width: 1360, height: 900 } });
-  const targets = new Set();
+  const targets = [];
   page.on("request", request => {
-    if (request.headers().rsc === "1") targets.add(new URL(request.url()).pathname);
+    if (request.headers().rsc === "1") targets.push(new URL(request.url()).pathname);
   });
   try {
     await page.goto(origin + "/blog", {waitUntil:"load"});
     await page.locator("footer").last().scrollIntoViewIfNeeded();
     await page.waitForTimeout(800);
+    if (targets.length) throw new Error("Unexpected idle navigation: " + targets.join(", "));
+    await page.evaluate(() => window.scrollTo({top:0, behavior:"instant"}));
+    await page.waitForTimeout(100);
+    await page.mouse.move(550,150);
+    await page.waitForTimeout(800);
+    const allowed = new Set(["/", "/about", "/contact", "/admissions", "/free-trial"]);
+    if (!targets.includes("/about") || targets.some(path => !allowed.has(path))) {
+      throw new Error("Unexpected main menu prefetch: " + targets.join(", "));
+    }
     await page.getByRole("button", {name:"Programs", exact:true}).hover();
     const course = page.locator('nav a[href="/courses/tajweed"]:visible');
     await course.waitFor({timeout:5000});
-    await page.waitForTimeout(400);
-    if (targets.size) throw new Error("Unexpected idle navigation: " + [...targets].join(", "));
-    await course.hover();
-    await page.waitForTimeout(650);
-    if (targets.size !== 1 || !targets.has("/courses/tajweed")) {
-      throw new Error("Hover should prefetch only the selected course: " + [...targets].join(", "));
+    await page.waitForTimeout(1200);
+    for (const path of ["/courses/tajweed","/courses/noorani-qaida","/courses/hifz","/courses/arabic","/programs"]) {
+      allowed.add(path);
     }
+    if (!targets.includes("/courses/tajweed") || targets.some(path => !allowed.has(path)) ||
+        targets.length > allowed.size * 2) throw new Error("Unexpected menu traffic: " + targets.join(", "));
+    targets.length = 0;
     await course.click();
     await page.waitForURL(origin + "/courses/tajweed", {timeout:10000});
     await page.locator("h1").first().waitFor({timeout:5000});
-    console.log("Navigation check passed: no idle routes, only the hovered course prefetched.");
+    if (targets.includes("/courses/tajweed")) throw new Error("Warm course click waited for another route request");
+    console.log("Navigation passed: no idle routes, bounded menu traffic, warm course opened from memory.");
 
     // Hold a real navigation open to expose late hover timers and loader flashes.
     let requests = 0;
-    await page.route("**/about?*", async route => {
+    await page.route("**/schedule?*", async route => {
       if (route.request().headers().rsc === "1") {
         requests++;
         await wait(900);
       }
       await route.continue();
     });
-    const about = page.locator('nav a[href="/about"]:visible').first();
-    await about.hover();
+    const schedule = page.locator('footer a[href="/schedule"]:visible').first();
+    await schedule.hover();
     await page.waitForTimeout(180);
-    await about.click();
+    await schedule.click();
     const progress = page.locator('[data-smart-loader="true"]');
     await progress.locator(":scope > div").first().waitFor({timeout:3000});
     await page.waitForTimeout(200);
     if (await progress.locator("svg").count()) throw new Error("Full card appeared on a short wait");
-    await page.waitForURL(origin + "/about", {timeout:10000});
+    await page.waitForURL(origin + "/schedule", {timeout:10000});
     await progress.waitFor({state:"detached",timeout:3000});
-    if (requests !== 1) throw new Error("Expected one About route request on quick click, saw " + requests);
+    if (requests !== 1) throw new Error("Expected one Schedule route request on quick click, saw " + requests);
     console.log("Quick click passed: one route request and no full-screen card.");
   } finally { await page.close(); }
 }

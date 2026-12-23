@@ -77,7 +77,7 @@ export default function AdminLoginPage() {
               Al Kahaf Academy
             </h1>
             <p className="text-sm text-[#C5A059] font-medium mt-1">
-              Admin Portal & Lead Management System
+              Main Admin Panel &amp; Visual Page Builder
             </p>
           </div>
         </div>
@@ -171,7 +171,7 @@ export default function AdminLoginPage() {
                   <span>Signing in...</span>
                 </>
               ) : (
-                <span>Sign In to Admin CRM</span>
+                <span>Sign In to Choose Workspace</span>
               )}
             </button>
           </form>

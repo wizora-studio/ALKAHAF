@@ -19,7 +19,9 @@ export default function AdminDashboardShell({
   const pathname = usePathname();
   const isFullViewportTool =
     pathname === adminHref("/builder") ||
-    pathname?.startsWith(adminHref("/builder/"));
+    pathname?.startsWith(adminHref("/builder/")) ||
+    pathname === adminHref("/workspace") ||
+    pathname?.startsWith(adminHref("/workspace/"));
 
   if (isFullViewportTool) {
     return <div className="min-h-screen bg-[#FCFBF8] text-[#2D1C13]">{children}</div>;

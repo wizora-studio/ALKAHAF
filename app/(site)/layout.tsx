@@ -175,6 +175,7 @@ export default async function RootLayout({
                 gtag('js', new Date());
 
                 gtag('config', 'G-9283Z62J9W');
+                gtag('config', 'G-V6B9LM38BJ');
               `}
             </Script>
         </VisitorOnly>

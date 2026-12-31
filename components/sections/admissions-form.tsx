@@ -70,20 +70,20 @@ export default function AdmissionsForm({
 
     const whatsappMessage = `*New Admission Application - Al Kahaf Academy*
 ━━━━━━━━━━━━━━━━━━━━━━
-👤 *Student Information:*
+*Student Information:*
 • *Name:* ${studentName}
 • *Age:* ${age} years old
 • *Gender:* ${genderDisplay}
 
-👨‍👩‍👧 *Contact Details:*
+*Contact Details:*
 • *Phone / WhatsApp:* ${phone}
 • *Location:* ${locationDisplay || "Not specified"}
 
-📖 *Program & Schedule:*
+*Program & Schedule:*
 • *Program:* ${programDisplay}
 • *Mode:* Online Classes
 
-${message ? `💬 *Notes / Questions :*\n${message}\n━━━━━━━━━━━━━━━━━━━━━━\n` : "━━━━━━━━━━━━━━━━━━━━━━\n"}Assalamu Alaikum Al Kahaf Academy, I have submitted my admission application. Please schedule my 3-day free trial session.`;
+${message ? `*Notes / Questions :*\n${message}\n━━━━━━━━━━━━━━━━━━━━━━\n` : "━━━━━━━━━━━━━━━━━━━━━━\n"}Assalamu Alaikum Al Kahaf Academy, I have submitted my admission application. Please schedule my 3-day free trial session.`;
 
     const leadDetails = [
       age ? `Age: ${age}` : "",

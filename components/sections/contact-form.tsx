@@ -27,9 +27,9 @@ export default function ContactForm({
 
     const whatsappMessage = `*New Contact Message - Al Kahaf Academy*
 ━━━━━━━━━━━━━━━━━━━━━━
-👤 *Full Name:* ${name}
-📞 *Customer Phone:* ${phone}
-💬 *Message:*
+*Full Name:* ${name}
+*Customer Phone:* ${phone}
+*Message:*
 ${message}
 ━━━━━━━━━━━━━━━━━━━━━━
 Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Please assist me.`;

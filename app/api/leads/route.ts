@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+import { sendContactEmail, sendEnrollmentEmail } from "@/app/actions/send-email";
 import { LEAD_SOURCES, type LeadSource } from "@/lib/crm-types";
 import { checkRateLimit, getClientIpFromHeaders } from "@/lib/rate-limit";
 import { createLead } from "@/services/leads.service";
@@ -59,6 +60,33 @@ export async function POST(request: Request) {
       city,
       source,
     });
+
+    // Finish the existing form notifications on the server. A second browser
+    // request could be cancelled by the immediate navigation to WhatsApp.
+    if (source === "Contact Form") {
+      const form = new FormData();
+      form.set("name", customerName);
+      form.set("phone", phone);
+      form.set("message", message || "");
+      after(async () => {
+        await sendContactEmail(form);
+      });
+    } else if (source === "Website" && body.enrollment && typeof body.enrollment === "object") {
+      const enrollment = body.enrollment as Record<string, unknown>;
+      const form = new FormData();
+      form.set("studentName", customerName);
+      form.set("phone", phone);
+      form.set("country", country || "");
+      form.set("city", city || "");
+      form.set("learningMode", "online");
+      form.set("age", String(enrollment.age ?? ""));
+      form.set("gender", String(enrollment.gender ?? ""));
+      form.set("program", String(enrollment.program ?? ""));
+      form.set("message", String(enrollment.notes ?? ""));
+      after(async () => {
+        await sendEnrollmentEmail(form);
+      });
+    }
 
     return NextResponse.json(
       {

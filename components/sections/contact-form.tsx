@@ -1,9 +1,7 @@
 "use client";
-import React, { useState } from "react";
-import { Phone, Clock, Send, Loader2, Globe } from "lucide-react";
-import { FaWhatsapp } from "@/components/ui/social-icons";
-import { sendContactEmail } from "@/app/actions/send-email";
-import { toast } from "@/lib/lazy-toast";
+import React from "react";
+import { Phone, Clock, Send, Globe } from "lucide-react";
+import { submitWhatsAppInquiry } from "@/lib/whatsapp-inquiry";
 import PhoneInput from "@/components/ui/phone-input";
 import { cmsText } from "@/lib/cms-sections";
 
@@ -14,21 +12,12 @@ export default function ContactForm({
   dict: any;
   cmsSections?: Record<string, string> | null;
 }) {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submittedData, setSubmittedData] = useState<{
-    url: string;
-    name: string;
-    phone: string;
-    message: string;
-  } | null>(null);
-
   const info = dict.info || {};
   const hours = dict.hours || {};
   const form = dict.form || dict;
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setIsSubmitting(true);
     const formElement = event.currentTarget;
     const formData = new FormData(formElement);
 
@@ -36,78 +25,23 @@ export default function ContactForm({
     const phone = (formData.get("phone") as string)?.trim() || "";
     const message = (formData.get("message") as string)?.trim() || "";
 
-    try {
-      const leadRes = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          customerName: name,
-          phone,
-          topic: "Contact Page Inquiry",
-          message: message || null,
-          source: "Contact Form",
-        }),
-      });
-
-      const leadData = (await leadRes.json().catch(() => ({}))) as {
-        error?: string;
-        lead?: { lead_code: string; phone: string };
-        businessWhatsAppNumber?: string;
-      };
-
-      if (!leadRes.ok || !leadData.lead) {
-        toast.error(
-          leadData.error || "Please check your name and phone number.",
-        );
-        return;
-      }
-
-      const businessDigits =
-        leadData.businessWhatsAppNumber || "923222597066";
-      const leadRef = leadData.lead.lead_code;
-      const savedCustomerPhone = leadData.lead.phone || phone;
-
-      const whatsappMessage = `*New Contact Message - Al Kahaf Academy*
+    const whatsappMessage = `*New Contact Message - Al Kahaf Academy*
 ━━━━━━━━━━━━━━━━━━━━━━
-🔖 *Lead Reference:* ${leadRef}
 👤 *Full Name:* ${name}
-📞 *Customer Phone:* ${savedCustomerPhone}
+📞 *Customer Phone:* ${phone}
 💬 *Message:*
 ${message}
 ━━━━━━━━━━━━━━━━━━━━━━
 Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Please assist me.`;
 
-      const waUrl = `https://wa.me/${businessDigits}?text=${encodeURIComponent(whatsappMessage)}`;
-
-      setSubmittedData({
-        url: waUrl,
-        name,
-        phone: savedCustomerPhone,
-        message,
-      });
-
-      toast.success(`Inquiry saved (${leadRef})! Connecting to WhatsApp...`);
-
-      // Open Al Kahaf's business WhatsApp only AFTER saving lead in database
-      try {
-        if (typeof window !== "undefined") {
-          window.open(waUrl, "_blank", "noopener,noreferrer");
-        }
-      } catch (e) {
-        console.error("Popup window error:", e);
-      }
-
-      // Background sync to legacy contact_inquiries / Resend if configured
-      try {
-        await sendContactEmail(formData);
-      } catch (err) {
-        console.warn("Background notification notice:", err);
-      }
-    } catch {
-      toast.error("Unable to save your inquiry. Please try again.");
-    } finally {
-      setIsSubmitting(false);
-    }
+    submitWhatsAppInquiry({
+      customerName: name,
+      phone,
+      topic: "Contact Page Inquiry",
+      message: message || null,
+      source: "Contact Form",
+    }, whatsappMessage);
+    formElement.reset();
   }
 
   return (
@@ -314,134 +248,69 @@ Assalamu Alaikum Al Kahaf Academy, I have sent an inquiry from the website. Plea
               {cmsText(cmsSections, "contact.formTitle", form.title || "Send a Message")}
             </h3>
 
-            {submittedData ? (
-              <div className="bg-[#F9F6EE] border-2 border-[#C69E4B]/50 rounded-2xl p-6 sm:p-8 text-center space-y-6">
-                <div className="w-16 h-16 bg-[#25D366]/15 text-[#25D366] rounded-full flex items-center justify-center mx-auto shadow-sm">
-                  <FaWhatsapp className="w-8 h-8" />
-                </div>
-
-                <div>
-                  <h4 className="text-xl sm:text-2xl font-serif font-bold text-[#0B362A]">
-                    Message Ready!
-                  </h4>
-                  <p className="text-sm text-[#354B43] mt-2 max-w-md mx-auto">
-                    Your inquiry has been prepared. Click below to continue
-                    directly on WhatsApp:
-                  </p>
-                </div>
-
-                <div className="bg-white p-4 rounded-xl border border-[#E6DFCE] text-left text-xs sm:text-sm text-[#0B362A] space-y-1.5 max-w-md mx-auto shadow-sm">
-                  <div>
-                    <span className="font-bold text-[#5C726A]">Name:</span>{" "}
-                    {submittedData.name}
-                  </div>
-                  <div>
-                    <span className="font-bold text-[#5C726A]">Phone:</span>{" "}
-                    {submittedData.phone}
-                  </div>
-                  {submittedData.message && (
-                    <div>
-                      <span className="font-bold text-[#5C726A]">Message:</span>{" "}
-                      {submittedData.message}
-                    </div>
-                  )}
-                </div>
-
-                <div className="space-y-3 max-w-md mx-auto">
-                  <a
-                    href={submittedData.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold rounded-xl shadow-[0_4px_14px_rgba(37,211,102,0.35)] flex items-center justify-center gap-2.5 transition active:scale-95 text-base"
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid sm:grid-cols-2 gap-5">
+                <div className="space-y-2">
+                  <label
+                    htmlFor="name"
+                    className="text-sm font-semibold text-[#0B362A]"
                   >
-                    <FaWhatsapp className="w-5 h-5" />
-                    <span>Open in WhatsApp (+92 322 2597066)</span>
-                  </a>
-
-                  <button
-                    type="button"
-                    onClick={() => setSubmittedData(null)}
-                    className="w-full py-2 text-xs text-[#5C726A] hover:text-[#0B362A] font-semibold transition cursor-pointer"
-                  >
-                    Send another message
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="name"
-                      className="text-sm font-semibold text-[#0B362A]"
-                    >
-                      {form.fullName || "Full Name"}
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      required
-                      className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all bg-[#F9F6EE] text-[#0B362A] placeholder:text-[#7D9089]"
-                      placeholder={
-                        form.fullNamePlaceholder || "Your full name"
-                      }
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="phone"
-                      className="text-sm font-semibold text-[#0B362A]"
-                    >
-                      {form.phone || "Phone / WhatsApp"}
-                    </label>
-                    <PhoneInput
-                      id="phone"
-                      name="phone"
-                      required
-                      placeholder={form.phonePlaceholder || "Phone number"}
-                    />
-                  </div>
+                    {form.fullName || "Full Name"}
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all bg-[#F9F6EE] text-[#0B362A] placeholder:text-[#7D9089]"
+                    placeholder={
+                      form.fullNamePlaceholder || "Your full name"
+                    }
+                  />
                 </div>
                 <div className="space-y-2">
                   <label
-                    htmlFor="message"
+                    htmlFor="phone"
                     className="text-sm font-semibold text-[#0B362A]"
                   >
-                    {form.message || "Message"}
+                    {form.phone || "Phone / WhatsApp"}
                   </label>
-                  <textarea
-                    id="message"
-                    name="message"
+                  <PhoneInput
+                    id="phone"
+                    name="phone"
                     required
-                    rows={4}
-                    className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all bg-[#F9F6EE] text-[#0B362A] placeholder:text-[#7D9089] resize-none"
-                    placeholder={
-                      form.messagePlaceholder || "How can we help you?"
-                    }
-                  ></textarea>
+                    placeholder={form.phonePlaceholder || "Phone number"}
+                  />
                 </div>
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full py-4 bg-gradient-to-r from-[#0F4536] via-[#0B362A] to-[#08291F] hover:from-[#135442] hover:to-[#0B362A] text-white border border-[#C69E4B]/55 font-bold rounded-xl transition-all shadow-[0_12px_28px_rgba(11,54,42,0.24)] flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed text-base cursor-pointer"
+              </div>
+              <div className="space-y-2">
+                <label
+                  htmlFor="message"
+                  className="text-sm font-semibold text-[#0B362A]"
                 >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin text-[#E7C675]" />
-                      <span>{form.sending || "Connecting..."}</span>
-                    </>
-                  ) : (
-                    <>
-                      <span data-cms="contact.submitLabel">
-                        {cmsText(cmsSections, "contact.submitLabel", form.submit || "Send Message")}
-                      </span>{" "}
-                      <Send className="w-4 h-4 text-[#E7C675]" />
-                    </>
-                  )}
-                </button>
-              </form>
-            )}
+                  {form.message || "Message"}
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows={4}
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all bg-[#F9F6EE] text-[#0B362A] placeholder:text-[#7D9089] resize-none"
+                  placeholder={
+                    form.messagePlaceholder || "How can we help you?"
+                  }
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                className="w-full py-4 bg-gradient-to-r from-[#0F4536] via-[#0B362A] to-[#08291F] hover:from-[#135442] hover:to-[#0B362A] text-white border border-[#C69E4B]/55 font-bold rounded-xl transition-all shadow-[0_12px_28px_rgba(11,54,42,0.24)] flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed text-base cursor-pointer"
+              >
+                <span data-cms="contact.submitLabel">
+                  {cmsText(cmsSections, "contact.submitLabel", form.submit || "Send Message")}
+                </span>{" "}
+                <Send className="w-4 h-4 text-[#E7C675]" />
+              </button>
+            </form>
           </div>
         </div>
       </div>

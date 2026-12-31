@@ -1,10 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Check, ChevronDown, Monitor, Loader2, Sparkles } from "lucide-react";
+import { Check, ChevronDown, Monitor, Sparkles } from "lucide-react";
 import { FaWhatsapp } from "@/components/ui/social-icons";
-import { sendEnrollmentEmail } from "@/app/actions/send-email";
-import { toast } from "@/lib/lazy-toast";
+import { submitWhatsAppInquiry } from "@/lib/whatsapp-inquiry";
 import PhoneInput from "@/components/ui/phone-input";
 import CountrySelect from "@/components/ui/country-select";
 import { cmsText } from "@/lib/cms-sections";
@@ -19,15 +18,8 @@ export default function AdmissionsForm({
   cmsSections?: Record<string, string> | null;
 }) {
   void lang;
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedCountryCode, setSelectedCountryCode] = useState("US");
   const [selectedProgram, setSelectedProgram] = useState("");
-  const [submittedData, setSubmittedData] = useState<{
-    url: string;
-    studentName: string;
-    program: string;
-    phone: string;
-  } | null>(null);
 
   useEffect(() => {
     const programParam = new URLSearchParams(window.location.search)
@@ -43,14 +35,11 @@ export default function AdmissionsForm({
     }
   }, []);
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setIsSubmitting(true);
 
     const formElement = event.currentTarget;
     const formData = new FormData(formElement);
-    formData.append("learningMode", "online");
-    formData.append("classType", "online");
 
     const studentName = (formData.get("studentName") as string)?.trim() || "";
     const age = (formData.get("age") as string)?.trim() || "";
@@ -96,67 +85,25 @@ export default function AdmissionsForm({
 
 ${message ? `💬 *Notes / Questions :*\n${message}\n━━━━━━━━━━━━━━━━━━━━━━\n` : "━━━━━━━━━━━━━━━━━━━━━━\n"}Assalamu Alaikum Al Kahaf Academy, I have submitted my admission application. Please schedule my 3-day free trial session.`;
 
-    const waUrl = `https://wa.me/923222597066?text=${encodeURIComponent(whatsappMessage)}`;
+    const leadDetails = [
+      age ? `Age: ${age}` : "",
+      genderDisplay ? `Gender: ${genderDisplay}` : "",
+      programDisplay ? `Program: ${programDisplay}` : "",
+      message ? `Notes: ${message}` : "",
+    ].filter(Boolean).join("\n");
 
-    // Save the lead in the admin CRM first, so it is not lost if the
-    // visitor never sends the WhatsApp message.
-    let leadSaved = false;
-    try {
-      const leadDetails = [
-        age ? `Age: ${age}` : "",
-        genderDisplay ? `Gender: ${genderDisplay}` : "",
-        programDisplay ? `Program: ${programDisplay}` : "",
-        message ? `Notes: ${message}` : "",
-      ]
-        .filter(Boolean)
-        .join("\n");
-      const leadResponse = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          customerName: studentName,
-          phone,
-          topic: programDisplay || "Free Trial",
-          message: leadDetails || null,
-          country: country || null,
-          city: city || null,
-          source: "Website",
-        }),
-      });
-      leadSaved = leadResponse.ok;
-    } catch (e) {
-      console.error("Lead save error:", e);
-    }
-
-    setSubmittedData({
-      url: waUrl,
-      studentName,
-      program: programDisplay,
+    submitWhatsAppInquiry({
+      customerName: studentName,
       phone,
-    });
-
-    try {
-      if (typeof window !== "undefined") {
-        window.open(waUrl, "_blank", "noopener,noreferrer");
-      }
-    } catch (e) {
-      console.error("Popup window error:", e);
-    }
-
-    try {
-      const result = await sendEnrollmentEmail(formData);
-      if (leadSaved || result.success) {
-        toast.success("Application submitted! Opening WhatsApp...");
-        formElement.reset();
-        setSelectedProgram("");
-      } else {
-        toast.info("Application ready! Please send the message on WhatsApp.");
-      }
-    } catch {
-      toast.info("Application ready! Please send the message on WhatsApp.");
-    } finally {
-      setIsSubmitting(false);
-    }
+      topic: programDisplay || "Free Trial",
+      message: leadDetails || null,
+      country: country || null,
+      city: city || null,
+      source: "Website",
+      enrollment: { age, gender: genderKey, program: programKey, notes: message },
+    }, whatsappMessage);
+    formElement.reset();
+    setSelectedProgram("");
   }
 
   return (
@@ -234,305 +181,236 @@ ${message ? `💬 *Notes / Questions :*\n${message}\n━━━━━━━━━
             </div>
           </div>
 
-          {submittedData ? (
-            <div className="p-8 sm:p-14 text-center space-y-6">
-              <div className="w-20 h-20 bg-[#0B362A] text-[#E7C675] border-2 border-[#C69E4B]/60 rounded-full flex items-center justify-center mx-auto shadow-md">
-                <Check className="w-10 h-10 stroke-[3]" />
-              </div>
+          <form onSubmit={handleSubmit} className="p-6 sm:p-12 space-y-8">
+            {/* Personal Information */}
+            <div className="space-y-6">
+              <h3 className="text-xl font-bold font-serif text-[#0B362A] flex items-center gap-3">
+                <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#0B362A] text-[#E7C675] border border-[#C69E4B]/50 text-sm font-bold shrink-0">
+                  1
+                </span>
+                <span>{dict.studentInfo || "Student Information"}</span>
+              </h3>
 
-              <div className="space-y-2">
-                <h3 className="text-2xl sm:text-3xl font-bold font-serif text-[#0B362A]">
-                  Application Submitted Successfully!
-                </h3>
-                <p className="text-[#354B43] max-w-lg mx-auto text-base">
-                  Thank you! Admission details for {submittedData.studentName} have been prepared for WhatsApp.
-                </p>
-              </div>
-
-              {/* Admission summary card */}
-              <div className="max-w-md mx-auto p-5 rounded-2xl bg-[#F9F6EE] border border-[#E6DFCE] text-left text-sm space-y-2.5 shadow-xs">
-                <div className="flex justify-between items-center py-1 border-b border-[#E6DFCE]">
-                  <span className="text-[#5C726A]">Student:</span>
-                  <span className="font-bold text-[#0B362A]">{submittedData.studentName}</span>
+              <div className="grid sm:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label
+                    htmlFor="studentName"
+                    className="text-sm font-semibold text-[#0B362A]"
+                  >
+                    {dict.fullName || "Full Name"}
+                  </label>
+                  <input
+                    type="text"
+                    id="studentName"
+                    name="studentName"
+                    required
+                    className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] bg-[#F9F6EE] text-[#0B362A] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all placeholder:text-[#7D9089]"
+                    placeholder={dict.fullNamePlaceholder || "Enter student's full name"}
+                  />
                 </div>
-                <div className="flex justify-between items-center py-1 border-b border-[#E6DFCE]">
-                  <span className="text-[#5C726A]">Program:</span>
-                  <span className="font-bold text-[#0B362A]">{submittedData.program}</span>
+                <div className="space-y-2">
+                  <label
+                    htmlFor="age"
+                    className="text-sm font-semibold text-[#0B362A]"
+                  >
+                    {dict.age || "Age"}
+                  </label>
+                  <input
+                    type="number"
+                    id="age"
+                    name="age"
+                    min="3"
+                    max="100"
+                    required
+                    className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] bg-[#F9F6EE] text-[#0B362A] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all placeholder:text-[#7D9089]"
+                    placeholder={dict.agePlaceholder || "Enter student's age"}
+                  />
                 </div>
-                <div className="flex justify-between items-center py-1">
-                  <span className="text-[#5C726A]">Phone:</span>
-                  <span className="font-semibold text-[#0B362A]">{submittedData.phone}</span>
+                <div className="space-y-2">
+                  <label
+                    htmlFor="gender"
+                    className="text-sm font-semibold text-[#0B362A]"
+                  >
+                    {dict.gender || "Gender"}
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="gender"
+                      name="gender"
+                      required
+                      className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] bg-[#F9F6EE] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all appearance-none text-[#0B362A]"
+                    >
+                      <option value="">{dict.genderLabel || "Select Gender"}</option>
+                      <option value="male">{dict.male || "Male"}</option>
+                      <option value="female">{dict.female || "Female"}</option>
+                    </select>
+                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#0B362A] pointer-events-none" />
+                  </div>
                 </div>
-              </div>
-
-              {/* WhatsApp Action */}
-              <div className="pt-2 max-w-md mx-auto space-y-3">
-                <a
-                  href={submittedData.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-4 px-6 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold rounded-xl shadow-lg shadow-[#25D366]/30 transition-all transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-3 text-base sm:text-lg cursor-pointer"
-                >
-                  <FaWhatsapp className="w-6 h-6" />
-                  <span>Send Details on WhatsApp</span>
-                </a>
-                <p className="text-xs text-[#5C726A]">
-                  If WhatsApp did not open automatically, click the button above to send your details to +92 322 2597066.
-                </p>
-              </div>
-
-              <div className="pt-6 border-t border-[#E6DFCE]">
-                <button
-                  type="button"
-                  onClick={() => setSubmittedData(null)}
-                  className="text-sm font-semibold text-[#0B362A] hover:text-[#9F7A38] hover:underline cursor-pointer"
-                >
-                  ← Submit another application
-                </button>
               </div>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="p-6 sm:p-12 space-y-8">
-              {/* Personal Information */}
-              <div className="space-y-6">
-                <h3 className="text-xl font-bold font-serif text-[#0B362A] flex items-center gap-3">
-                  <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#0B362A] text-[#E7C675] border border-[#C69E4B]/50 text-sm font-bold shrink-0">
-                    1
-                  </span>
-                  <span>{dict.studentInfo || "Student Information"}</span>
-                </h3>
 
-                <div className="grid sm:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="studentName"
-                      className="text-sm font-semibold text-[#0B362A]"
-                    >
-                      {dict.fullName || "Full Name"}
-                    </label>
-                    <input
-                      type="text"
-                      id="studentName"
-                      name="studentName"
-                      required
-                      className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] bg-[#F9F6EE] text-[#0B362A] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all placeholder:text-[#7D9089]"
-                      placeholder={dict.fullNamePlaceholder || "Enter student's full name"}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="age"
-                      className="text-sm font-semibold text-[#0B362A]"
-                    >
-                      {dict.age || "Age"}
-                    </label>
-                    <input
-                      type="number"
-                      id="age"
-                      name="age"
-                      min="3"
-                      max="100"
-                      required
-                      className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] bg-[#F9F6EE] text-[#0B362A] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all placeholder:text-[#7D9089]"
-                      placeholder={dict.agePlaceholder || "Enter student's age"}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="gender"
-                      className="text-sm font-semibold text-[#0B362A]"
-                    >
-                      {dict.gender || "Gender"}
-                    </label>
-                    <div className="relative">
-                      <select
-                        id="gender"
-                        name="gender"
-                        required
-                        className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] bg-[#F9F6EE] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all appearance-none text-[#0B362A]"
-                      >
-                        <option value="">{dict.genderLabel || "Select Gender"}</option>
-                        <option value="male">{dict.male || "Male"}</option>
-                        <option value="female">{dict.female || "Female"}</option>
-                      </select>
-                      <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#0B362A] pointer-events-none" />
-                    </div>
-                  </div>
+            {/* Parent / Contact Information */}
+            <div className="space-y-6 pt-2 border-t border-[#E6DFCE]/80">
+              <h3 className="text-xl font-bold font-serif text-[#0B362A] flex items-center gap-3 pt-4">
+                <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#0B362A] text-[#E7C675] border border-[#C69E4B]/50 text-sm font-bold shrink-0">
+                  2
+                </span>
+                <span>{dict.parentInfo || "Contact Information"}</span>
+              </h3>
+
+              <div className="grid sm:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label
+                    htmlFor="phone"
+                    className="text-sm font-semibold text-[#0B362A]"
+                  >
+                    {dict.phone || "Phone / WhatsApp Number"}
+                  </label>
+                  <PhoneInput
+                    id="phone"
+                    name="phone"
+                    required
+                    selectedCountryCode={selectedCountryCode}
+                    onCountryChange={(c) => setSelectedCountryCode(c.code)}
+                    placeholder={dict.phonePlaceholder}
+                    searchPlaceholder={dict.searchCountryPlaceholder || "Search country or code..."}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <label
+                    htmlFor="country"
+                    className="text-sm font-semibold text-[#0B362A]"
+                  >
+                    {dict.country || "Country"}
+                  </label>
+                  <CountrySelect
+                    id="country"
+                    name="country"
+                    required
+                    value={selectedCountryCode}
+                    onCountryChange={(c) => setSelectedCountryCode(c.code)}
+                    placeholder={dict.countryPlaceholder || "Select Country"}
+                    searchPlaceholder={dict.searchCountryPlaceholder || "Search country..."}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <label
+                    htmlFor="city"
+                    className="text-sm font-semibold text-[#0B362A]"
+                  >
+                    {dict.city || "City"}
+                  </label>
+                  <input
+                    type="text"
+                    id="city"
+                    name="city"
+                    required
+                    className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] bg-[#F9F6EE] text-[#0B362A] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all placeholder:text-[#7D9089]"
+                    placeholder={dict.cityPlaceholder || "Enter your city"}
+                  />
                 </div>
               </div>
+            </div>
 
-              {/* Parent / Contact Information */}
-              <div className="space-y-6 pt-2 border-t border-[#E6DFCE]/80">
-                <h3 className="text-xl font-bold font-serif text-[#0B362A] flex items-center gap-3 pt-4">
-                  <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#0B362A] text-[#E7C675] border border-[#C69E4B]/50 text-sm font-bold shrink-0">
-                    2
-                  </span>
-                  <span>{dict.parentInfo || "Contact Information"}</span>
-                </h3>
+            {/* Course Information */}
+            <div className="space-y-6 pt-2 border-t border-[#E6DFCE]/80">
+              <h3 className="text-xl font-bold font-serif text-[#0B362A] flex items-center gap-3 pt-4">
+                <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#0B362A] text-[#E7C675] border border-[#C69E4B]/50 text-sm font-bold shrink-0">
+                  3
+                </span>
+                <span>
+                  {dict.courseInfo || dict.programSelection || "Program & Schedule"} ({dict.online || "Online Classes"})
+                </span>
+              </h3>
 
-                <div className="grid sm:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="phone"
-                      className="text-sm font-semibold text-[#0B362A]"
-                    >
-                      {dict.phone || "Phone / WhatsApp Number"}
-                    </label>
-                    <PhoneInput
-                      id="phone"
-                      name="phone"
+              <div className="grid sm:grid-cols-2 gap-6">
+                <div className="space-y-2 sm:col-span-2">
+                  <label
+                    htmlFor="program"
+                    className="text-sm font-semibold text-[#0B362A]"
+                  >
+                    {dict.selectProgram || dict.program || "Select Program"}
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="program"
+                      name="program"
                       required
-                      selectedCountryCode={selectedCountryCode}
-                      onCountryChange={(c) => setSelectedCountryCode(c.code)}
-                      placeholder={dict.phonePlaceholder}
-                      searchPlaceholder={dict.searchCountryPlaceholder || "Search country or code..."}
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="country"
-                      className="text-sm font-semibold text-[#0B362A]"
+                      value={selectedProgram}
+                      onChange={(e) => setSelectedProgram(e.target.value)}
+                      className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] bg-[#F9F6EE] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all appearance-none text-[#0B362A]"
                     >
-                      {dict.country || "Country"}
-                    </label>
-                    <CountrySelect
-                      id="country"
-                      name="country"
-                      required
-                      value={selectedCountryCode}
-                      onCountryChange={(c) => setSelectedCountryCode(c.code)}
-                      placeholder={dict.countryPlaceholder || "Select Country"}
-                      searchPlaceholder={dict.searchCountryPlaceholder || "Search country..."}
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="city"
-                      className="text-sm font-semibold text-[#0B362A]"
-                    >
-                      {dict.city || "City"}
-                    </label>
-                    <input
-                      type="text"
-                      id="city"
-                      name="city"
-                      required
-                      className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] bg-[#F9F6EE] text-[#0B362A] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all placeholder:text-[#7D9089]"
-                      placeholder={dict.cityPlaceholder || "Enter your city"}
-                    />
+                      <option value="">{dict.chooseProgram || "Choose a Program"}</option>
+                      <option value="nazra">{dict.nazra || "Noorani Qaida / Nazra"}</option>
+                      <option value="hifz">{dict.hifz || "Quran Memorization (Hifz)"}</option>
+                      <option value="tajweed">{dict.tajweed || "Quran with Tajweed"}</option>
+                      <option value="urdu">{dict.urdu || "Urdu Language"}</option>
+                      <option value="arabic">{dict.arabic || "Arabic Language"}</option>
+                      <option value="islamic_studies">
+                        {dict.islamicStudies || "Islamic Studies"}
+                      </option>
+                    </select>
+                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#0B362A] pointer-events-none" />
                   </div>
                 </div>
+
               </div>
+            </div>
 
-              {/* Course Information */}
-              <div className="space-y-6 pt-2 border-t border-[#E6DFCE]/80">
-                <h3 className="text-xl font-bold font-serif text-[#0B362A] flex items-center gap-3 pt-4">
-                  <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#0B362A] text-[#E7C675] border border-[#C69E4B]/50 text-sm font-bold shrink-0">
-                    3
-                  </span>
-                  <span>
-                    {dict.courseInfo || dict.programSelection || "Program & Schedule"} ({dict.online || "Online Classes"})
-                  </span>
-                </h3>
+            <div className="space-y-2">
+              <label
+                htmlFor="message"
+                className="text-sm font-semibold text-[#0B362A]"
+              >
+                {dict.notes || dict.message || "Questions or Special Notes (Optional)"}
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows={4}
+                className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] bg-[#F9F6EE] text-[#0B362A] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all placeholder:text-[#7D9089] resize-none"
+                placeholder={dict.notesPlaceholder || dict.messagePlaceholder || "Tell us about your learning goals..."}
+              ></textarea>
+            </div>
 
-                <div className="grid sm:grid-cols-2 gap-6">
-                  <div className="space-y-2 sm:col-span-2">
-                    <label
-                      htmlFor="program"
-                      className="text-sm font-semibold text-[#0B362A]"
-                    >
-                      {dict.selectProgram || dict.program || "Select Program"}
-                    </label>
-                    <div className="relative">
-                      <select
-                        id="program"
-                        name="program"
-                        required
-                        value={selectedProgram}
-                        onChange={(e) => setSelectedProgram(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] bg-[#F9F6EE] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all appearance-none text-[#0B362A]"
-                      >
-                        <option value="">{dict.chooseProgram || "Choose a Program"}</option>
-                        <option value="nazra">{dict.nazra || "Noorani Qaida / Nazra"}</option>
-                        <option value="hifz">{dict.hifz || "Quran Memorization (Hifz)"}</option>
-                        <option value="tajweed">{dict.tajweed || "Quran with Tajweed"}</option>
-                        <option value="urdu">{dict.urdu || "Urdu Language"}</option>
-                        <option value="arabic">{dict.arabic || "Arabic Language"}</option>
-                        <option value="islamic_studies">
-                          {dict.islamicStudies || "Islamic Studies"}
-                        </option>
-                      </select>
-                      <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#0B362A] pointer-events-none" />
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <label
-                  htmlFor="message"
-                  className="text-sm font-semibold text-[#0B362A]"
-                >
-                  {dict.notes || dict.message || "Questions or Special Notes (Optional)"}
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={4}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E6DFCE] bg-[#F9F6EE] text-[#0B362A] focus:ring-2 focus:ring-[#C69E4B]/25 focus:border-[#0B362A] outline-none transition-all placeholder:text-[#7D9089] resize-none"
-                  placeholder={dict.notesPlaceholder || dict.messagePlaceholder || "Tell us about your learning goals..."}
-                ></textarea>
-              </div>
-
-              <div className="space-y-3">
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full py-4 px-8 bg-gradient-to-r from-[#0F4536] via-[#0B362A] to-[#08291F] hover:from-[#135442] hover:to-[#0B362A] text-white border border-[#C69E4B]/55 font-bold rounded-xl shadow-[0_14px_30px_rgba(11,54,42,0.24)] transition-all transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none cursor-pointer"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="w-5 h-5 animate-spin text-[#E7C675]" />
-                      <span>{dict?.sending || dict?.submitting || "Processing Application..."}</span>
-                    </>
-                  ) : (
-                    <>
-                      <span data-cms="admissionsForm.submitLabel">
-                        {cmsText(
-                          cmsSections,
-                          "admissionsForm.submitLabel",
-                          dict?.submit || "Submit Admission Application",
-                        )}
-                      </span>
-                      <Check className="w-5 h-5 text-[#E7C675]" />
-                    </>
+            <div className="space-y-3">
+              <button
+                type="submit"
+                className="w-full py-4 px-8 bg-gradient-to-r from-[#0F4536] via-[#0B362A] to-[#08291F] hover:from-[#135442] hover:to-[#0B362A] text-white border border-[#C69E4B]/55 font-bold rounded-xl shadow-[0_14px_30px_rgba(11,54,42,0.24)] transition-all transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none cursor-pointer"
+              >
+                <span data-cms="admissionsForm.submitLabel">
+                  {cmsText(
+                    cmsSections,
+                    "admissionsForm.submitLabel",
+                    dict?.submit || "Submit Admission Application",
                   )}
-                </button>
+                </span>
+                <Check className="w-5 h-5 text-[#E7C675]" />
+              </button>
 
-                <p className="text-center text-xs sm:text-sm text-[#4A5E57] flex items-center justify-center gap-2 font-medium">
-                  <FaWhatsapp className="w-4 h-4 text-[#25D366] shrink-0" />
-                  <span data-cms="admissionsForm.waHint">
-                    {cmsText(
-                      cmsSections,
-                      "admissionsForm.waHint",
-                      "Upon submission, your details will be sent to WhatsApp to schedule your 3-day free trial.",
-                    )}
-                  </span>
-                </p>
-              </div>
-
-              <p data-cms="admissionsForm.confMsg" className="text-center text-xs text-[#6B7F77]">
-                {cmsText(
-                  cmsSections,
-                  "admissionsForm.confMsg",
-                  dict?.confMsg || "Your information is protected. We will never share your details.",
-                )}
+              <p className="text-center text-xs sm:text-sm text-[#4A5E57] flex items-center justify-center gap-2 font-medium">
+                <FaWhatsapp className="w-4 h-4 text-[#25D366] shrink-0" />
+                <span data-cms="admissionsForm.waHint">
+                  {cmsText(
+                    cmsSections,
+                    "admissionsForm.waHint",
+                    "Upon submission, your details will be sent to WhatsApp to schedule your 3-day free trial.",
+                  )}
+                </span>
               </p>
-            </form>
-          )}
+            </div>
+
+            <p data-cms="admissionsForm.confMsg" className="text-center text-xs text-[#6B7F77]">
+              {cmsText(
+                cmsSections,
+                "admissionsForm.confMsg",
+                dict?.confMsg || "Your information is protected. We will never share your details.",
+              )}
+            </p>
+          </form>
         </div>
       </div>
     </section>

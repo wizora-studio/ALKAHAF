@@ -3,13 +3,14 @@
 import Image from "@/components/ui/cms-image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
-  BookOpen, CalendarDays, CheckCircle2, ChevronDown, ChevronRight, Clock3,
-  CreditCard, GraduationCap, LoaderCircle, MessageCircle, MessageSquareText,
+  BookOpen, CalendarDays, ChevronDown, ChevronRight, Clock3,
+  CreditCard, GraduationCap, MessageCircle, MessageSquareText,
   Pencil, Send, UserRound, X,
 } from "lucide-react";
 import { useSiteCms } from "@/components/context/site-cms-context";
 import { cmsImage, isDynamicImageSrc } from "@/lib/cms-sections";
 import { COUNTRIES, findCountryByCode, type Country } from "@/lib/countries";
+import { submitWhatsAppInquiry } from "@/lib/whatsapp-inquiry";
 import { normalizePhoneNumber } from "@/lib/phone";
 import {
   fetchGeoVisitorCountry,
@@ -142,13 +143,10 @@ export default function LiveChatWidget({
 }) {
   const [open, setOpen] = useState(initialOpen);
   const [topic, setTopic] = useState<Topic | null>(null);
-  const detectedCountry = useRef<Country>(getInitialVisitorCountry());
+  const [draft, setDraft] = useState<Draft>(() => createEmptyDraft(getInitialVisitorCountry()));
+  const detectedCountry = useRef(draft.country);
   const countryTouched = useRef(false);
-  const [draft, setDraft] = useState<Draft>(() => createEmptyDraft(detectedCountry.current));
   const [error, setError] = useState("");
-  const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState<{ code: string; url: string } | null>(null);
-  const locked = useRef(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -222,9 +220,9 @@ export default function LiveChatWidget({
     requestAnimationFrame(() => body.current?.querySelector('[role="alert"]')?.scrollIntoView({ block: "nearest" }));
   }
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!topic || locked.current || saved) return;
+    if (!topic) return;
     const customerName = draft.name.trim();
     const message = draft.message.trim();
     if (customerName.length < 2) return showError("Enter your full name (at least 2 characters).");
@@ -236,42 +234,26 @@ export default function LiveChatWidget({
       return showError("Enter a valid WhatsApp number and check the country code.");
     }
 
-    locked.current = true;
-    setSaving(true);
-    setError("");
-    try {
-      const response = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          customerName, phone: phone.e164, topic: topic.value,
-          message: message || null, source: "Website",
-        }),
-      });
-      const data = await response.json().catch(() => null);
-      if (!response.ok || !data?.lead?.lead_code || !data.whatsappUrl) {
-        showError(response.status === 429 ? data?.error || "Please wait and try again." :
-          "We couldn’t save your inquiry. Please try again.");
-        return;
-      }
+    const whatsappMessage = [
+      "Assalamu Alaikum Al Kahaf Academy!",
+      "",
+      `*Name:* ${customerName}`,
+      `*Customer Phone:* ${phone.e164}`,
+      `*Topic:* ${topic.value}`,
+      "",
+      "Please share further details to get started.",
+      ...(message ? ["", message] : []),
+    ].join("\n");
 
-      // Keep the configured business number, reference and server-generated details.
-      const url = new URL(data.whatsappUrl);
-      if (message) {
-        url.searchParams.set("text", url.searchParams.get("text") + "\n\n" + message);
-      }
-      setSaved({ code: data.lead.lead_code, url: url.href });
-      body.current?.scrollTo(0, 0);
-      if (panel.current) {
-        panel.current.focus({ preventScroll: true });
-        window.open(url.href, "_blank", "noopener,noreferrer");
-      }
-    } catch {
-      showError("Check your connection and try again.");
-    } finally {
-      locked.current = false;
-      setSaving(false);
-    }
+    submitWhatsAppInquiry({
+      customerName, phone: phone.e164, topic: topic.value,
+      message: message || null, source: "Website",
+    }, whatsappMessage);
+    close();
+    setError("");
+    setTopic(null);
+    countryTouched.current = false;
+    setDraft(createEmptyDraft(detectedCountry.current));
   }
 
   return (
@@ -295,40 +277,22 @@ export default function LiveChatWidget({
               <div className={styles.thread}>
                 <div className={styles.reply}>
                   {topic.label}
-                  {!saved && <button type="button" aria-label="Change topic" disabled={saving}
-                    onClick={() => choose(null)}><Pencil size={15} /></button>}
+                  <button type="button" aria-label="Change topic"
+                    onClick={() => choose(null)}><Pencil size={15} /></button>
                 </div>
-                {saved ? (
-                  <div className={styles.success} role="status">
-                    <strong><CheckCircle2 size={19} /> Inquiry saved</strong>
-                    <p>Reference <b>{saved.code}</b></p>
-                    <p>Review your message in WhatsApp and tap Send.</p>
-                    <a className={styles.action} href={saved.url} target="_blank" rel="noopener noreferrer">
-                      <FaWhatsapp /> Open WhatsApp
-                    </a>
-                    <button type="button" onClick={() => {
-                      setSaved(null);
-                      countryTouched.current = false;
-                      setDraft(createEmptyDraft(detectedCountry.current));
-                      choose(null);
-                    }}>New inquiry</button>
-                  </div>
-                ) : (
-                  <form onSubmit={submit} noValidate aria-busy={saving}>
-                    <fieldset disabled={saving} className={styles.form}>
-                      <ContactFields
-                        draft={draft}
-                        update={(next) => { setDraft(next); setError(""); }}
-                        onCountryChosen={() => { countryTouched.current = true; }}
-                      />
-                      {error && <p className={styles.error} role="alert">{error}</p>}
-                      <button type="submit" className={styles.action}>
-                        {saving ? <><LoaderCircle className={styles.spin} size={18} /> Saving…</> :
-                          <>Continue to WhatsApp <Send size={17} /></>}
-                      </button>
-                    </fieldset>
-                  </form>
-                )}
+                <form onSubmit={submit} noValidate>
+                  <fieldset className={styles.form}>
+                    <ContactFields
+                      draft={draft}
+                      update={(next) => { setDraft(next); setError(""); }}
+                      onCountryChosen={() => { countryTouched.current = true; }}
+                    />
+                    {error && <p className={styles.error} role="alert">{error}</p>}
+                    <button type="submit" className={styles.action}>
+                      Continue to WhatsApp <Send size={17} />
+                    </button>
+                  </fieldset>
+                </form>
               </div>
             )}
           </div>

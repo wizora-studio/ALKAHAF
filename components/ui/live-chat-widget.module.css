@@ -70,7 +70,7 @@
 }
 
 .header, .header button, .avatar span, .reply, .reply button,
-.input, .prefix, .success strong, .replies button {
+.input, .prefix, .replies button {
   display: flex;
   align-items: center;
 }
@@ -123,7 +123,7 @@
   padding: 20px 18px 22px 21px;
 }
 
-.welcome, .reply, .replies, .form, .success {
+.welcome, .reply, .replies, .form {
   position: relative;
   border-radius: 14px;
   background: white;
@@ -183,7 +183,7 @@
 .reply::before { left: calc(100% - 1px); transform: scaleX(-1); }
 .reply button { margin: -5px -10px -5px 5px; color: #23634c; }
 
-.form, .success { padding: 16px; min-width: 0; }
+.form { padding: 16px; min-width: 0; }
 .form label {
   display: block;
   font-size: 12.5px;
@@ -231,11 +231,7 @@
   border-radius: 12px;
   box-shadow: 0 3px 8px #0c875022;
 }
-.panel button:disabled { opacity: .72; cursor: wait; }
 .error { margin-top: 10px; font-size: 13px; color: #a22b25; }
-.success strong { gap: 7px; color: var(--green); }
-.success p { margin-top: 6px; font-size: 13px; }
-.success button { display: block; margin: 14px auto 0; color: var(--green); font-weight: 600; }
 .trigger:focus-visible, .panel :is(button, a):focus-visible {
   outline: 3px solid #064c42;
   outline-offset: -3px;
@@ -286,10 +282,8 @@
 }
 @keyframes openChat { from { opacity: 0; transform: scale(.96); } }
 @keyframes reveal { from { opacity: 0; transform: translateY(5px); } }
-@keyframes turn { to { transform: rotate(360deg); } }
-.spin { animation: turn .9s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
   .trigger::before { display: none; }
-  .panel, .thread, .replies, .spin { animation: none; }
+  .panel, .thread, .replies { animation: none; }
   .trigger, .action { transition: none; }
 }
